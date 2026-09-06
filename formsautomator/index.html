@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FormsAutomator — Formular-Kiosk für iPad</title>
-<meta name="description" content="Verwandeln Sie ein iPad in einen Formular-Kiosk: PDFs ausfüllen, direkt im Dokument unterschreiben und automatisch an SharePoint, FTP, SMB oder E-Mail zustellen — auch offline.">
+<title>FormsAutomator — Workflow-Kiosk für iPad</title>
+<meta name="description" content="Verwandeln Sie ein iPad in einen Workflow-Kiosk: PDF-Formulare ausfüllen &amp; unterschreiben, Papierdokumente scannen und lokal per OCR auslesen, Besucher-Anwesenheit erfassen — zugestellt an SharePoint, FTP, SMB oder E-Mail, auch offline.">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; }
@@ -15,8 +15,11 @@
   .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 24px rgba(20,160,110,.25); }
   h1 { margin: 24px 0 4px; font-size: 1.9rem; }
   .sub { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 1.05rem; margin: 28px 0 8px; color: var(--accent); }
   p { margin: 0 0 16px; }
   ul { padding-left: 20px; }
+  .callout { background: #eaf7f1; border: 1px solid #cdeadd; border-radius: 12px;
+             padding: 14px 18px; margin: 0 0 8px; }
   .links a { display: inline-block; margin-right: 16px; color: var(--accent); font-weight: 600; text-decoration: none; }
   .links a:hover { text-decoration: underline; }
   footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e3eae7; color: var(--muted); font-size: .85rem; }
@@ -34,21 +37,45 @@
 <main>
   <img class="icon" src="icon.png" alt="FormsAutomator App-Icon">
   <h1>FormsAutomator</h1>
-  <p class="sub">Formular-Kiosk für iPad — ausfüllen, unterschreiben, zustellen</p>
+  <p class="sub">Workflow-Kiosk für iPad — Formulare, Scans &amp; Anwesenheit</p>
 
-  <p>Verwandeln Sie ein iPad in einen professionellen <strong>Formular-Kiosk</strong> — für Empfang, Werkstor, Baustelle, Praxis oder Veranstaltung:</p>
+  <p>Verwandeln Sie ein iPad in einen professionellen <strong>Workflow-Kiosk</strong> — für Empfang, Werkstor, Baustelle, Praxis oder Veranstaltung. Ein Werkzeug für drei Aufgaben: PDF-Formulare ausfüllen, Papierdokumente scannen und automatisch auslesen, Besucher-Anwesenheit erfassen — und alles zustellen, wohin Sie es brauchen.</p>
+
+  <p class="callout"><strong>Ihre Daten bleiben in Ihrer Hand — DSGVO-einfach:</strong> ohne fremde Cloud dazwischen. Formulare, Scans und Anwesenheitsdaten gehen ausschließlich an die von Ihnen selbst gewählten Ziele.</p>
+
+  <h2>Formulare ausfüllen &amp; unterschreiben</h2>
   <ul>
     <li>Beliebige ausfüllbare PDFs (AcroForm) importieren und im gesperrten Kiosk-Modus ausfüllen lassen</li>
     <li>Direkt im Dokument unterschreiben — die Unterschrift wird fest ins PDF eingebettet</li>
+    <li>Mehrschrittige Workflows verketten mehrere Formular- und Scan-Schritte zu einem einzigen PDF</li>
+  </ul>
+
+  <h2>Scannen &amp; auslesen (OCR)</h2>
+  <ul>
+    <li>Papierdokumente mit der iPad-Kamera erfassen — automatische Kantenerkennung, Geraderichtung und Mehrseiten-Scan</li>
+    <li>Frei gezeichnete OCR-Zonen lesen Werte direkt aus dem Scan aus, geprüft gegen eine Format-Maske (z.&nbsp;B. Nummern- oder Datumsformate)</li>
+    <li>Prüfkriterien weisen unvollständige oder falsche Scans automatisch zurück, bevor sie weitergehen</li>
+    <li>Die Texterkennung läuft vollständig auf dem Gerät (Apple Vision) — keine Cloud, keine Übertragung an den Hersteller</li>
+  </ul>
+
+  <h2>Anwesenheit &amp; Besucher</h2>
+  <ul>
+    <li>Check-in und Check-out mit Unterschrift, automatischem PDF-Beleg und optionaler SharePoint-Listen-Anbindung</li>
+    <li>Vergessene Abmeldungen schließt die App zur konfigurierten Uhrzeit automatisch ab</li>
+  </ul>
+
+  <h2>Zustellen &amp; verwalten</h2>
+  <ul>
     <li>Automatisch zustellen an SharePoint/Microsoft 365, FTP/FTPS, SMB, E-Mail oder eine eigene REST-/Webhook-Schnittstelle</li>
     <li>Offline-sicher: lokal zwischengespeichert und automatisch nachgeliefert, sobald das Netz wieder da ist</li>
     <li>Vom Einzelgerät bis zur Flotte: Übernahme per QR-Code oder zentral per MDM (Intune, Jamf, Mosyle)</li>
+    <li>Kostenlos starten (1 lokaler Workflow); Pro und Max erweitern im Abo die Ziele und Funktionen, 14&nbsp;Tage kostenlos testen — für Flotten eine Firmenlizenz auf Anfrage</li>
   </ul>
 
   <section class="shots" aria-label="Screenshots">
     <figure class="shot">
-      <div class="device"><img src="screens/01-start.png" alt="Kiosk-Startbildschirm mit Formular-Auswahl" loading="lazy"></div>
-      <figcaption>Formular wählen</figcaption>
+      <div class="device"><img src="screens/01-start.png" alt="Kiosk-Startbildschirm mit Auswahl der Workflows" loading="lazy"></div>
+      <figcaption>Workflow wählen</figcaption>
     </figure>
     <figure class="shot">
       <div class="device"><img src="screens/02-formular.png" alt="PDF-Formular ausfüllen mit Unterschriften-Fläche" loading="lazy"></div>
@@ -58,9 +85,25 @@
       <div class="device"><img src="screens/03-anwesenheit.png" alt="Anwesenheits-Kiosk mit Ankommen und Gehen" loading="lazy"></div>
       <figcaption>Anwesenheit &amp; Besucher</figcaption>
     </figure>
+    <figure class="shot">
+      <div class="device"><img src="screens/04-admin.png" alt="Verwaltungsbereich mit Formularen, Verbindungen und Flotte" loading="lazy"></div>
+      <figcaption>Verwaltung</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="device"><img src="screens/05-flotte.png" alt="Flotten-Rollout per QR-Code und MDM" loading="lazy"></div>
+      <figcaption>Flotte &amp; Rollout</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="device"><img src="screens/06-qr.png" alt="Geräteübernahme per verschlüsseltem QR-Code" loading="lazy"></div>
+      <figcaption>QR-Übernahme</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="device"><img src="screens/07-scan.png" alt="Dokument scannen mit OCR-Zonen-Editor" loading="lazy"></div>
+      <figcaption>Scannen &amp; OCR</figcaption>
+    </figure>
   </section>
 
-  <p class="en">Turn an iPad into a form kiosk: fill in PDF forms, sign right in the document and deliver automatically to SharePoint, FTP/FTPS, SMB, email or your own REST/webhook endpoint — works offline too, from a single device to entire MDM-managed fleets.</p>
+  <p class="en">Turn an iPad into a workflow kiosk: fill in and sign PDF forms, scan paper documents with on-device OCR (Apple Vision — no cloud), and manage visitor check-in/check-out — everything delivered automatically to SharePoint, FTP/FTPS, SMB, email or your own REST/webhook endpoint. Works offline too, from a single device to entire MDM-managed fleets. Start free, upgrade to Pro or Max as a subscription when you need more; enterprise licenses for fleets on request.</p>
 
   <p class="links">
     <a href="privacy.html">Datenschutz / Privacy</a> <a href="../">Alle Apps</a>
