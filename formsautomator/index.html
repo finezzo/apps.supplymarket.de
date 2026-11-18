@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FormsAutomator — Workflow-Kiosk für iPad</title>
-<meta name="description" content="Verwandeln Sie ein iPad in einen Workflow-Kiosk: PDF-Formulare ausfüllen &amp; unterschreiben, Papierdokumente scannen und lokal per OCR auslesen, Besucher-Anwesenheit erfassen — zugestellt an SharePoint, FTP, SMB oder E-Mail, auch offline.">
+<meta name="description" content="Verwandeln Sie ein iPad in einen Workflow-Kiosk: PDF-Formulare ausfüllen &amp; unterschreiben, Abläufe mit mehreren Bildschirmen durchlaufen, Papierdokumente scannen und lokal per OCR auslesen, Besucher-Anwesenheit erfassen — zugestellt an SharePoint, FTP/SFTP, SMB oder E-Mail, auch offline.">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; }
@@ -39,7 +39,7 @@
   <h1>FormsAutomator</h1>
   <p class="sub">Workflow-Kiosk für iPad — Formulare, Scans &amp; Anwesenheit</p>
 
-  <p>Verwandeln Sie ein iPad in einen professionellen <strong>Workflow-Kiosk</strong> — für Empfang, Werkstor, Baustelle, Praxis oder Veranstaltung. Ein Werkzeug für drei Aufgaben: PDF-Formulare ausfüllen, Papierdokumente scannen und automatisch auslesen, Besucher-Anwesenheit erfassen — und alles zustellen, wohin Sie es brauchen.</p>
+  <p>Verwandeln Sie ein iPad in einen professionellen <strong>Workflow-Kiosk</strong> — für Empfang, Wareneingang, Werkstatt, Baustelle oder Veranstaltung. Ein Werkzeug für vier Aufgaben: PDF-Formulare ausfüllen, Abläufe mit mehreren Bildschirmen durchlaufen, Papierdokumente scannen und automatisch auslesen, Besucher-Anwesenheit erfassen — und alles zustellen, wohin Sie es brauchen.</p>
 
   <p class="callout"><strong>Ihre Daten bleiben in Ihrer Hand — DSGVO-einfach:</strong> ohne fremde Cloud dazwischen. Formulare, Scans und Anwesenheitsdaten gehen ausschließlich an die von Ihnen selbst gewählten Ziele.</p>
 
@@ -48,6 +48,14 @@
     <li>Beliebige ausfüllbare PDFs (AcroForm) importieren und im gesperrten Kiosk-Modus ausfüllen lassen</li>
     <li>Direkt im Dokument unterschreiben — die Unterschrift wird fest ins PDF eingebettet</li>
     <li>Mehrschrittige Workflows verketten mehrere Formular- und Scan-Schritte zu einem einzigen PDF</li>
+  </ul>
+
+  <h2>Abläufe (neu)</h2>
+  <ul>
+    <li>Mehrere Bildschirme nacheinander: Fragen, Auswahl, Eingaben, Unterschriften und Fotos</li>
+    <li>Wege nach Antwort: „Schaden vorhanden?“ Ja → Fotos aufnehmen, Nein → weiter</li>
+    <li>PDF-Vorlagen mit den erfassten Werten und Unterschriften befüllen</li>
+    <li>Grafischer Editor: Bausteine ziehen und verschieben, Testlauf direkt im Editor (sendet nichts), fertige Vorlagen zum Start</li>
   </ul>
 
   <h2>Scannen &amp; auslesen (OCR)</h2>
@@ -66,51 +74,53 @@
 
   <h2>Zustellen &amp; verwalten</h2>
   <ul>
-    <li>Automatisch zustellen an SharePoint/Microsoft 365, FTP/FTPS, SMB, E-Mail oder eine eigene REST-/Webhook-Schnittstelle</li>
+    <li>Automatisch zustellen an SharePoint/Microsoft 365, FTP/FTPS/SFTP (auch Webspace), SMB, E-Mail (je Ziel mit eigenem Empfänger, Betreff und Text) oder eine eigene REST-/Webhook-Schnittstelle</li>
     <li>Offline-sicher: lokal zwischengespeichert und automatisch nachgeliefert, sobald das Netz wieder da ist</li>
+    <li>Einrichtungsassistent: in drei Schritten zum ersten Formular im Kiosk</li>
     <li>Vom Einzelgerät bis zur Flotte: Übernahme per QR-Code oder zentral per MDM (Intune, Jamf, Mosyle)</li>
     <li><strong>Startphase: alle Funktionen (Max) kostenlos</strong> — und für alle, die die App jetzt laden, dauerhaft (je Apple-ID bzw. Gerät; Bedingungen in der <a href="eula.html">EULA</a>). Danach: kostenlos starten (1 lokaler Workflow), Pro und Max im Abo, für Flotten eine Firmenlizenz auf Anfrage</li>
   </ul>
 
   <section class="shots" aria-label="Screenshots">
     <figure class="shot">
-      <div class="device"><img src="screens/01-start.png" alt="Kiosk-Startbildschirm mit Auswahl der Workflows" loading="lazy"></div>
+      <div class="device"><img src="screens/01-start.png" alt="Kiosk-Startbildschirm mit Kacheln für die Workflows" loading="lazy"></div>
       <figcaption>Workflow wählen</figcaption>
     </figure>
     <figure class="shot">
-      <div class="device"><img src="screens/02-formular.png" alt="PDF-Formular ausfüllen mit Unterschriften-Fläche" loading="lazy"></div>
+      <div class="device"><img src="screens/02-formular.png" alt="Ausgefülltes PDF-Formular mit zwei Unterschriften" loading="lazy"></div>
       <figcaption>Ausfüllen &amp; unterschreiben</figcaption>
     </figure>
     <figure class="shot">
-      <div class="device"><img src="screens/03-anwesenheit.png" alt="Anwesenheits-Kiosk mit Ankommen und Gehen" loading="lazy"></div>
+      <div class="device"><img src="screens/03-ablauf-editor.png" alt="Ablauf-Editor mit Bausteinen auf einer Leinwand" loading="lazy"></div>
+      <figcaption>Abläufe gestalten</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="device"><img src="screens/04-pruefung.png" alt="Scan-Prüfung weist ein falsches Dokument ab" loading="lazy"></div>
+      <figcaption>Scannen &amp; prüfen</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="device"><img src="screens/05-anwesenheit.png" alt="Anwesenheits-Kiosk mit Ankommen und Gehen" loading="lazy"></div>
       <figcaption>Anwesenheit &amp; Besucher</figcaption>
     </figure>
     <figure class="shot">
-      <div class="device"><img src="screens/04-admin.png" alt="Verwaltungsbereich mit Formularen, Verbindungen und Flotte" loading="lazy"></div>
-      <figcaption>Verwaltung</figcaption>
+      <div class="device"><img src="screens/06-ziele.png" alt="Verbindungen zu SharePoint, SMB, FTP, E-Mail und Webhook" loading="lazy"></div>
+      <figcaption>Zustellziele</figcaption>
     </figure>
     <figure class="shot">
-      <div class="device"><img src="screens/05-flotte.png" alt="Flotten-Rollout per QR-Code und MDM" loading="lazy"></div>
-      <figcaption>Flotte &amp; Rollout</figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="device"><img src="screens/06-qr.png" alt="Geräteübernahme per verschlüsseltem QR-Code" loading="lazy"></div>
+      <div class="device"><img src="screens/07-qr.png" alt="Neues iPad per verschlüsseltem QR-Code einrichten" loading="lazy"></div>
       <figcaption>QR-Übernahme</figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="device"><img src="screens/07-scan.png" alt="Dokument scannen mit OCR-Zonen-Editor" loading="lazy"></div>
-      <figcaption>Scannen &amp; OCR</figcaption>
     </figure>
   </section>
 
-  <p class="en">Turn an iPad into a workflow kiosk: fill in and sign PDF forms, scan paper documents with on-device OCR (Apple Vision — no cloud), and manage visitor check-in/check-out — everything delivered automatically to SharePoint, FTP/FTPS, SMB, email or your own REST/webhook endpoint. Works offline too, from a single device to entire MDM-managed fleets. Launch phase: all features (Max) are free — and stay free permanently for everyone who downloads the app now (per Apple ID or device; see the EULA). Afterwards: start free, upgrade to Pro or Max as a subscription; enterprise licenses for fleets on request.</p>
+  <p class="en">Turn an iPad into a workflow kiosk: fill in and sign PDF forms, run multi-screen processes with paths by answer (built in a visual editor), scan paper documents with on-device OCR (Apple Vision — no cloud), and manage visitor check-in/check-out — everything delivered automatically to SharePoint, FTP/FTPS/SFTP, SMB, email or your own REST/webhook endpoint. Works offline too, from a single device to entire MDM-managed fleets. Launch phase: all features (Max) are free — and stay free permanently for everyone who downloads the app now (per Apple ID or device; see the EULA). Afterwards: start free, upgrade to Pro or Max as a subscription; enterprise licenses for fleets on request.</p>
 
   <p class="links">
     <a href="privacy.html">Datenschutz / Privacy</a> <a href="eula.html">Lizenzvertrag / EULA</a> <a href="../">Alle Apps</a>
   </p>
 
   <footer>
-    Kontakt / Contact: <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a> · <a href="eula.html">EULA</a> · <a href="../impressum.html">Impressum</a>
+    Kontakt / Contact: <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a> · <a href="eula.html">EULA</a> · <a href="../impressum.html">Impressum</a><br>
+    Sicherheitslücke gefunden? / Found a security issue? <a href="mailto:nils@supplymarket.de?subject=Sicherheit%20FormsAutomator">nils@supplymarket.de</a> (<a href="../.well-known/security.txt">security.txt</a>)
   </footer>
 </main>
 </body>

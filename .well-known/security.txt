@@ -1,0 +1,4 @@
+Contact: mailto:nils@supplymarket.de
+Expires: 2027-11-18T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://apps.supplymarket.de/.well-known/security.txt

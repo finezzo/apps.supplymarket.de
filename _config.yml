@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll) lässt Ordner mit Punkt sonst weg; security.txt muss erreichbar sein.
+include:
+  - .well-known
