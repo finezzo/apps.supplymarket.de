@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft-365-Quarantäne auf dem iPhone verwalten — Q-Manager</title>
+<meta name="description" content="So prüfst du die E-Mail-Quarantäne von Microsoft 365 und Defender for Office 365 unterwegs am iPhone, gibst Nachrichten frei oder löschst sie: Wege, Voraussetzungen, Tipps.">
+<link rel="canonical" href="https://apps.supplymarket.de/q-manager/ratgeber/quarantaene-iphone.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://apps.supplymarket.de/q-manager/ratgeber/quarantaene-iphone.html">
+<meta property="og:title" content="Microsoft-365-Quarantäne auf dem iPhone verwalten — Q-Manager">
+<meta property="og:description" content="So prüfst du die E-Mail-Quarantäne von Microsoft 365 und Defender for Office 365 unterwegs am iPhone, gibst Nachrichten frei oder löschst sie: Wege, Voraussetzungen, Tipps.">
+<meta property="og:image" content="https://apps.supplymarket.de/q-manager/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6779229398">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Microsoft-365-Quarantäne auf dem iPhone verwalten",
+  "description": "So prüfst du die E-Mail-Quarantäne von Microsoft 365 und Defender for Office 365 unterwegs am iPhone, gibst Nachrichten frei oder löschst sie: Wege, Voraussetzungen, Tipps.",
+  "url": "https://apps.supplymarket.de/q-manager/ratgeber/quarantaene-iphone.html",
+  "inLanguage": "de",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "image": "https://apps.supplymarket.de/q-manager/og.jpg"
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  a { color: var(--accent); }
+  .back { display: inline-block; margin-bottom: 24px; color: var(--accent); text-decoration: none; font-weight: 600; }
+  .meta { color: var(--muted); font-size: .88rem; margin-bottom: 24px; }
+  .box { background: #eef6f2; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 20px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3eae7; vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e3eae7; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Q-Manager</a>
+  <h1>Microsoft-365-Quarantäne auf dem iPhone verwalten</h1>
+  <p class="meta">Nils Goldkuhle · 8. Dezember 2026</p>
+
+  <p>Eine wichtige Rechnung hängt in der Quarantäne, der Kunde ruft an, und du sitzt im Zug. Die Quarantäne von
+     Microsoft 365 (Exchange Online Protection und Defender for Office 365) verwaltest du im Microsoft-Defender-Portal
+     oder per PowerShell. Eine eigene mobile Oberfläche dafür bietet Microsoft nicht an. Hier sind die Wege, die du unterwegs hast.</p>
+
+  <h2>Weg 1: Das Defender-Portal im Handy-Browser</h2>
+  <p>Die Quarantäne liegt unter <code>security.microsoft.com/quarantine</code>. Das Portal lässt sich in Safari öffnen,
+     ist aber für große Bildschirme gebaut: breite Tabellen, Seitenleisten, kleine Schaltflächen. Für einen schnellen
+     Blick reicht das, für eine fundierte Entscheidung über eine verdächtige Mail ist es mühsam.</p>
+
+  <h2>Weg 2: Eine App für die Quarantäne</h2>
+  <p><a href="../">Q-Manager for Microsoft 365</a> ist eine kostenlose iPhone-App, die genau diese Lücke schließt. Sie
+     spricht direkt mit Microsoft Entra ID (Anmeldung) und Exchange Online (Quarantäne) und handelt mit den Rechten des
+     angemeldeten Admins. Einen eigenen Server gibt es nicht, die App erfasst keine Daten.</p>
+  <ul>
+    <li>Quarantäne-Nachrichten einsehen, filtern und durchsuchen, farbig nach Grund (Phishing, Spam, Schadsoftware, Massen-E-Mail, Transportregel)</li>
+    <li>SPF, DKIM und DMARC sowie die Filter-Begründung auf einen Blick</li>
+    <li>sichere Vorschau ohne JavaScript und ohne externe Inhalte</li>
+    <li>freigeben, löschen, Freigabe-Anfragen von Empfängern genehmigen oder ablehnen</li>
+    <li>mehrere Tenants nebeneinander, etwa für Partner und MSPs</li>
+  </ul>
+
+  <h2>Einrichtung in vier Schritten</h2>
+  <ol>
+    <li><strong>App laden</strong> aus dem <a href="https://apps.apple.com/app/id6779229398">App Store</a>.</li>
+    <li><strong>Einmalig zustimmen:</strong> Ein Admin mit dem Recht, Anwendungen zuzustimmen (zum Beispiel
+        Anwendungsadministrator oder globaler Administrator), tippt in der App auf „Admin-Zustimmung erteilen“.
+        Das ist pro Tenant einmal nötig.</li>
+    <li><strong>Anmelden</strong> mit dem Geschäftskonto, das die Quarantäne verwalten soll. Welche Rolle es braucht,
+        steht im Ratgeber <a href="rolle-quarantaene.html">Welche Rolle braucht man für die Quarantäne?</a></li>
+    <li><strong>Prüfen und handeln:</strong> Nachricht öffnen, Absenderprüfung und Begründung ansehen, dann freigeben
+        oder löschen.</li>
+  </ol>
+
+  <h2>Worauf du vor dem Freigeben achten solltest</h2>
+  <ul>
+    <li><strong>SPF, DKIM, DMARC:</strong> Scheitern alle drei und die Absenderdomäne ähnelt einer bekannten Marke
+        (<code>paypa1-sicherheit.com</code>), ist die Mail fast sicher Phishing.</li>
+    <li><strong>Filter-Begründung:</strong> „Phishing (hohe Konfidenz)“ und Schadsoftware solltest du nur mit sehr gutem
+        Grund freigeben. Bei Massen-E-Mail und Spam ist ein Fehlalarm häufiger.</li>
+    <li><strong>Vorschau statt Original:</strong> Die Vorschau zeigt die Nachricht ohne Skripte und ohne nachgeladene
+        Inhalte. So verrät ein Zählpixel nicht, dass jemand die Mail geöffnet hat.</li>
+    <li><strong>„Freigeben und Absender zulassen“</strong> nur, wenn du dem Absender dauerhaft vertraust.</li>
+    <li><strong>Löschen ist endgültig.</strong> Eine gelöschte Nachricht lässt sich nicht zurückholen.</li>
+  </ul>
+
+  <div class="box">
+    <p>Jede Aktion in der App läuft unter deinem Konto und landet im Überwachungsprotokoll (Audit-Log) des Tenants,
+       genau wie im Portal.</p>
+  </div>
+
+  <h2>Freigabe-Anfragen von Benutzern</h2>
+  <p>Erlaubt die Quarantänerichtlinie den Empfängern, eine Freigabe anzufordern, erscheint die Anfrage bei den Admins.
+     In Q-Manager tragen solche Nachrichten den Hinweis „Freigabe angefordert“. Du genehmigst sie mit einem Tipp
+     oder lehnst sie ab. Eine Ablehnung gilt für alle Empfänger.</p>
+
+  <p style="margin-top:28px"><a class="cta" href="https://apps.apple.com/app/id6779229398">Q-Manager im App Store ansehen</a></p>
+
+  <footer>
+    Q-Manager ist eine unabhängige App und steht in keiner Verbindung zu Microsoft. „Microsoft 365“, „Microsoft Defender“,
+    „Exchange Online“ und „Microsoft Entra“ sind Marken der Microsoft Corporation. Angaben ohne Gewähr; maßgeblich ist die
+    jeweils aktuelle Dokumentation von Microsoft.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a>
+  </footer>
+</main>
+</body>
+</html>
