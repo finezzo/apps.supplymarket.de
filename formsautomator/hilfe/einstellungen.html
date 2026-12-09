@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einstellungen — FormsAutomator</title>
+<meta name="description" content="Kiosk-Timeout, Bildschirmschoner, Sprache, Schriftgröße, Sicherung der Konfiguration, Admin-PIN und Zurücksetzen.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/einstellungen.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/einstellungen.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/settings.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/settings.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/einstellungen.html">
+<meta property="og:title" content="Einstellungen — FormsAutomator">
+<meta property="og:description" content="Kiosk-Timeout, Bildschirmschoner, Sprache, Schriftgröße, Sicherung der Konfiguration, Admin-PIN und Zurücksetzen.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Einstellungen",
+  "description": "Kiosk-Timeout, Bildschirmschoner, Sprache, Schriftgröße, Sicherung der Konfiguration, Admin-PIN und Zurücksetzen.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/einstellungen.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/settings.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="crumb"><a href="./">Hilfe</a> › Einstellungen</div>
+  <h1>Einstellungen</h1>
+  <p class="meta">Stand: 09.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#kiosk">Kiosk</a></li><li><a href="#bildschirmschoner">Bildschirmschoner</a></li><li><a href="#sprache-und-darstellung">Sprache und Darstellung</a></li><li><a href="#geraet-archiv-und-entwuerfe">Gerät, Archiv und Entwürfe</a></li><li><a href="#konfiguration-sichern-und-uebertragen">Konfiguration sichern und übertragen</a></li><li><a href="#hilfe-und-sicherheit">Hilfe und Sicherheit</a></li><li><a href="#zuruecksetzen">Alle Daten zurücksetzen</a></li></ol></nav>
+
+<p>Die Einstellungen finden Sie im Admin-Bereich unter <span class="ui">Einstellungen</span>. Alle Änderungen wirken sofort.</p>
+<figure class="device"><img src="bilder/einstellungen.webp" alt="Einstellungen mit Kiosk und Bildschirmschoner" loading="lazy"><figcaption>Die Einstellungen: Kiosk, Bildschirmschoner, Sprache, Darstellung, Gerät und Archiv.</figcaption></figure>
+
+<h2 id="kiosk">Kiosk</h2>
+<ul>
+  <li><span class="ui">Titel auf dem Startbildschirm</span>: steht über den Kacheln, ohne Eintrag „Willkommen“.</li>
+  <li><span class="ui">Zurücksetzen nach N Minuten Inaktivität</span> (Standard 3 Minuten): Rührt niemand das iPad an, fragt die App
+      <span class="ui">Sind Sie noch da?</span> und kehrt nach 20 Sekunden zum Startbildschirm zurück. Angefangene Eingaben bleiben als Entwurf auf dem
+      iPad. Mit <span class="ui">Kein Timeout (nie zurücksetzen)</span> schalten Sie das ab. Einzelne Workflows können eine eigene Zeit haben.</li>
+  <li><span class="ui">Einziges aktives Formular automatisch öffnen</span>: Gibt es nur eine Kachel, startet sie direkt.</li>
+</ul>
+
+<h2 id="bildschirmschoner">Bildschirmschoner</h2>
+<p>Zeigt nach einer einstellbaren Ruhezeit einen Schriftzug, Uhr, Datum, Ihr Logo oder ein Video, auf Wunsch nachts stärker
+abgedunkelt. Der Inhalt wandert langsam, damit sich nichts ins Display einbrennt. Er erscheint nur auf dem Startbildschirm und auf
+einem automatisch geöffneten Formular, solange noch nichts eingegeben wurde. Das Video wird nicht an andere iPads verteilt.</p>
+
+<h2 id="sprache-und-darstellung">Sprache und Darstellung</h2>
+<ul>
+  <li><span class="ui">Sprache</span>: <span class="ui">Wie iOS-System</span>, Deutsch oder English. Tastatur und Systemdialoge folgen erst nach einem Neustart der App.</li>
+  <li><span class="ui">Schriftgröße</span>: von Klein bis Maximal, für die ganze App und unabhängig von der Einstellung des iPads.</li>
+</ul>
+
+<h2 id="geraet-archiv-und-entwuerfe">Gerät, Archiv und Entwürfe</h2>
+<ul>
+  <li><span class="ui">Gerätename</span> und <span class="ui">Standort</span> erscheinen im <a href="flotte.html#geraete">Geräte-Status</a>.</li>
+  <li><span class="ui">Archiv</span>: Zugestellte Dokumente bleiben als Beleg 30 Tage auf dem iPad (1 bis 365 Tage).</li>
+  <li><span class="ui">Entwürfe</span>: Angefangene Formulare werden nach der eingestellten Zahl von Tagen verworfen, bei 0 nie.</li>
+</ul>
+
+<h2 id="konfiguration-sichern-und-uebertragen">Konfiguration sichern und übertragen</h2>
+<ul>
+  <li><span class="ui">Konfiguration exportieren</span> / <span class="ui">Konfiguration importieren</span>: Formulare mit PDFs, Verbindungen und Einstellungen als
+      Datei. Passwörter und Microsoft-Anmeldungen sind nicht enthalten. Gut als Sicherung.</li>
+  <li><span class="ui">Weiteres iPad</span>: <span class="ui">Neues iPad einrichten (QR)</span> und <span class="ui">provisioningProfile für MDM exportieren</span>, siehe
+      <a href="flotte.html#qr">Mehrere iPads</a> und <a href="mdm-intune.html#profil">MDM und Intune</a>.</li>
+</ul>
+
+<h2 id="hilfe-und-sicherheit">Hilfe und Sicherheit</h2>
+<ul>
+  <li><span class="ui">Einrichtungshilfen anzeigen</span>, <span class="ui">Einrichtungsassistent starten</span> und <span class="ui">Hinweise zurücksetzen</span> gelten nur für
+      dieses iPad.</li>
+  <li><span class="ui">Admin-PIN ändern</span>: aktuelle PIN, dann zweimal die neue PIN (nur Ziffern, mindestens 4).</li>
+  <li>Unter <span class="ui">Info</span> stehen die Version und der Hinweis zum Geführten Zugriff, unter <span class="ui">Rechtliches</span> Impressum,
+      Datenschutzerklärung und Nutzungsbedingungen.</li>
+</ul>
+
+<h2 id="zuruecksetzen">Alle Daten zurücksetzen</h2>
+<p><span class="ui">Alle Daten zurücksetzen</span> löscht Formulare, Verbindungen, Anmeldungen, die Admin-PIN und noch nicht zugestellte Dokumente.
+Das iPad startet danach mit der Ersteinrichtung. Vorher nennt die App, was verloren ginge (offene Dokumente, anwesende Personen,
+Entwürfe). Leeren Sie deshalb zuerst die <a href="verbindungen.html#warteschlange">Warteschlange</a>. Läuft gerade eine Zustellung,
+bricht die App ab und löscht nichts.</p>
+<p>Auf MDM-verwalteten iPads wird die per MDM vorgegebene Konfiguration samt PIN danach automatisch wieder angewendet.</p>
+
+  <nav class="pager"><a href="mdm-intune.html">← MDM und Intune</a><a href="lizenz.html">Lizenz →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

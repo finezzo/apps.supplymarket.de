@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbindungen: wohin die Dokumente gehen — FormsAutomator</title>
+<meta name="description" content="SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen und die Warteschlange verstehen.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
+<meta property="og:title" content="Verbindungen: wohin die Dokumente gehen — FormsAutomator">
+<meta property="og:description" content="SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen und die Warteschlange verstehen.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Verbindungen: wohin die Dokumente gehen",
+  "description": "SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen und die Warteschlange verstehen.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/connections.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="crumb"><a href="./">Hilfe</a> › Verbindungen</div>
+  <h1>Verbindungen: wohin die Dokumente gehen</h1>
+  <p class="meta">Stand: 09.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-eine-verbindung-ist">Was eine Verbindung ist</a></li><li><a href="#fuer-alle-verbindungen-gilt">Für alle Verbindungen gilt</a></li><li><a href="#sharepoint">SharePoint Online</a></li><li><a href="#e-mail-ueber-microsoft-365">E-Mail über Microsoft 365</a></li><li><a href="#netzlaufwerk-smb">Netzlaufwerk (SMB)</a></li><li><a href="#ftp-ftps-und-sftp">FTP, FTPS und SFTP</a></li><li><a href="#email">E-Mail (SMTP)</a></li><li><a href="#platzhalter">Dateinamen, Ordner und Platzhalter</a></li><li><a href="#webhook">Webhook</a></li><li><a href="#ersatzziel">Ersatzziel</a></li><li><a href="#warteschlange">Warteschlange: wenn das Netz weg ist</a></li></ol></nav>
+
+<h2 id="was-eine-verbindung-ist">Was eine Verbindung ist</h2>
+<p>Eine Verbindung (Konnektor) ist ein Ziel, an das die App fertige Dokumente schickt: eine SharePoint-Bibliothek, ein Netzlaufwerk,
+ein FTP- oder SFTP-Server, ein E-Mail-Postfach oder ein Webhook. Sie legen jede Verbindung einmal unter <span class="ui">Verbindungen</span> an
+und wählen sie danach in beliebig vielen Workflows als Ziel aus.</p>
+<figure class="device"><img src="bilder/verbindungen.webp" alt="Liste der Verbindungen" loading="lazy"><figcaption>Unter Verbindungen: oben die Microsoft-Anmeldungen, darunter die Konnektoren.</figcaption></figure>
+<table>
+  <tr><th>Typ</th><th>Geeignet für</th><th>Stufe</th></tr>
+  <tr><td><span class="ui">Lokaler Ordner</span></td><td>Ablage auf dem iPad (Dateien-App), zum Testen</td><td>Free</td></tr>
+  <tr><td>SharePoint Online</td><td>Dokumentbibliotheken und Listen in Microsoft 365</td><td>Pro</td></tr>
+  <tr><td><span class="ui">SMB-Freigabe</span></td><td>Windows-Server oder NAS im Firmennetz</td><td>Pro</td></tr>
+  <tr><td>FTP / FTPS, SFTP (SSH)</td><td>Webspace, Hoster, Dateiserver</td><td>Pro</td></tr>
+  <tr><td><span class="ui">E-Mail (SMTP)</span>, <span class="ui">E-Mail über Microsoft 365</span></td><td>Versand als Anhang an feste Adressen</td><td>Pro</td></tr>
+  <tr><td>Webhook (HTTP)</td><td>Power Automate, n8n oder eine eigene Schnittstelle</td><td>Pro</td></tr>
+</table>
+
+<h2 id="fuer-alle-verbindungen-gilt">Für alle Verbindungen gilt</h2>
+<ul>
+  <li><b>Testen:</b> <span class="ui">Verbindung testen</span> speichert und probiert die Verbindung sofort aus. Bei E-Mail-Verbindungen geht dabei
+      eine echte Testnachricht an den Standard-Empfänger.</li>
+  <li><b>Passwörter:</b> Passwörter, Tokens und Schlüssel liegen nur im Schlüsselbund des iPads. Sie stehen nicht in der
+      exportierten Konfigurationsdatei und kommen nur über den verschlüsselten QR-Code, das MDM-Profil oder die zentrale Verteilung
+      auf andere iPads (siehe <a href="flotte.html">Mehrere iPads</a>).</li>
+  <li><b>Netz im Haus:</b> Für Server mit privater Adresse fragt iOS einmal nach der Berechtigung „Lokales Netzwerk“. Wurde sie
+      abgelehnt, schalten Sie sie unter iOS-Einstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk › FormsAutomator wieder ein.</li>
+</ul>
+
+<h2 id="sharepoint">SharePoint Online</h2>
+<p>Die App meldet sich als Anwendung an, nicht mit einem Benutzerkonto. Es gibt also keine Anmeldung am iPad, keine
+Mehrfaktor-Abfrage und keine Probleme mit Richtlinien für bedingten Zugriff. Dafür braucht jede Firma eine eigene
+App-Registrierung in ihrem Microsoft-365-Mandanten.</p>
+
+<h3>1. App-Registrierung in Microsoft Entra anlegen</h3>
+<ol class="steps">
+  <li>Im Entra Admin Center (entra.microsoft.com): <span class="ui">App-Registrierungen</span> › <span class="ui">Neue Registrierung</span>, Kontotyp
+      „Nur Konten in diesem Organisationsverzeichnis“.</li>
+  <li>Notieren Sie von der Übersichtsseite die <span class="ui">Anwendungs-ID (Client)</span> und die <span class="ui">Verzeichnis-ID (Mandant)</span>.</li>
+  <li><span class="ui">Zertifikate &amp; Geheimnisse</span> › <span class="ui">Neuer geheimer Clientschlüssel</span>. Kopieren Sie sofort den <b>Wert</b>
+      (er wird nur einmal angezeigt) und notieren Sie das Ablaufdatum.</li>
+  <li><span class="ui">API-Berechtigungen</span> › <span class="ui">Berechtigung hinzufügen</span> › Microsoft Graph › <span class="ui">Anwendungsberechtigungen</span>:
+      <ul>
+        <li>empfohlen <code>Sites.Selected</code>: Die App sieht nur Websites, die Sie ausdrücklich freigeben;</li>
+        <li>oder für einen schnellen Start <code>Sites.ReadWrite.All</code>: Zugriff auf alle Websites.</li>
+      </ul>
+      Danach <span class="ui">Administratorzustimmung erteilen</span>.</li>
+  <li>Nur bei <code>Sites.Selected</code>: Geben Sie jede Ziel-Website für die App frei, z.&nbsp;B. mit PnP PowerShell
+      (braucht ein Konto mit <code>Sites.FullControl.All</code>):
+      <pre>Grant-PnPAzureADAppSitePermission -AppId &lt;Client-ID&gt; -DisplayName FormsAutomator -Site &lt;Website-URL&gt; -Permissions Write</pre></li>
+</ol>
+
+<h3>2. Microsoft-Anmeldung in der App</h3>
+<ol class="steps">
+  <li><span class="ui">Verbindungen</span> › <kbd>+</kbd> › <span class="ui">Microsoft-Anmeldung</span>.</li>
+  <li><span class="ui">Anwendungs-ID (Client)</span>, <span class="ui">Verzeichnis-ID (Mandant)</span> und <span class="ui">Geheimer Clientschlüssel (Wert)</span> eintragen.</li>
+  <li><span class="ui">Ablaufdatum aus Entra abrufen</span> holt das Ablaufdatum des Schlüssels. 30 Tage vorher warnt die App im Admin-Bereich,
+      damit Sie rechtzeitig einen neuen Schlüssel anlegen.</li>
+</ol>
+<p>Eine Anmeldung reicht für beliebig viele Websites, Bibliotheken und Listen. Die Schritte aus Teil 1 stehen auch in der App unter
+<span class="ui">Einrichtungsanleitung</span>.</p>
+
+<h3>3. SharePoint-Verbindung anlegen</h3>
+<ol class="steps">
+  <li><kbd>+</kbd> › SharePoint Online, unter <span class="ui">Anmeldung</span> die eben angelegte Microsoft-Anmeldung wählen.</li>
+  <li><span class="ui">Site-URL</span> eintragen, z.&nbsp;B. <code>https://firma.sharepoint.com/sites/Formulare</code>. Eine aus dem Browser kopierte
+      Adresse einer Bibliothek kürzt die App selbst auf die Website.</li>
+  <li><span class="ui">Bibliothek wählen …</span> lädt die Dokumentbibliotheken der Website; wählen Sie das Ziel.</li>
+  <li><span class="ui">Verbindung testen</span>. Meldet die App „Zugriff verweigert“, fehlt bei <code>Sites.Selected</code> meist die Freigabe aus Schritt 1.5.</li>
+</ol>
+<p>Neben Dateien kann ein Workflow seine Werte auch in eine SharePoint-Liste schreiben (Bereich <span class="ui">Listen-Export</span> im
+Workflow). Für die Anwesenheit siehe <a href="anwesenheit.html#sharepoint-liste">Anwesenheit</a>.</p>
+
+<h2 id="e-mail-ueber-microsoft-365">E-Mail über Microsoft 365</h2>
+<p>Nutzt dieselbe Microsoft-Anmeldung. Zusätzlich braucht die App-Registrierung die Anwendungsberechtigung <code>Mail.Send</code>
+mit Administratorzustimmung, und als <span class="ui">Absender-Postfach</span> ein echtes, lizenziertes Postfach. Ohne weitere Einschränkung darf
+die App aus jedem Postfach senden. Wir empfehlen, sie per Exchange-Online-Richtlinie auf ein Postfach zu beschränken:</p>
+<pre>New-ApplicationAccessPolicy -AppId &lt;Client-ID&gt; -PolicyScopeGroupId &lt;Absender-Postfach&gt; -AccessRight RestrictAccess</pre>
+<div class="box warn"><b>Höchstens 3 MB pro Anhang.</b> Größere Dokumente schickt die App nicht über Microsoft 365. Nehmen Sie dafür
+SMTP, SharePoint oder ein Netzlaufwerk.</div>
+
+<h2 id="netzlaufwerk-smb">Netzlaufwerk (SMB)</h2>
+<p>Für eine Freigabe auf einem Windows-Server oder NAS (SMB 2/3). Sie tragen <span class="ui">Host</span>, Port (Standard 445),
+<span class="ui">Freigabename</span> und optional einen Unterordner ein, dazu Benutzername, Passwort und bei Bedarf die Domäne. Fehlende Ordner
+legt die App an. Eine Datei mit gleichem Namen wird überschrieben.</p>
+
+<h2 id="ftp-ftps-und-sftp">FTP, FTPS und SFTP</h2>
+<ul>
+  <li><b>FTP / FTPS:</b> Wählen Sie die Verschlüsselung (Standard: explizites FTPS mit AUTH TLS, Port 21). Die App arbeitet nur im
+      passiven Modus. Server, die TLS-Sitzungswiederverwendung auf der Datenverbindung verlangen (z.&nbsp;B. manche vsftpd- oder
+      FileZilla-Einstellungen), funktionieren nicht.</li>
+  <li><b>SFTP (SSH):</b> Viele Hoster bieten nur SFTP an (meist Port 22, Hetzner Storage Box Port 23). Anmeldung nur mit Passwort,
+      nicht mit Schlüsseldatei. Beim ersten <span class="ui">Verbindung testen</span> zeigt die App den Fingerabdruck des Servers. Vergleichen Sie ihn
+      mit den Angaben Ihres Anbieters und tippen Sie auf <span class="ui">Vertrauen und testen</span>. Ändert sich der Fingerabdruck später, sendet
+      die App nichts mehr an diesen Server.</li>
+</ul>
+
+<h2 id="email">E-Mail (SMTP)</h2>
+<p>Server, Port (Standard 587 mit STARTTLS), Benutzername und Passwort Ihres Mail-Anbieters, dazu die Absenderadresse. Optional
+legen Sie einen Standard-Empfänger, Betreff und Text fest.</p>
+<p>Empfänger, Betreff und Text können Sie zusätzlich in jedem Workflow-Ziel einzeln festlegen; leere Felder nehmen den Standard der
+Verbindung. Empfänger sind immer feste Adressen. Ohne Empfänger an Ziel oder Verbindung bleibt der Workflow deaktiviert.
+Mit <span class="ui">Nach zusätzlichem Empfänger fragen</span> kann die Person im Kiosk eine weitere Adresse angeben, die eine Kopie erhält.</p>
+
+<h2 id="platzhalter">Dateinamen, Ordner und Platzhalter</h2>
+<p>In Dateiname, Unterordner, Betreff und Text setzen Sie Platzhalter über das <kbd>+</kbd>-Menü ein:</p>
+<table>
+  <tr><th>Platzhalter</th><th>wird zu</th></tr>
+  <tr><td><code>{workflowName}</code></td><td>Name des Workflows</td></tr>
+  <tr><td><code>{stepName}</code></td><td>Name des Schritts</td></tr>
+  <tr><td><code>{var:Name}</code></td><td>ein erfasster Wert, z.&nbsp;B. Kennzeichen oder Lieferscheinnummer</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code></td><td>Datum und Uhrzeit, zu der das Dokument entstanden ist</td></tr>
+</table>
+<p>Beispiel: Unterordner <code>Übergaben/{yyyy}</code>, Dateiname <code>{var:Kennzeichen}_{yyyy-MM-dd}.pdf</code>. Zeichen, die in Dateinamen nicht erlaubt sind,
+ersetzt die App durch einen Bindestrich. Ohne Datum oder Variable im Namen ersetzt jedes neue Dokument das vorige; die App weist
+darauf hin.</p>
+
+<h2 id="webhook">Webhook</h2>
+<p>Schickt das fertige PDF zusammen mit den erfassten Werten per HTTP POST an eine Adresse, z.&nbsp;B. Power Automate, n8n oder
+Ihre eigene Schnittstelle. Wählbar sind Multipart (Datei und JSON) oder ein JSON-Objekt mit dem PDF in Base64, als Anmeldung
+keine, Bearer-Token oder Basic Auth. Ins Internet nur über https.</p>
+
+<h2 id="ersatzziel">Ersatzziel</h2>
+<p>In jedem Ziel eines Workflows können Sie ein <span class="ui">Ersatzziel</span> wählen. Schlägt die Zustellung dreimal hintereinander oder
+endgültig fehl, geht dieselbe Datei dorthin, z.&nbsp;B. per E-Mail, wenn das NAS nicht erreichbar ist.</p>
+
+<h2 id="warteschlange">Warteschlange: wenn das Netz weg ist</h2>
+<p>Jedes Dokument wird zuerst auf dem iPad gespeichert und dann zugestellt. Ist ein Ziel nicht erreichbar, versucht die App es in
+wachsenden Abständen erneut (bis zu einmal pro Stunde) und sofort, wenn das Netz zurück ist. Nichts geht verloren.</p>
+<p>Unter <span class="ui">Warteschlange</span> im Admin-Bereich sehen Sie alle Dokumente mit Status. Bei Problemen helfen:</p>
+<ul>
+  <li><span class="ui">Jetzt erneut versuchen</span>: z.&nbsp;B. nachdem Sie ein Passwort korrigiert haben.</li>
+  <li><span class="ui">Dokument teilen</span>: das PDF von Hand weitergeben.</li>
+  <li><span class="ui">Löschen</span>: verwirft das Dokument, es wird <b>nicht</b> zugestellt.</li>
+</ul>
+<figure class="device"><img src="bilder/warteschlange.webp" alt="Warteschlange mit einem wartenden Dokument" loading="lazy"><figcaption>Die Warteschlange: Das NAS war nicht erreichbar, die App versucht es selbst erneut.</figcaption></figure>
+<p>Zugestellte Dokumente bleiben als Beleg 30 Tage erhalten; die Dauer stellen Sie unter Einstellungen ein.</p>
+
+  <nav class="pager"><a href="anwesenheit.html">← Anwesenheit</a><a href="flotte.html">Mehrere iPads →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

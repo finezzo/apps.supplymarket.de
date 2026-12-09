@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan documents and read values — FormsAutomator</title>
+<meta name="description" content="Scan paper documents with the iPad, read values into variables with text recognition and reject wrong documents automatically.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/scanning.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/scannen.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/scanning.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/scanning.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/scanning.html">
+<meta property="og:title" content="Scan documents and read values — FormsAutomator">
+<meta property="og:description" content="Scan paper documents with the iPad, read values into variables with text recognition and reject wrong documents automatically.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Scan documents and read values",
+  "description": "Scan paper documents with the iPad, read values into variables with text recognition and reject wrong documents automatically.",
+  "url": "https://apps.supplymarket.de/formsautomator/help/scanning.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../hilfe/scannen.html" hreflang="de" lang="de">Deutsche Version</a>
+  </nav>
+  <div class="crumb"><a href="./">Help</a> › Scanning and OCR</div>
+  <h1>Scan documents and read values</h1>
+  <p class="meta">Updated: December 9, 2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-scanning-does">What scanning does</a></li><li><a href="#add-a-scan-step">Add a scan step</a></li><li><a href="#reference-scan-and-ocr-zones">Reference scan and OCR zones</a></li><li><a href="#format-masks">Format masks</a></li><li><a href="#reject-wrong-documents">Reject wrong documents</a></li><li><a href="#testing">Test with a sample document</a></li><li><a href="#what-it-looks-like-in-the-kiosk">What it looks like in the kiosk</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
+
+<h2 id="what-scanning-does">What scanning does</h2>
+<p>A scan step captures paper documents such as delivery notes, invoices or ID copies with the iPad camera. The app detects the edges,
+straightens the page, reads the text and checks whether it is the right document. Values such as a delivery note number go straight
+into variables that you can use in file names or templates.</p>
+<p>Text recognition and checks run entirely on the iPad (Apple Vision). No image or text is sent to an outside service for this.
+Scan steps are part of the Pro tier.</p>
+
+<h2 id="add-a-scan-step">Add a scan step</h2>
+<ol class="steps">
+  <li>Open the workflow, tap the <kbd>+</kbd> on the connecting line, then <span class="ui">Scan step</span>.</li>
+  <li>Tap the new step. Enter the step name and the instructions, e.g. “Place the delivery note flat on the table”.</li>
+  <li>Decide whether the step is <span class="ui">Required</span> and how many pages are allowed (minimum and maximum).</li>
+  <li><span class="ui">Auto-rotate pages</span> is on: pages scanned sideways or upside down are straightened before text recognition.</li>
+</ol>
+<figure class="crop"><img src="images/scan-canvas.webp" alt="Goods receipt workflow with two scan steps" loading="lazy"><figcaption>A workflow with two scan steps: delivery note (with text recognition) and an optional damage report.</figcaption></figure>
+
+<h2 id="reference-scan-and-ocr-zones">Reference scan and OCR zones</h2>
+<p>So the app knows where to look, you scan one example of the document and draw zones on it.</p>
+<ol class="steps">
+  <li>In the scan step, under <span class="ui">OCR zones</span>, tap <span class="ui">Capture reference scan</span> and scan an example.</li>
+  <li><span class="ui">Edit OCR zones</span> opens the zone editor. Choose the drawing mode at the top:
+      <ul>
+        <li><span class="ui">Value zone</span>: reads the text in this area into a variable, e.g. <code>DeliveryNoteNumber</code>.</li>
+        <li><span class="ui">Check zone</span>: requires a certain text in this area, e.g. “DELIVERY NOTE”.</li>
+      </ul></li>
+  <li>Drag a rectangle over the spot with your finger. In the inspector on the right, set the variable name, an optional
+      format mask and whether the value is required.</li>
+  <li><span class="ui">Test OCR</span> shows right away what the app recognizes on the example.</li>
+</ol>
+<figure class="device"><img src="images/scan-zonen.webp" alt="Zone editor with a value zone and a check zone on a delivery note" loading="lazy"><figcaption>Zone editor: the check zone in green, the value zone for the delivery note number in orange.</figcaption></figure>
+<div class="box"><b>Zones on page 1 only.</b> Zones and check areas apply to the first page of the reference scan. If important details
+are on later pages, use a second scan step or a check without a fixed area.</div>
+
+<h2 id="format-masks">Format masks</h2>
+<p>A mask describes what a value must look like. This lets the app detect reading errors and fix typical mix-ups (such as O instead
+of 0) on its own.</p>
+<table>
+  <tr><th>Character</th><th>Meaning</th></tr>
+  <tr><td><code>#</code></td><td>one digit</td></tr>
+  <tr><td><code>A</code></td><td>one uppercase letter</td></tr>
+  <tr><td><code>a</code></td><td>any letter</td></tr>
+  <tr><td><code>?</code></td><td>any character except a space</td></tr>
+  <tr><td><code>*</code></td><td>any number of characters (including none)</td></tr>
+  <tr><td><code>\</code></td><td>turns the next special character into a normal one</td></tr>
+</table>
+<p>Examples: <code>####</code> for a four-digit number, <code>PO-####</code> for order numbers, <code>INV-####/##</code> for invoice
+numbers. All other characters must appear in the document exactly as written (case does not matter).</p>
+
+<h2 id="reject-wrong-documents">Reject wrong documents</h2>
+<p>Under <span class="ui">Document verification</span> you define how the app recognizes the right document. Each check has a description (shown when
+it fails) and a text or mask that must appear in the document. With a check zone the text must be inside that area, otherwise anywhere
+in the document.</p>
+<p>The scan is accepted only if <b>every</b> check matches. Otherwise the kiosk says <span class="ui">This does not look like the expected document</span>, lists what is missing and offers <span class="ui">Scan again</span>. The pages of a rejected scan are not saved.</p>
+<figure class="device"><img src="images/scan-abweisung.webp" alt="Kiosk message: This does not look like the expected document" loading="lazy"><figcaption>A wrong document is rejected before it is stored anywhere.</figcaption></figure>
+<p>In flows you can also set a maximum number of attempts. After that the process continues without the document.</p>
+
+<h2 id="testing">Test with a sample document</h2>
+<p>In the scan step, under <span class="ui">Test</span>, choose <span class="ui">Test with a sample document…</span> and a PDF, JPEG or PNG file. The app runs the
+real processing (rotate, check, read zones) and shows whether the document would be accepted or rejected, which values it recognized
+and what the file name would look like. Nothing is uploaded.</p>
+
+<h2 id="what-it-looks-like-in-the-kiosk">What it looks like in the kiosk</h2>
+<ol class="steps">
+  <li>The person taps <span class="ui">Scan</span>, sees your instructions, then <span class="ui">Start scanning</span>.</li>
+  <li>The camera detects the document automatically; several pages are captured one after another.</li>
+  <li>After <span class="ui">Reading document…</span> the recognized values appear for confirmation or correction. Uncertain values must be
+      confirmed explicitly.</li>
+  <li><span class="ui">Next</span> accepts the scan, <span class="ui">Discard scan</span> resets the step.</li>
+</ol>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+  <li>A new scan replaces all pages of the step. Individual pages cannot be reordered afterwards.</li>
+  <li>Handwriting and very small or unusual fonts are not reliably recognized. Place zones on printed details.</li>
+  <li>A Mac or the Simulator has no document camera. There you import a PDF or image instead; it is processed the same way.</li>
+</ul>
+
+  <nav class="pager"><a href="flows.html">← Flows</a><a href="attendance.html">Attendance →</a></nav>
+  <footer>
+    <strong>All help pages</strong>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
+    No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
+    <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

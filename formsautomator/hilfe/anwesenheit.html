@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anwesenheits-Station am Empfang — FormsAutomator</title>
+<meta name="description" content="Besucher und Fremdfirmen am iPad an- und abmelden, mit Unterschrift, PDF-Beleg, SharePoint-Liste und automatischem Abschluss.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/anwesenheit.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/anwesenheit.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/attendance.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/attendance.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/anwesenheit.html">
+<meta property="og:title" content="Anwesenheits-Station am Empfang — FormsAutomator">
+<meta property="og:description" content="Besucher und Fremdfirmen am iPad an- und abmelden, mit Unterschrift, PDF-Beleg, SharePoint-Liste und automatischem Abschluss.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Anwesenheits-Station am Empfang",
+  "description": "Besucher und Fremdfirmen am iPad an- und abmelden, mit Unterschrift, PDF-Beleg, SharePoint-Liste und automatischem Abschluss.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/anwesenheit.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/attendance.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="crumb"><a href="./">Hilfe</a> › Anwesenheit</div>
+  <h1>Anwesenheits-Station am Empfang</h1>
+  <p class="meta">Stand: 09.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#wofuer-die-anwesenheits-station-da-ist">Wofür die Anwesenheits-Station da ist</a></li><li><a href="#station-einrichten">Station einrichten</a></li><li><a href="#so-laeuft-es-im-kiosk">So läuft es im Kiosk</a></li><li><a href="#der-pdf-beleg">Der PDF-Beleg</a></li><li><a href="#sharepoint-liste">Buchungen in eine SharePoint-Liste schreiben</a></li><li><a href="#vergessene-abmeldungen">Vergessene Abmeldungen</a></li><li><a href="#dunkelmodus-der-station">Dunkelmodus der Station</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+
+<h2 id="wofuer-die-anwesenheits-station-da-ist">Wofür die Anwesenheits-Station da ist</h2>
+<p>Die Station ersetzt die Besucherliste auf Papier am Empfang. Besucher, Fremdfirmen oder Lieferanten tragen sich beim
+<span class="ui">Ankommen</span> ein und melden sich beim <span class="ui">Gehen</span> mit Unterschrift wieder ab. Die Station zeigt jederzeit, wie viele Personen
+anwesend sind. Beim Gehen entsteht ein PDF-Beleg, und auf Wunsch landet jede Buchung in einer SharePoint-Liste.</p>
+<p>Die Anwesenheit gehört zur Stufe Pro. Jede Buchung wird zuerst auf dem iPad gespeichert und dann über die Warteschlange zugestellt,
+auch wenn das Netz zwischendurch weg ist.</p>
+<figure class="device"><img src="bilder/anwesenheit-station.webp" alt="Anwesenheits-Station mit Logo und den Knöpfen Ankommen und Gehen" loading="lazy"><figcaption>Die Station im Kiosk: Logo, Begrüßung, Zahl der Anwesenden und zwei große Knöpfe.</figcaption></figure>
+
+<h2 id="station-einrichten">Station einrichten</h2>
+<ol class="steps">
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Anwesenheitsliste</span>. Die neue Liste ist sofort aktiv und der Editor öffnet sich.</li>
+  <li>Vergeben Sie einen Namen und ein Symbol. Unter <span class="ui">Kiosk-Darstellung</span> können Sie einen Titel (z.&nbsp;B. „Willkommen bei …“)
+      und Ihr Logo hinterlegen.</li>
+  <li>Unter <span class="ui">Zusatzfelder</span> fragen Sie weitere Angaben ab, z.&nbsp;B. Firma oder Kennzeichen. Vorname, Nachname, Ankunfts- und
+      Geh-Zeit sowie die Unterschrift sind immer dabei.</li>
+  <li>Unter <span class="ui">Beleg-Ziele</span> wählen Sie, wohin die PDF-Belege gehen (z.&nbsp;B. SharePoint, Netzlaufwerk oder E-Mail).
+      Dafür muss vorher eine <a href="verbindungen.html">Verbindung</a> angelegt sein.</li>
+  <li>Optional: <span class="ui">Datenschutzhinweis</span>, SharePoint-Liste, <span class="ui">Auto-Abschluss</span> und <span class="ui">Dunkelmodus</span> einstellen, dann
+      <span class="ui">Speichern</span>.</li>
+</ol>
+<figure class="device"><img src="bilder/anwesenheit-canvas.webp" alt="Editor der Anwesenheitsliste" loading="lazy"><figcaption>Der Editor: Name, Symbol, Inaktivität, Kiosk-Darstellung mit Logo und weiter unten Zusatzfelder, Ziele und Auto-Abschluss.</figcaption></figure>
+
+<h2 id="so-laeuft-es-im-kiosk">So läuft es im Kiosk</h2>
+<h3>Ankommen</h3>
+<p>Die Person gibt Vor- und Nachnamen und die Zusatzfelder ein. Die Ankunftszeit ist vorbelegt und darf nicht in der Zukunft liegen.
+Ist ein Datenschutzhinweis eingestellt, erscheint er vor jedem Eintrag. Beim Ankommen wird nicht unterschrieben.</p>
+<h3>Gehen</h3>
+<p>Unter <span class="ui">Wer geht?</span> wählt die Person ihren Eintrag (mit Suche), prüft die Geh-Zeit, unterschreibt und tippt auf
+<span class="ui">Abschließen</span>. Danach wird der Beleg erzeugt und zugestellt.</p>
+<figure class="device"><img src="bilder/anwesenheit-abmelden.webp" alt="Abmelden: Liste der anwesenden Personen" loading="lazy"><figcaption>Beim Gehen wählt die Person ihren Eintrag aus der Liste der Anwesenden.</figcaption></figure>
+
+<h2 id="der-pdf-beleg">Der PDF-Beleg</h2>
+<p>Der Beleg trägt den Namen der Anwesenheitsliste als Titel, Vor- und Nachname, Ankunft, Abgang, die ausgefüllten Zusatzfelder und
+die Unterschrift. Belege sind immer hell, auch wenn die Station im Dunkelmodus läuft.</p>
+
+<h2 id="sharepoint-liste">Buchungen in eine SharePoint-Liste schreiben</h2>
+<p>Mit <span class="ui">In SharePoint-Liste übertragen</span> legt jedes Ankommen eine Zeile an; beim Gehen trägt die App die Geh-Zeit in dieselbe
+Zeile nach. Die Liste legen Sie selbst in SharePoint an, die App erstellt keine Listen.</p>
+<ol class="steps">
+  <li>In Ihrer SharePoint-Website: <span class="ui">+ Neu</span> › <span class="ui">Liste</span> › <span class="ui">Leere Liste</span>, z.&nbsp;B. „Anwesenheit“.</li>
+  <li>Die Spalte „Titel“ nimmt den Nachnamen auf. Legen Sie eine Textspalte „Vorname“ an.</li>
+  <li>Legen Sie zwei Spalten vom Typ „Datum und Uhrzeit“ an, „Ankunft“ und „Gehen“, jeweils mit <span class="ui">Uhrzeit einbeziehen</span>.
+      Sonst geht die Uhrzeit verloren.</li>
+  <li>Optional weitere Spalten für Ihre Zusatzfelder (Text, Zahl oder Datum).</li>
+  <li>In der App: <span class="ui">Listen-Zuordnung bearbeiten</span> › Verbindung wählen › <span class="ui">Listen laden</span> › Liste wählen und Spalten zuordnen.</li>
+</ol>
+<p>Voraussetzung ist eine SharePoint-Verbindung mit eigener App-Registrierung, siehe
+<a href="verbindungen.html#sharepoint">Verbindungen</a>.</p>
+
+<h2 id="vergessene-abmeldungen">Vergessene Abmeldungen</h2>
+<p><span class="ui">Vergessene Check-outs automatisch abschließen</span> ist eingeschaltet, standardmäßig um 23:59 Uhr. Offene Buchungen bekommen dann
+diese Uhrzeit als Geh-Zeit, und der Beleg trägt den Vermerk „Automatisch abgeschlossen — keine Unterschrift“. Die App prüft das beim
+Start und jede Minute, solange sie läuft. War das iPad zur eingestellten Zeit aus, wird beim nächsten Start nachgeholt.</p>
+<p>Unter <span class="ui">Buchungen ansehen</span> können Sie offene Buchungen auch von Hand abschließen oder löschen. Bereits übertragene Daten
+(z.&nbsp;B. die SharePoint-Zeile) bleiben dabei erhalten.</p>
+
+<h2 id="dunkelmodus-der-station">Dunkelmodus der Station</h2>
+<p>Unter <span class="ui">Dunkelmodus</span> wählen Sie <span class="ui">Automatisch</span> (folgt der Einstellung des iPads), <span class="ui">Ein</span> oder <span class="ui">Aus</span>. Das gilt
+nur für den Anwesenheits-Bildschirm; der übrige Kiosk folgt immer dem iPad.</p>
+
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul>
+  <li>Wird eine Anwesenheitsliste deaktiviert, solange noch Personen eingetragen sind, bleibt die Kachel mit
+      <span class="ui">Nur Abmelden möglich</span> stehen.</li>
+  <li>Beim Verteilen auf andere iPads (Export oder Synchronisation) wird nur die Einrichtung übertragen, nicht die Buchungen.</li>
+</ul>
+
+  <nav class="pager"><a href="scannen.html">← Scannen und Texterkennung</a><a href="verbindungen.html">Verbindungen →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

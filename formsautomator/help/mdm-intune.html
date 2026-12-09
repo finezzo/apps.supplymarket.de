@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment via MDM / VPP (Intune) — FormsAutomator</title>
+<meta name="description" content="Deploy FormsAutomator with Microsoft Intune, Jamf or Mosyle: assign the app via Apple Business Manager or the App Store, app configuration with provisioningProfile, PIN and device name, single app mode.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/mdm-intune.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/mdm-intune.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/mdm-intune.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/mdm-intune.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/mdm-intune.html">
+<meta property="og:title" content="Deployment via MDM / VPP (Intune) — FormsAutomator">
+<meta property="og:description" content="Deploy FormsAutomator with Microsoft Intune, Jamf or Mosyle: assign the app via Apple Business Manager or the App Store, app configuration with provisioningProfile, PIN and device name, single app mode.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Deployment via MDM / VPP (Intune)",
+  "description": "Deploy FormsAutomator with Microsoft Intune, Jamf or Mosyle: assign the app via Apple Business Manager or the App Store, app configuration with provisioningProfile, PIN and device name, single app mode.",
+  "url": "https://apps.supplymarket.de/formsautomator/help/mdm-intune.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../hilfe/mdm-intune.html" hreflang="de" lang="de">Deutsche Version</a>
+  </nav>
+  <div class="crumb"><a href="./">Help</a> › MDM and Intune</div>
+  <h1>Deployment via MDM / VPP (Intune)</h1>
+  <p class="meta">Updated: December 9, 2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#deployment-via-mdm-vpp">Deployment via MDM / VPP</a></li><li><a href="#app">1. Distribute the app to the iPads</a></li><li><a href="#profile">2. Export the configuration profile</a></li><li><a href="#configuration">3. Create an app configuration policy</a></li><li><a href="#single-app-mode">4. Optional: single app mode</a></li><li><a href="#if-something-doesn-t-work">If something doesn&#x27;t work</a></li></ol></nav>
+
+<h2 id="deployment-via-mdm-vpp">Deployment via MDM / VPP</h2>
+<p>With many iPads, a device management system (MDM) such as Microsoft Intune, Jamf or Mosyle is the most convenient way: you unbox
+the iPad, it enrolls in your management, the app is installed and sets itself up. Nobody has to type anything on the iPad.</p>
+<p>This page shows the process using <b>Microsoft Intune</b> as an example. The app configuration keys are the same for every MDM.</p>
+
+<h3>What you need</h3>
+<ul>
+  <li>iPads enrolled in your MDM. For true kiosk mode (single app mode) they must be <b>supervised</b>, usually via Apple Business
+      Manager and Automated Device Enrollment.</li>
+  <li>Recommended: Apple Business Manager with <span class="ui">Apps and Books</span>, so you can assign the free app to devices without an Apple ID
+      signed in on the iPads.</li>
+  <li>A fully configured iPad or a <a href="fleet.html#mac">management station on the Mac</a> where connections and central management
+      already work. The configuration profile comes from there.</li>
+  <li>The Max tier for fleet features (during the launch phase everyone has Max).</li>
+</ul>
+
+<h3>The steps at a glance</h3>
+<ol class="steps">
+  <li><a href="#app">Distribute the app to the iPads (Apple Business Manager or App Store)</a></li>
+  <li><a href="#profile">Export the configuration profile in the app</a></li>
+  <li><a href="#configuration">Create an app configuration policy in Intune</a></li>
+  <li><a href="#single-app-mode">Optional: single app mode for a true kiosk</a></li>
+</ol>
+
+<h2 id="app">1. Distribute the app to the iPads</h2>
+<p>There are two ways. For kiosk iPads, path A is the right one.</p>
+<div class="cards">
+  <div class="card"><b>A: Apple Business Manager (recommended)</b><br>You acquire the app in Apple Business Manager. Intune installs
+      it with a device license, so the iPad needs no Apple ID.</div>
+  <div class="card"><b>B: App Store search in Intune</b><br>Without Apple Business Manager. Every iPad then needs a signed-in Apple
+      ID to install the app.</div>
+</div>
+
+<h3 id="app-abm">Path A: via Apple Business Manager (recommended)</h3>
+<ol class="steps">
+  <li>In Apple Business Manager, under <span class="ui">Apps and Books</span>, search for “FormsAutomator” and acquire licenses: one per iPad, for
+      the location that is connected to Intune (VPP token). The app is free, so the “purchase” costs nothing.</li>
+  <li>Intune picks up the app automatically via the VPP token. You then find it under <span class="ui">Apps</span> › <span class="ui">iOS/iPadOS</span> with
+      the type “iOS volume purchase program app”.</li>
+  <li>Open the app in Intune, then <span class="ui">Properties</span> › <span class="ui">Assignments</span> › <span class="ui">Edit</span>. Assign it as <span class="ui">Required</span> to the
+      device group of your kiosk iPads and set <span class="ui">License type</span> to <span class="ui">Device</span>. That way the iPad needs no Apple ID.</li>
+</ol>
+
+<h3 id="app-store">Path B: via the App Store search in Intune</h3>
+<ol class="steps">
+  <li>In Intune: <span class="ui">Apps</span> › <span class="ui">iOS/iPadOS</span> › <span class="ui">Create</span>, choose <span class="ui">iOS store app</span> as the app type.</li>
+  <li><span class="ui">Search the App Store</span>, choose <span class="ui">Germany</span> (or Austria, Switzerland) as the country, search for “FormsAutomator”
+      and select the app.</li>
+  <li>Under <span class="ui">Assignments</span>, assign it as <span class="ui">Required</span> to the device group of your kiosk iPads and create it.</li>
+</ol>
+<figure class="web"><img src="images/intune-app.webp" alt="FormsAutomator in the Intune App Store search" loading="lazy"><figcaption>FormsAutomator in Intune's App Store search.</figcaption></figure>
+<div class="box warn"><b>Apple ID required.</b> With path B, every iPad downloads the app with the Apple ID signed in on it. For
+kiosk iPads without an Apple ID, use path A.</div>
+
+<h2 id="profile">2. Export the configuration profile</h2>
+<p>The profile contains all connections including passwords, central management and the fleet key. It is exactly what the QR code
+transfers too.</p>
+<ol class="steps">
+  <li>On the configured iPad or on the Mac: <span class="ui">Settings</span> › <span class="ui">Additional iPad</span> › <span class="ui">Export provisioningProfile for MDM</span>.</li>
+  <li><span class="ui">Copy</span>, or <span class="ui">Share (e.g. AirDrop to the management station)</span> to send the text to the computer you use for Intune.</li>
+</ol>
+<figure class="device"><img src="images/flotte-mdm-export.webp" alt="Export of the provisioningProfile with warning" loading="lazy"><figcaption>The export. The values in this picture are sample data.</figcaption></figure>
+<div class="box warn"><b>Contains passwords in clear text.</b> Only paste the text as a value into the MDM configuration. Don't store
+it unprotected, don't email it, and create it only on a trusted device.</div>
+
+<h2 id="configuration">3. Create an app configuration policy</h2>
+<ol class="steps">
+  <li>In Intune: <span class="ui">Apps</span> › <span class="ui">Configuration</span> › <span class="ui">Create</span> › <span class="ui">Managed devices</span>.</li>
+  <li><span class="ui">Basics</span>: a name, e.g. “FormsAutomator Kiosk”, <span class="ui">Platform</span> <span class="ui">iOS/iPadOS</span>, and at <span class="ui">Targeted app</span>
+      choose FormsAutomator via <span class="ui">Select app</span>.</li>
+  <li><span class="ui">Settings</span>: set <span class="ui">Configuration settings format</span> to <span class="ui">Use configuration designer</span>, then enter the keys from
+      the table below, each with <span class="ui">Value type</span> <span class="ui">String</span>. For <code>provisioningProfile</code>, paste the copied text 1:1
+      as the <span class="ui">Configuration value</span>.</li>
+  <li><span class="ui">Assignments</span>: the same device group as for the app. Then <span class="ui">Review + create</span> › <span class="ui">Create</span>.</li>
+</ol>
+<figure class="web"><img src="images/intune-designer.webp" alt="Intune configuration designer with the FormsAutomator keys" loading="lazy"><figcaption>The configuration designer in Intune with sample values. All keys have the value type String.</figcaption></figure>
+
+<h3 id="keys">The keys</h3>
+<table>
+  <tr><th>Key</th><th>Value type</th><th>Meaning</th></tr>
+  <tr><td><code>provisioningProfile</code></td><td>String</td><td>the exported profile (JSON text). Without this key the iPad gets no
+      connections.</td></tr>
+  <tr><td><code>adminPIN</code></td><td>String</td><td>admin PIN, digits only, at least 4. Only set if the iPad has no PIN yet; the app
+      never overwrites an existing PIN.</td></tr>
+  <tr><td><code>deviceName</code></td><td>String</td><td>name in device status, e.g. “iPad Reception”</td></tr>
+  <tr><td><code>deviceLocation</code></td><td>String</td><td>location in device status, e.g. “Berlin”</td></tr>
+  <tr><td><code>deviceSerial</code></td><td>String</td><td>serial number for device status. In Intune <code>{{serialnumber}}</code>
+      (lowercase), in Jamf <code>$SERIALNUMBER</code>.</td></tr>
+  <tr><td><code>licenseKey</code></td><td>String</td><td>optional: <a href="license.html#company-license">company license</a>
+      (<code>FALIC1.…</code>) for iPads without an Apple ID</td></tr>
+</table>
+<div class="box"><b>Always value type String.</b> The PIN must also be entered as a String, not as <span class="ui">Integer</span>. The app ignores values
+of other types.</div>
+
+<h3>Alternative: XML data</h3>
+<p>Instead of the designer you can choose <span class="ui">Enter XML data</span>. Characters such as <code>&amp;</code>, <code>&lt;</code> and
+<code>&gt;</code> in the JSON must then be written as <code>&amp;amp;</code>, <code>&amp;lt;</code> and <code>&amp;gt;</code>. The
+designer is therefore the easier way.</p>
+<pre>&lt;dict&gt;
+  &lt;key&gt;provisioningProfile&lt;/key&gt;
+  &lt;string&gt;{ … exported JSON … }&lt;/string&gt;
+  &lt;key&gt;adminPIN&lt;/key&gt;
+  &lt;string&gt;4711&lt;/string&gt;
+  &lt;key&gt;deviceName&lt;/key&gt;
+  &lt;string&gt;iPad Reception&lt;/string&gt;
+  &lt;key&gt;deviceLocation&lt;/key&gt;
+  &lt;string&gt;Berlin&lt;/string&gt;
+  &lt;key&gt;deviceSerial&lt;/key&gt;
+  &lt;string&gt;{{serialnumber}}&lt;/string&gt;
+&lt;/dict&gt;</pre>
+
+<h3>What happens next</h3>
+<ul>
+  <li>The app reads the configuration at launch and then about once a minute. Intune often delivers the values only after the first
+      launch; after one or two minutes the iPad is set up and first-run setup is skipped.</li>
+  <li>If you later change a value in Intune, the app applies only that part. Anything set on the iPad is otherwise kept.</li>
+  <li>If you remove the configuration, the setup on the iPad stays as it is.</li>
+  <li>If someone resets the app under Settings › <span class="ui">Reset all data</span>, it applies the MDM configuration including the PIN again
+      afterwards.</li>
+</ul>
+
+<h2 id="single-app-mode">4. Optional: single app mode</h2>
+<p>Without MDM you lock the iPad with Guided Access (see <a href="getting-started.html#keep-the-ipad-in-the-kiosk">Getting started</a>), which must be
+started again by hand after every restart. On supervised iPads you set the app via MDM. The iPad then always starts straight into
+FormsAutomator, even after a restart.</p>
+<ol class="steps">
+  <li>In Intune: <span class="ui">Devices</span> › <span class="ui">Apple mobile</span> › <span class="ui">Configuration</span> › <span class="ui">Create</span> › <span class="ui">New Policy</span>.
+      <span class="ui">Platform</span> <span class="ui">iOS/iPadOS</span>, <span class="ui">Profile type</span> <span class="ui">Templates</span>, then <span class="ui">Device restrictions</span> and
+      <span class="ui">Create</span>.</li>
+  <li>Enter a name, then under <span class="ui">Configuration settings</span> › <span class="ui">Kiosk</span> set <span class="ui">App to run in kiosk mode</span> to
+      <span class="ui">Managed App</span> and add FormsAutomator via <span class="ui">Select an app to use for kiosk mode</span>.</li>
+  <li>Assign it to the device group of the kiosk iPads and create it.</li>
+</ol>
+<figure class="web"><img src="images/intune-kiosk.webp" alt="Intune device restrictions, Kiosk section" loading="lazy"><figcaption>The Kiosk section in Intune's device restrictions.</figcaption></figure>
+<p>To change something on the iPad, open the admin area as usual with five taps at the top right and the admin PIN. Single app mode
+can only be lifted in Intune.</p>
+
+<h2 id="if-something-doesn-t-work">If something doesn't work</h2>
+<table>
+  <tr><th>What you see</th><th>Cause and fix</th></tr>
+  <tr><td>The iPad still shows first-run setup.</td><td>The configuration has not arrived yet. Leave the app open for one or two
+      minutes. Check in Intune that the policy is assigned to the right group and targets the app “FormsAutomator”.</td></tr>
+  <tr><td>The PIN from Intune does not apply.</td><td>The iPad already had a PIN (the app never overwrites it), or the value is not of
+      type String or has fewer than 4 digits.</td></tr>
+  <tr><td>Device status shows <code>{{serialnumber}}</code> or nothing.</td><td>Check the spelling: exactly
+      <code>{{serialnumber}}</code>, lowercase.</td></tr>
+  <tr><td>No connections on the iPad.</td><td>The profile was not copied completely, or a character was not escaped in the XML data.
+      Export the profile again and paste it into the designer.</td></tr>
+  <tr><td>“not validly signed”</td><td>The profile comes from an iPad with a different fleet key. Export it from an iPad that already
+      belongs to the fleet.</td></tr>
+</table>
+
+  <nav class="pager"><a href="fleet.html">← Multiple iPads</a><a href="settings.html">Settings →</a></nav>
+  <footer>
+    <strong>All help pages</strong>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
+    No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
+    <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF-Formulare ausfüllen und unterschreiben — FormsAutomator</title>
+<meta name="description" content="Welche PDFs funktionieren, wie Sie ein Formular anlegen, Pflichtfelder, Feldtypen, Unterschriften, Dateinamen und den Datenschutzhinweis einrichten.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/formulare.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/formulare.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/forms.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/forms.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/formulare.html">
+<meta property="og:title" content="PDF-Formulare ausfüllen und unterschreiben — FormsAutomator">
+<meta property="og:description" content="Welche PDFs funktionieren, wie Sie ein Formular anlegen, Pflichtfelder, Feldtypen, Unterschriften, Dateinamen und den Datenschutzhinweis einrichten.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "PDF-Formulare ausfüllen und unterschreiben",
+  "description": "Welche PDFs funktionieren, wie Sie ein Formular anlegen, Pflichtfelder, Feldtypen, Unterschriften, Dateinamen und den Datenschutzhinweis einrichten.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/formulare.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/forms.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="crumb"><a href="./">Hilfe</a> › Formulare</div>
+  <h1>PDF-Formulare ausfüllen und unterschreiben</h1>
+  <p class="meta">Stand: 09.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#welche-pdfs-funktionieren">Welche PDFs funktionieren</a></li><li><a href="#ein-formular-anlegen">Ein Formular anlegen</a></li><li><a href="#die-leinwand">Die Leinwand</a></li><li><a href="#felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</a></li><li><a href="#unterschriften">Unterschriften</a></li><li><a href="#eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#testen">Testen</a></li><li><a href="#entwuerfe">Entwürfe</a></li></ol></nav>
+
+<h2 id="welche-pdfs-funktionieren">Welche PDFs funktionieren</h2>
+<ul>
+  <li><strong>Ausfüllbare PDFs (AcroForm)</strong>, etwa aus Word, Acrobat oder LibreOffice. Testen Sie aufwendig gestaltete Formulare früh einmal im Kiosk.</li>
+  <li>Ein PDF <strong>ohne Formularfelder</strong> lässt sich importieren, kann dann aber nur unterschrieben, nicht ausgefüllt werden.</li>
+  <li>Abgelehnt werden passwortgeschützte PDFs und PDFs ohne Seiten.</li>
+  <li>PDFs, die mit der Vorschau-App auf dem Mac gespeichert wurden, verlieren dabei oft ihre Formularfelder. Nehmen Sie das Original.</li>
+</ul>
+<p>Erkannt werden Textfelder, Kontrollkästchen, Optionsfelder und Auswahllisten. Heißt ein Feld z.&nbsp;B. „Unterschrift“ oder
+„Signature“, schlägt die App es automatisch als Unterschriftsfeld vor.</p>
+
+<h2 id="ein-formular-anlegen">Ein Formular anlegen</h2>
+<p>Am schnellsten geht es mit dem <a href="erste-schritte.html#der-einrichtungsassistent">Einrichtungsassistenten</a>. Ohne Assistent:</p>
+<ol class="steps">
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">PDF-Formular importieren</span> und das PDF wählen. Es entsteht ein Workflow mit einem Schritt,
+      benannt nach der Datei, zunächst inaktiv.</li>
+  <li>Die Leinwand führt Sie mit <span class="ui">Schritt 1 von 2: Wohin soll das fertige PDF?</span>: <span class="ui">Lokalen Ordner verwenden</span> oder
+      <span class="ui">Andere Verbindung …</span>.</li>
+  <li><span class="ui">Schritt 2 von 2: Aktivieren</span> › <span class="ui">Jetzt aktivieren</span>. Ohne Ziel lässt sich ein Workflow nicht aktivieren.</li>
+</ol>
+<figure class="crop"><img src="bilder/formulare-canvas.webp" alt="Leinwand eines Formular-Workflows" loading="lazy"><figcaption>Die Leinwand: links der Laufstart, in der Mitte die Schritte, darunter die Ziele, rechts das Hochladen.</figcaption></figure>
+
+<h2 id="die-leinwand">Die Leinwand</h2>
+<p>Ein Workflow ist eine Kette aus Schritten. Jeder Schritt ist ein PDF-Formular oder ein Scan. Unter jedem Schritt hängen seine Ziele.</p>
+<ul>
+  <li><strong>Laufstart</strong>: Eingaben, die vor dem Ausfüllen abgefragt werden (siehe unten).</li>
+  <li><strong>Schritt einfügen</strong>: das <kbd>+</kbd> auf der Verbindungslinie, dann <span class="ui">Scan-Schritt</span> oder <span class="ui">PDF-Formular-Schritt</span>.
+      Über das <kbd>⋯</kbd>-Menü eines Schritts verschieben oder entfernen Sie ihn.</li>
+  <li><strong>Ziele</strong>: <span class="ui">+ Ziel</span> unter einem Schritt. Ein Schritt kann an mehrere Ziele gehen, z.&nbsp;B. SharePoint und E-Mail.</li>
+  <li><strong>Exporte</strong>: <span class="ui">Export hinzufügen</span> ergänzt ein <span class="ui">Kombi-PDF</span> (alle Schritte in einer Datei) oder einen
+      Eintrag in eine <span class="ui">SharePoint-Liste</span>.</li>
+  <li><strong>Workflow-Einstellungen</strong>: das Regler-Symbol oben rechts. Dort stehen Name, Kiosk-Überschrift, Hinweistexte und der Datenschutzhinweis.</li>
+</ul>
+<p>Hat ein Workflow mehrere Schritte, zeigt der Kiosk eine Checkliste mit <span class="ui">Ausfüllen</span> bzw. <span class="ui">Scannen</span> je Schritt und am Ende
+<span class="ui">Abschließen</span>. Schritte lassen sich als optional markieren.</p>
+
+<h2 id="felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</h2>
+<p>Tippen Sie auf der Leinwand auf einen PDF-Schritt. Im Schritt-Editor legen Sie fest:</p>
+<ul>
+  <li><span class="ui">Pflichtfelder</span>: ein Schalter je Feld. Fehlt eines, zeigt der Kiosk z.&nbsp;B. <span class="ui">1 Pflichtfeld fehlt noch</span> und springt beim Tippen dorthin.</li>
+  <li><span class="ui">Feldtypen</span>: Textfelder können Datum (mit Kalender), Zahl oder Auswahlliste sein. Der Kiosk zeigt dann die passende Eingabe statt der Tastatur.</li>
+  <li><span class="ui">Foto-Anhänge</span>: Besucher fügen bis zu 10 Fotos hinzu; sie werden als zusätzliche Seiten an das PDF gehängt.</li>
+  <li><span class="ui">PDF ersetzen …</span>: neue Fassung des Formulars hochladen. Pflichtfelder, Feldtypen und Unterschriften bleiben erhalten, solange die Feldnamen gleich bleiben.</li>
+</ul>
+
+<h2 id="unterschriften">Unterschriften</h2>
+<ul>
+  <li><span class="ui">Unterschrift erforderlich</span> einschalten und unter <span class="ui">Unterschriftsfeld</span> mit <span class="ui">Im Formular antippen …</span> das Feld wählen,
+      in dem die Unterschrift erscheinen soll. Am besten legen Sie dafür im PDF ein (schreibgeschütztes) Textfeld als Platzhalter an.</li>
+  <li><strong>Mehrere Unterschriften</strong> (z.&nbsp;B. Übergeber und Übernehmer): <span class="ui">Bereiche im PDF antippen …</span>. Jeder Bereich bekommt
+      eine Rolle und kann Pflicht oder freiwillig sein. Bereiche verschieben Sie per Ziehen, die Größe ändern Sie an der Ecke unten rechts.</li>
+  <li>Unterschrieben wird mit Finger oder Apple Pencil. Die Unterschrift wird fest ins PDF eingebettet.</li>
+</ul>
+<figure class="device"><img src="bilder/formulare-kiosk.webp" alt="Ausgefülltes Formular im Kiosk mit Unterschriften" loading="lazy"><figcaption>Im Kiosk: Felder ausfüllen, im Dokument unterschreiben, senden.</figcaption></figure>
+
+<h2 id="eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</h2>
+<p>Tippen Sie auf <span class="ui">Laufstart</span>, um <span class="ui">Eingaben bei Laufstart</span> festzulegen, z.&nbsp;B. ein Kennzeichen oder eine Auftragsnummer.
+Diese Felder werden vor dem Formular abgefragt (<span class="ui">Bevor Sie beginnen</span>). Eine <span class="ui">Format-Maske</span> prüft die Eingabe, etwa auf ein
+Nummernformat. Die Werte stehen danach als Variable <code>{var:Name}</code> zur Verfügung.</p>
+<p>Je Ziel legen Sie <span class="ui">Unterordner</span> und <span class="ui">Dateiname</span> fest. Voreingestellt ist
+<code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>. Verwenden Sie immer ein Zeit-Token oder eine Variable, sonst ersetzt jedes
+neue Dokument das vorherige; die App warnt in diesem Fall. Variablen eignen sich gut für Ordner, z.&nbsp;B.
+<code>Fahrzeuge/{var:Kennzeichen}</code>.</p>
+
+<h2 id="datenschutzhinweis">Datenschutzhinweis</h2>
+<p>Unter <span class="ui">Workflow-Einstellungen</span> › <span class="ui">Datenschutzhinweis</span> schalten Sie <span class="ui">Datenschutzhinweis anzeigen</span> ein.
+<span class="ui">Vorlage einfügen</span> liefert einen Text nach Art.&nbsp;13 DSGVO mit Platzhaltern für Verantwortlichen, Zweck, Rechtsgrundlage,
+Empfänger, Speicherdauer und Rechte. Passen Sie ihn an Ihr Unternehmen an; die Vorlage ist keine Rechtsberatung.</p>
+<p>Der Hinweis erscheint zu Beginn jedes neuen Vorgangs mit <span class="ui">Weiter</span> und <span class="ui">Abbrechen</span>, ohne Einwilligungs-Häkchen.
+In der Anwesenheitsliste erscheint er bei jedem Ankommen.</p>
+<figure class="device"><img src="bilder/formulare-datenschutz.webp" alt="Datenschutzhinweis im Kiosk" loading="lazy"><figcaption>Der Datenschutzhinweis vor dem Start eines Vorgangs.</figcaption></figure>
+
+<h2 id="testen">Testen</h2>
+<p>Für reine Formular-Workflows gibt es keinen eigenen Testlauf. Aktivieren Sie den Workflow, füllen Sie ihn einmal im Kiosk aus und
+prüfen Sie das Ergebnis im Ziel, beim lokalen Ordner in der Dateien-App. Scan-Schritte und Abläufe haben eigene Testfunktionen
+(siehe <a href="scannen.html#testen">Scannen</a> und <a href="ablaeufe.html#testlauf">Abläufe</a>).</p>
+
+<h2 id="entwuerfe">Entwürfe</h2>
+<p>Bei Workflows mit genau einem Formular-Schritt können Sie <span class="ui">Entwürfe erlauben</span>. Dann gibt es im Kiosk
+<span class="ui">Als Entwurf speichern</span>. Das ist für persönlich genutzte iPads gedacht; an Besucher-Kiosks lassen Sie es aus.</p>
+
+  <nav class="pager"><a href="erste-schritte.html">← Erste Schritte</a><a href="ablaeufe.html">Abläufe →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

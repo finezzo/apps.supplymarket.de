@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage multiple iPads centrally — FormsAutomator</title>
+<meta name="description" content="Distribute forms and settings to all iPads through a shared folder, set up new iPads by QR code and keep track of device status.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/fleet.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/flotte.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/fleet.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/fleet.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/fleet.html">
+<meta property="og:title" content="Manage multiple iPads centrally — FormsAutomator">
+<meta property="og:description" content="Distribute forms and settings to all iPads through a shared folder, set up new iPads by QR code and keep track of device status.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Manage multiple iPads centrally",
+  "description": "Distribute forms and settings to all iPads through a shared folder, set up new iPads by QR code and keep track of device status.",
+  "url": "https://apps.supplymarket.de/formsautomator/help/fleet.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../hilfe/flotte.html" hreflang="de" lang="de">Deutsche Version</a>
+  </nav>
+  <div class="crumb"><a href="./">Help</a> › Multiple iPads</div>
+  <h1>Manage multiple iPads centrally</h1>
+  <p class="meta">Updated: December 9, 2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#overview">Overview</a></li><li><a href="#sync">Set up central management</a></li><li><a href="#qr">Path A: New iPad via QR code</a></li><li><a href="#devices">Device status</a></li><li><a href="#mac">Management on the Mac</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
+
+<h2 id="overview">Overview</h2>
+<p>As soon as more than one iPad is in use, you don't want to maintain forms and settings on each device separately. FormsAutomator
+uses a shared <b>management folder</b> on SharePoint, a network share or an FTP/SFTP server for this. One iPad distributes its
+setup there, all others fetch it at fixed intervals.</p>
+<p>There are two ways to set up new iPads:</p>
+<div class="cards">
+  <a class="card" href="#qr"><b>Path A: iPad to iPad</b><span>A configured iPad shows an encrypted QR code, the new iPad scans it.
+  No MDM needed, ideal for a few devices.</span></a>
+  <a class="card" href="mdm-intune.html"><b>Path B: Centrally via MDM</b><span>App and configuration arrive via Intune, Jamf or
+  Mosyle. Unbox and done. Ideal for many devices.</span></a>
+</div>
+<p>The fleet features are part of the Max tier (during the launch phase everyone has Max, see <a href="license.html">License</a>).</p>
+<figure class="device"><img src="images/flotte-anleitung.webp" alt="Guide Set up more iPads with path A and path B" loading="lazy"><figcaption>The guide in the app: Synchronization › Set up more iPads (guide).</figcaption></figure>
+
+<h2 id="sync">Set up central management</h2>
+<ol class="steps">
+  <li>Under <a href="connections.html">Connections</a>, create a connection to the shared folder (SharePoint, SMB, FTP or SFTP).</li>
+  <li><span class="ui">Synchronization</span> › <span class="ui">Set up central management (assistant)</span>.</li>
+  <li>Choose the connection, then the folder and the interval, e.g. every 15 minutes.</li>
+  <li>Finally, distribute your forms and settings for the first time.</li>
+</ol>
+<figure class="crop sheet"><img src="images/flotte-sync-assistent.webp" alt="Assistant Set up central management" loading="lazy"><figcaption>The assistant explains the three steps: connection, folder and interval, distribute.</figcaption></figure>
+
+<h3>What is transferred</h3>
+<ul>
+  <li>Workflows with their PDFs, connections (without passwords), Microsoft credentials (without secrets) and the kiosk settings.</li>
+  <li>PDFs you put directly into the folder arrive as new, inactive forms. CSV files become data lists. So IT can also maintain forms
+      from a PC.</li>
+  <li><b>Not</b> transferred: passwords, the admin PIN, device name and location, and the screensaver video.</li>
+</ul>
+
+<h3>Distribute and fetch</h3>
+<p>No iPad is the “master”: the folder is the shared state. After your own changes, tap
+<span class="ui">Distribute my forms (upload)</span> once in the source. The other iPads fetch the state at the set interval; with
+<span class="ui">Fetch latest (download)</span> it happens right away.</p>
+<figure class="device"><img src="images/flotte-sync.webp" alt="Synchronization screen with one source" loading="lazy"><figcaption>Synchronization with assistant, guide, QR adoption and the source “Fleet”.</figcaption></figure>
+<div class="box"><b>The folder wins.</b> When an iPad fetches a new state, it replaces changes that were not distributed from this
+iPad. If the folder holds a newer state than the iPad, the app refuses to distribute until you have fetched. So nobody accidentally
+overwrites someone else's work.</div>
+
+<h3>Signed configuration</h3>
+<p>Each fleet has its own signing key. The first iPad creates it; all others receive it only via the QR code or the MDM profile,
+never via the folder. Every iPad checks the signature before it applies a state. If someone tampered with the folder, the app
+applies nothing and reports “not validly signed”.</p>
+
+<h3 id="secrets">Renew passwords centrally</h3>
+<p>If, for example, the client secret of a Microsoft credential expires, you don't have to re-enter it on every iPad. Enter it on one
+iPad and choose <span class="ui">Distribute secrets to the fleet (encrypted)</span> in the source. The other iPads take it over at their next fetch.
+The file in the folder is encrypted with the fleet key.</p>
+
+<h2 id="qr">Path A: New iPad via QR code</h2>
+<ol class="steps">
+  <li>Set up one iPad completely, with connections and central management.</li>
+  <li>There: <span class="ui">Settings</span> › <span class="ui">Set up new iPad (QR)</span>. The iPad shows a QR code and, separately, a confirmation code. The two
+      are never visible at the same time.</li>
+  <li>On the new iPad: install and open the app, choose <span class="ui">Adopt from another iPad</span> during first-run setup, scan the QR code and
+      enter the confirmation code.</li>
+  <li>Done: connections including passwords and the fleet key are adopted, the forms arrive via synchronization. The new iPad sets
+      its own admin PIN.</li>
+</ol>
+<figure class="device"><img src="images/flotte-qr.webp" alt="Set up new iPad screen with QR code" loading="lazy"><figcaption>Large configurations are split across several QR codes that change automatically. The new iPad needs all of them.</figcaption></figure>
+<p>Without the confirmation code the QR code is worthless. Note the code, hide it, and then let the QR code be scanned.</p>
+
+<h2 id="devices">Device status</h2>
+<p>Under <span class="ui">Device status</span> you see all iPads that report to the folder: name, location, serial number, version, last sync,
+pending documents and errors. At the top the app counts how many devices are up to date, outdated or have errors.</p>
+<figure class="device"><img src="images/flotte-geraete.webp" alt="Device status with eight iPads" loading="lazy"><figcaption>Device status: two iPads still have undelivered documents, one is outdated.</figcaption></figure>
+<p>You set name and location on the iPad under Settings › Device or provide them via MDM. iOS does not reveal the serial number to
+apps; it only comes via MDM (see <a href="mdm-intune.html#keys">MDM keys</a>).</p>
+
+<h2 id="mac">Management on the Mac</h2>
+<p>On a Mac with Apple silicon, FormsAutomator runs as a management station: full admin area without a license, but no kiosk mode.
+There you maintain forms comfortably with mouse and keyboard, distribute them to the fleet, keep an eye on device status and copy the
+MDM profile straight into the Intune console. The management station does not count as a device.</p>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+  <li>An iPad set up by hand has its own fleet key. Adopt it with <span class="ui">Adopt from another iPad (QR)</span> under Synchronization before it
+      distributes.</li>
+  <li>Two sources should never point to the same folder.</li>
+  <li>As a backup, save a file under Settings › <span class="ui">Export configuration</span>. Passwords are not included and must be re-entered after
+      the import.</li>
+</ul>
+
+  <nav class="pager"><a href="connections.html">← Connections</a><a href="mdm-intune.html">MDM and Intune →</a></nav>
+  <footer>
+    <strong>All help pages</strong>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
+    No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
+    <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

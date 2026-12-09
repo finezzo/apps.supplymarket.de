@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abläufe mit mehreren Bildschirmen — FormsAutomator</title>
+<meta name="description" content="Abläufe mit Fragen, Wegen nach Antwort, Fotos, Scans und Unterschriften im grafischen Editor bauen, mit Vorlagen starten und per Testlauf prüfen.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/ablaeufe.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/ablaeufe.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/flows.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/flows.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/ablaeufe.html">
+<meta property="og:title" content="Abläufe mit mehreren Bildschirmen — FormsAutomator">
+<meta property="og:description" content="Abläufe mit Fragen, Wegen nach Antwort, Fotos, Scans und Unterschriften im grafischen Editor bauen, mit Vorlagen starten und per Testlauf prüfen.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Abläufe mit mehreren Bildschirmen",
+  "description": "Abläufe mit Fragen, Wegen nach Antwort, Fotos, Scans und Unterschriften im grafischen Editor bauen, mit Vorlagen starten und per Testlauf prüfen.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/ablaeufe.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/flows.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="crumb"><a href="./">Hilfe</a> › Abläufe</div>
+  <h1>Abläufe mit mehreren Bildschirmen</h1>
+  <p class="meta">Stand: 09.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-ein-ablauf-ist">Was ein Ablauf ist</a></li><li><a href="#einen-ablauf-anlegen">Einen Ablauf anlegen</a></li><li><a href="#die-wichtigsten-bausteine">Die wichtigsten Bausteine</a></li><li><a href="#pdf-vorlagen-mit-erfassten-werten-fuellen">PDF-Vorlagen mit erfassten Werten füllen</a></li><li><a href="#testlauf">Testlauf</a></li><li><a href="#mehrsprachige-ablaeufe">Mehrsprachige Abläufe</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+
+<h2 id="was-ein-ablauf-ist">Was ein Ablauf ist</h2>
+<p>Ein Ablauf führt durch mehrere Bildschirme nacheinander: Fragen, Eingaben, Hinweise, Fotos, Scans und Unterschriften. Je nach
+Antwort geht es auf einem eigenen Weg weiter, etwa „Neue Schäden?“ Ja → Fotos aufnehmen, Nein → weiter. Danach laufen die Wege
+wieder zusammen. Am Ende entstehen Dokumente, die an Ihre Ziele gehen.</p>
+<p>Abläufe gehören zur Stufe Pro (in der Startphase hat jeder Max, siehe <a href="lizenz.html">Lizenz</a>).</p>
+<figure class="device"><img src="bilder/ablauf-kiosk.webp" alt="Ablauf im Kiosk: Auswahl Neue Schäden" loading="lazy"><figcaption>Ein Bildschirm im Kiosk: eine Auswahl, deren Antwort den weiteren Weg bestimmt.</figcaption></figure>
+
+<h2 id="einen-ablauf-anlegen">Einen Ablauf anlegen</h2>
+<ol class="steps">
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Ablauf (mit Bedingungen)</span> legt einen leeren, inaktiven Ablauf an und öffnet den Editor.</li>
+  <li>Oder <span class="ui">Ablauf aus Vorlage …</span>: fertige Vorlagen wie <span class="ui">Besucheranmeldung (mehrsprachig)</span>, <span class="ui">Unterweisung mit Quiz</span>
+      oder <span class="ui">Schadens- und Unfallmeldung</span>. Tragen Sie danach an den Bausteinen <span class="ui">Senden</span> Ihre Ziele ein und passen Sie die Texte an.</li>
+  <li>Mit <span class="ui">Baustein hinzufügen</span> ergänzen Sie Bausteine aus den Gruppen <span class="ui">Bildschirme</span>, <span class="ui">Logik</span> und <span class="ui">Dokumente und Senden</span>.</li>
+  <li><span class="ui">Testlauf</span> ausprobieren (siehe unten) und den Ablauf aktivieren.</li>
+</ol>
+<figure class="device"><img src="bilder/ablauf-editor.webp" alt="Ablauf-Editor im Kompaktmodus" loading="lazy"><figcaption>Der Ablauf-Editor (Ansicht kompakt): von oben nach unten so, wie der Kiosk die Bildschirme zeigt.</figcaption></figure>
+
+<h2 id="die-wichtigsten-bausteine">Die wichtigsten Bausteine</h2>
+<table>
+  <tr><th>Baustein</th><th>Wofür</th></tr>
+  <tr><td><span class="ui">Auswahl</span></td><td>Frage mit Antworten, auch Mehrfachauswahl. Mit <span class="ui">Eigener Weg je Antwort</span> verzweigt der Ablauf.</td></tr>
+  <tr><td><span class="ui">Eingabe</span></td><td>Text, Zahl, Datum oder Auswahl, auf Wunsch mit Format-Maske</td></tr>
+  <tr><td>Info</td><td>Hinweis, Warnung oder Notfall, auf Wunsch mit Bestätigung oder Übergabe an eine andere Person</td></tr>
+  <tr><td><span class="ui">Wenn/Sonst</span></td><td>Fälle nach Bedingungen auf erfasste Werte, z.&nbsp;B. „ist gleich“, „enthält“, „größer als“</td></tr>
+  <tr><td><span class="ui">Wiederholen</span></td><td>„Weitere hinzufügen?“, für jedes Element oder n-mal; die Ergebnisse werden zur Tabelle</td></tr>
+  <tr><td><span class="ui">Berechnen</span></td><td>Rechnen, Summen, Datum plus Tage, Werktage, Alter, Text zusammensetzen</td></tr>
+  <tr><td><span class="ui">Fotos</span>, <span class="ui">Dokument scannen</span>, <span class="ui">Code scannen</span></td><td>Kamera: Fotos, Papierdokumente mit Prüfung, Barcodes/QR-Codes</td></tr>
+  <tr><td><span class="ui">Unterschrift</span></td><td>Unterschriftsseite mit Erklärung, Rolle und Uhrzeit</td></tr>
+  <tr><td><span class="ui">PDF-Formular</span>, <span class="ui">Vorlage befüllen</span></td><td>ein PDF im Kiosk ausfüllen lassen oder ein PDF im Hintergrund mit den erfassten Werten füllen</td></tr>
+  <tr><td><span class="ui">Haltepunkt</span></td><td>Vorgang speichern; eine andere Person setzt ihn später fort</td></tr>
+  <tr><td><span class="ui">Senden</span></td><td>Dokumente an Ihre Ziele schicken, Tabellen auch als CSV</td></tr>
+  <tr><td><span class="ui">Ende</span></td><td>Abschluss mit Text, oder Abbruch ohne zu senden</td></tr>
+</table>
+<p>Wege können bis zu drei Ebenen tief ineinander liegen. Über das Menü <span class="ui">Ansicht</span> klappen Sie Wege ein und aus, stellen sie
+nebeneinander oder untereinander und schalten auf <span class="ui">Kompakt</span>.</p>
+
+<h2 id="pdf-vorlagen-mit-erfassten-werten-fuellen">PDF-Vorlagen mit erfassten Werten füllen</h2>
+<p>Der Baustein <span class="ui">Vorlage befüllen</span> füllt ein ausfüllbares PDF ohne eigenen Bildschirm. Heißen Variablen und PDF-Felder gleich,
+geht das automatisch; andere Felder ordnen Sie mit <code>{var:Name}</code> zu. Unterschriften aus einem Unterschrift-Baustein
+können als Bild in ein Feld, Tabellenzeilen füllen nummerierte Felder wie <code>Menge_2</code>.</p>
+
+<h2 id="testlauf">Testlauf</h2>
+<p><span class="ui">Testlauf</span> (Play-Symbol oben rechts) spielt den Ablauf durch wie im Kiosk, sendet aber nichts und speichert keinen Vorgang.
+Am Ende zeigt die App, was <span class="ui">Würde gesendet</span> werden, mit Ziel und Dateiname, die <span class="ui">Entstandene Dokumente</span> als Vorschau und
+die <span class="ui">Erfasste Werte</span>. Danach markiert der Editor die durchlaufenen Bausteine.</p>
+<figure class="device"><img src="bilder/ablauf-testlauf.webp" alt="Ergebnis eines Testlaufs" loading="lazy"><figcaption>Nach dem Testlauf: was gesendet würde, welche Dokumente entstanden sind und welche Werte erfasst wurden.</figcaption></figure>
+
+<h2 id="mehrsprachige-ablaeufe">Mehrsprachige Abläufe</h2>
+<p>Mit einem Sprachauswahl-Baustein wählen Besucher ihre Sprache. Für jede Sprache hinterlegen Sie die Texte über das Globus-Symbol am
+jeweiligen Text. Arabisch, Hebräisch, Persisch und Urdu werden von rechts nach links dargestellt.</p>
+
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul>
+  <li>Ein laufender Vorgang behält die Fassung des Ablaufs, mit der er begonnen hat. Änderungen im Editor betreffen nur neue Vorgänge.</li>
+  <li>Ohne <span class="ui">Senden</span>-Baustein mit Ziel lässt sich ein Ablauf nicht aktivieren.</li>
+  <li>Einen Vorgang an einem Haltepunkt auf einem <em>anderen</em> iPad fortzusetzen, braucht eine eingerichtete Synchronisation und die Stufe Max.</li>
+</ul>
+
+  <nav class="pager"><a href="formulare.html">← Formulare</a><a href="scannen.html">Scannen und Texterkennung →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections: where documents go — FormsAutomator</title>
+<meta name="description" content="Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders and understand the queue.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/connections.html">
+<meta property="og:title" content="Connections: where documents go — FormsAutomator">
+<meta property="og:description" content="Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders and understand the queue.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Connections: where documents go",
+  "description": "Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders and understand the queue.",
+  "url": "https://apps.supplymarket.de/formsautomator/help/connections.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../hilfe/verbindungen.html" hreflang="de" lang="de">Deutsche Version</a>
+  </nav>
+  <div class="crumb"><a href="./">Help</a> › Connections</div>
+  <h1>Connections: where documents go</h1>
+  <p class="meta">Updated: December 9, 2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-connection-is">What a connection is</a></li><li><a href="#for-all-connections">For all connections</a></li><li><a href="#sharepoint">SharePoint Online</a></li><li><a href="#email-via-microsoft-365">Email via Microsoft 365</a></li><li><a href="#network-share-smb">Network share (SMB)</a></li><li><a href="#ftp-ftps-and-sftp">FTP, FTPS and SFTP</a></li><li><a href="#email">Email (SMTP)</a></li><li><a href="#placeholders">File names, folders and placeholders</a></li><li><a href="#webhook">Webhook</a></li><li><a href="#fallback">Fallback destination</a></li><li><a href="#queue">Queue: when the network is down</a></li></ol></nav>
+
+<h2 id="what-a-connection-is">What a connection is</h2>
+<p>A connection (connector) is a destination the app sends finished documents to: a SharePoint library, a network share, an FTP or
+SFTP server, an email mailbox or a webhook. You create each connection once under <span class="ui">Connections</span> and then pick it as a
+destination in as many workflows as you like.</p>
+<figure class="device"><img src="images/verbindungen.webp" alt="List of connections" loading="lazy"><figcaption>Under Connections: Microsoft credentials at the top, connectors below.</figcaption></figure>
+<table>
+  <tr><th>Type</th><th>Suitable for</th><th>Tier</th></tr>
+  <tr><td><span class="ui">Local folder</span></td><td>storage on the iPad (Files app), for testing</td><td>Free</td></tr>
+  <tr><td>SharePoint Online</td><td>document libraries and lists in Microsoft 365</td><td>Pro</td></tr>
+  <tr><td><span class="ui">SMB share</span></td><td>Windows server or NAS on the company network</td><td>Pro</td></tr>
+  <tr><td>FTP / FTPS, SFTP (SSH)</td><td>web space, hosting providers, file servers</td><td>Pro</td></tr>
+  <tr><td><span class="ui">Email (SMTP)</span>, <span class="ui">Email via Microsoft 365</span></td><td>sending as an attachment to fixed addresses</td><td>Pro</td></tr>
+  <tr><td>Webhook (HTTP)</td><td>Power Automate, n8n or your own API</td><td>Pro</td></tr>
+</table>
+
+<h2 id="for-all-connections">For all connections</h2>
+<ul>
+  <li><b>Testing:</b> <span class="ui">Test connection</span> saves and tries the connection right away. For email connections a real test message
+      goes to the default recipient.</li>
+  <li><b>Passwords:</b> passwords, tokens and secrets are kept only in the iPad's keychain. They are not in the exported configuration
+      file and reach other iPads only via the encrypted QR code, the MDM profile or central distribution (see
+      <a href="fleet.html">Multiple iPads</a>).</li>
+  <li><b>Local network:</b> for servers with a private address, iOS asks once for the “Local Network” permission. If it was denied,
+      turn it back on under iOS Settings › Privacy &amp; Security › Local Network › FormsAutomator.</li>
+</ul>
+
+<h2 id="sharepoint">SharePoint Online</h2>
+<p>The app signs in as an application, not with a user account. So there is no sign-in on the iPad, no multi-factor prompt and no
+trouble with Conditional Access policies. In return, each company needs its own app registration in its Microsoft 365 tenant.</p>
+
+<h3>1. Create an app registration in Microsoft Entra</h3>
+<ol class="steps">
+  <li>In the Entra admin center (entra.microsoft.com): <span class="ui">App registrations</span> › <span class="ui">New registration</span>, account type
+      “Accounts in this organizational directory only”.</li>
+  <li>From the overview page, note the <span class="ui">Application (client) ID</span> and the <span class="ui">Directory (tenant) ID</span>.</li>
+  <li><span class="ui">Certificates &amp; secrets</span> › <span class="ui">New client secret</span>. Copy the <b>Value</b> right away (it is shown only once) and
+      note the expiry date.</li>
+  <li><span class="ui">API permissions</span> › <span class="ui">Add a permission</span> › Microsoft Graph › <span class="ui">Application permissions</span>:
+      <ul>
+        <li>recommended <code>Sites.Selected</code>: the app only sees sites you explicitly grant;</li>
+        <li>or for a quick start <code>Sites.ReadWrite.All</code>: access to all sites.</li>
+      </ul>
+      Then <span class="ui">Grant admin consent</span>.</li>
+  <li>Only with <code>Sites.Selected</code>: grant the app access to each target site, e.g. with PnP PowerShell (requires an
+      account with <code>Sites.FullControl.All</code>):
+      <pre>Grant-PnPAzureADAppSitePermission -AppId &lt;Client-ID&gt; -DisplayName FormsAutomator -Site &lt;Site-URL&gt; -Permissions Write</pre></li>
+</ol>
+
+<h3>2. Microsoft credential in the app</h3>
+<ol class="steps">
+  <li><span class="ui">Connections</span> › <kbd>+</kbd> › <span class="ui">Microsoft credential</span>.</li>
+  <li>Enter <span class="ui">Application (client) ID</span>, <span class="ui">Directory (tenant) ID</span> and <span class="ui">Client secret (value)</span>.</li>
+  <li><span class="ui">Fetch expiry date from Entra</span> reads the secret's expiry date. 30 days before, the app warns in the admin area so you can
+      create a new secret in time.</li>
+</ol>
+<p>One credential serves any number of sites, libraries and lists. The steps from part 1 are also in the app under
+<span class="ui">Setup guide</span>.</p>
+
+<h3>3. Create the SharePoint connection</h3>
+<ol class="steps">
+  <li><kbd>+</kbd> › SharePoint Online, then under <span class="ui">Sign-in</span> choose the Microsoft credential you just created.</li>
+  <li>Enter the <span class="ui">Site URL</span>, e.g. <code>https://company.sharepoint.com/sites/Forms</code>. If you paste a library address
+      copied from the browser, the app shortens it to the site.</li>
+  <li><span class="ui">Choose library …</span> loads the site's document libraries; pick the destination.</li>
+  <li><span class="ui">Test connection</span>. If the app reports “access denied”, with <code>Sites.Selected</code> the grant from step 1.5 is usually missing.</li>
+</ol>
+<p>Besides files, a workflow can also write its values to a SharePoint list (<span class="ui">List export</span> section in the workflow). For
+attendance see <a href="attendance.html#sharepoint-list">Attendance</a>.</p>
+
+<h2 id="email-via-microsoft-365">Email via Microsoft 365</h2>
+<p>Uses the same Microsoft credential. In addition, the app registration needs the application permission <code>Mail.Send</code>
+with admin consent, and a real, licensed mailbox as <span class="ui">Sender mailbox</span>. Without further restriction the app may send from any
+mailbox. We recommend restricting it to one mailbox with an Exchange Online policy:</p>
+<pre>New-ApplicationAccessPolicy -AppId &lt;Client-ID&gt; -PolicyScopeGroupId &lt;sender mailbox&gt; -AccessRight RestrictAccess</pre>
+<div class="box warn"><b>At most 3 MB per attachment.</b> The app does not send larger documents via Microsoft 365. Use SMTP, SharePoint
+or a network share for those.</div>
+
+<h2 id="network-share-smb">Network share (SMB)</h2>
+<p>For a share on a Windows server or NAS (SMB 2/3). Enter <span class="ui">Host</span>, port (default 445), <span class="ui">Share name</span> and optionally a
+subfolder, plus username, password and the domain if needed. The app creates missing folders. A file with the same name is
+overwritten.</p>
+
+<h2 id="ftp-ftps-and-sftp">FTP, FTPS and SFTP</h2>
+<ul>
+  <li><b>FTP / FTPS:</b> choose the encryption (default: explicit FTPS with AUTH TLS, port 21). The app works in passive mode only.
+      Servers that require TLS session reuse on the data connection (e.g. some vsftpd or FileZilla settings) do not work.</li>
+  <li><b>SFTP (SSH):</b> many hosting providers offer only SFTP (usually port 22, Hetzner Storage Box port 23). Password login only,
+      no key files. On the first <span class="ui">Test connection</span> the app shows the server's fingerprint. Compare it with your provider's
+      details and tap <span class="ui">Trust and test</span>. If the fingerprint changes later, the app stops sending to this server.</li>
+</ul>
+
+<h2 id="email">Email (SMTP)</h2>
+<p>Server, port (default 587 with STARTTLS), username and password of your mail provider, plus the sender address. Optionally set a
+default recipient, subject and text.</p>
+<p>You can also set recipients, subject and text for each workflow destination; empty fields use the connection's default.
+Recipients are always fixed addresses. Without a recipient on the destination or the connection, the workflow stays deactivated.
+With <span class="ui">Ask for an additional recipient</span>, the person at the kiosk can enter one more address that receives a copy.</p>
+
+<h2 id="placeholders">File names, folders and placeholders</h2>
+<p>In the file name, subfolder, subject and text you insert placeholders from the <kbd>+</kbd> menu:</p>
+<table>
+  <tr><th>Placeholder</th><th>becomes</th></tr>
+  <tr><td><code>{workflowName}</code></td><td>name of the workflow</td></tr>
+  <tr><td><code>{stepName}</code></td><td>name of the step</td></tr>
+  <tr><td><code>{var:Name}</code></td><td>a captured value, e.g. license plate or delivery note number</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code></td><td>date and time the document was created</td></tr>
+</table>
+<p>Example: subfolder <code>Handovers/{yyyy}</code>, file name <code>{var:Plate}_{yyyy-MM-dd}.pdf</code>. Characters not allowed in file names are replaced by a
+hyphen. Without a date or variable in the name, each new document replaces the previous one; the app points this out.</p>
+
+<h2 id="webhook">Webhook</h2>
+<p>Sends the finished PDF together with the captured values via HTTP POST to an address, e.g. Power Automate, n8n or your own API.
+You choose multipart (file and JSON) or one JSON object with the PDF in Base64, and as authentication none, bearer token or basic
+auth. Over the internet, https only.</p>
+
+<h2 id="fallback">Fallback destination</h2>
+<p>In each destination of a workflow you can choose a <span class="ui">Fallback destination</span>. If delivery fails three times in a row or
+permanently, the same file goes there, e.g. by email when the NAS is not reachable.</p>
+
+<h2 id="queue">Queue: when the network is down</h2>
+<p>Every document is first saved on the iPad and then delivered. If a destination is unreachable, the app retries at growing
+intervals (up to once an hour) and immediately when the network is back. Nothing is lost.</p>
+<p>Under <span class="ui">Queue</span> in the admin area you see all documents with their status. If there are problems:</p>
+<ul>
+  <li><span class="ui">Retry now</span>: e.g. after you corrected a password.</li>
+  <li><span class="ui">Share document</span>: pass the PDF on by hand.</li>
+  <li><span class="ui">Delete</span>: discards the document, it is <b>not</b> delivered.</li>
+</ul>
+<figure class="device"><img src="images/warteschlange.webp" alt="Queue with a waiting document" loading="lazy"><figcaption>The queue: the NAS was unreachable, the app retries on its own.</figcaption></figure>
+<p>Delivered documents are kept as a receipt for 30 days; you set the duration under Settings.</p>
+
+  <nav class="pager"><a href="attendance.html">← Attendance</a><a href="fleet.html">Multiple iPads →</a></nav>
+  <footer>
+    <strong>All help pages</strong>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
+    No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
+    <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

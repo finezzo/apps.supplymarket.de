@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erste Schritte mit FormsAutomator — FormsAutomator</title>
+<meta name="description" content="Admin-PIN festlegen, erstes Formular mit dem Einrichtungsassistenten anlegen, Kiosk-Modus starten und verlassen, iPad mit Geführtem Zugriff sichern.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/erste-schritte.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/erste-schritte.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/getting-started.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/getting-started.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/erste-schritte.html">
+<meta property="og:title" content="Erste Schritte mit FormsAutomator — FormsAutomator">
+<meta property="og:description" content="Admin-PIN festlegen, erstes Formular mit dem Einrichtungsassistenten anlegen, Kiosk-Modus starten und verlassen, iPad mit Geführtem Zugriff sichern.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Erste Schritte mit FormsAutomator",
+  "description": "Admin-PIN festlegen, erstes Formular mit dem Einrichtungsassistenten anlegen, Kiosk-Modus starten und verlassen, iPad mit Geführtem Zugriff sichern.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/erste-schritte.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/getting-started.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="crumb"><a href="./">Hilfe</a> › Erste Schritte</div>
+  <h1>Erste Schritte mit FormsAutomator</h1>
+  <p class="meta">Stand: 09.12.2026 · FormsAutomator 1.1</p>
+  <p class="lead">In wenigen Minuten vom frisch installierten iPad zum ersten Formular im Kiosk.</p>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-sie-brauchen">Was Sie brauchen</a></li><li><a href="#ersteinrichtung-admin-pin-festlegen">Ersteinrichtung: Admin-PIN festlegen</a></li><li><a href="#der-einrichtungsassistent">Der Einrichtungsassistent</a></li><li><a href="#kiosk-modus-starten-und-verlassen">Kiosk-Modus starten und verlassen</a></li><li><a href="#das-ipad-im-kiosk-festhalten">Das iPad im Kiosk festhalten</a></li><li><a href="#der-verwaltungsbereich-im-ueberblick">Der Verwaltungsbereich im Überblick</a></li></ol></nav>
+
+<h2 id="was-sie-brauchen">Was Sie brauchen</h2>
+<ul>
+  <li>Ein iPad mit iPadOS 17 oder neuer.</li>
+  <li>FormsAutomator aus dem App Store.</li>
+  <li>Für den Anfang reicht ein ausfüllbares PDF-Formular. Ohne eigenes PDF können Sie mit dem eingebauten Demo-Formular starten.</li>
+</ul>
+
+<h2 id="ersteinrichtung-admin-pin-festlegen">Ersteinrichtung: Admin-PIN festlegen</h2>
+<p>Beim ersten Start zeigt die App <span class="ui">Willkommen bei FormsAutomator</span>. Unten legen Sie die Admin-PIN fest. Sie schützt den
+Verwaltungsbereich mit Formularen, Verbindungen und Warteschlange.</p>
+<ol class="steps">
+  <li>PIN zweimal eingeben (<span class="ui">PIN</span> und <span class="ui">PIN wiederholen</span>). Die PIN besteht nur aus Ziffern, mindestens 4.</li>
+  <li><span class="ui">Einrichtung abschließen</span> tippen.</li>
+  <li>Den Hinweis <span class="ui">PIN gut merken!</span> mit <span class="ui">PIN gemerkt – Einrichtung abschließen</span> bestätigen. Danach öffnet sich der Verwaltungsbereich.</li>
+</ol>
+<div class="box warn"><p><strong>Die PIN lässt sich nicht wiederherstellen.</strong> Ist sie vergessen, hilft nur, die App zu löschen und
+neu zu installieren. Dabei gehen alle Formulare, Verbindungen und noch nicht zugestellten Dokumente auf diesem iPad verloren.
+Auf Geräten, die Ihre IT per MDM verwaltet, kann die PIN zentral vorgegeben werden (siehe <a href="mdm-intune.html">MDM mit Intune</a>).</p></div>
+<p>Gibt es schon ein eingerichtetes iPad? Dann tippen Sie vor der PIN auf <span class="ui">Von anderem iPad übernehmen</span> und scannen dessen QR-Code.
+Die Verbindungen samt Passwörtern kommen dann mit, die Formulare folgen über die Synchronisation
+(siehe <a href="flotte.html">Mehrere iPads</a>).</p>
+<figure class="device"><img src="bilder/einrichtung-start.webp" alt="Ersteinrichtung mit Admin-PIN" loading="lazy"><figcaption>Ersteinrichtung: unten die Admin-PIN, darüber die Übernahme von einem anderen iPad.</figcaption></figure>
+
+<h2 id="der-einrichtungsassistent">Der Einrichtungsassistent</h2>
+<p>Ist noch kein Formular angelegt, startet der Assistent <span class="ui">Schritt 1 von 3</span> von selbst, einmalig. Später starten Sie ihn unter
+<span class="ui">Einstellungen</span> › <span class="ui">Hilfe</span> › <span class="ui">Einrichtungsassistent starten</span>, mit <span class="ui">Schritt für Schritt einrichten</span> in der
+leeren Workflow-Liste oder über <kbd>+</kbd> › <span class="ui">Assistent: PDF-Formular einrichten …</span>.</p>
+<ol class="steps">
+  <li><strong>PDF-Formular auswählen.</strong> <span class="ui">PDF auswählen</span> öffnet die Dateiauswahl. Zum Ausprobieren genügt
+      <span class="ui">Stattdessen Demo-Formular verwenden</span>. Hat das PDF keine Formularfelder, kann es nur unterschrieben werden.</li>
+  <li><strong>Wohin soll das fertige PDF?</strong> Vergeben Sie unter <span class="ui">Name der Kachel</span> den Namen, der im Kiosk erscheint.
+      Für den Anfang ist <span class="ui">Ordner auf diesem iPad</span> am einfachsten: Die fertigen PDFs liegen dann in der Dateien-App unter
+      <span class="ui">Auf meinem iPad › FormsAutomator › Delivered</span>. Mit <span class="ui">E-Mail, Server oder Cloud</span> geht es nach dem Assistenten
+      zu den <a href="verbindungen.html">Verbindungen</a>.</li>
+  <li><strong>Fast geschafft.</strong> <span class="ui">Kachel im Kiosk anzeigen</span> schaltet das Formular aktiv. Danach wählen Sie
+      <span class="ui">Kiosk-Modus starten und ausprobieren</span>, <span class="ui">Fertig, im Admin-Bereich bleiben</span> oder <span class="ui">Im Editor feinabstimmen</span>.</li>
+</ol>
+<figure class="crop sheet"><img src="bilder/assistent-1.webp" alt="Einrichtungsassistent, Schritt 1" loading="lazy"><figcaption>Schritt 1: eigenes PDF wählen oder das Demo-Formular nehmen.</figcaption></figure>
+<figure class="crop sheet"><img src="bilder/assistent-3.webp" alt="Einrichtungsassistent, Schritt 3" loading="lazy"><figcaption>Schritt 3: Kachel einschalten und den Kiosk ausprobieren. Mit dem Demo-Formular entfällt Schritt 2.</figcaption></figure>
+<p>Der Assistent richtet PDF-Formulare ein. Scan-Workflows, Anwesenheitslisten und Abläufe mit Bedingungen legen Sie in der
+Workflow-Liste über <kbd>+</kbd> oben rechts an (siehe <a href="formulare.html">Formulare</a>, <a href="ablaeufe.html">Abläufe</a>,
+<a href="scannen.html">Scannen</a>, <a href="anwesenheit.html">Anwesenheit</a>).</p>
+
+<h2 id="kiosk-modus-starten-und-verlassen">Kiosk-Modus starten und verlassen</h2>
+<p>Im Kiosk sehen Besucher und Mitarbeitende nur die aktiven Formulare als Kacheln. Den Kiosk starten Sie unten in der Seitenleiste
+mit <span class="ui">Kiosk-Modus starten</span>.</p>
+<figure class="device"><img src="bilder/kiosk-start.webp" alt="Kiosk-Startbildschirm mit Kacheln" loading="lazy"><figcaption>Der Kiosk zeigt jedes aktive Formular als Kachel.</figcaption></figure>
+<div class="box"><p><strong>Zurück in den Verwaltungsbereich:</strong> Tippen Sie 5-mal schnell hintereinander (innerhalb von 3 Sekunden)
+oben rechts in die Ecke des Bildschirms und geben Sie die Admin-PIN ein. Das funktioniert auf allen Kiosk-Bildschirmen, auch in einem
+geöffneten Formular.</p></div>
+<ul>
+  <li>Nach 5 falschen PINs sperrt die Eingabe für 1 Minute. Weitere Fehlversuche verlängern die Sperre schrittweise bis auf 60 Minuten.</li>
+  <li>Ein unbenutzter Verwaltungsbereich schließt sich nach 10 Minuten von selbst (nie früher als die Kiosk-Rückkehrzeit).</li>
+  <li>Ist kein Formular aktiv, zeigt der Kiosk <span class="ui">Keine Angebote verfügbar</span> und, solange die Einrichtungshilfen an sind,
+      den Hinweis auf die 5 Tipps oben rechts.</li>
+</ul>
+
+<h2 id="das-ipad-im-kiosk-festhalten">Das iPad im Kiosk festhalten</h2>
+<p>FormsAutomator blendet im Kiosk die Statusleiste aus, kann aber selbst nicht verhindern, dass jemand die App verlässt. Dafür gibt es
+zwei Wege von Apple:</p>
+<table>
+  <tr><th></th><th>Geführter Zugriff</th><th>Einzel-App-Modus per MDM</th></tr>
+  <tr><td>Einrichtung</td><td>am iPad selbst: Einstellungen › Bedienungshilfen › Geführter Zugriff</td>
+      <td>zentral über Ihr MDM, z.&nbsp;B. Intune (betreutes iPad nötig)</td></tr>
+  <tr><td>Start</td><td>in FormsAutomator 3-mal die Seitentaste drücken (bei iPads mit Home-Taste diese)</td><td>automatisch</td></tr>
+  <tr><td>Nach Neustart</td><td>muss neu gestartet werden</td><td>bleibt aktiv</td></tr>
+  <tr><td>Geeignet für</td><td>einzelne iPads</td><td>Flotten, dauerhafte Kiosk-Geräte</td></tr>
+</table>
+<p>Wählen Sie für den Geführten Zugriff einen anderen Code als die Admin-PIN. Wie der Einzel-App-Modus in Intune eingestellt wird,
+steht unter <a href="mdm-intune.html#einzel-app-modus">MDM mit Intune</a>.</p>
+
+<h2 id="der-verwaltungsbereich-im-ueberblick">Der Verwaltungsbereich im Überblick</h2>
+<table>
+  <tr><th>Bereich</th><th>Wofür</th></tr>
+  <tr><td><span class="ui">Workflows</span></td><td>Formulare, Scans, Abläufe und Anwesenheitslisten anlegen und aktivieren</td></tr>
+  <tr><td><span class="ui">Verbindungen</span></td><td>Ziele für die fertigen PDFs: SharePoint, Netzlaufwerk, FTP/SFTP, E-Mail, Webhook, lokaler Ordner</td></tr>
+  <tr><td><span class="ui">Synchronisation</span></td><td>mehrere iPads über einen gemeinsamen Verwaltungsordner versorgen</td></tr>
+  <tr><td><span class="ui">Geräte-Status</span></td><td>Übersicht aller iPads (erscheint, sobald eine Synchronisation eingerichtet ist)</td></tr>
+  <tr><td><span class="ui">Warteschlange</span></td><td>was noch zugestellt wird und was schon angekommen ist</td></tr>
+  <tr><td><span class="ui">Einstellungen</span></td><td>Kiosk, Bildschirmschoner, Sprache, Schriftgröße, PIN, Export und Zurücksetzen</td></tr>
+  <tr><td><span class="ui">Hilfe &amp; Support</span></td><td>Feedback, Fehler melden, Idee vorschlagen</td></tr>
+  <tr><td><span class="ui">Lizenz: …</span></td><td>aktuelle Stufe und Firmenlizenz</td></tr>
+</table>
+
+  <nav class="pager"><a href="./">← Übersicht</a><a href="formulare.html">Formulare →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>
