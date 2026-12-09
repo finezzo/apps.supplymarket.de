@@ -6,8 +6,13 @@
 <title>Welche Rolle braucht man für die Microsoft-365-Quarantäne? — Q-Manager</title>
 <meta name="description" content="Sicherheitsadministrator, Quarantine Administrator, Security Reader: welche Rolle in Microsoft 365 die Quarantäne lesen, freigeben und löschen darf, und warum Exchange-Rechte nicht mehr reichen.">
 <link rel="canonical" href="https://apps.supplymarket.de/q-manager/ratgeber/rolle-quarantaene.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/q-manager/ratgeber/rolle-quarantaene.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/q-manager/guides/quarantine-permissions.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/q-manager/guides/quarantine-permissions.html">
 <link rel="icon" type="image/png" href="../icon.png">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://apps.supplymarket.de/q-manager/ratgeber/rolle-quarantaene.html">
 <meta property="og:title" content="Welche Rolle braucht man für die Microsoft-365-Quarantäne? — Q-Manager">
 <meta property="og:description" content="Sicherheitsadministrator, Quarantine Administrator, Security Reader: welche Rolle in Microsoft 365 die Quarantäne lesen, freigeben und löschen darf, und warum Exchange-Rechte nicht mehr reichen.">
@@ -46,7 +51,9 @@
   p, li { margin: 0 0 12px; }
   ul, ol { padding-left: 22px; }
   a { color: var(--accent); }
-  .back { display: inline-block; margin-bottom: 24px; color: var(--accent); text-decoration: none; font-weight: 600; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .lang { color: var(--muted); font-size: .9rem; }
   .meta { color: var(--muted); font-size: .88rem; margin-bottom: 24px; }
   .box { background: #eef6f2; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 20px 0; }
   .box p:last-child { margin-bottom: 0; }
@@ -60,7 +67,10 @@
 </head>
 <body>
 <main>
-  <a class="back" href="../">← Q-Manager</a>
+  <nav class="top">
+    <a class="back" href="../">← Q-Manager</a>
+    <a class="lang" href="../guides/quarantine-permissions.html" hreflang="en" lang="en">English version</a>
+  </nav>
   <h1>Welche Rolle braucht man für die Microsoft-365-Quarantäne?</h1>
   <p class="meta">Nils Goldkuhle · 8. Dezember 2026 · Stand der Microsoft-Dokumentation: Dezember 2026</p>
 

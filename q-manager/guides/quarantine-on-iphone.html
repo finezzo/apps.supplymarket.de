@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to manage Microsoft 365 quarantine on iPhone — Q-Manager</title>
+<meta name="description" content="Review the Microsoft 365 and Defender for Office 365 email quarantine on your iPhone and release or delete messages on the go: your options, requirements and tips.">
+<link rel="canonical" href="https://apps.supplymarket.de/q-manager/guides/quarantine-on-iphone.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/q-manager/guides/quarantine-on-iphone.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/q-manager/ratgeber/quarantaene-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/q-manager/guides/quarantine-on-iphone.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/q-manager/guides/quarantine-on-iphone.html">
+<meta property="og:title" content="How to manage Microsoft 365 quarantine on iPhone — Q-Manager">
+<meta property="og:description" content="Review the Microsoft 365 and Defender for Office 365 email quarantine on your iPhone and release or delete messages on the go: your options, requirements and tips.">
+<meta property="og:image" content="https://apps.supplymarket.de/q-manager/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6779229398">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to manage Microsoft 365 quarantine on iPhone",
+  "description": "Review the Microsoft 365 and Defender for Office 365 email quarantine on your iPhone and release or delete messages on the go: your options, requirements and tips.",
+  "url": "https://apps.supplymarket.de/q-manager/guides/quarantine-on-iphone.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "image": "https://apps.supplymarket.de/q-manager/og-en.jpg"
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .lang { color: var(--muted); font-size: .9rem; }
+  .meta { color: var(--muted); font-size: .88rem; margin-bottom: 24px; }
+  .box { background: #eef6f2; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 20px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e3eae7; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a class="back" href="../">← Q-Manager</a>
+    <a class="lang" href="../ratgeber/quarantaene-iphone.html" hreflang="de" lang="de">Deutsche Fassung</a>
+  </nav>
+  <h1>How to manage Microsoft 365 quarantine on iPhone</h1>
+  <p class="meta">Nils Goldkuhle · 9 December 2026</p>
+
+  <p>An important invoice is stuck in quarantine, the customer is on the phone, and you're on a train. The Microsoft 365
+     quarantine (Exchange Online Protection and Defender for Office 365) is managed in the Microsoft Defender portal or
+     with PowerShell. Microsoft doesn't offer a mobile interface built for it. Here are your options on the go.</p>
+
+  <h2>Option 1: The Defender portal in your phone's browser</h2>
+  <p>The quarantine lives at <code>security.microsoft.com/quarantine</code>. The portal opens in Safari, but it's built
+     for large screens: wide tables, side panels, small buttons. That's fine for a quick look. For a careful decision
+     about a suspicious message, it's tedious.</p>
+
+  <h2>Option 2: An app for the quarantine</h2>
+  <p><a href="../">Q-Manager for Microsoft 365</a> is a free iPhone app built for exactly this. It talks directly to
+     Microsoft Entra ID (sign-in) and Exchange Online (quarantine) and acts with the permissions of the signed-in admin.
+     There's no server in between, and the app collects no data.</p>
+  <ul>
+    <li>View, filter and search quarantined messages, color-coded by reason (phishing, spam, malware, bulk email, transport rule)</li>
+    <li>SPF, DKIM and DMARC results and the filter verdict at a glance</li>
+    <li>Safe preview without JavaScript or remote content</li>
+    <li>Release or delete messages, and approve or deny release requests from recipients</li>
+    <li>Multiple tenants side by side, for example for partners and MSPs</li>
+  </ul>
+
+  <h2>Setup in four steps</h2>
+  <ol>
+    <li><strong>Get the app</strong> from the <a href="https://apps.apple.com/app/id6779229398">App Store</a>.</li>
+    <li><strong>Grant consent once:</strong> An admin who is allowed to consent to applications (for example an
+        Application Administrator or Global Administrator) taps “Grant admin consent” in the app. This is needed once
+        per tenant.</li>
+    <li><strong>Sign in</strong> with the work account that will manage the quarantine. Which role it needs is covered in
+        <a href="quarantine-permissions.html">Which role do you need for Microsoft 365 quarantine?</a></li>
+    <li><strong>Review and act:</strong> Open a message, check the sender authentication and the filter verdict, then
+        release or delete it.</li>
+  </ol>
+
+  <h2>What to check before you release a message</h2>
+  <ul>
+    <li><strong>SPF, DKIM, DMARC:</strong> If all three fail and the sender domain imitates a well-known brand
+        (<code>paypa1-security.com</code>), the message is almost certainly phishing.</li>
+    <li><strong>Filter verdict:</strong> Only release “High confidence phishing” or malware if you have a very good
+        reason. False positives are more common with bulk email and spam.</li>
+    <li><strong>Preview, not the original:</strong> The preview shows the message without scripts or remote content,
+        so a tracking pixel can't reveal that someone opened it.</li>
+    <li><strong>“Release and allow sender”</strong> only if you trust the sender for good.</li>
+    <li><strong>Deleting is permanent.</strong> A deleted message can't be recovered.</li>
+  </ul>
+
+  <div class="box">
+    <p>Every action in the app runs under your account and is recorded in the tenant's audit log, just like in the
+       portal.</p>
+  </div>
+
+  <h2>Release requests from users</h2>
+  <p>If the quarantine policy lets recipients request a release, the request goes to the admins. In Q-Manager these
+     messages are marked “Release requested”. You approve or deny them with a tap. A denial applies to all
+     recipients.</p>
+
+  <p style="margin-top:28px"><a class="cta" href="https://apps.apple.com/app/id6779229398">View Q-Manager on the App Store</a></p>
+
+  <footer>
+    Q-Manager is an independent app and is not affiliated with Microsoft. Microsoft 365, Microsoft Defender,
+    Exchange Online and Microsoft Entra are trademarks of Microsoft Corporation. Provided without warranty; Microsoft's
+    current documentation is authoritative.<br>
+    <a href="../../impressum.html" hreflang="de">Legal notice (Impressum)</a> · <a href="../privacy.html">Privacy</a>
+  </footer>
+</main>
+</body>
+</html>

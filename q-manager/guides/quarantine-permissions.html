@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which role do you need for Microsoft 365 quarantine? — Q-Manager</title>
+<meta name="description" content="Security Administrator, Quarantine Administrator, Security Reader: which Microsoft 365 role can view, release and delete quarantined messages, and why Exchange permissions are no longer enough.">
+<link rel="canonical" href="https://apps.supplymarket.de/q-manager/guides/quarantine-permissions.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/q-manager/guides/quarantine-permissions.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/q-manager/ratgeber/rolle-quarantaene.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/q-manager/guides/quarantine-permissions.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/q-manager/guides/quarantine-permissions.html">
+<meta property="og:title" content="Which role do you need for Microsoft 365 quarantine? — Q-Manager">
+<meta property="og:description" content="Security Administrator, Quarantine Administrator, Security Reader: which Microsoft 365 role can view, release and delete quarantined messages, and why Exchange permissions are no longer enough.">
+<meta property="og:image" content="https://apps.supplymarket.de/q-manager/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6779229398">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Which role do you need for Microsoft 365 quarantine?",
+  "description": "Security Administrator, Quarantine Administrator, Security Reader: which Microsoft 365 role can view, release and delete quarantined messages, and why Exchange permissions are no longer enough.",
+  "url": "https://apps.supplymarket.de/q-manager/guides/quarantine-permissions.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "image": "https://apps.supplymarket.de/q-manager/og-en.jpg"
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .lang { color: var(--muted); font-size: .9rem; }
+  .meta { color: var(--muted); font-size: .88rem; margin-bottom: 24px; }
+  .box { background: #eef6f2; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 20px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3eae7; vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e3eae7; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a class="back" href="../">← Q-Manager</a>
+    <a class="lang" href="../ratgeber/rolle-quarantaene.html" hreflang="de" lang="de">Deutsche Fassung</a>
+  </nav>
+  <h1>Which role do you need for Microsoft 365 quarantine?</h1>
+  <p class="meta">Nils Goldkuhle · 9 December 2026 · Based on Microsoft's documentation as of December 2026</p>
+
+  <div class="box">
+    <p><strong>In short:</strong> To manage the quarantine for all users, meaning release and delete messages, you need
+       the Entra role <strong>Security Administrator</strong>. For read-only access, <strong>Security Reader</strong>,
+       <strong>Security Operator</strong> or <strong>Global Reader</strong> is enough. Exchange permissions alone
+       haven't been enough since 2023.</p>
+  </div>
+
+  <p>Three permission systems touch the quarantine: roles in Microsoft Entra ID, role groups in the Microsoft Defender
+     portal (Email &amp; collaboration) and Exchange Online permissions. That regularly causes confusion. Here's where
+     things stand.</p>
+
+  <h2>Entra roles</h2>
+  <table>
+    <tr><th>Role</th><th>Quarantine</th></tr>
+    <tr><td>Security Administrator</td><td>all actions for all users: view, release, delete, report to Microsoft</td></tr>
+    <tr><td>Global Administrator</td><td>view, release, delete; Microsoft recommends using this role for emergencies only</td></tr>
+    <tr><td>Security Reader, Security Operator, Global Reader</td><td>read-only, preview and download</td></tr>
+    <tr><td>Exchange Administrator</td><td>no longer listed by Microsoft for the quarantine (see below)</td></tr>
+  </table>
+
+  <h2>Role groups in the Defender portal</h2>
+  <p>Under Email &amp; collaboration, members of these role groups can act on quarantined messages for all users:
+     <strong>Quarantine Administrator</strong>, <strong>Security Administrator</strong> and
+     <strong>Organization Management</strong>. The Quarantine Administrator role group contains only the Quarantine
+     role, which makes it the narrowest choice for admins who work only in the portal.</p>
+
+  <h2>Pitfall 1: Works in the portal, not in other tools</h2>
+  <p>Microsoft states that PowerShell uses Exchange Online permissions and that the role groups in the Defender portal
+     are separate from them. We saw this in our own test: with the Quarantine Administrator role group, the quarantine
+     was visible in the portal, but our app only got “access denied” (HTTP 403) from the Exchange Online interface.
+     With the Entra role Security Administrator, both the portal and the app worked.</p>
+  <p>If you use tools, scripts or apps that don't go through the portal, Security Administrator is the safest
+     choice.</p>
+
+  <h2>Pitfall 2: Exchange permissions are no longer enough</h2>
+  <p>The quarantine used to be manageable with Exchange Online permissions too. According to Microsoft, that ended in
+     February 2023 (message center post MC447339). The Exchange Administrator role on its own is therefore no longer a
+     reliable way in.</p>
+
+  <h2>Pitfall 3: Privileged Identity Management (PIM)</h2>
+  <p>Microsoft's quarantine documentation says that roles assigned through PIM aren't supported there. If you assign
+     admin roles only through PIM, test this in your own tenant before you rely on it in an emergency.</p>
+
+  <h2>What about Unified RBAC?</h2>
+  <p>If the Microsoft Defender XDR Unified RBAC model is active for Email &amp; collaboration in the Defender portal, the
+     permissions have different names: “Email &amp; collaboration quarantine (manage)” allows release and delete,
+     “Security data basics (read)” allows viewing. This applies to the portal only. PowerShell keeps using Exchange
+     Online permissions, and the Entra role Security Administrator works regardless.</p>
+
+  <h2>Who can approve release requests?</h2>
+  <p>When a user requests the release of a message, an admin with permission to release decides. There's no separate
+     role just for requests. In PowerShell, <code>Release-QuarantineMessage -ActionType Release</code> approves the
+     request and <code>-ActionType Deny</code> denies it.</p>
+
+  <h2>And app consent?</h2>
+  <p>Apps like <a href="../">Q-Manager</a> need an admin's consent once per tenant. That's a different permission from
+     the quarantine: a Security Administrator can't grant it, but an Application Administrator or Global Administrator
+     can.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://learn.microsoft.com/en-us/defender-office-365/quarantine-admin-manage-messages-files">Manage quarantined messages and files as an admin</a> (Microsoft Learn)</li>
+    <li><a href="https://learn.microsoft.com/en-us/defender-office-365/scc-permissions">Email &amp; collaboration permissions in the Microsoft Defender portal</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/defender-office-365/defender-office-365-unified-rbac-permissions">Defender for Office 365 permissions in Unified RBAC</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/powershell/module/exchange/release-quarantinemessage">Release-QuarantineMessage</a></li>
+  </ul>
+
+  <p style="margin-top:28px"><a class="cta" href="https://apps.apple.com/app/id6779229398">View Q-Manager on the App Store</a></p>
+
+  <footer>
+    Q-Manager is an independent app and is not affiliated with Microsoft. Microsoft 365, Microsoft Defender,
+    Exchange Online and Microsoft Entra are trademarks of Microsoft Corporation. Provided without warranty; Microsoft's
+    current documentation is authoritative.<br>
+    <a href="../../impressum.html" hreflang="de">Legal notice (Impressum)</a> · <a href="../privacy.html">Privacy</a>
+  </footer>
+</main>
+</body>
+</html>
