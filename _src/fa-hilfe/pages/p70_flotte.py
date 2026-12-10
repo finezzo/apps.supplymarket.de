@@ -12,7 +12,8 @@ FTP/SFTP-Server. Ein iPad verteilt seinen Stand dorthin, alle anderen holen ihn 
   <a class="card" href="mdm-intune.html"><b>Weg B: Zentral per MDM</b><span>App und Konfiguration kommen über Intune, Jamf oder
   Mosyle. Auspacken, fertig. Ideal für viele Geräte.</span></a>
 </div>
-<p>Die Flottenfunktionen gehören zur Stufe Max (in der Startphase hat jeder Max, siehe <a href="lizenz.html">Lizenz</a>).</p>
+<p>Welcher Weg zu Ihnen passt, zeigt die Übersicht <a href="erste-schritte.html#szenarien">Welche Einrichtung passt zu Ihnen?</a>
+Die Flottenfunktionen gehören zur Stufe Max (in der Startphase hat jeder Max, siehe <a href="lizenz.html">Lizenz</a>).</p>
 {fig("de", "flotte-anleitung", "Anleitung Weitere iPads einrichten mit Weg A und Weg B", "Die Anleitung in der App: Synchronisation › Weitere iPads einrichten (Anleitung).")}
 
 <h2 id="sync">Zentrale Verwaltung einrichten</h2>
@@ -100,7 +101,8 @@ setup there, all others fetch it at fixed intervals.</p>
   <a class="card" href="mdm-intune.html"><b>Path B: Centrally via MDM</b><span>App and configuration arrive via Intune, Jamf or
   Mosyle. Unbox and done. Ideal for many devices.</span></a>
 </div>
-<p>The fleet features are part of the Max tier (during the launch phase everyone has Max, see <a href="license.html">License</a>).</p>
+<p>Which path fits you is shown in the overview <a href="getting-started.html#scenarios">Which setup fits you?</a>
+The fleet features are part of the Max tier (during the launch phase everyone has Max, see <a href="license.html">License</a>).</p>
 {fig("en", "flotte-anleitung", "Guide Set up more iPads with path A and path B", "The guide in the app: Synchronization › Set up more iPads (guide).")}
 
 <h2 id="sync">Set up central management</h2>

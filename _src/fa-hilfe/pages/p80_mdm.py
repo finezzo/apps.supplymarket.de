@@ -27,7 +27,8 @@ DE = f"""
 <p>Bei vielen iPads ist der Weg über eine Geräteverwaltung (MDM) wie Microsoft Intune, Jamf oder Mosyle am bequemsten: Sie packen
 das iPad aus, es meldet sich bei Ihrer Verwaltung an, die App wird installiert und richtet sich selbst ein. Niemand muss am iPad
 etwas eintippen.</p>
-<p>Diese Seite zeigt den Weg am Beispiel von <b>Microsoft Intune</b>. Die Schlüssel der App-Konfiguration sind bei jedem MDM gleich.</p>
+<p>Diese Seite zeigt den Weg am Beispiel von <b>Microsoft Intune</b>. Die Schlüssel der App-Konfiguration sind bei jedem MDM gleich.
+Ob MDM, QR-Code oder ein einzelnes iPad zu Ihnen passt, zeigt <a href="erste-schritte.html#szenarien">Welche Einrichtung passt zu Ihnen?</a></p>
 
 <h3>Was Sie brauchen</h3>
 <ul>
@@ -201,7 +202,8 @@ EN = f"""
 <h2>Deployment via MDM / VPP</h2>
 <p>With many iPads, a device management system (MDM) such as Microsoft Intune, Jamf or Mosyle is the most convenient way: you unbox
 the iPad, it enrolls in your management, the app is installed and sets itself up. Nobody has to type anything on the iPad.</p>
-<p>This page shows the process using <b>Microsoft Intune</b> as an example. The app configuration keys are the same for every MDM.</p>
+<p>This page shows the process using <b>Microsoft Intune</b> as an example. The app configuration keys are the same for every MDM.
+Whether MDM, a QR code or a single iPad fits you is shown in <a href="getting-started.html#scenarios">Which setup fits you?</a></p>
 
 <h3>What you need</h3>
 <ul>
