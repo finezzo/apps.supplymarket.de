@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/lizenz.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=13e8fae43f" data-page="license.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="license.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › License</div>
   <h1>License and tiers</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#launch-phase-everything-free">Launch phase: everything free</a></li><li><a href="#the-tiers">The tiers</a></li><li><a href="#company-license">Company license for iPads without an Apple ID</a></li><li><a href="#what-does-not-count">What does not count</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#launch-phase-everything-free">Launch phase: everything free</a></li><li><a href="#the-tiers">The tiers</a></li><li><a href="#what-applies-in-free">What applies in Free</a></li><li><a href="#what-max-adds">What Max adds</a></li><li><a href="#company-license">Company license for iPads without an Apple ID</a></li><li><a href="#what-does-not-count">What does not count</a></li></ol></nav>
 
 <h2 id="launch-phase-everything-free">Launch phase: everything free</h2>
 <p>Right now all features (Max tier) are free. Everyone who downloads FormsAutomator from the App Store now keeps Max permanently and
@@ -150,8 +150,33 @@ free of charge after the launch phase ends, per Apple ID or device. The exact te
   <tr><td>Scanning with text recognition, photos, flows, attendance, multi-phase, SharePoint lists</td><td>–</td><td>✓</td><td>✓</td></tr>
   <tr><td>Central distribution, device status, setup via QR code and MDM</td><td>–</td><td>–</td><td>✓</td></tr>
 </table>
-<p>If a tier no longer applies later, the app only deactivates the affected workflows. Documents already in the queue are always
-still delivered.</p>
+<h2 id="what-applies-in-free">What applies in Free</h2>
+<p>Free can be used permanently but is limited. In Free a workflow may only be active if it follows all of these rules:</p>
+<ul>
+  <li><strong>Only 1 active workflow.</strong> You can create more but not activate them. The app says: “Only one workflow can be active in the Free tier.”</li>
+  <li><strong>At most 3 steps</strong> per workflow (scan and PDF form steps counted together).</li>
+  <li><strong>Only the local folder as destination.</strong> Every other destination (SharePoint, FTP, SFTP, SMB, email, webhook) and the SharePoint list export are blocked.</li>
+  <li><strong>Also blocked:</strong> attendance stations, scan steps, photo attachments, multi-phase documents and flows (flow mode).</li>
+</ul>
+<p>PDF form steps with required fields, field types and signatures, kiosk mode and the offline queue remain allowed.</p>
+<p>If you want to activate a blocked workflow, the app names the reason, e.g. “This workflow uses scan steps — that is not part of the Free tier.”
+Remove the named feature or switch to Pro.</p>
+
+<h3>When a tier ends</h3>
+<p>If a tier no longer applies later (subscription ended, company license expired), the app only deactivates the affected workflows: those that use Pro features,
+and all but one if several are active. The app names the reason per workflow. To reactivate, remove the feature, switch the destinations to the local folder or cut back to at most 3 steps.
+Documents already in the queue are always still delivered.</p>
+
+<h2 id="what-max-adds">What Max adds</h2>
+<p>Max includes everything from Pro and adds features for several iPads:</p>
+<ul>
+  <li><strong>Resume processes on other iPads:</strong> a flow breakpoint can continue on another iPad of the fleet
+      (synchronization takes place roughly every minute, not in real time).</li>
+  <li><strong>Online data lists on SharePoint:</strong> lookup lists in flows live on SharePoint and so apply on several iPads.</li>
+  <li><strong>Distribute secrets:</strong> <span class="ui">Distribute renewed secret to the fleet</span> passes a renewed client secret on to all iPads.</li>
+  <li><strong>Central management:</strong> sync sources (auto-sync), setting up further devices via QR code, export for MDM and the device status.
+      Without Max, auto-sync pauses.</li>
+</ul>
 
 <h2 id="company-license">Company license for iPads without an Apple ID</h2>
 <p>iPads that your IT assigns the app to via MDM often have no Apple ID and cannot buy anything in the App Store. For them there is the
@@ -161,19 +186,30 @@ company license: a key starting with <code>FALIC1.</code>. It is verified on the
   <li><b>Via MDM:</b> key <code>licenseKey</code> (type String) in the app configuration, see
       <a href="mdm-intune.html#keys">MDM and Intune</a>.</li>
 </ul>
-<p>The license names your company, the tier and the number of devices. 60 days before it expires the app reminds you. For a company
+<p>The license names your company, the tier (Pro or Max) and the number of devices. With <span class="ui">Remove company license</span> you take the key out again.</p>
+<ul>
+  <li><strong>Expiry:</strong> 60 days before it expires the app reminds you.</li>
+  <li><strong>Grace period:</strong> After the expiry date the license stays valid for another <strong>7 days</strong>. During that time the app warns:
+      “Company license expired — n days of grace remaining, after which server targets are disabled. Please renew the license.”
+      After that the key no longer counts. If there is no other source for Pro or Max, the device falls back to Free:
+      workflows with server destinations and all other Pro features are deactivated (see above). Documents already queued are still delivered.</li>
+  <li><strong>Device count:</strong> The license allows the booked devices plus 10% tolerance (rounded up). If the fleet exceeds that, the app warns, and after 14 days
+      the most recently added devices are downgraded to Free.</li>
+</ul>
+<p>For a company
 license, write to <a href="mailto:FormsAutomator@supplymarket.de">FormsAutomator@supplymarket.de</a>.</p>
 
 <h2 id="what-does-not-count">What does not count</h2>
 <ul>
   <li>The <a href="fleet.html#mac">management station on the Mac</a> needs no license and does not count as a device.</li>
+  <li>Devices that have not reported for more than 90 days, and devices retired in the device status, do not count towards the device count.</li>
   <li>Reinstalling the app or <span class="ui">Reset all data</span> does not change anything for a permanently unlocked device.</li>
 </ul>
 
   <nav class="pager"><a href="settings.html">← Settings</a><a href="faq.html">FAQ →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

@@ -54,7 +54,7 @@ DE = f"""
     "Paperless erwartet ein anderes Format.</p>", "paperless")}
 {qa("Kann ich Empfänger aus einem Formularfeld übernehmen?",
     "<p>Noch nicht. Empfänger sind feste Adressen am Ziel oder an der Verbindung. Mit „Nach zusätzlichem Empfänger fragen“ kann die "
-    "Person im Kiosk eine weitere Adresse für eine Kopie angeben.</p>")}
+    "Person im Kiosk eine weitere Adresse angeben; sie bekommt das Dokument als Blindkopie (BCC).</p>")}
 
 <h2>Mehrere iPads und MDM</h2>
 {qa("Kann ich Formulare am PC pflegen?",
@@ -133,7 +133,7 @@ EN = f"""
     "different format.</p>", "paperless")}
 {qa("Can recipients come from a form field?",
     "<p>Not yet. Recipients are fixed addresses on the destination or the connection. With “Ask for an additional recipient” the person at "
-    "the kiosk can enter one more address for a copy.</p>")}
+    "the kiosk can enter one more address; it receives the document as a blind copy (BCC).</p>")}
 
 <h2>Multiple iPads and MDM</h2>
 {qa("Can I maintain forms on a PC?",

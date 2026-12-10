@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/ablaeufe.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=13e8fae43f" data-page="flows.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="flows.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Flows</div>
   <h1>Flows with multiple screens</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-flow-is">What a flow is</a></li><li><a href="#create-a-flow">Create a flow</a></li><li><a href="#the-most-important-building-blocks">The most important building blocks</a></li><li><a href="#fill-pdf-templates-with-captured-values">Fill PDF templates with captured values</a></li><li><a href="#test-run">Test run</a></li><li><a href="#multilingual-flows">Multilingual flows</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-flow-is">What a flow is</a></li><li><a href="#create">Create a flow</a></li><li><a href="#templates">Templates</a></li><li><a href="#convert">Convert a classic workflow</a></li><li><a href="#blocks">The building blocks</a></li><li><a href="#paths">Paths and nesting</a></li><li><a href="#variables">Variables in flows</a></li><li><a href="#test-run">Test run</a></li><li><a href="#multilingual">Multilingual flows</a></li><li><a href="#pause">Pause and resume</a></li><li><a href="#fill-template">Fill PDF templates with captured values</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
 
 <h2 id="what-a-flow-is">What a flow is</h2>
 <p>A flow guides people through several screens in sequence: questions, inputs, notices, photos, scans and signatures. Depending on the
@@ -141,40 +141,297 @@ documents are created and sent to your destinations.</p>
 <p>Flows are part of the Pro tier (during the launch phase everyone has Max, see <a href="license.html">License</a>).</p>
 <figure class="device"><img src="images/ablauf-kiosk.webp" alt="Flow in the kiosk: Any new damage selection" loading="lazy"><figcaption>A screen in the kiosk: a selection whose answer decides the next path.</figcaption></figure>
 
-<h2 id="create-a-flow">Create a flow</h2>
+<h2 id="create">Create a flow</h2>
+<p>There are three ways to get a flow. All three create a new, <strong>inactive</strong> flow and require the Pro tier.</p>
 <ol class="steps">
-  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Flow (with conditions)</span> creates an empty, inactive flow and opens the editor.</li>
-  <li>Or <span class="ui">Flow from template …</span>: ready-made templates such as <span class="ui">Visitor registration (multilingual)</span>,
-      <span class="ui">Safety instruction with quiz</span> or <span class="ui">Damage and accident report</span>. Afterwards, add your destinations to the
-      <span class="ui">Send</span> blocks and adapt the texts.</li>
-  <li>With <span class="ui">Add building block</span> you add blocks from the groups <span class="ui">Screens</span>, <span class="ui">Logic</span> and <span class="ui">Documents and sending</span>.</li>
-  <li>Try a <span class="ui">Test run</span> (see below) and activate the flow.</li>
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Flow (with conditions)</span> creates an empty flow and opens the editor.</li>
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Flow from template …</span> creates a ready-made flow (see <a href="#templates">Templates</a>).
+      Afterwards, add your destinations to the <span class="ui">Send</span> blocks and adapt the texts.</li>
+  <li>An existing classic workflow can be converted into a flow (see <a href="#convert">Convert a classic workflow</a>).</li>
 </ol>
+<p>In the editor, <span class="ui">Add building block</span> adds blocks from the groups <span class="ui">Screens</span>, <span class="ui">Logic</span> and
+<span class="ui">Documents and sending</span>. Try the flow with a <span class="ui">Test run</span> (see <a href="#test-run">below</a>) and then activate it.</p>
 <figure class="device"><img src="images/ablauf-editor.webp" alt="Flow editor in compact mode" loading="lazy"><figcaption>The flow editor (compact view): top to bottom, the way the kiosk shows the screens.</figcaption></figure>
 
-<h2 id="the-most-important-building-blocks">The most important building blocks</h2>
+<h2 id="templates">Templates</h2>
+<p><span class="ui">Flow from template …</span> offers five ready-made flows. Each template is created as a new, inactive flow and can be changed freely
+afterwards.</p>
+<table>
+  <tr><th>Template</th><th>What it shows</th></tr>
+  <tr><td><span class="ui">Visitor registration (multilingual)</span></td><td>Language choice (Deutsch, English, Türkçe), details, safety instructions with confirmation, signature, visitor badge as a report</td></tr>
+  <tr><td><span class="ui">Safety instruction with quiz</span></td><td>Info pages, quiz with a pass mark, repeat when failed, proof with signature</td></tr>
+  <tr><td><span class="ui">Damage and accident report</span></td><td>Type, place, description, photos; a first-aid notice for personal injury; report as PDF</td></tr>
+  <tr><td><span class="ui">Goods receipt with inspection</span></td><td>Scan the delivery note (OCR), visual inspection as a checklist with defect photos, signature, everything in one PDF</td></tr>
+  <tr><td><span class="ui">Handover with two signatures</span></td><td>Partner A signs, pause point, partner B continues later and signs</td></tr>
+</table>
+
+<h2 id="convert">Convert a classic workflow</h2>
+<p>In the list under <span class="ui">Workflows</span>, swipe a classic workflow to the left (or press and hold it) and tap <span class="ui">As flow</span>. The app creates a
+<strong>copy</strong> as a flow; its name ends with “(Flow)”. The flow is inactive and the original stays unchanged. Scan and PDF form
+steps become blocks, the destinations become <span class="ui">Send</span> blocks. If something could not be carried over, the app tells you in a note.
+<span class="ui">As flow</span> is not available for attendance workflows and flows.</p>
+
+<h2 id="blocks">The building blocks</h2>
+<p>The catalog has 22 blocks in three groups. The tables give an overview, then each block follows with its options.</p>
+
+<h3>Group <span class="ui">Screens</span></h3>
+<p>These blocks show a screen in the kiosk.</p>
 <table>
   <tr><th>Block</th><th>Used for</th></tr>
-  <tr><td><span class="ui">Selection</span></td><td>question with answers, also multiple choice. With <span class="ui">Separate path per answer</span> the flow branches.</td></tr>
-  <tr><td><span class="ui">Input</span></td><td>text, number, date or choice, optionally with a format mask</td></tr>
-  <tr><td>Info</td><td>notice, warning or emergency, optionally with confirmation or hand-over to another person</td></tr>
-  <tr><td><span class="ui">If/Else</span></td><td>cases based on conditions on captured values, e.g. “equals”, “contains”, “greater than”</td></tr>
-  <tr><td><span class="ui">Repeat</span></td><td>“Add more?”, for each item or n times; the results become a table</td></tr>
-  <tr><td><span class="ui">Calculate</span></td><td>arithmetic, sums, date plus days, working days, age, compose text</td></tr>
-  <tr><td><span class="ui">Photos</span>, <span class="ui">Scan document</span>, <span class="ui">Scan code</span></td><td>camera: photos, paper documents with checks, barcodes/QR codes</td></tr>
-  <tr><td><span class="ui">Signature</span></td><td>signature page with statement, role and time</td></tr>
-  <tr><td><span class="ui">PDF form</span>, <span class="ui">Fill template</span></td><td>have a PDF filled in at the kiosk, or fill a PDF in the background with the captured values</td></tr>
-  <tr><td><span class="ui">Pause point</span></td><td>save the process; another person continues it later</td></tr>
-  <tr><td><span class="ui">Send</span></td><td>send documents to your destinations, tables also as CSV</td></tr>
-  <tr><td><span class="ui">End</span></td><td>finish with a text, or cancel without sending</td></tr>
+  <tr><td><span class="ui">Selection</span></td><td>Question with large buttons, also multiple choice, optionally with a separate path per answer or as a language choice</td></tr>
+  <tr><td><span class="ui">Input</span></td><td>Input fields for text, number, date or choice list</td></tr>
+  <tr><td><span class="ui">About</span></td><td>Notice, warning or emergency, optionally with confirmation, waiting time or hand-over to another person (named “Info” in the German app)</td></tr>
+  <tr><td><span class="ui">PDF form</span></td><td>Fill in and sign a PDF form at the kiosk</td></tr>
+  <tr><td><span class="ui">Scan document</span></td><td>Scan a paper document with the camera, with checks and OCR</td></tr>
+  <tr><td><span class="ui">Photos</span></td><td>Take one or more photos</td></tr>
+  <tr><td><span class="ui">Scan code</span></td><td>Read a barcode or QR code into a variable</td></tr>
+  <tr><td><span class="ui">Signature</span></td><td>Signature with a statement, produces a signature page</td></tr>
+  <tr><td><span class="ui">Checklist / Quiz</span></td><td>Yes/No items, with a comment or photo on “No”; as a quiz with a pass mark</td></tr>
+  <tr><td><span class="ui">Positions</span></td><td>Rows from a table or list with actual quantity or check mark, deviation with a reason</td></tr>
 </table>
-<p>Paths can be nested up to three levels deep. Use the <span class="ui">View</span> menu to collapse and expand paths, show them side by side or
-stacked, and switch to <span class="ui">Compact</span>.</p>
 
-<h2 id="fill-pdf-templates-with-captured-values">Fill PDF templates with captured values</h2>
-<p>The <span class="ui">Fill template</span> block fills a fillable PDF without a screen of its own. If variables and PDF fields have the same names,
-this happens automatically; map other fields with <code>{var:Name}</code>. Signatures from a signature block can go into a field as an
-image, and table rows fill numbered fields such as <code>Quantity_2</code>.</p>
+<h3>Group <span class="ui">Logic</span></h3>
+<p>These blocks steer the path. Most of them show no screen of their own.</p>
+<table>
+  <tr><th>Block</th><th>Used for</th></tr>
+  <tr><td><span class="ui">If/Else</span></td><td>Branch depending on captured values</td></tr>
+  <tr><td><span class="ui">Repeat</span></td><td>Run blocks several times: add more, for each item or n times</td></tr>
+  <tr><td><span class="ui">Calculate</span></td><td>Numbers, sums, dates, text or mapping into a variable</td></tr>
+  <tr><td><span class="ui">Look up</span></td><td>Search a data list (CSV) or SharePoint list by key, with a “not found” path</td></tr>
+  <tr><td><span class="ui">Back to</span></td><td>Jump back to an earlier screen, e.g. to scan again</td></tr>
+  <tr><td><span class="ui">Pause point</span></td><td>Save the process; another person continues it later</td></tr>
+  <tr><td><span class="ui">End</span></td><td>End the flow here: finish or cancel</td></tr>
+</table>
+
+<h3>Group <span class="ui">Documents and sending</span></h3>
+<p>These blocks create, change and send documents.</p>
+<table>
+  <tr><th>Block</th><th>Used for</th></tr>
+  <tr><td><span class="ui">Merge</span></td><td>Combine several documents into one PDF</td></tr>
+  <tr><td><span class="ui">Split pages</span></td><td>Distribute the pages of a document over several documents</td></tr>
+  <tr><td><span class="ui">Create report</span></td><td>PDF from values, tables and photos, e.g. attendee list, receipt, defect list</td></tr>
+  <tr><td><span class="ui">Fill template</span></td><td>Fill another PDF form from the values without any input, e.g. archive version or badge</td></tr>
+  <tr><td><span class="ui">Send</span></td><td>Deliver documents or values to your destinations</td></tr>
+</table>
+<p>Tap a block in the editor to open its options. <span class="ui">Delete building block</span> at the end of the screen removes it.</p>
+
+<h3 id="b-selection"><span class="ui">Selection</span></h3>
+<p>A question with answers as large buttons, for example for the reason for the visit or the language.</p>
+<ul>
+  <li><span class="ui">Title</span> and an optional note below the title.</li>
+  <li><span class="ui">Answers</span>: per answer a text and a symbol, a flag or your own emoji. <span class="ui">Stored value (empty = answer text)</span> sets what ends up in the variable and in conditions, independent of the display language.</li>
+  <li><span class="ui">Result variable</span>: name of the variable for the answer.</li>
+  <li><span class="ui">Multiple selection</span>: several answers are possible. A separate path per answer is then not possible.</li>
+  <li><span class="ui">Separate path per answer</span>: below the selection a path appears for each answer and runs only for that answer. Afterwards all paths merge again.</li>
+  <li><span class="ui">Answer required</span>: on by default.</li>
+  <li><span class="ui">Use as language of the process</span> and, per answer, <span class="ui">Language code, e.g. en</span>: turns the selection into a language choice (see <a href="#multilingual">Multilingual flows</a>).</li>
+  <li><span class="ui">Answers from data list</span>: the answers come from one column of a data list, optionally filtered (<span class="ui">Filter by column</span> with a filter value such as <code>{var:Department}</code>). Fixed answers and separate paths then no longer apply. More on the page <a href="data-lists.html">Data lists</a>.</li>
+</ul>
+
+<h3 id="b-input"><span class="ui">Input</span></h3>
+<p>A screen with one or more input fields. Besides <span class="ui">Title</span> and note you create the fields. Each field has:</p>
+<ul>
+  <li>A label (shown above the field) and a variable name (usable as <code>{var:Name}</code>).</li>
+  <li><span class="ui">Type</span>: <span class="ui">Free text</span>, <span class="ui">Number</span>, <span class="ui">Date</span> or <span class="ui">Choice list</span>. For the choice list you enter the choices, one per line.</li>
+  <li><span class="ui">Required</span>: on by default.</li>
+  <li>A format mask that validates the entry: <code>#</code> digit, <code>A</code> uppercase letter, <code>a</code> any letter, <code>?</code> any character, <code>*</code> any run. Example: <code>PO-####</code>.</li>
+  <li>A default value (prefilled in the kiosk) and a help text (shown below the field in the kiosk).</li>
+</ul>
+
+<h3 id="b-info"><span class="ui">About</span></h3>
+<p>A text for notices, instructions, hand-overs or a summary. The block is called “Info” in the German app.</p>
+<ul>
+  <li><span class="ui">Title</span>, text and <span class="ui">Appearance</span>: <span class="ui">Normal</span>, <span class="ui">Note</span>, <span class="ui">Warning</span> or <span class="ui">Emergency</span>.</li>
+  <li><span class="ui">Show captured values</span>: shows the values captured so far on the screen.</li>
+  <li><span class="ui">Require confirmation</span>: the visitor must confirm before continuing. The confirmation text can be changed. An optional variable stores the time.</li>
+  <li>Waiting time: “Next” becomes available only after 5 to 300 seconds (default: immediately). With “Continue automatically” the flow moves on by itself after 5 to 600 seconds (default: off).</li>
+  <li><span class="ui">Hand over to another person</span>: for texts such as “Please bring the iPad back to reception”. With <span class="ui">Next only with admin PIN</span> only staff can tap on.</li>
+</ul>
+
+<h3 id="b-pdfform"><span class="ui">PDF form</span></h3>
+<p>A PDF form that is filled in and signed at the kiosk. The options correspond to the PDF form step of a workflow
+(see <a href="forms.html">Forms</a>). Sending does not happen here but with a <span class="ui">Send</span> block. With “Template per value”,
+a different PDF can apply per language of the process or per value of a variable. If no value matches, the main template applies.</p>
+
+<h3 id="b-scan"><span class="ui">Scan document</span></h3>
+<p>A paper document is scanned with the camera.</p>
+<ul>
+  <li><span class="ui">Title</span> (empty = document name), instructions and <span class="ui">Required</span> (default: on).</li>
+  <li><span class="ui">Document name — for merging, sending and {stepName}</span>: under this name the document is available later in the <span class="ui">Merge</span> and <span class="ui">Send</span> blocks.</li>
+  <li><span class="ui">Pages, checks and OCR zones</span>: opens the same settings as a scan step (see <a href="scanning.html">Scanning documents</a>).</li>
+  <li>Scan attempts: by default the visitor may rescan as often as needed when a scan is rejected. You can limit this to 1 to 10 attempts. You then name a variable “attempts used up” that contains “Ja” afterwards. Use <span class="ui">If/Else</span> to send such cases down another path.</li>
+</ul>
+
+<h3 id="b-photos"><span class="ui">Photos</span></h3>
+<p>A screen for taking photos. The photos become one PDF.</p>
+<ul>
+  <li>Document name for the PDF, title, instructions and <span class="ui">Required</span>.</li>
+  <li>At least (from 1) and at most (up to 30) photos. A new photo block starts with at least 1 and at most 10 photos.</li>
+  <li><span class="ui">Fixed positions — optional, comma-separated</span>, e.g. “Front, Rear, Left, Right”. The kiosk then asks for the photos one after the other (“Take photo: Front”).</li>
+</ul>
+
+<h3 id="b-code"><span class="ui">Scan code</span></h3>
+<p>Reads barcodes and QR codes with the camera into a variable. The code can also be typed in by hand. You set the title, instructions,
+<span class="ui">Required</span> and the name of the variable.</p>
+
+<h3 id="b-signature"><span class="ui">Signature</span></h3>
+<p>A signature page with a statement. You set the title, the statement above the signature field and a role below the signature
+(e.g. “Customer”). The result is a page with statement, signature, role and time. The document name of the signature page
+(default “Unterschrift”) is used to merge it with other documents. An optional variable stores the time.</p>
+
+<h3 id="b-checklist"><span class="ui">Checklist / Quiz</span></h3>
+<p>A list of items answered with “Yes”, “No” or “N/A”. As a quiz, correct answers and a pass mark apply.</p>
+<ul>
+  <li><span class="ui">Title</span>, note and the items (each a text, optionally its own variable for the answer).</li>
+  <li><span class="ui">Offer “N/A”</span>: on by default.</li>
+  <li><span class="ui">Require a comment on “No”</span> and <span class="ui">Require a photo on “No”</span>: without the comment or photo the screen cannot be completed. The photos become a document with the name you set.</li>
+  <li><span class="ui">Quiz (correct answers, pass mark)</span>: per item you set the correct answer “Yes” or “No”. <span class="ui">Passed from n correct answers</span> sets the limit.</li>
+  <li>Result variables: number of “No” (e.g. defects), score (quiz only), “passed” with Yes/No, and optionally a table of all answers with the columns Punkt, Antwort and Kommentar (item, answer, comment).</li>
+</ul>
+<p>Without a quiz, “passed” means no item was answered “No”. To repeat a failed quiz, combine <span class="ui">If/Else</span> and <span class="ui">Back to</span>. The template <span class="ui">Safety instruction with quiz</span> shows this.</p>
+
+<h3 id="b-positions"><span class="ui">Positions</span></h3>
+<p>Rows from a table or list are captured with an actual quantity or a check mark, for example the items of a delivery note.</p>
+<ul>
+  <li><span class="ui">Entry</span>: <span class="ui">Enter actual quantity</span> or <span class="ui">Check off</span>.</li>
+  <li>Source: a table variable (e.g. from <span class="ui">Look up</span>), with columns for the description and optionally the target quantity. Without a variable you enter fixed positions, one per line.</li>
+  <li>Unit (optional). <span class="ui">Prefill actual with target</span> (default: on) enters the target quantity as the actual quantity.</li>
+  <li>On deviation: <span class="ui">Require a comment</span> (default: on) and <span class="ui">Require a photo</span> (default: off, with a document name for the photos).</li>
+  <li>Result: a table with all columns of the source plus actual, deviation and comment, a variable for the total, one for the total deviation in percent and one for the number of deviating positions.</li>
+</ul>
+<p>Example: “If DeviationPercent is greater than 5, send a mail to dispatch”.</p>
+
+<h3 id="b-if"><span class="ui">If/Else</span></h3>
+<p>Branches depending on captured values. Each case has a label (optional), one or more conditions and its own path. The first matching case runs, otherwise the
+<span class="ui">Else</span> path.</p>
+<ul>
+  <li>Condition: a variable, a comparison and a value. Comparisons: <span class="ui">equals</span>, <span class="ui">does not equal</span>, <span class="ui">contains</span>, <span class="ui">does not contain</span>, <span class="ui">is empty</span>, <span class="ui">is filled in</span>, <span class="ui">greater than</span>, <span class="ui">greater than or equal to</span>, <span class="ui">less than</span>, <span class="ui">less than or equal to</span>.</li>
+  <li><span class="ui">Compare with another variable</span>: the comparison value is then a second variable.</li>
+  <li>With several conditions: <span class="ui">All must match</span> or <span class="ui">Any one is enough</span>.</li>
+  <li>Numbers (including decimal commas) and dates are compared as such. For multiple selection, “contains” checks whether the answer was chosen.</li>
+</ul>
+
+<h3 id="b-repeat"><span class="ui">Repeat</span></h3>
+<p>The blocks in the <span class="ui">Each pass</span> path run several times. The kiosk shows e.g. “2 of 5”.</p>
+<ul>
+  <li><span class="ui">Add more?</span>: after each pass a question appears (e.g. “Add another person?”). At most 1 to 200 passes (default 20).</li>
+  <li><span class="ui">For each item</span>: the path runs for each entry of a list or table, e.g. from a multiple selection. A variable holds the current entry (default “Eintrag”).</li>
+  <li><span class="ui">n times</span>: a fixed number or <code>{var:Count}</code> (default 1).</li>
+  <li>A variable for the number of the pass (default “Nr”).</li>
+  <li>Optionally a table name: each pass becomes a row with the values of the blocks in the loop. Documents from the loop are collected per name: <span class="ui">Merge</span> takes all of them, <span class="ui">Send</span> sends each one separately (numbered).</li>
+</ul>
+
+<h3 id="b-calculate"><span class="ui">Calculate</span></h3>
+<p>An assistant instead of a formula language: you choose a calculation, enter the values and name the result variable. Values may contain
+<code>{var:…}</code>. Numbers may have a decimal comma, dates are DD.MM.YYYY or YYYY-MM-DD. If a value cannot be calculated, the result stays empty.
+Check that with <span class="ui">If/Else</span> and “is empty”.</p>
+<table>
+  <tr><th>Group</th><th>Calculations</th></tr>
+  <tr><td>Numbers</td><td><span class="ui">Add</span>, <span class="ui">Subtract</span>, <span class="ui">Multiply</span>, <span class="ui">Divide</span>, <span class="ui">Percent of</span>, <span class="ui">Round</span>, <span class="ui">Increase counter</span></td></tr>
+  <tr><td>Table column</td><td><span class="ui">Sum of a column</span>, <span class="ui">Number of rows</span>, <span class="ui">Minimum of a column</span>, <span class="ui">Maximum of a column</span>, <span class="ui">Average of a column</span> (from a table, e.g. from <span class="ui">Repeat</span>)</td></tr>
+  <tr><td>Date</td><td><span class="ui">Date plus days</span> (also negative), <span class="ui">Days between two dates</span>, <span class="ui">Working days between two dates</span>, <span class="ui">Age in years</span> (on a reference date, empty = today)</td></tr>
+  <tr><td>Text</td><td><span class="ui">Compose text</span> from placeholders, <span class="ui">Mapping (value table)</span> (e.g. rental contract → MV, with a value for <span class="ui">If no match</span>; upper/lower case is ignored)</td></tr>
+</table>
+<p>For “today” use a date token such as <code>{dd.MM.yyyy}</code>. For numbers and tables you set the decimal places (0 to 6, default 2).</p>
+
+<h3 id="b-lookup"><span class="ui">Look up</span></h3>
+<p>Searches a data list by key and returns the values of the row. There are two paths: <span class="ui">Found</span> and <span class="ui">Not found</span>.
+You add the blocks for “not found” in the flow overview, e.g. a notice with <span class="ui">Back to</span>.</p>
+<ul>
+  <li><span class="ui">Source</span>: <span class="ui">Data list (CSV)</span> (works offline) or <span class="ui">SharePoint list (online)</span> (Max tier, needs a SharePoint connection; read fresh when reached).</li>
+  <li><span class="ui">Search in column</span> and <span class="ui">Value to look up — e.g. {var:ArticleNumber}</span>. Upper/lower case and surrounding spaces are ignored.</li>
+  <li><span class="ui">Result</span>: <span class="ui">First matching row</span> returns one variable per column, <code>{var:Prefix.Column}</code>. <span class="ui">All matching rows (table)</span> returns a table that e.g. <span class="ui">Positions</span> or <span class="ui">Repeat</span> can use.</li>
+  <li>With an online list and no connection, the visitor can try again or choose “continue without list”, which counts as “not found”.</li>
+</ul>
+<p>You maintain data lists under <span class="ui">Manage data lists</span>, see <a href="data-lists.html">Data lists</a>.</p>
+
+<h3 id="b-back"><span class="ui">Back to</span></h3>
+<p>Jumps back to an earlier screen of the flow, e.g. to scan again or to repeat a quiz. You choose the target among the earlier
+screens. <span class="ui">At most n×</span> limits the attempts (1 to 20, default 3). With 0 it is <span class="ui">Any number of times</span>.
+When the attempts are used up, the path <span class="ui">When no attempts are left</span> runs, e.g. with a notice and a cancellation.</p>
+
+<h3 id="b-pause"><span class="ui">Pause point</span></h3>
+<p>Saves the process. Another person continues it later. More under <a href="#pause">Pause and resume</a>.</p>
+<ul>
+  <li><span class="ui">Title in “Open processes”</span>, e.g. “Waiting for approval”, and a text on the screen.</li>
+  <li><span class="ui">Send previous shipments now as an interim result</span>: a later send to the same destination replaces the interim result (setting “Overwrite”).</li>
+  <li><span class="ui">Resume only with admin PIN</span>.</li>
+  <li><span class="ui">Can also be continued on other iPads</span>: see <a href="#pause">Pause and resume</a>.</li>
+</ul>
+
+<h3 id="b-end"><span class="ui">End</span></h3>
+<p>Ends the flow at this point.</p>
+<ul>
+  <li><span class="ui">Cancel (send nothing)</span>: discards all collected shipments. Without this option the flow completes.</li>
+  <li><span class="ui">Text on the completion screen</span>.</li>
+  <li>“Back to start after n s”: 5 to 120 seconds in steps of 5 (default 5 s).</li>
+</ul>
+<p>If the flow ends without this block, it counts as completed at the end of the list. Sending happens at “End”.</p>
+
+<h3 id="b-merge"><span class="ui">Merge</span></h3>
+<p>Combines several documents into one PDF. You choose the documents with <span class="ui">Add document</span> and put them in the order you want.
+<span class="ui">Name of the result</span> is the name of the new document (default “Complete document”), which e.g. <span class="ui">Send</span> then uses.
+A document that did not arise in the process (for example because another path ran) is skipped.</p>
+
+<h3 id="b-split"><span class="ui">Split pages</span></h3>
+<p>Distributes the pages of a document over several new documents. You choose the document and set per part the pages and the
+<span class="ui">Name of the part</span>. A new block contains two parts: page 1 and the remaining pages (<code>2-</code>).</p>
+<ul>
+  <li>A single page: <code>1</code>. A range: <code>2-5</code>.</li>
+  <li>To the end: <code>2-</code> or <code>from 2</code>. Up to page 3: <code>to 3</code>.</li>
+  <li>Last page: <code>-1</code> or <code>last</code>.</li>
+  <li>Several entries with a comma: <code>1,3</code>. Also with variables: <code>1-{var:Pages}</code>.</li>
+</ul>
+<p>Example: page 1 goes to accounting, the rest into the archive.</p>
+
+<h3 id="b-report"><span class="ui">Create report</span></h3>
+<p>Creates a PDF from captured values, tables and images, e.g. an attendee list, a receipt, a defect list or a visitor badge.</p>
+<ul>
+  <li><span class="ui">Heading — with {var:…}</span>, <span class="ui">Introduction — optional</span>, <span class="ui">Footer — optional</span> and <span class="ui">Document name</span> (default “Report”).</li>
+  <li><span class="ui">Values</span>: choose which variables appear. Nothing chosen = all captured values in the order of the flow.</li>
+  <li><span class="ui">Tables</span>: choose tables, e.g. from <span class="ui">Repeat</span>, <span class="ui">Checklist / Quiz</span>, <span class="ui">Positions</span> or <span class="ui">Look up</span> (all matching rows).</li>
+  <li><span class="ui">Images</span>: choose documents whose photos or signatures go into the report as images. For documents from a loop, all entries are included.</li>
+</ul>
+
+<h3 id="b-fill-template"><span class="ui">Fill template</span></h3>
+<p>Fills a fillable PDF in the background, without a screen of its own, from the captured values. The result is a flattened PDF, e.g. an archive version next to the guest version. You pick the PDF file when you insert the block. Then you set the document name.</p>
+<ul>
+  <li>Fields: if variable and PDF field have the same name, the app fills the field automatically. Map other fields with <code>{var:Name}</code>. Checkboxes take “Ja” or “Nein”.</li>
+  <li>Signatures from a <span class="ui">Signature</span> block can go into a field as an image.</li>
+  <li>Table rows (e.g. from <span class="ui">Repeat</span> or <span class="ui">Positions</span>) fill numbered fields: column “Quantity”, row 2 → field <code>Quantity_2</code> or <code>Quantity2</code>.</li>
+  <li><span class="ui">Template per value</span>: with <span class="ui">Choose template by</span> you pick a different PDF per <span class="ui">Language of the process</span> or per value of a variable. If no value matches, the main template applies.</li>
+</ul>
+
+<h3 id="b-send"><span class="ui">Send</span></h3>
+<p>Delivers documents or values to your destinations. Sending happens at “End”, at a pause point as an interim result, or immediately with <span class="ui">Send immediately</span>. If the block is inside a path, it sends only if that path was run.</p>
+<ul>
+  <li>Documents: you choose which documents of the flow are sent. Without a document only the values go out: to webhooks the values, to email destinations the subject and text of the destination.</li>
+  <li><span class="ui">As individual images (JPEG per page)</span>: sends each page as a JPEG instead of a PDF.</li>
+  <li><span class="ui">Delivery destinations</span>: the destinations of this block. <code>{stepName}</code> in the file name stands for the document name.</li>
+  <li><span class="ui">Additional recipients as blind copy (BCC) — optional</span>, e.g. <code>{var:Email}</code>: goes to email destinations as a blind copy.</li>
+  <li><span class="ui">Tables as CSV</span>: chosen tables go to the destinations as a CSV file (for Excel, with “;” and UTF-8). <code>{stepName}</code> is then the table name.</li>
+  <li><span class="ui">Write SharePoint list row</span>: writes a row into a SharePoint list, optionally one per row of a table (<span class="ui">Per row of the table</span>). With <span class="ui">Update existing row</span> and a key column, the row with the same value is updated, otherwise a new row is created. The column mapping applies to the whole workflow.</li>
+  <li><span class="ui">Send immediately</span>: the shipment is queued when the block is reached, not only at “End”. This way other iPads see a status at once, or an alert mail goes out immediately. “Back” and “Cancel” no longer undo such a shipment.</li>
+</ul>
+<p>A flow cannot be activated without a <span class="ui">Send</span> block with at least one destination.</p>
+
+<h2 id="paths">Paths and nesting</h2>
+<p><span class="ui">Selection</span>, <span class="ui">If/Else</span>, <span class="ui">Repeat</span>, <span class="ui">Look up</span> and <span class="ui">Back to</span> work with paths of their own. Paths merge again
+automatically afterwards. Paths can be nested up to three levels deep. Use the <span class="ui">View</span> menu to collapse and expand paths
+(<span class="ui">Collapse all paths</span>), show them side by side or stacked (<span class="ui">Paths side by side</span>, <span class="ui">Paths stacked</span>) and switch to
+<span class="ui">Compact</span>.</p>
+
+<h2 id="variables">Variables in flows</h2>
+<p>Many blocks store what was captured in a <strong>variable</strong>. Other blocks read these variables and use them in texts, conditions,
+calculations, reports, file names and PDF fields. You write a variable as <code>{var:Name}</code>.</p>
+<ul>
+  <li>Variables are produced by <span class="ui">Selection</span>, <span class="ui">Input</span> (one per field), <span class="ui">Scan code</span>, <span class="ui">Checklist / Quiz</span>, <span class="ui">Positions</span>, <span class="ui">Calculate</span>, <span class="ui">Look up</span> and <span class="ui">Repeat</span>.</li>
+  <li>They are used e.g. in <span class="ui">If/Else</span>, <span class="ui">Calculate</span>, titles and texts of the screens, <span class="ui">Create report</span>, <span class="ui">Fill template</span> and <span class="ui">Send</span>.</li>
+  <li>Tables come from <span class="ui">Repeat</span>, <span class="ui">Checklist / Quiz</span>, <span class="ui">Positions</span> and <span class="ui">Look up</span>. They go e.g. into reports, into <span class="ui">Calculate</span> or as CSV to your destinations.</li>
+  <li>On many variable fields a list icon (<span class="ui">Choose variable</span>) opens the variables already known, for selection.</li>
+</ul>
+<p>A detailed explanation, including placeholders in file names and prefilling, is on the page
+<a href="variables.html">Variables, placeholders and prefilling</a>. Data lists are described on the page <a href="data-lists.html">Data lists</a>.</p>
 
 <h2 id="test-run">Test run</h2>
 <p><span class="ui">Test run</span> (play icon at the top right) plays the flow as in the kiosk, but sends nothing and saves no process.
@@ -182,21 +439,54 @@ At the end the app shows what <span class="ui">Would be sent</span>, with destin
 <span class="ui">Captured values</span>. Afterwards the editor marks the blocks that were passed.</p>
 <figure class="device"><img src="images/ablauf-testlauf.webp" alt="Result of a test run" loading="lazy"><figcaption>After the test run: what would be sent, which documents were created and which values were captured.</figcaption></figure>
 
-<h2 id="multilingual-flows">Multilingual flows</h2>
-<p>With a language selection block, visitors choose their language. For each language, you enter the texts via the globe icon on each
-text. Arabic, Hebrew, Persian and Urdu are displayed right to left.</p>
+<h2 id="multilingual">Multilingual flows</h2>
+<p>A language choice is not a block of its own but a <span class="ui">Selection</span>:</p>
+<ol class="steps">
+  <li>Insert a <span class="ui">Selection</span> and switch on <span class="ui">Use as language of the process</span>.</li>
+  <li>Enter a <span class="ui">Language code, e.g. en</span> per answer, e.g. <code>de</code>, <code>en</code>, <code>tr</code>. With the symbol in front of the answer you choose a symbol, a flag or an emoji.</li>
+  <li>In the kiosk, the flow then shows all texts in the chosen language.</li>
+</ol>
+<p>For each language you enter the texts via the globe icon on each text. You set the language in which you write the texts in the editor with
+<span class="ui">Texts written in</span>. Without a choice, the first answer of the language choice applies. The editor shows whether <span class="ui">All texts translated</span>, otherwise
+the number of blocks with a missing translation. If a translation is missing, the kiosk shows the base text. Arabic, Hebrew, Persian and Urdu
+are displayed right to left.</p>
+<p>With <span class="ui">Template per value</span>, <span class="ui">PDF form</span> and <span class="ui">Fill template</span> can use a translated PDF per language.</p>
+
+<h2 id="pause">Pause and resume</h2>
+<p>A <span class="ui">Pause point</span> interrupts the flow, for example for an approval or a second signature. The process is saved and
+the kiosk returns to the start. The template <span class="ui">Handover with two signatures</span> shows this.</p>
+<ul>
+  <li>The process appears on the start screen under <span class="ui">Continue document</span>, with the title from the pause point. Whoever opens it continues behind the pause point. There is no “Back” across a pause point.</li>
+  <li>With <span class="ui">Resume only with admin PIN</span> only staff can open the process.</li>
+  <li>An open process at a pause point does not expire by itself. It stays until it is continued or deleted. Staff delete it on the start screen: press and hold the tile, <span class="ui">Delete run</span>, confirm.</li>
+  <li>Runs of a deactivated flow only appear again once the flow is active.</li>
+</ul>
+<h3>Continue on another iPad</h3>
+<p>With <span class="ui">Can also be continued on other iPads</span> the process is stored encrypted in the sync folder. It then appears on all iPads of the fleet
+under <span class="ui">Continue document</span> with the name of the device it came from. Whoever opens it takes it over. The other iPads release their copy.</p>
+<ul>
+  <li>Requirements: the Max tier, a synchronization source and the fleet key (see <a href="fleet.html">Fleet</a>). If something is missing, the editor shows a note at the switch.</li>
+  <li>Synchronization runs about once a minute. There is no real-time lock. Two iPads should therefore not open the same process at the same time.</li>
+</ul>
+
+<h2 id="fill-template">Fill PDF templates with captured values</h2>
+<p>The <span class="ui">Fill template</span> block fills a fillable PDF without a screen of its own. If variables and PDF fields have the same names,
+this happens automatically; map other fields with <code>{var:Name}</code>. Signatures from a signature block can go into a field as an
+image, and table rows fill numbered fields such as <code>Quantity_2</code>. The options are listed above under
+<a href="#b-fill-template">Fill template</a>.</p>
 
 <h2 id="good-to-know">Good to know</h2>
 <ul>
   <li>A running process keeps the version of the flow it started with. Changes in the editor only affect new processes.</li>
   <li>A flow cannot be activated without a <span class="ui">Send</span> block with a destination.</li>
   <li>Continuing a process from a pause point on a <em>different</em> iPad requires synchronization and the Max tier.</li>
+  <li>A block from a newer app version stays in the flow but is skipped in the kiosk.</li>
 </ul>
 
-  <nav class="pager"><a href="fillable-pdf.html">← Make a PDF fillable</a><a href="scanning.html">Scanning and OCR →</a></nav>
+  <nav class="pager"><a href="fillable-pdf.html">← Make a PDF fillable</a><a href="variables.html">Variables →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

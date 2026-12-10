@@ -121,6 +121,27 @@ Speichern Sie ihn nicht ungeschützt, schicken Sie ihn nicht per E-Mail und erze
 <div class="box"><b>Immer Werttyp Zeichenfolge (String).</b> Auch die PIN muss als Zeichenfolge eingetragen sein, nicht als
 {ext("Ganze Zahl")}. Werte mit anderem Typ ignoriert die App.</div>
 
+<h3 id="anwendung">So wendet die App die Schlüssel an</h3>
+<p>Die App behandelt die Konfiguration in vier Teilen. Jeder Teil wird für sich angewendet und für sich vermerkt. Ein Teil wird erst
+wieder angewendet, wenn Sie in Ihrem MDM genau seine Werte ändern. Fehlt ein Schlüssel ganz, tut die App für diesen Teil nichts.</p>
+<table>
+  <tr><th>Teil</th><th>Schlüssel</th><th>Verhalten</th></tr>
+  <tr><td>Profil</td><td><code>provisioningProfile</code></td><td>Wird übernommen, wenn der Text ein gültiges Profil mit Inhalt ist und
+      sich anwenden lässt. Ist der Text leer, ungültig oder schlägt das Anwenden fehl, bleibt der Teil offen, und die App versucht es
+      jede Minute erneut. Ist der Wert gar kein String, ignoriert die App ihn und prüft ihn nicht erneut.</td></tr>
+  <tr><td>Admin-PIN</td><td><code>adminPIN</code></td><td>Wird gesetzt, wenn der Wert nur aus Ziffern besteht, mindestens 4 Ziffern
+      hat und das iPad noch keine PIN hat. Ein leerer Wert, andere Zeichen, weniger als 4 Ziffern oder eine vorhandene PIN
+      führen dazu, dass die App den Wert ohne Meldung verwirft. Sie versucht es nicht erneut, bis Sie den Wert im MDM ändern.</td></tr>
+  <tr><td>Geräteangaben</td><td><code>deviceName</code>, <code>deviceLocation</code>, <code>deviceSerial</code></td><td>Werden als
+      Gruppe angewendet. Name und Seriennummer übernimmt die App nur, wenn der Wert nicht leer ist. Der Standort wird auch als leerer
+      Wert übernommen und leert dann den Standort. Ändern Sie einen dieser drei Werte, wendet die App alle vorhandenen Werte der Gruppe
+      erneut an. Ein am iPad geänderter Name oder Standort wird dabei überschrieben. Dieser Teil wird nicht wiederholt.</td></tr>
+  <tr><td>Lizenz</td><td><code>licenseKey</code></td><td>Wird übernommen, wenn der Schlüssel gültig ist und die App ihn annimmt.
+      Sonst bleibt der Teil offen, und die App versucht es jede Minute erneut. Das hilft zum Beispiel, wenn die Uhr des iPads beim
+      ersten Start noch nicht stimmt.</td></tr>
+</table>
+<p>Nimmt das MDM einen Schlüssel aus der Konfiguration und trägt ihn später mit demselben Wert wieder ein, wendet die App ihn erneut an.</p>
+
 <h3>Alternativ: XML-Daten</h3>
 <p>Statt des Designers können Sie {ext("XML-Daten eingeben")} wählen. Zeichen wie <code>&amp;</code>, <code>&lt;</code> und
 <code>&gt;</code> im JSON müssen dort als <code>&amp;amp;</code>, <code>&amp;lt;</code> und <code>&amp;gt;</code> geschrieben werden.
@@ -131,7 +152,8 @@ Der Designer ist deshalb der einfachere Weg.</p>
 <ul>
   <li>Die App liest die Konfiguration beim Start und danach etwa jede Minute. Intune liefert die Werte oft erst nach dem ersten
       Start; nach ein bis zwei Minuten ist das iPad eingerichtet, die Ersteinrichtung entfällt.</li>
-  <li>Ändern Sie später einen Wert in Intune, übernimmt die App nur diesen Teil. Was am iPad eingestellt wurde, bleibt sonst erhalten.</li>
+  <li>Ändern Sie später einen Wert in Intune, übernimmt die App nur den betroffenen Teil (siehe <a href="#anwendung">oben</a>). Was am iPad
+      eingestellt wurde, bleibt sonst erhalten. Bei den Geräteangaben gilt: Ein geänderter Wert wendet alle drei erneut an.</li>
   <li>Entfernen Sie die Konfiguration, bleibt die Einrichtung auf dem iPad bestehen.</li>
   <li>Setzt jemand die App unter Einstellungen › {ui("Alle Daten zurücksetzen")} zurück, wendet sie die MDM-Konfiguration samt PIN
       danach wieder an.</li>
@@ -160,7 +182,12 @@ Einzel-App-Modus heben Sie nur in Intune auf.</p>
   <tr><td>Das iPad zeigt weiter die Ersteinrichtung.</td><td>Die Konfiguration ist noch nicht da. Lassen Sie die App ein bis zwei
       Minuten offen. Prüfen Sie in Intune, ob die Richtlinie der richtigen Gruppe zugewiesen und für die App „FormsAutomator“ ist.</td></tr>
   <tr><td>Die PIN aus Intune gilt nicht.</td><td>Das iPad hatte schon eine PIN (die App überschreibt sie nie), oder der Wert ist nicht
-      vom Werttyp Zeichenfolge (String) oder hat weniger als 4 Ziffern.</td></tr>
+      vom Werttyp Zeichenfolge (String), ist leer, enthält etwas anderes als Ziffern oder hat weniger als 4 Ziffern. Die App meldet das
+      nicht und versucht es nicht erneut. Korrigieren Sie den Wert in Intune, dann wendet sie ihn neu an.</td></tr>
+  <tr><td>Gerätename oder Seriennummer ändert sich nicht.</td><td>Ein leerer Wert wird für Name und Seriennummer ignoriert. Tragen Sie
+      einen Text ein.</td></tr>
+  <tr><td>Die Firmenlizenz wird nicht übernommen.</td><td>Der Schlüssel ist ungültig oder nicht vollständig kopiert
+      (<code>FALIC1.…</code>). Die App versucht es jede Minute erneut. Korrigieren Sie den Wert in Intune.</td></tr>
   <tr><td>Im Geräte-Status steht <code>{{{{serialnumber}}}}</code> oder nichts.</td><td>Schreibweise prüfen: genau
       <code>{{{{serialnumber}}}}</code>, klein geschrieben.</td></tr>
   <tr><td>Keine Verbindungen auf dem iPad.</td><td>Das Profil wurde nicht vollständig kopiert, oder ein Zeichen wurde in den
@@ -265,6 +292,26 @@ it unprotected, don't email it, and create it only on a trusted device.</div>
 <div class="box"><b>Always value type String.</b> The PIN must also be entered as a String, not as {ext("Integer")}. The app ignores values
 of other types.</div>
 
+<h3 id="applying">How the app applies the keys</h3>
+<p>The app handles the configuration in four parts. Each part is applied and recorded separately. A part is applied again only when you
+change exactly its values in your MDM. If a key is missing altogether, the app does nothing for that part.</p>
+<table>
+  <tr><th>Part</th><th>Keys</th><th>Behavior</th></tr>
+  <tr><td>Profile</td><td><code>provisioningProfile</code></td><td>Applied if the text is a valid profile with content and can be applied.
+      If the text is empty, invalid or applying it fails, the part stays open and the app tries again every minute. If the value is not
+      a String at all, the app ignores it and does not check it again.</td></tr>
+  <tr><td>Admin PIN</td><td><code>adminPIN</code></td><td>Set if the value consists of digits only, has at least 4 digits and the iPad
+      has no PIN yet. An empty value, other characters, fewer than 4 digits or an existing PIN make the app discard the value without a
+      message. It does not try again until you change the value in the MDM.</td></tr>
+  <tr><td>Device details</td><td><code>deviceName</code>, <code>deviceLocation</code>, <code>deviceSerial</code></td><td>Applied as a
+      group. The app takes name and serial number only if the value is not empty. The location is also taken as an empty value and then
+      clears the location. If you change one of these three values, the app applies all values of the group that are present again. A name
+      or location changed on the iPad is overwritten. This part is not retried.</td></tr>
+  <tr><td>License</td><td><code>licenseKey</code></td><td>Applied if the key is valid and the app accepts it. Otherwise the part stays
+      open and the app tries again every minute. This helps, for example, if the iPad's clock is not yet correct at the first launch.</td></tr>
+</table>
+<p>If the MDM removes a key from the configuration and later adds it again with the same value, the app applies it again.</p>
+
 <h3>Alternative: XML data</h3>
 <p>Instead of the designer you can choose {ext("Enter XML data")}. Characters such as <code>&amp;</code>, <code>&lt;</code> and
 <code>&gt;</code> in the JSON must then be written as <code>&amp;amp;</code>, <code>&amp;lt;</code> and <code>&amp;gt;</code>. The
@@ -275,7 +322,8 @@ designer is therefore the easier way.</p>
 <ul>
   <li>The app reads the configuration at launch and then about once a minute. Intune often delivers the values only after the first
       launch; after one or two minutes the iPad is set up and first-run setup is skipped.</li>
-  <li>If you later change a value in Intune, the app applies only that part. Anything set on the iPad is otherwise kept.</li>
+  <li>If you later change a value in Intune, the app applies only the affected part (see <a href="#applying">above</a>). Anything set on
+      the iPad is otherwise kept. For the device details, a changed value applies all three again.</li>
   <li>If you remove the configuration, the setup on the iPad stays as it is.</li>
   <li>If someone resets the app under Settings › {ui("Reset all data")}, it applies the MDM configuration including the PIN again
       afterwards.</li>
@@ -303,7 +351,11 @@ can only be lifted in Intune.</p>
   <tr><td>The iPad still shows first-run setup.</td><td>The configuration has not arrived yet. Leave the app open for one or two
       minutes. Check in Intune that the policy is assigned to the right group and targets the app “FormsAutomator”.</td></tr>
   <tr><td>The PIN from Intune does not apply.</td><td>The iPad already had a PIN (the app never overwrites it), or the value is not of
-      type String or has fewer than 4 digits.</td></tr>
+      type String, is empty, contains anything other than digits or has fewer than 4 digits. The app does not report this and does not
+      try again. Correct the value in Intune and the app applies it anew.</td></tr>
+  <tr><td>Device name or serial number does not change.</td><td>An empty value is ignored for name and serial number. Enter some text.</td></tr>
+  <tr><td>The company license is not applied.</td><td>The key is invalid or was not copied completely (<code>FALIC1.…</code>). The app
+      tries again every minute. Correct the value in Intune.</td></tr>
   <tr><td>Device status shows <code>{{{{serialnumber}}}}</code> or nothing.</td><td>Check the spelling: exactly
       <code>{{{{serialnumber}}}}</code>, lowercase.</td></tr>
   <tr><td>No connections on the iPad.</td><td>The profile was not copied completely, or a character was not escaped in the XML data.

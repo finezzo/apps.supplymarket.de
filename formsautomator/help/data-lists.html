@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data lists — FormsAutomator</title>
+<meta name="description" content="Import master data as CSV or distribute it via the sync folder, look it up in a flow, take answers from a list and read SharePoint lists online.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/data-lists.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/datenlisten.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/data-lists.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/data-lists.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/data-lists.html">
+<meta property="og:title" content="Data lists — FormsAutomator">
+<meta property="og:description" content="Import master data as CSV or distribute it via the sync folder, look it up in a flow, take answers from a list and read SharePoint lists online.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Data lists",
+  "description": "Import master data as CSV or distribute it via the sync folder, look it up in a flow, take answers from a list and read SharePoint lists online.",
+  "url": "https://apps.supplymarket.de/formsautomator/help/data-lists.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+<script src="search.js?v=c830340dfa" defer></script>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../hilfe/datenlisten.html" hreflang="de" lang="de">Deutsche Version</a>
+  </nav>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="data-lists.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="crumb"><a href="./">Help</a> › Data lists</div>
+  <h1>Data lists</h1>
+  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-data-list-is">What a data list is</a></li><li><a href="#create-a-data-list">Create a data list</a></li><li><a href="#what-the-csv-file-must-look-like">What the CSV file must look like</a></li><li><a href="#data-from-the-sync-folder">Data from the sync folder</a></li><li><a href="#looking-up-in-a-flow">Looking up in a flow</a></li><li><a href="#answers-from-a-data-list">Answers from a data list</a></li><li><a href="#online-sharepoint-lists-max-tier">Online SharePoint lists (Max tier)</a></li><li><a href="#limits-and-errors">Limits and errors</a></li></ol></nav>
+
+<h2 id="what-a-data-list-is">What a data list is</h2>
+<p>A data list is a table of master data that a flow can look up: articles with description and storage location, employees with department,
+vehicles with license plate. The first row of the file contains the column names, every further row is an entry. The list is stored on the iPad and
+therefore works without a network.</p>
+<p>Data lists are used in <a href="flows.html">flows</a> (Pro tier). There are two uses:</p>
+<ul>
+  <li>The block <span class="ui">Look up</span> searches a column for a value and returns the values of the row found as <a href="variables.html">variables</a>.</li>
+  <li>The block <span class="ui">Selection</span> can take its answers from a column of the list instead of fixed answers.</li>
+</ul>
+<p>A data list is not edited in the app. You maintain the file in Excel or another program and load it into the app again.</p>
+
+<h2 id="create-a-data-list">Create a data list</h2>
+<p>Manage data lists in the editor of a flow: on the canvas, <span class="ui">Data lists</span> opens the management screen, and so does the list view of the editor. In the block
+<span class="ui">Look up</span>, <span class="ui">Manage data lists</span> leads there.</p>
+<ol class="steps">
+  <li>Save the table as a CSV file. In Excel, choose "CSV (comma delimited)".</li>
+  <li>Under <span class="ui">Data lists</span>, tap <span class="ui">Import CSV</span> and choose the file.</li>
+  <li>The app reports how many rows and which columns it read. The name of the list is the file name without ".csv", e.g. <code>Articles.csv</code> becomes "Articles".</li>
+  <li>Tap a list to view the first 200 rows. Swipe left or press and hold the row to <span class="ui">Delete</span> it.</li>
+</ol>
+<p>If you import a file with the same name again, it replaces the existing list. Deleting asks first ("Delete data list?"), because flows that look up this list then find nothing.
+Resetting the app also deletes the data lists.</p>
+
+<h2 id="what-the-csv-file-must-look-like">What the CSV file must look like</h2>
+<ul>
+  <li><b>Header row:</b> The first row contains the column names. An empty name becomes "Spalte1", "Spalte2" etc. Duplicate names get a number ("Name", "Name2").</li>
+  <li><b>Separator:</b> semicolon, comma or tab. The app detects it from the header row: the character that occurs most often there applies.</li>
+  <li><b>Character set:</b> UTF-8 (also with BOM) or Windows-1252. Excel produces both.</li>
+  <li><b>Quotes:</b> Fields may be enclosed in quotes and may then contain separators and line breaks. Write a quote inside a field twice (<code>""</code>).</li>
+  <li><b>Spaces and empty rows:</b> The app removes spaces at the edges of values. Empty rows, e.g. at the end of the file, are ignored. If a value is missing in a row, it is empty.</li>
+  <li><b>Column names as variables:</b> Column names become parts of variable names (<code>Articles.Location</code>). So avoid curly braces in names.</li>
+</ul>
+<p>If the file cannot be read, the app reports "The file is not a readable CSV file." and keeps the previous list.</p>
+
+<h2 id="data-from-the-sync-folder">Data from the sync folder</h2>
+<p>If you have set up <a href="fleet.html#sync">central management</a> (Max tier), the app automatically takes CSV files from the sync folder as data lists:
+either directly in the folder (<code>Articles.csv</code>) or in the subfolder <code>lists</code> (<code>lists/Articles.csv</code>). IT thus maintains a list in one place,
+and all iPads get the change at the next sync. The sync runs at the interval of the sync source (<span class="ui">Interval</span>).</p>
+<ul>
+  <li>The app only reloads files that have changed since the last sync.</li>
+  <li>A file that cannot be read as CSV is skipped, and the app notes "Skipped (not a readable CSV file)" in the changes of the sync source.
+      Successful lists appear there as "Data list updated: Name (n rows)".</li>
+  <li>An imported file with the same name and a file from the sync folder are the same list. The version loaded last applies.</li>
+</ul>
+
+<h2 id="looking-up-in-a-flow">Looking up in a flow</h2>
+<p>The block <span class="ui">Look up</span> has two paths: <b>Found</b> and <b>Not found</b>. The settings:</p>
+<table>
+  <tr><th>Setting</th><th>Meaning</th></tr>
+  <tr><td><span class="ui">Source</span></td><td><span class="ui">Data list (CSV)</span> or <span class="ui">SharePoint list (online)</span> (see below).</td></tr>
+  <tr><td><span class="ui">Data list</span></td><td>the list that is searched. If it is missing on the iPad, it appears in the choice with the addition "missing".</td></tr>
+  <tr><td><span class="ui">Search in column</span></td><td>the column that contains the key, e.g. the article number.</td></tr>
+  <tr><td><span class="ui">Value to look up</span></td><td>the value to search for, usually a placeholder such as <code>{var:ArticleNumber}</code> that an earlier block has set.</td></tr>
+  <tr><td><span class="ui">Result</span></td><td><span class="ui">First matching row</span>: the values of one row become variables.
+      <span class="ui">All matching rows (table)</span>: all matches become a table in one variable.</td></tr>
+  <tr><td><span class="ui">Variable prefix</span> or <span class="ui">Table name</span></td><td>The default is the name of the list.</td></tr>
+</table>
+<ul>
+  <li><b>Exact comparison:</b> The app searches for the value exactly, ignoring case and spaces at the edges. "abc-1" finds "ABC-1". A part of the value is not enough.
+      An empty search value never finds anything.</li>
+  <li><b>Several matches:</b> With <span class="ui">First matching row</span>, the first matching row of the file applies.</li>
+  <li><b>Found:</b> Each column of the row becomes a variable <code>Prefix.Column</code>, e.g. <code>{var:Article.Description}</code> and <code>{var:Article.Location}</code>.
+      You use them in texts, conditions, file names and templates (see <a href="variables.html">Variables</a>).</li>
+  <li><b>Not found:</b> The app follows the path "Not found" and clears the variables of an earlier match. This also applies if the list is missing or unreadable on the iPad.
+      There, build e.g. an info notice and <span class="ui">Back to</span>, so that the person can enter the number again.</li>
+  <li><b>Table:</b> The result "All matching rows" can be used in blocks that read tables: <span class="ui">Repeat</span> (for each item), <span class="ui">Calculate</span> (sum, count &hellip;),
+      <span class="ui">Positions</span>, <span class="ui">Create report</span> and as a CSV attachment with <span class="ui">Send</span>.</li>
+  <li><b>Check in the editor:</b> If the list, the column or the value to look up is missing, the card shows "No data list selected." or "Column or value to look up is missing."</li>
+</ul>
+
+<h2 id="answers-from-a-data-list">Answers from a data list</h2>
+<p>In the block <span class="ui">Selection</span>, the section <span class="ui">Answers from data list</span> replaces the fixed answers with the values of a column:</p>
+<ol class="steps">
+  <li>Under <span class="ui">Data list</span>, choose the list, and under <span class="ui">Column of the answers</span> the column with the answers.</li>
+  <li>Optionally filter: <span class="ui">Filter by column</span> and a <span class="ui">Filter value</span>, usually a placeholder such as <code>{var:Department}</code>. Only rows whose column has exactly this value appear
+      (case does not matter). For example, the second question then shows only the employees of the chosen department.</li>
+</ol>
+<ul>
+  <li>The answers appear in the order of the file. The app leaves out empty values and duplicates.</li>
+  <li>A selection from a list has no own paths per answer. The setting is switched off when you choose a list.</li>
+  <li>If the list does not exist or is not readable, the selection shows its fixed answers.</li>
+  <li>If the list changes (e.g. via the sync folder), the buttons change on all iPads with the next process.</li>
+</ul>
+
+<h2 id="online-sharepoint-lists-max-tier">Online SharePoint lists (Max tier)</h2>
+<p>If you choose the <span class="ui">SharePoint list (online)</span> under <span class="ui">Source</span>, the block <span class="ui">Look up</span> reads the list fresh from SharePoint when it is reached, instead of using a local CSV.
+All iPads then see the same current state, e.g. whether a vehicle is blocked or who has borrowed a device. You need the Max tier and a
+<a href="connections.html#sharepoint">SharePoint connection</a>.</p>
+<ol class="steps">
+  <li>Choose <span class="ui">Source</span> › <span class="ui">SharePoint list (online)</span> and the <span class="ui">SharePoint connection</span>.</li>
+  <li>Tap <span class="ui">Load lists</span> and choose the <span class="ui">List</span>. The app then loads the columns of the list.</li>
+  <li>Choose the column to search (<span class="ui">Search in column</span>) and the <span class="ui">Value to look up</span>. The other settings are as for the CSV.</li>
+</ol>
+<ul>
+  <li>The columns carry their internal SharePoint names. The column "Title" comes first. The app leaves out system columns such as "id", "Created" or "Modified".</li>
+  <li>With <span class="ui">First matching row</span>, the app fetches at most one row, with <span class="ui">All matching rows (table)</span> at most 500.</li>
+  <li><b>Without a connection:</b> If SharePoint is not reachable, the kiosk shows "List not reachable" with the error message. The person can try again or continue with <span class="ui">Continue without list</span>.
+      That counts as "Not found".</li>
+  <li>The connection must be allowed to read the list. If the app registration only has access to other sites (<code>Sites.Selected</code>), grant access to the site of the list.</li>
+</ul>
+
+<h2 id="limits-and-errors">Limits and errors</h2>
+<table>
+  <tr><th>Observation</th><th>Cause and solution</th></tr>
+  <tr><td>"The file is not a readable CSV file."</td><td>The file is empty, has no header row or is not a plain text file. Save it in Excel as "CSV (comma delimited)".</td></tr>
+  <tr><td>All values are in one column</td><td>The separator does not occur in the header row. Check that the header row has several columns and is separated like the other rows.</td></tr>
+  <tr><td>Umlauts are wrong</td><td>Save the file as UTF-8 or Windows-1252. The app does not recognize other character sets.</td></tr>
+  <tr><td>Nothing is found</td><td>Check that the search value matches the cell exactly (not just a part of it) and that the right column is chosen. In the preview, check that the list exists on this iPad.</td></tr>
+  <tr><td>The list is missing on an iPad</td><td>Import it there or put it in the sync folder (<a href="fleet.html#sync">Multiple iPads</a>). Matching is done by the name of the list.</td></tr>
+  <tr><td>After a change, an iPad still sees the old state</td><td>The sync runs at the set interval. Old processes use the list that was on the iPad at the time of the lookup.</td></tr>
+  <tr><td>Many rows</td><td>The app sets no fixed limit on the number of rows, but the preview shows only the first 200 rows. Limit a list to the columns you really need.</td></tr>
+</table>
+
+  <nav class="pager"><a href="variables.html">← Variables</a><a href="scanning.html">Scanning and OCR →</a></nav>
+  <footer>
+    <strong>All help pages</strong>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
+    No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
+    <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

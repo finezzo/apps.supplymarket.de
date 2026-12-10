@@ -127,23 +127,50 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/forms.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="formulare.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="formulare.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Formulare</div>
   <h1>PDF-Formulare ausfüllen und unterschreiben</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#welche-pdfs-funktionieren">Welche PDFs funktionieren</a></li><li><a href="#ein-formular-anlegen">Ein Formular anlegen</a></li><li><a href="#die-leinwand">Die Leinwand</a></li><li><a href="#felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</a></li><li><a href="#unterschriften">Unterschriften</a></li><li><a href="#eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#testen">Testen</a></li><li><a href="#entwuerfe">Entwürfe</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#welche-pdfs-funktionieren">Welche PDFs funktionieren</a></li><li><a href="#meldungen-beim-import">Meldungen beim Import</a></li><li><a href="#pdf-ohne-formularfelder">PDF ohne Formularfelder</a></li><li><a href="#ein-formular-anlegen">Ein Formular anlegen</a></li><li><a href="#die-workflow-liste">Die Workflow-Liste</a></li><li><a href="#die-leinwand">Die Leinwand</a></li><li><a href="#aktivieren">Aktivieren: was die App prüft</a></li><li><a href="#exporte-kombi-pdf-und-sharepoint-liste">Exporte: Kombi-PDF und SharePoint-Liste</a></li><li><a href="#felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</a></li><li><a href="#foto-anhaenge">Foto-Anhänge</a></li><li><a href="#unterschriften">Unterschriften</a></li><li><a href="#eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#workflow-einstellungen">Workflow-Einstellungen</a></li><li><a href="#entwuerfe">Entwürfe</a></li><li><a href="#mehrphasige-dokumente">Mehrphasige Dokumente</a></li><li><a href="#testen">Testen</a></li></ol></nav>
 
 <h2 id="welche-pdfs-funktionieren">Welche PDFs funktionieren</h2>
 <ul>
   <li><strong>Ausfüllbare PDFs (AcroForm)</strong>, etwa aus Adobe Acrobat oder LibreOffice. Testen Sie aufwendig gestaltete Formulare früh einmal im Kiosk.</li>
   <li>Ein PDF <strong>ohne Formularfelder</strong> lässt sich importieren, kann dann aber nur unterschrieben, nicht ausgefüllt werden.
       Wie Sie Felder ergänzen, steht unter <a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>.</li>
-  <li>Abgelehnt werden passwortgeschützte PDFs und PDFs ohne Seiten.</li>
+  <li>Abgelehnt werden passwortgeschützte PDFs und PDFs ohne Seiten (siehe <a href="#meldungen-beim-import">Meldungen beim Import</a>).</li>
   <li>PDFs, die mit der Vorschau-App auf dem Mac gespeichert wurden, verlieren dabei oft ihre Formularfelder. Nehmen Sie das Original.</li>
 </ul>
 <p>Erkannt werden Textfelder, Kontrollkästchen, Optionsfelder und Auswahllisten. Heißt ein Feld z.&nbsp;B. „Unterschrift“ oder
 „Signature“, schlägt die App es automatisch als Unterschriftsfeld vor.</p>
+
+<h2 id="meldungen-beim-import">Meldungen beim Import</h2>
+<p>Beim Import prüft die App die Datei. Ist sie unbrauchbar, erscheint <span class="ui">Import fehlgeschlagen</span> mit einer dieser Meldungen:</p>
+<table>
+  <tr><th>Meldung</th><th>Ursache und Abhilfe</th></tr>
+  <tr><td><span class="ui">Das PDF ist passwortgeschützt. Bitte eine Version ohne Passwortschutz importieren.</span></td>
+      <td>Das PDF verlangt ein Passwort zum Öffnen. Speichern Sie eine Fassung ohne dieses Passwort. Ein PDF, das nur gegen Kopieren oder Drucken
+          geschützt ist, lässt sich dagegen importieren und ausfüllen.</td></tr>
+  <tr><td><span class="ui">Das PDF enthält keine Seiten.</span></td><td>Die Datei ist leer. Exportieren Sie das PDF neu.</td></tr>
+  <tr><td><span class="ui">Die Datei ist kein lesbares PDF.</span></td><td>Die Datei ist kein PDF oder beschädigt.</td></tr>
+</table>
+<p>Dieselbe Prüfung gilt beim Ersetzen der Vorlage mit <span class="ui">PDF ersetzen …</span>.</p>
+
+<h2 id="pdf-ohne-formularfelder">PDF ohne Formularfelder</h2>
+<p>Ein PDF ohne Formularfelder (kein AcroForm) lässt sich importieren. Die App meldet dann:
+<span class="ui">Hinweis: Das PDF enthält keine ausfüllbaren Formularfelder (AcroForm). Es kann nur unterschrieben, aber nicht ausgefüllt werden.</span>
+Beim Import auf der Leinwand führt <span class="ui">Anleitung öffnen</span> zu <a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>.</p>
+<ul>
+  <li><strong>Zum Ausfüllen</strong> braucht das PDF Formularfelder. Ergänzen Sie sie in einem PDF-Editor und ersetzen Sie die Vorlage mit
+      <span class="ui">PDF ersetzen …</span>. Soll das Dokument nur unterschrieben werden, genügt das PDF wie es ist.</li>
+  <li><strong>Unterschrift:</strong> Der Import schaltet <span class="ui">Unterschrift erforderlich</span> nur ein, wenn er im PDF ein Unterschriftsfeld erkennt
+      (Name wie „Unterschrift“ oder „Signature“). Sonst bleibt der Schalter aus. Schalten Sie ihn dann im Schritt-Editor selbst ein.</li>
+  <li><strong>Position:</strong> Ist kein Unterschriftsfeld gewählt, setzt die App die Unterschrift unten rechts auf die letzte Seite.
+      Der Bereich ist 210 × 80 Punkt groß (etwa 7,4 × 2,8 cm). Der Schritt-Editor warnt dann mit
+      <span class="ui">Kein Unterschriftsfeld gewählt …</span>. Für eine genaue Stelle legen Sie im PDF ein schreibgeschütztes Textfeld als Platzhalter an
+      und wählen es als <span class="ui">Unterschriftsfeld</span>.</li>
+</ul>
 
 <h2 id="ein-formular-anlegen">Ein Formular anlegen</h2>
 <p>Am schnellsten geht es mit dem <a href="erste-schritte.html#der-einrichtungsassistent">Einrichtungsassistenten</a>. Ohne Assistent:</p>
@@ -156,12 +183,42 @@
 </ol>
 <figure class="crop"><img src="bilder/formulare-canvas.webp" alt="Leinwand eines Formular-Workflows" loading="lazy"><figcaption>Die Leinwand: links der Laufstart, in der Mitte die Schritte, darunter die Ziele, rechts das Hochladen.</figcaption></figure>
 
+<h2 id="die-workflow-liste">Die Workflow-Liste</h2>
+<p><span class="ui">Workflows</span> im Verwaltungsbereich zeigt alle Workflows. Jede Zeile hat ein Symbol, den Namen und darunter, was der Workflow enthält:
+<span class="ui">n Schritte</span>, bei einer Anwesenheitsliste <span class="ui">Anwesenheit</span>, bei einem Ablauf <span class="ui">Ablauf · n Bausteine</span>. Stammt ein Schritt aus einer
+neueren App-Version, steht dahinter <span class="ui">(+n benötigt neuere Version)</span>. Rechts sitzt der Schalter <span class="ui">Aktiv</span>: Nur aktive Workflows erscheinen
+im Kiosk. Ein Tipp auf die Zeile öffnet die Leinwand.</p>
+<p>Das <kbd>+</kbd> oben rechts (<span class="ui">Hinzufügen</span>) bietet:</p>
+<table>
+  <tr><th>Eintrag</th><th>Was er tut</th></tr>
+  <tr><td><span class="ui">Assistent: PDF-Formular einrichten …</span></td><td>startet den <a href="erste-schritte.html#der-einrichtungsassistent">Einrichtungsassistenten</a></td></tr>
+  <tr><td><span class="ui">Workflow</span></td><td>legt einen leeren Workflow „Neuer Workflow“ an, ohne Schritte und zunächst inaktiv. Ihn füllen Sie auf der Leinwand mit
+      Scan- und PDF-Formular-Schritten, etwa für <a href="scannen.html">Scannen</a> oder mehrschrittige Vorgänge. Gehört zur Stufe Pro.</td></tr>
+  <tr><td><span class="ui">Ablauf (mit Bedingungen)</span></td><td>leerer Ablauf, inaktiv, Pro (siehe <a href="ablaeufe.html">Abläufe</a>)</td></tr>
+  <tr><td><span class="ui">Ablauf aus Vorlage …</span></td><td>Ablauf aus einer der Vorlagen, Pro</td></tr>
+  <tr><td><span class="ui">PDF-Formular importieren</span></td><td>legt aus einem PDF einen Workflow mit einem Schritt an, benannt nach der Datei, inaktiv. Auch in Free möglich.</td></tr>
+  <tr><td><span class="ui">Anwesenheitsliste</span></td><td>legt eine Anwesenheits-Station an, Pro (siehe <a href="anwesenheit.html">Anwesenheit</a>)</td></tr>
+  <tr><td><span class="ui">Demo-Formular laden</span></td><td>legt das mitgelieferte Demo-Formular als Workflow mit lokalem Ordner als Ziel und Pflicht-Unterschrift an.
+      Es gibt ein deutsches und ein englisches; das Formular wird nicht doppelt angelegt. In Free startet es inaktiv, wenn schon ein anderer Workflow aktiv ist.</td></tr>
+</table>
+<p><strong>Aktionen je Zeile:</strong> Wischen Sie eine Zeile nach links oder halten Sie sie gedrückt (Kontextmenü).</p>
+<ul>
+  <li><span class="ui">Löschen</span> fragt zuerst nach. Der Workflow samt PDF-Vorlagen und Referenzscans wird endgültig entfernt. Die App nennt die offenen Läufe und Entwürfe,
+      die mit verworfen werden. Bereits eingereihte Zustellungen bleiben erhalten.</li>
+  <li><span class="ui">Duplizieren</span> legt eine Kopie mit dem Zusatz „(Kopie)“ an, inaktiv. PDF-Vorlagen und Referenzscans werden mitkopiert, nicht geteilt.</li>
+  <li><span class="ui">Als Ablauf</span> (Pro, nicht bei Abläufen und Anwesenheitslisten) legt eine Kopie als Ablauf an („(Ablauf)“, inaktiv). Das Original bleibt unverändert.
+      Hinweise zur Umwandlung zeigt die App an.</li>
+</ul>
+<p><strong>Bearbeiten und Reihenfolge:</strong> Der Knopf <span class="ui">Bearbeiten</span> oben links zeigt rote Löschsymbole und, ab zwei Workflows, Griffe zum Verschieben.
+Ziehen Sie die Workflows in die gewünschte Reihenfolge: <strong>So erscheinen die Kacheln im Kiosk.</strong> Zentral verwaltete Workflows (aus einer
+Sync-Quelle) können ihre Position beim nächsten Sync wieder verlieren, wenn die Quelle eine andere Reihenfolge vorgibt.</p>
+
 <h2 id="die-leinwand">Die Leinwand</h2>
 <p>Ein Workflow ist eine Kette aus Schritten. Jeder Schritt ist ein PDF-Formular oder ein Scan. Unter jedem Schritt hängen seine Ziele.</p>
 <ul>
   <li><strong>Laufstart</strong>: Eingaben, die vor dem Ausfüllen abgefragt werden (siehe unten).</li>
   <li><strong>Schritt einfügen</strong>: das <kbd>+</kbd> auf der Verbindungslinie, dann <span class="ui">Scan-Schritt</span> oder <span class="ui">PDF-Formular-Schritt</span>.
-      Über das <kbd>⋯</kbd>-Menü eines Schritts verschieben oder entfernen Sie ihn.</li>
+      Das <kbd>⋯</kbd>-Menü oben rechts am Schritt (oder langes Drücken) bietet <span class="ui">Nach links verschieben</span>, <span class="ui">Nach rechts verschieben</span> und <span class="ui">Schritt löschen</span>.</li>
   <li><strong>Ziele</strong>: <span class="ui">+ Ziel</span> unter einem Schritt. Ein Schritt kann an mehrere Ziele gehen, z.&nbsp;B. SharePoint und E-Mail.</li>
   <li><strong>Exporte</strong>: <span class="ui">Export hinzufügen</span> ergänzt ein <span class="ui">Kombi-PDF</span> (alle Schritte in einer Datei) oder einen
       Eintrag in eine <span class="ui">SharePoint-Liste</span>.</li>
@@ -170,14 +227,69 @@
 <p>Hat ein Workflow mehrere Schritte, zeigt der Kiosk eine Checkliste mit <span class="ui">Ausfüllen</span> bzw. <span class="ui">Scannen</span> je Schritt und am Ende
 <span class="ui">Abschließen</span>. Schritte lassen sich als optional markieren.</p>
 
+<h3>Schritt löschen</h3>
+<p><span class="ui">Schritt löschen</span> fragt mit „<em>Name</em>“ löschen? nach. Der Schritt samt importierter PDF-Vorlage (bei Scan-Schritten: samt Referenzscan und OCR-Zonen)
+wird endgültig entfernt. Die Meldung nennt außerdem, wie viele offene Läufe oder Entwürfe den Schritt noch enthalten könnten (sie werden dabei nicht verworfen),
+und welche Variablen danach ins Leere zeigen: Dateinamen, Ordner und Vorlagen, die darauf verweisen, bleiben beim Senden leer.</p>
+
+<h3>Das Ende der Kette</h3>
+<p>Der letzte Knoten heißt <span class="ui">Hochladen &amp; fertig</span>. Darunter steht <span class="ui">Danke-Bildschirm</span> oder, wenn <span class="ui">Lokale Kopie behalten</span> an ist,
+<span class="ui">Behält lokale Kopie</span>. Bei einem mehrphasigen Workflow heißt er <span class="ui">Hochladen — wartet auf Abschluss</span>. Ein Tipp darauf öffnet die
+<a href="#workflow-einstellungen">Workflow-Einstellungen</a>.</p>
+
+<h3>Warnungen auf der Leinwand</h3>
+<p>Die Leinwand weist auf Konfigurationsfehler hin, bevor sie im Kiosk auffallen:</p>
+<ul>
+  <li><span class="ui">Auswahlliste ohne Optionen — im Kiosk lässt sich nichts auswählen: …</span>: Ein Eingabefeld vom Typ Auswahlliste hat keine Antworten.
+      Ist es ein Pflichtfeld, käme niemand weiter.</li>
+  <li><span class="ui">Variablennamen müssen im gesamten Workflow eindeutig sein. Doppelt: …</span>: Zwei Eingaben, Zonen oder Felder haben denselben Variablennamen.</li>
+  <li><span class="ui">Verweise auf nicht definierte Variablen: … — in …</span>: Dateiname, Unterordner oder ein anderes Template nennt eine Variable, die es nicht (mehr) gibt,
+      etwa nach dem Umbenennen einer Zone oder nach <span class="ui">PDF ersetzen …</span>. Diese Teile bleiben beim Senden leer.
+      Mehr dazu unter <a href="variablen.html">Variablen</a>.</li>
+</ul>
+
+<h2 id="aktivieren">Aktivieren: was die App prüft</h2>
+<p>Den Schalter <span class="ui">Aktiv</span> (in der Liste und in den Workflow-Einstellungen) schaltet die App nur ein, wenn der Workflow vollständig ist.
+Andernfalls zeigt sie einen Hinweis mit dem nächsten Schritt:</p>
+<ul>
+  <li>Kein Schritt: „Dieser Workflow hat noch keine Schritte. Bitte zuerst mindestens einen Scan- oder PDF-Formular-Schritt anlegen.“</li>
+  <li>Ein PDF-Formular-Schritt ohne Vorlage: „… hat noch keine PDF-Vorlage. Bitte zuerst auf der Leinwand eine PDF wählen.“</li>
+  <li>Kein Ziel: Tippen Sie unter einem Schritt auf <span class="ui">+ Ziel</span> oder schalten Sie <span class="ui">Lokale Kopie behalten</span> ein. Gibt es noch keine Verbindung,
+      weist der Hinweis zuerst auf <span class="ui">Verbindungen</span> hin.</li>
+  <li>E-Mail-Ziel ohne Empfänger (weder im Ziel noch als Standard-Empfänger der Verbindung) oder mit ungültiger Adresse: Tragen Sie feste Adressen ein,
+      getrennt durch Komma. Platzhalter sind für Empfänger nicht möglich.</li>
+  <li>Free-Stufe: nur ein Workflow gleichzeitig aktiv, und keine Pro-Funktionen (siehe <a href="lizenz.html">Lizenz</a>).</li>
+</ul>
+
+<h2 id="exporte-kombi-pdf-und-sharepoint-liste">Exporte: Kombi-PDF und SharePoint-Liste</h2>
+<p>Über <span class="ui">Export hinzufügen</span> unter den Schritten ergänzen Sie zwei Exporte, jeden höchstens einmal je Workflow.</p>
+<ul>
+  <li><strong><span class="ui">Kombi-PDF (alle Schritte in einer Datei)</span>:</strong> Die PDFs aller Schritte eines Laufs werden zu einem Dokument zusammengeführt.
+      Im Knoten <span class="ui">Kombi-PDF</span> legen Sie unter <span class="ui">Zustellziele</span> fest, wohin es geht. Jedes Ziel hat eigenen Unterordner und Dateinamen.
+      Variablen aus allen Schritten stehen zur Verfügung. Der Knoten zeigt die Zahl der Ziele.</li>
+  <li><strong><span class="ui">SharePoint-Listen-Export</span> (Pro):</strong> Die Werte eines Laufs (gelesene und eingegebene) werden als eine Zeile in eine SharePoint-Liste geschrieben,
+      etwa Lieferscheinnummer und Scandatum in ein Wareneingangs-Register. Schalten Sie <span class="ui">Werte in eine SharePoint-Liste exportieren</span> ein.
+      Das geht erst, wenn eine SharePoint-Verbindung existiert. Dann wählen Sie den <span class="ui">SharePoint-Konnektor</span> (Verbindung), laden mit <span class="ui">Listen laden</span>
+      die Listen, wählen die <span class="ui">Liste</span> und ordnen unter <span class="ui">Spalten-Zuordnung</span> (nach <span class="ui">Spalten laden</span>) jeder Spalte einen Wert zu.
+      Eine Zuordnung darf Variablen, Workflow-Tokens und Datumsmuster mischen. Bei <a href="#mehrphasige-dokumente">mehrphasigen</a> Workflows legt der erste Upload die Zeile an;
+      mit <span class="ui">Eintrag beim Abschluss aktualisieren</span> ändert der Abschluss dieselbe Zeile, es entstehen keine Duplikate.
+      Der Knoten heißt <span class="ui">SharePoint-Liste</span>. Ein Listen-Export ist ein Server-Ziel und daher nicht Teil der Free-Stufe.</li>
+</ul>
+<p>Entfernen: Halten Sie den Knoten gedrückt und wählen Sie <span class="ui">Kombi-PDF entfernen</span> bzw. <span class="ui">Listen-Export entfernen</span>.</p>
+
 <h2 id="felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</h2>
 <p>Tippen Sie auf der Leinwand auf einen PDF-Schritt. Im Schritt-Editor legen Sie fest:</p>
 <ul>
   <li><span class="ui">Pflichtfelder</span>: ein Schalter je Feld. Fehlt eines, zeigt der Kiosk z.&nbsp;B. <span class="ui">1 Pflichtfeld fehlt noch</span> und springt beim Tippen dorthin.</li>
   <li><span class="ui">Feldtypen</span>: Textfelder können Datum (mit Kalender), Zahl oder Auswahlliste sein. Der Kiosk zeigt dann die passende Eingabe statt der Tastatur.</li>
-  <li><span class="ui">Foto-Anhänge</span>: Besucher fügen bis zu 10 Fotos hinzu; sie werden als zusätzliche Seiten an das PDF gehängt.</li>
+  <li><span class="ui">Foto-Anhänge</span>: Besucher fügen Fotos hinzu (Pro); sie werden als zusätzliche Seiten an das PDF gehängt. Die Höchstzahl legen Sie fest (siehe <a href="#foto-anhaenge">Foto-Anhänge</a>).</li>
   <li><span class="ui">PDF ersetzen …</span>: neue Fassung des Formulars hochladen. Pflichtfelder, Feldtypen und Unterschriften bleiben erhalten, solange die Feldnamen gleich bleiben.</li>
 </ul>
+
+<h2 id="foto-anhaenge">Foto-Anhänge</h2>
+<p>Im Schritt-Editor eines PDF-Formulars schalten Sie unter <span class="ui">Foto-Anhänge</span> den Schalter <span class="ui">Foto-Anhänge erlauben</span> ein. Das gehört zur Stufe Pro.
+Mit <span class="ui">Maximal n Fotos</span> stellen Sie die Höchstzahl ein: <strong>1 bis 10, voreingestellt sind 3.</strong> Im Kiosk tippen Besucher auf <span class="ui">Foto hinzufügen</span>
+und nehmen ein Foto mit der Kamera auf oder wählen eines aus der Fotomediathek. Die Fotos werden als zusätzliche Seiten an das fertige PDF gehängt.</p>
 
 <h2 id="unterschriften">Unterschriften</h2>
 <ul>
@@ -206,19 +318,88 @@ Empfänger, Speicherdauer und Rechte. Passen Sie ihn an Ihr Unternehmen an; die 
 In der Anwesenheitsliste erscheint er bei jedem Ankommen.</p>
 <figure class="device"><img src="bilder/formulare-datenschutz.webp" alt="Datenschutzhinweis im Kiosk" loading="lazy"><figcaption>Der Datenschutzhinweis vor dem Start eines Vorgangs.</figcaption></figure>
 
+<h2 id="workflow-einstellungen">Workflow-Einstellungen</h2>
+<p>Öffnen Sie die Einstellungen mit dem Regler-Symbol oben rechts auf der Leinwand oder mit einem Tipp auf den letzten Knoten (<span class="ui">Workflow-Einstellungen</span>).
+Die Bereiche von oben nach unten:</p>
+<table>
+  <tr><th>Bereich und Feld</th><th>Bedeutung</th></tr>
+  <tr><td><span class="ui">Workflow</span> › <span class="ui">Workflow-Name</span></td><td>Name in Liste und Kiosk. Er steckt auch in Dateinamen (<code>{workflowName}</code>).</td></tr>
+  <tr><td><span class="ui">Kiosk-Überschrift</span></td><td>optional. Ersetzt den Namen als Überschrift im Kiosk, z.&nbsp;B. „Wareneingang — Lager Nord“.</td></tr>
+  <tr><td><span class="ui">Aktiv</span></td><td>blendet die Kachel im Kiosk ein oder aus. Beim Einschalten gelten die <a href="#aktivieren">Prüfungen</a>.</td></tr>
+  <tr><td><span class="ui">Symbol</span></td><td>Symbol der Kachel, aus einem Raster gewählt.</td></tr>
+  <tr><td><span class="ui">Synchronisation</span></td><td>nur bei zentral verwalteten Workflows. Siehe unten.</td></tr>
+  <tr><td><span class="ui">Kiosk-Hinweistexte</span> › <span class="ui">Einleitung</span></td><td>Text über der Checkliste im Kiosk. Nur bei Workflows mit mehr als einem Schritt: Ein einzelnes PDF-Formular öffnet der Kiosk direkt ohne Checkliste.</td></tr>
+  <tr><td><span class="ui">Abschlussmeldung</span></td><td>Text auf dem Danke-Bildschirm, z.&nbsp;B. „Bitte legen Sie das Original zurück in den Ordner.“ Gilt auch für ein einzelnes Formular.</td></tr>
+  <tr><td><span class="ui">Datenschutzhinweis</span></td><td>siehe <a href="#datenschutzhinweis">Datenschutzhinweis</a>.</td></tr>
+  <tr><td><span class="ui">Entwürfe / wieder aufnehmbare Dokumente</span></td><td>nur bei genau einem PDF-Formular-Schritt. Siehe <a href="#entwuerfe">Entwürfe</a>.</td></tr>
+  <tr><td><span class="ui">Mehrphasig</span></td><td>siehe <a href="#mehrphasige-dokumente">Mehrphasige Dokumente</a>. Bei Abläufen gibt es diesen Bereich nicht.</td></tr>
+  <tr><td><span class="ui">Kiosk-Verhalten</span> › <span class="ui">Lokale Kopie behalten</span></td><td>Legt zusätzlich zu jedem Ziel eine Kopie des fertigen PDFs auf dem iPad ab, in einem Ordner mit dem Namen des Workflows (Dateien-App, Auf meinem iPad ›
+      FormsAutomator). Die Kopie zählt als Zustellweg: Ein Workflow, der nur dies nutzt, lässt sich aktivieren.</td></tr>
+  <tr><td><span class="ui">Inaktivitäts-Timeout</span></td><td>0 bis 60 Minuten. Bei 0 gilt die globale Einstellung (siehe <a href="einstellungen.html">Einstellungen</a>); sonst nach dieser Zeit ohne Eingabe in diesem Workflow
+      zurück zum Start.</td></tr>
+</table>
+<p>Bei Abläufen stehen die Texte (Info, Ende) in den Bausteinen; die Bereiche <span class="ui">Kiosk-Hinweistexte</span> und <span class="ui">Mehrphasig</span> entfallen dort.</p>
+
+<h3>Von Synchronisation trennen</h3>
+<p>Workflows, die eine Sync-Quelle verteilt, tragen den Bereich <span class="ui">Synchronisation</span>. Solange sie zentral verwaltet sind, ersetzt der nächste Abruf lokale Änderungen durch den Stand der Quelle.
+Bei Workflows aus einer Datei zeigt der Bereich die <span class="ui">Quelldatei</span> und den Knopf <span class="ui">Von Synchronisation trennen</span>. Danach ist der Workflow rein lokal, und der Sync fasst ihn nicht mehr an.
+Mehr dazu unter <a href="flotte.html">Mehrere iPads</a>.</p>
+
+<h2 id="entwuerfe">Entwürfe</h2>
+<p>Mit <span class="ui">Entwürfe erlauben</span> können Personen ein Formular teilweise ausfüllen, speichern und später abschließen. Das ist für persönlich genutzte iPads gedacht; an
+Besucher-Kiosks lassen Sie es aus.</p>
+<ul>
+  <li><strong>Voraussetzung:</strong> Der Workflow besteht aus genau einem PDF-Formular-Schritt. Bei mehreren Schritten, bei Scan-Workflows und bei Abläufen fehlt der Bereich.
+      Entwürfe und <a href="#mehrphasige-dokumente">Mehrphasigkeit</a> schließen sich aus: Ist der Workflow mehrphasig, ist der Schalter nicht verfügbar.</li>
+</ul>
+<p>Sind Entwürfe an, erscheinen vier Unteroptionen:</p>
+<table>
+  <tr><th>Option</th><th>Voreinstellung</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Beim Abschließen bestätigen lassen</span></td><td>an</td><td>Vor dem endgültigen Abschluss fragt der Kiosk <span class="ui">Endgültig abschließen?</span> mit <span class="ui">Jetzt abschließen</span> und <span class="ui">Abbrechen</span>:
+      „Das Dokument wird final hochgeladen und der Entwurf entfernt. Das kann nicht rückgängig gemacht werden.“</td></tr>
+  <tr><td><span class="ui">Beim Speichern Zwischenstand hochladen</span></td><td>aus</td><td>Speichern lädt den Zwischenstand sofort zum Ziel hoch. Jeder Zwischenstand ersetzt dieselbe Zieldatei.</td></tr>
+  <tr><td><span class="ui">Bei Timeout automatisch hochladen</span></td><td>aus</td><td>Endet die Sitzung durch den Inaktivitäts-Timeout oder wechselt die App in den Hintergrund, wird der Stand hochgeladen, sofern etwas eingegeben wurde. Ein unberührtes Formular wird nicht versendet.</td></tr>
+  <tr><td><span class="ui">Letzte Dokumente anzeigen</span></td><td>aus</td><td>Zeigt abgeschlossene Dokumente dieses Formulars wieder an (siehe unten). Dazu <span class="ui">Letzte n Dokumente</span>: 1 bis 50, voreingestellt 5.</td></tr>
+</table>
+<p><strong>Im Kiosk</strong> hat das Formular statt des einen Sendeknopfs:</p>
+<ul>
+  <li>Das Menü <span class="ui">Entwurf</span> mit <span class="ui">Als Entwurf speichern</span> und <span class="ui">Zwischenstand hochladen</span>. Ist <span class="ui">Beim Speichern Zwischenstand hochladen</span> an, steht stattdessen der Knopf
+      <span class="ui">Speichern &amp; hochladen</span>.</li>
+  <li>Den Knopf <span class="ui">Abschließen</span>: lädt die endgültige Fassung hoch und entfernt den Entwurf. Pflichtfelder und Pflicht-Unterschriften müssen dafür ausgefüllt sein.</li>
+</ul>
+<p>Ein Entwurf wird außerdem lokal gesichert, wenn der Inaktivitäts-Timeout abläuft oder die Person zum Start zurückkehrt. Wie lange nicht abgeschlossene Entwürfe bleiben, stellen Sie unter
+<a href="einstellungen.html">Einstellungen</a> ein.</p>
+
+<h3>Entwürfe fortsetzen und letzte Dokumente</h3>
+<ul>
+  <li><strong>Fortsetzen:</strong> Gespeicherte Entwürfe erscheinen im Kiosk auf dem Startbildschirm unter <span class="ui">Dokument fortsetzen</span> als Kacheln mit Name und Zeit.
+      Ein Tipp öffnet den Entwurf. Dort stehen auch offene Läufe mehrphasiger Workflows. Läufe deaktivierter Workflows erscheinen erst wieder, wenn der Workflow aktiv ist.</li>
+  <li><strong>Letzte Dokumente:</strong> Ist <span class="ui">Letzte Dokumente anzeigen</span> an, öffnet langes Drücken auf die Kachel des Workflows die Liste <span class="ui">Letzte Dokumente</span> mit Name und Datum.
+      Die App behält nur die neuesten n abgeschlossenen Dokumente; ältere werden entfernt. Die Liste zeigt Namen und PDFs früherer Nutzer. Schalten Sie sie deshalb nur auf persönlich genutzten Geräten ein.</li>
+</ul>
+
+<h2 id="mehrphasige-dokumente">Mehrphasige Dokumente</h2>
+<p>Ein mehrphasiges Dokument wird in zwei Phasen bearbeitet: erst scannen und hochladen, später (etwa nachdem das Papierdokument von Hand abgeschlossen wurde) erneut scannen und abschließen.
+Die Einstellung heißt <span class="ui">Mehrphasiges Dokument</span> und gehört zur Stufe Pro.</p>
+<ul>
+  <li>Sie gilt für Scan- und Mehrschritt-Workflows. Bei einem Workflow aus <strong>einem einzigen PDF-Formular-Schritt</strong> lässt sie sich nicht einschalten; die App verweist auf
+      <span class="ui">Entwürfe erlauben</span>. Das gilt auch umgekehrt: Bei eingeschalteten Entwürfen bleibt <span class="ui">Mehrphasiges Dokument</span> gesperrt.</li>
+  <li><span class="ui">Offene Läufe nach n Tagen verwerfen</span> (0 bis 365): Läufe, die nie abgeschlossen werden, werden nach dieser Zeit entfernt. Bei 0 steht dort
+      <span class="ui">Offene Läufe für immer behalten</span>.</li>
+  <li>Offene Läufe stehen im Kiosk unter <span class="ui">Dokument fortsetzen</span>. Auf der Leinwand heißt das Ende <span class="ui">Hochladen — wartet auf Abschluss</span>.</li>
+  <li>Scan-Schritte bekommen die Option <span class="ui">In der Abschlussphase erneut scannen</span> (voreingestellt an).</li>
+  <li>Ziele mit <span class="ui">Original überschreiben</span> ersetzen den ersten Upload durch die abgeschlossene Version.</li>
+</ul>
+
 <h2 id="testen">Testen</h2>
 <p>Für reine Formular-Workflows gibt es keinen eigenen Testlauf. Aktivieren Sie den Workflow, füllen Sie ihn einmal im Kiosk aus und
 prüfen Sie das Ergebnis im Ziel, beim lokalen Ordner in der Dateien-App. Scan-Schritte und Abläufe haben eigene Testfunktionen
 (siehe <a href="scannen.html#testen">Scannen</a> und <a href="ablaeufe.html#testlauf">Abläufe</a>).</p>
 
-<h2 id="entwuerfe">Entwürfe</h2>
-<p>Bei Workflows mit genau einem Formular-Schritt können Sie <span class="ui">Entwürfe erlauben</span>. Dann gibt es im Kiosk
-<span class="ui">Als Entwurf speichern</span>. Das ist für persönlich genutzte iPads gedacht; an Besucher-Kiosks lassen Sie es aus.</p>
-
   <nav class="pager"><a href="erste-schritte.html">← Erste Schritte</a><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

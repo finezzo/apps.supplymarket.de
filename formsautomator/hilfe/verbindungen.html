@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verbindungen: wohin die Dokumente gehen — FormsAutomator</title>
-<meta name="description" content="SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen und die Warteschlange verstehen.">
+<meta name="description" content="SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen, Ersatzziel und Warteschlange verstehen.">
 <link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
 <link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
 <link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
@@ -15,14 +15,14 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
 <meta property="og:title" content="Verbindungen: wohin die Dokumente gehen — FormsAutomator">
-<meta property="og:description" content="SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen und die Warteschlange verstehen.">
+<meta property="og:description" content="SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen, Ersatzziel und Warteschlange verstehen.">
 <meta name="apple-itunes-app" content="app-id=6787531859">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Verbindungen: wohin die Dokumente gehen",
-  "description": "SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen und die Warteschlange verstehen.",
+  "description": "SharePoint mit eigener App-Registrierung, Netzlaufwerk, FTP/SFTP, E-Mail und Webhook einrichten, Dateinamen mit Platzhaltern bauen, Ersatzziel und Warteschlange verstehen.",
   "url": "https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html",
   "inLanguage": "de",
   "dateModified": "2026-12-10",
@@ -127,17 +127,18 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/connections.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="verbindungen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="verbindungen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Verbindungen</div>
   <h1>Verbindungen: wohin die Dokumente gehen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-eine-verbindung-ist">Was eine Verbindung ist</a></li><li><a href="#fuer-alle-verbindungen-gilt">Für alle Verbindungen gilt</a></li><li><a href="#sharepoint">SharePoint Online</a></li><li><a href="#e-mail-ueber-microsoft-365">E-Mail über Microsoft 365</a></li><li><a href="#netzlaufwerk-smb">Netzlaufwerk (SMB)</a></li><li><a href="#ftp-ftps-und-sftp">FTP, FTPS und SFTP</a></li><li><a href="#email">E-Mail (SMTP)</a></li><li><a href="#platzhalter">Dateinamen, Ordner und Platzhalter</a></li><li><a href="#webhook">Webhook</a></li><li><a href="#ersatzziel">Ersatzziel</a></li><li><a href="#warteschlange">Warteschlange: wenn das Netz weg ist</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-eine-verbindung-ist">Was eine Verbindung ist</a></li><li><a href="#eine-verbindung-anlegen-und-verwalten">Eine Verbindung anlegen und verwalten</a></li><li><a href="#testen">Verbindung testen</a></li><li><a href="#fuer-alle-verbindungen-gilt">Für alle Verbindungen gilt</a></li><li><a href="#lokal">Lokaler Ordner</a></li><li><a href="#sharepoint">SharePoint Online</a></li><li><a href="#graphmail">E-Mail über Microsoft 365</a></li><li><a href="#smb">Netzlaufwerk (SMB)</a></li><li><a href="#ftp">FTP, FTPS und SFTP</a></li><li><a href="#email">E-Mail (SMTP)</a></li><li><a href="#platzhalter">Dateinamen, Ordner und Platzhalter</a></li><li><a href="#webhook">Webhook</a></li><li><a href="#ersatzziel">Ersatzziel</a></li><li><a href="#warteschlange">Warteschlange: wenn das Netz weg ist</a></li></ol></nav>
 
 <h2 id="was-eine-verbindung-ist">Was eine Verbindung ist</h2>
 <p>Eine Verbindung (Konnektor) ist ein Ziel, an das die App fertige Dokumente schickt: eine SharePoint-Bibliothek, ein Netzlaufwerk,
 ein FTP- oder SFTP-Server, ein E-Mail-Postfach oder ein Webhook. Sie legen jede Verbindung einmal unter <span class="ui">Verbindungen</span> an
-und wählen sie danach in beliebig vielen Workflows als Ziel aus.</p>
+und wählen sie danach in beliebig vielen Workflows und Abläufen als Ziel aus. Dort heißt die Auswahl <span class="ui">Konnektor</span>, der Dialog
+<span class="ui">Zustellziel</span>.</p>
 <figure class="device"><img src="bilder/verbindungen.webp" alt="Liste der Verbindungen" loading="lazy"><figcaption>Unter Verbindungen: oben die Microsoft-Anmeldungen, darunter die Konnektoren.</figcaption></figure>
 <table>
   <tr><th>Typ</th><th>Geeignet für</th><th>Stufe</th></tr>
@@ -148,17 +149,66 @@ und wählen sie danach in beliebig vielen Workflows als Ziel aus.</p>
   <tr><td><span class="ui">E-Mail (SMTP)</span>, <span class="ui">E-Mail über Microsoft 365</span></td><td>Versand als Anhang an feste Adressen</td><td>Pro</td></tr>
   <tr><td>Webhook (HTTP)</td><td>Power Automate, n8n oder eine eigene Schnittstelle</td><td>Pro</td></tr>
 </table>
+<p>Auch eine <span class="ui">Microsoft-Anmeldung</span> anzulegen gehört zu Pro.</p>
+
+<h2 id="eine-verbindung-anlegen-und-verwalten">Eine Verbindung anlegen und verwalten</h2>
+<ol class="steps">
+  <li><span class="ui">Verbindungen</span> › <kbd>+</kbd> (<span class="ui">Hinzufügen</span>) und den Typ wählen. Die neue Verbindung heißt zunächst
+      „Neu: Typname“, z.&nbsp;B. „Neu: SMB-Freigabe“.</li>
+  <li>Tippen Sie die Verbindung an. Unter <span class="ui">Allgemein</span> ändern Sie den <span class="ui">Name</span>. Vergeben Sie sprechende Namen, denn nur an ihnen
+      erkennen Sie die Verbindungen später in der Zielauswahl.</li>
+  <li>Füllen Sie die Felder des Typs aus (siehe unten) und tippen Sie auf <span class="ui">Verbindung testen</span>.</li>
+</ol>
+<ul>
+  <li><b>Speichern:</b> Die App speichert beim Verlassen des Dialogs und vor jedem Test. <span class="ui">Speichern</span> oben rechts schließt den Dialog.</li>
+  <li><b>Löschen:</b> Wischen Sie die Zeile nach links oder halten Sie sie gedrückt. Wird die Verbindung noch von Workflows,
+      Synchronisations-Quellen oder wartenden Dokumenten verwendet, meldet die App <span class="ui">Verbindung wird noch verwendet</span> und löscht nichts.
+      Beim Löschen entfernt die App auch die gespeicherten Zugangsdaten. Dasselbe gilt für Microsoft-Anmeldungen
+      (<span class="ui">Anmeldung wird noch verwendet</span>, solange ein Konnektor sie nutzt).</li>
+  <li><b>Fehlende Passwörter:</b> Fehlt einer Verbindung das Passwort auf diesem iPad, z.&nbsp;B. nach einer Wiederherstellung aus einem Backup oder
+      nach einem Import, steht in der Liste eine orange Zeile: <span class="ui">Passwort fehlt — bitte neu eingeben</span>. Bei Microsoft-Anmeldungen heißt sie
+      <span class="ui">Secret fehlt — bitte neu eingeben</span>, am SharePoint- oder Microsoft-365-Konnektor <span class="ui">Secret der Microsoft-Anmeldung fehlt — bitte dort neu eingeben</span>.
+      Solange das Passwort fehlt, schlägt die Zustellung dauerhaft fehl. Geben Sie es in der Verbindung neu ein und tippen Sie in der
+      Warteschlange auf <span class="ui">Alle fehlgeschlagenen erneut versuchen</span>. Kein Passwort ist nötig bei FTP mit Benutzer <code>anonymous</code> oder
+      <code>ftp</code>, SMB mit Benutzer <code>guest</code>, SMTP ohne Benutzername und Webhook ohne Anmeldung.</li>
+</ul>
+
+<h2 id="testen">Verbindung testen</h2>
+<p><span class="ui">Verbindung testen</span> speichert die Verbindung und probiert sie sofort aus. Das Ergebnis erscheint im Dialog <span class="ui">Testergebnis</span>:
+<span class="ui">Verbindung erfolgreich. ✓</span> oder „Fehler:“ mit der Meldung des Servers. Was der Test prüft:</p>
+<table>
+  <tr><th>Typ</th><th>Der Test</th></tr>
+  <tr><td><span class="ui">Lokaler Ordner</span></td><td>Legt den Unterordner an.</td></tr>
+  <tr><td>SharePoint Online</td><td>Löst die Site auf und liest die gewählte Bibliothek. Ohne <span class="ui">Site-URL</span> meldet die App
+      „Bitte zuerst die Site-URL eintragen.“ Bei Zugriffsfehlern erscheint „Zugriff verweigert“ (siehe SharePoint).</td></tr>
+  <tr><td><span class="ui">SMB-Freigabe</span></td><td>Verbindet sich mit der Freigabe, liest ihr Stammverzeichnis und legt einen angegebenen Basis-Pfad an.</td></tr>
+  <tr><td>FTP / FTPS</td><td>Meldet sich an und legt ein angegebenes Basis-Verzeichnis an.</td></tr>
+  <tr><td>SFTP (SSH)</td><td>Beim ersten Mal zuerst die Bestätigung des Fingerabdrucks, danach Anmeldung (siehe SFTP).</td></tr>
+  <tr><td>E-Mail (SMTP und Microsoft 365)</td><td>Sendet eine <b>echte Testnachricht</b> an den <span class="ui">Standard-Empfänger</span>. Ist keiner eingetragen,
+      geht sie an die Absenderadresse; das vermerkt die App im Testergebnis. Betreff: „FormsAutomator: Testnachricht“.</td></tr>
+  <tr><td>Webhook (HTTP)</td><td>Sendet einen POST mit <code>{"test":true,"app":"FormsAutomator","sentAt":"…"}</code>. Jede Antwort außer 2xx gilt als Fehler.</td></tr>
+</table>
+<p>Nach einem erfolgreichen Test gleicht die App Synchronisations-Quellen dieser Verbindung, deren letzter Abgleich fehlgeschlagen war, sofort neu ab.</p>
 
 <h2 id="fuer-alle-verbindungen-gilt">Für alle Verbindungen gilt</h2>
 <ul>
-  <li><b>Testen:</b> <span class="ui">Verbindung testen</span> speichert und probiert die Verbindung sofort aus. Bei E-Mail-Verbindungen geht dabei
-      eine echte Testnachricht an den Standard-Empfänger.</li>
   <li><b>Passwörter:</b> Passwörter, Tokens und Schlüssel liegen nur im Schlüsselbund des iPads. Sie stehen nicht in der
       exportierten Konfigurationsdatei und kommen nur über den verschlüsselten QR-Code, das MDM-Profil oder die zentrale Verteilung
-      auf andere iPads (siehe <a href="flotte.html">Mehrere iPads</a>).</li>
+      auf andere iPads (siehe <a href="flotte.html">Mehrere iPads</a>). Die Microsoft-Anmeldung selbst (Name, Anwendungs-ID,
+      Verzeichnis-ID, Ablaufdatum) ist dagegen Teil der Konfiguration; nur der geheime Clientschlüssel fehlt.</li>
+  <li><b>Ports:</b> Erlaubt sind 1 bis 65535. Bei anderen Werten zeigt die App <span class="ui">Ungültiger Port — erlaubt sind 1 bis 65535.</span>.</li>
   <li><b>Netz im Haus:</b> Für Server mit privater Adresse fragt iOS einmal nach der Berechtigung „Lokales Netzwerk“. Wurde sie
-      abgelehnt, schalten Sie sie unter iOS-Einstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk › FormsAutomator wieder ein.</li>
+      abgelehnt, schalten Sie sie unter iOS-Einstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk › FormsAutomator wieder ein.
+      Bis dahin bleiben die Dokumente in der Warteschlange und die App versucht es weiter. Die Zeile enthält den Knopf
+      <span class="ui">Einstellungen öffnen</span>.</li>
+  <li><b>Zugestellte Dokumente</b> bleiben als Beleg auf dem iPad (siehe <a href="#warteschlange">Warteschlange</a>).</li>
 </ul>
+
+<h2 id="lokal">Lokaler Ordner</h2>
+<p>Ein einziges Feld: <span class="ui">Unterordner in Documents</span>, Standard <code>Delivered</code>. Bleibt es leer, verwendet die App ebenfalls
+<code>Delivered</code>. Die Dokumente liegen in der Dateien-App unter „Auf meinem iPad › FormsAutomator“ im angegebenen Unterordner.
+Dieser Typ braucht keine Zugangsdaten, ist in der Free-Stufe nutzbar und taugt zum Testen. Er liegt nur auf diesem iPad und eignet sich
+deshalb nicht als Quelle für die zentrale Verteilung der Konfiguration (die geht über SharePoint, FTP, SFTP oder SMB).</p>
 
 <h2 id="sharepoint">SharePoint Online</h2>
 <p>Die App meldet sich als Anwendung an, nicht mit einem Benutzerkonto. Es gibt also keine Anmeldung am iPad, keine
@@ -172,10 +222,12 @@ App-Registrierung in ihrem Microsoft-365-Mandanten.</p>
   <li>Notieren Sie von der Übersichtsseite die <span class="ui">Anwendungs-ID (Client)</span> und die <span class="ui">Verzeichnis-ID (Mandant)</span>.</li>
   <li><span class="ui">Zertifikate &amp; Geheimnisse</span> › <span class="ui">Neuer geheimer Clientschlüssel</span>. Kopieren Sie sofort den <b>Wert</b>
       (er wird nur einmal angezeigt) und notieren Sie das Ablaufdatum.</li>
-  <li><span class="ui">API-Berechtigungen</span> › <span class="ui">Berechtigung hinzufügen</span> › Microsoft Graph › <span class="ui">Anwendungsberechtigungen</span>:
+  <li><span class="ui">API-Berechtigungen</span> › <span class="ui">Berechtigung hinzufügen</span> › Microsoft Graph › <span class="ui">Anwendungsberechtigungen</span>
+      (nicht „Delegiert“):
       <ul>
         <li>empfohlen <code>Sites.Selected</code>: Die App sieht nur Websites, die Sie ausdrücklich freigeben;</li>
-        <li>oder für einen schnellen Start <code>Sites.ReadWrite.All</code>: Zugriff auf alle Websites.</li>
+        <li>oder für einen schnellen Start <code>Sites.ReadWrite.All</code>: Zugriff auf alle Websites. Geht der Schlüssel verloren, ist das
+            Risiko höher.</li>
       </ul>
       Danach <span class="ui">Administratorzustimmung erteilen</span>.</li>
   <li>Nur bei <code>Sites.Selected</code>: Geben Sie jede Ziel-Website für die App frei, z.&nbsp;B. mit PnP PowerShell
@@ -185,94 +237,321 @@ App-Registrierung in ihrem Microsoft-365-Mandanten.</p>
 
 <h3>2. Microsoft-Anmeldung in der App</h3>
 <ol class="steps">
-  <li><span class="ui">Verbindungen</span> › <kbd>+</kbd> › <span class="ui">Microsoft-Anmeldung</span>.</li>
-  <li><span class="ui">Anwendungs-ID (Client)</span>, <span class="ui">Verzeichnis-ID (Mandant)</span> und <span class="ui">Geheimer Clientschlüssel (Wert)</span> eintragen.</li>
-  <li><span class="ui">Ablaufdatum aus Entra abrufen</span> holt das Ablaufdatum des Schlüssels. 30 Tage vorher warnt die App im Admin-Bereich,
-      damit Sie rechtzeitig einen neuen Schlüssel anlegen.</li>
+  <li><span class="ui">Verbindungen</span> › <kbd>+</kbd> › <span class="ui">Microsoft-Anmeldung</span>. Die neue Anmeldung heißt <span class="ui">Neue Anmeldung</span>; ändern Sie
+      den <span class="ui">Name</span>.</li>
+  <li><span class="ui">Anwendungs-ID (Client)</span>, <span class="ui">Verzeichnis-ID (Mandant)</span> und <span class="ui">Geheimer Clientschlüssel (Wert)</span> eintragen.
+      Leerzeichen und Zeilenumbrüche am Rand des Schlüssels entfernt die App beim Speichern.</li>
+  <li><span class="ui">Ablaufdatum aus Entra abrufen</span> liest das Ablaufdatum des Schlüssels aus. Eine App darf in der Regel ihr eigenes
+      Registrierungsobjekt lesen. Meldet die App „Zugriff verweigert“, ergänzen Sie in Entra die Anwendungsberechtigung
+      <code>Application.Read.All</code> oder tragen das Datum von Hand ein: Schalter <span class="ui">Ablaufdatum hinterlegen (Warnung)</span>, Feld
+      <span class="ui">Läuft ab am</span>.</li>
+  <li>Tauschen Sie später den Schlüssel aus, verwirft die App beim Speichern das alte Ablaufdatum und ruft das neue nach Möglichkeit selbst ab.
+      Sonst tragen Sie es ein.</li>
 </ol>
-<p>Eine Anmeldung reicht für beliebig viele Websites, Bibliotheken und Listen. Die Schritte aus Teil 1 stehen auch in der App unter
-<span class="ui">Einrichtungsanleitung</span>.</p>
+<p>Eine Anmeldung reicht für beliebig viele Websites, Bibliotheken und Listen; das Feld <span class="ui">Verwendet von</span> zeigt, wie viele Konnektoren sie
+nutzen. Die Schritte aus Teil 1 stehen auch in der App unter <span class="ui">Einrichtungsanleitung</span>.</p>
+<p><b>Ablauf des Schlüssels:</b> 30 Tage vor dem Ablaufdatum zeigt die App Warnungen: an der Anmeldung (Warnsymbol in der Liste), in den
+SharePoint- und Microsoft-365-Verbindungen und als Hinweis für Besucher im Kiosk („Bitte Administrator kontaktieren …“). Nach dem
+Ablauf schlagen Übertragungen fehl, bis Sie in Entra einen neuen Schlüssel anlegen und in der Anmeldung eintragen. Sind mehrere iPads
+im Einsatz, verteilen Sie den erneuerten Schlüssel mit <span class="ui">Erneuertes Secret an die Flotte verteilen</span> (siehe
+<a href="flotte.html">Mehrere iPads</a>).</p>
 
 <h3>3. SharePoint-Verbindung anlegen</h3>
 <ol class="steps">
-  <li><kbd>+</kbd> › SharePoint Online, unter <span class="ui">Anmeldung</span> die eben angelegte Microsoft-Anmeldung wählen.</li>
-  <li><span class="ui">Site-URL</span> eintragen, z.&nbsp;B. <code>https://firma.sharepoint.com/sites/Formulare</code>. Eine aus dem Browser kopierte
+  <li><kbd>+</kbd> › SharePoint Online, unter <span class="ui">Anmeldung</span> die eben angelegte Microsoft-Anmeldung wählen. Ist noch keine vorhanden,
+      weist die App darauf hin. Gibt es schon welche, trägt die App die erste vorab ein.</li>
+  <li><span class="ui">Site-URL</span> eintragen, z.&nbsp;B. <code>https://example.sharepoint.com/sites/Formulare</code>. Eine aus dem Browser kopierte
       Adresse einer Bibliothek kürzt die App selbst auf die Website.</li>
-  <li><span class="ui">Bibliothek wählen …</span> lädt die Dokumentbibliotheken der Website; wählen Sie das Ziel.</li>
+  <li><span class="ui">Bibliothek wählen …</span> lädt die Dokumentbibliotheken der Website; wählen Sie das Ziel. Später heißt der Knopf
+      <span class="ui">Bibliothek ändern …</span>.</li>
   <li><span class="ui">Verbindung testen</span>. Meldet die App „Zugriff verweigert“, fehlt bei <code>Sites.Selected</code> meist die Freigabe aus Schritt 1.5.</li>
 </ol>
+<p>Ändern Sie später die Site-URL auf eine andere Website, verwirft die App die gewählte Bibliothek; wählen Sie sie neu. Tippen Sie die
+alte URL wieder ein, stellt die App die Bibliothek wieder her. Listen-Exporte, die noch die alte Website gespeichert haben, ändert die App nicht
+von selbst: Wählen Sie dort <span class="ui">Listen laden</span> und die Liste neu.</p>
+<p>Gleicht eine hochgeladene Datei im Namen einer vorhandenen, ersetzt SharePoint sie und behält die frühere Fassung im Versionsverlauf.
+Dateien über 4&nbsp;MB lädt die App in Blöcken von 5&nbsp;MB hoch.</p>
 <p>Neben Dateien kann ein Workflow seine Werte auch in eine SharePoint-Liste schreiben (Bereich <span class="ui">Listen-Export</span> im
 Workflow). Für die Anwesenheit siehe <a href="anwesenheit.html#sharepoint-liste">Anwesenheit</a>.</p>
 
-<h2 id="e-mail-ueber-microsoft-365">E-Mail über Microsoft 365</h2>
-<p>Nutzt dieselbe Microsoft-Anmeldung. Zusätzlich braucht die App-Registrierung die Anwendungsberechtigung <code>Mail.Send</code>
-mit Administratorzustimmung, und als <span class="ui">Absender-Postfach</span> ein echtes, lizenziertes Postfach. Ohne weitere Einschränkung darf
-die App aus jedem Postfach senden. Wir empfehlen, sie per Exchange-Online-Richtlinie auf ein Postfach zu beschränken:</p>
+<h2 id="graphmail">E-Mail über Microsoft 365</h2>
+<p>Nutzt dieselbe Microsoft-Anmeldung, aber ohne Postfach-Passwort auf dem Gerät und ohne SMTP. Zusätzlich braucht die App-Registrierung die
+Anwendungsberechtigung <code>Mail.Send</code> mit Administratorzustimmung (Schritt 4 aus Teil 1, dort <code>Mail.Send</code> wählen),
+und als <span class="ui">Absender-Postfach</span> ein echtes, lizenziertes Postfach. Es gibt keinen angemeldeten Benutzer, die App sendet immer aus
+diesem Postfach. Ohne weitere Einschränkung darf sie aus jedem Postfach senden. Wir empfehlen, sie per Exchange-Online-Richtlinie auf
+ein Postfach zu beschränken:</p>
 <pre>New-ApplicationAccessPolicy -AppId &lt;Client-ID&gt; -PolicyScopeGroupId &lt;Absender-Postfach&gt; -AccessRight RestrictAccess</pre>
-<div class="box warn"><b>Höchstens 3 MB pro Anhang.</b> Größere Dokumente schickt die App nicht über Microsoft 365. Nehmen Sie dafür
-SMTP, SharePoint oder ein Netzlaufwerk.</div>
+<p>Die Felder: <span class="ui">Anmeldung</span>, <span class="ui">Absender-Postfach</span>, <span class="ui">Standard-Empfänger (optional, Komma oder Semikolon)</span>, <span class="ui">Standard-Betreff</span>,
+<span class="ui">Standard-Text</span> und der Schalter <span class="ui">Nach zusätzlichem Empfänger fragen</span> (wie bei SMTP, siehe unten). Dieselbe Kurzanleitung
+steht in der App unter <span class="ui">Einrichtung in Microsoft 365 (Anleitung)</span>.</p>
+<div class="box warn"><b>Höchstens 3 MB pro Anhang.</b> Größere Dokumente schickt die App nicht über Microsoft 365; sie werden dauerhaft
+abgelehnt und nicht wiederholt. Nehmen Sie dafür SMTP, SharePoint oder ein Netzlaufwerk, oder teilen Sie das PDF aus der
+Warteschlange von Hand. Auch die Antworten 401, 403 und 404 von Microsoft gelten als dauerhafte Fehler, 429 und 5xx als
+vorübergehend.</div>
 
-<h2 id="netzlaufwerk-smb">Netzlaufwerk (SMB)</h2>
-<p>Für eine Freigabe auf einem Windows-Server oder NAS (SMB 2/3). Sie tragen <span class="ui">Host</span>, Port (Standard 445),
-<span class="ui">Freigabename</span> und optional einen Unterordner ein, dazu Benutzername, Passwort und bei Bedarf die Domäne. Fehlende Ordner
-legt die App an. Eine Datei mit gleichem Namen wird überschrieben.</p>
+<h2 id="smb">Netzlaufwerk (SMB)</h2>
+<p>Für eine Freigabe auf einem Windows-Server oder NAS (SMB 2/3).</p>
+<table>
+  <tr><th>Feld</th><th>Standard / Hinweis</th></tr>
+  <tr><td><span class="ui">Host</span></td><td>Name oder Adresse des Servers</td></tr>
+  <tr><td><span class="ui">Port</span></td><td>445</td></tr>
+  <tr><td><span class="ui">Freigabename</span></td><td>Name der Freigabe</td></tr>
+  <tr><td><span class="ui">Basis-Pfad in der Freigabe (optional)</span></td><td>Ordner innerhalb der Freigabe, in den alle Dokumente dieser Verbindung gehen</td></tr>
+  <tr><td><span class="ui">Domäne (optional)</span>, <span class="ui">Benutzername</span>, <span class="ui">Passwort</span></td><td>Anmeldung. Für Gastzugriff Benutzer <code>guest</code>.</td></tr>
+</table>
+<p>Fehlende Ordner legt die App an. Eine Datei mit gleichem Namen wird überschrieben (die App löscht sie und schreibt sie neu).
+Eine Versionshistorie gibt es nicht.</p>
 
-<h2 id="ftp-ftps-und-sftp">FTP, FTPS und SFTP</h2>
-<ul>
-  <li><b>FTP / FTPS:</b> Wählen Sie die Verschlüsselung (Standard: explizites FTPS mit AUTH TLS, Port 21). Die App arbeitet nur im
-      passiven Modus. Server, die TLS-Sitzungswiederverwendung auf der Datenverbindung verlangen (z.&nbsp;B. manche vsftpd- oder
-      FileZilla-Einstellungen), funktionieren nicht.</li>
-  <li><b>SFTP (SSH):</b> Viele Hoster bieten nur SFTP an (meist Port 22, Hetzner Storage Box Port 23). Anmeldung nur mit Passwort,
-      nicht mit Schlüsseldatei. Beim ersten <span class="ui">Verbindung testen</span> zeigt die App den Fingerabdruck des Servers. Vergleichen Sie ihn
-      mit den Angaben Ihres Anbieters und tippen Sie auf <span class="ui">Vertrauen und testen</span>. Ändert sich der Fingerabdruck später, sendet
-      die App nichts mehr an diesen Server.</li>
-</ul>
+<h2 id="ftp">FTP, FTPS und SFTP</h2>
+<h3>FTP / FTPS</h3>
+<table>
+  <tr><th>Feld</th><th>Standard / Hinweis</th></tr>
+  <tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Port 21. Beim Wechsel der Verschlüsselung auf implizit setzt die App 990, zurück auf 21, aber nur,
+      solange der Port noch dem Standard der bisherigen Einstellung entspricht. Einen eigenen Port (z.&nbsp;B. 2121) lässt sie stehen.</td></tr>
+  <tr><td><span class="ui">Verschlüsselung</span></td><td><span class="ui">Explizites FTPS (AUTH TLS)</span> (Standard), <span class="ui">Implizites FTPS (Port 990)</span> oder
+      <span class="ui">Unverschlüsselt (FTP)</span>. Bei „Unverschlüsselt“ warnt die App: Benutzername, Passwort und PDFs gehen im Klartext über das Netz.</td></tr>
+  <tr><td><span class="ui">Basis-Verzeichnis (optional)</span></td><td>Startordner für alle Dokumente; fehlt er, legt die App ihn an.</td></tr>
+  <tr><td><span class="ui">Benutzername</span>, <span class="ui">Passwort</span></td><td>Anmeldung. Anonym mit <code>anonymous</code> oder <code>ftp</code> ohne Passwort.</td></tr>
+</table>
+<p>Die App arbeitet nur im passiven Modus. Antworten des Servers im Bereich 4xx behandelt sie als vorübergehend (neuer Versuch), 5xx
+als dauerhaft. Die Verbindung zur Steuerung hat 20 Sekunden Zeit, Auflisten und Download 60, ein Upload 300 Sekunden.
+Bei FTPS gibt es keinen Fingerabdruck-Abgleich wie bei SFTP; die App nutzt dafür die TLS-Verschlüsselung des Systems.</p>
+
+<h3 id="sftp">SFTP (SSH)</h3>
+<p>Viele Hoster bieten nur SFTP an. Legen Sie dann eine Verbindung vom Typ <span class="ui">SFTP (SSH)</span> an, nicht FTP. SFTP ist nicht dasselbe
+wie FTPS.</p>
+<table>
+  <tr><th>Feld</th><th>Standard / Hinweis</th></tr>
+  <tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Port 22; bei der Hetzner Storage Box 23. Ändern Sie Host oder Port, verwirft die App den gespeicherten Fingerabdruck.</td></tr>
+  <tr><td><span class="ui">Basis-Verzeichnis (optional)</span></td><td>Relativ zum Startordner der Anmeldung, ohne führenden Schrägstrich. Leer = Startordner des Benutzers.</td></tr>
+  <tr><td><span class="ui">Benutzername</span>, <span class="ui">Passwort</span></td><td>Nur Anmeldung mit Passwort.</td></tr>
+</table>
+<p>Anbieter-Hinweise der App: Bei IONOS ist das Verzeichnis abgeschottet, geben Sie Pfade relativ und ohne führenden Schrägstrich an.
+Bei Strato, all-inkl und anderen stehen die SFTP-Zugangsdaten im Kundenbereich des Anbieters.
+<b>Nicht unterstützt</b> sind die Anmeldung per Schlüsseldatei und Server, die nur ältere SSH-Verfahren (RSA-Host-Schlüssel) anbieten. Die
+App bietet Schlüsselaustausch mit curve25519/ECDH, Host-Schlüssel ed25519/ECDSA und Verschlüsselung AES-GCM an.</p>
+
+<h4>Server-Identität und Fingerabdruck</h4>
+<p>Damit niemand der App einen falschen Server unterschiebt, merkt sie sich den Fingerabdruck (SHA256) des Servers. Der Ablauf:</p>
+<ol class="steps">
+  <li>Beim ersten <span class="ui">Verbindung testen</span> liest die App den Fingerabdruck, ohne Zugangsdaten zu senden. Der Abschnitt
+      <span class="ui">Server-Identität bestätigen</span> zeigt ihn an.</li>
+  <li>Vergleichen Sie ihn mit den Angaben Ihres Anbieters (Kundenbereich oder Support) und tippen Sie auf <span class="ui">Vertrauen und testen</span>.
+      <span class="ui">Abbrechen</span> verwirft ihn.</li>
+  <li>Danach zeigt der Abschnitt <span class="ui">Server-Identität</span> den gespeicherten <span class="ui">Fingerabdruck</span>. Bis zur Bestätigung
+      (<span class="ui">Noch nicht bestätigt</span>) sendet die App nichts an diesen Server, auch nicht im Hintergrund; Dokumente warten in der Warteschlange.</li>
+  <li>Ändert sich der Fingerabdruck später, stoppt der Versand an diesen Server. Mit <span class="ui">Fingerabdruck zurücksetzen</span> und einer neuen
+      Bestätigung geht es weiter. Setzen Sie ihn nur zurück, wenn Ihr Anbieter den Server tatsächlich gewechselt hat.</li>
+</ol>
+<p>Der Fingerabdruck ist kein Geheimnis und wandert mit der Konfiguration auf andere iPads. Die Fehler „Anmeldung abgelehnt“, „Host-Schlüssel
+nicht bestätigt“ und „Host-Schlüssel geändert“ gelten als dauerhaft, Zeitüberschreitungen und Verbindungsabbrüche als vorübergehend. Zeitlimits:
+Verbindungsaufbau 15 Sekunden, Anfragen 30 Sekunden Leerlauf.</p>
 
 <h2 id="email">E-Mail (SMTP)</h2>
-<p>Server, Port (Standard 587 mit STARTTLS), Benutzername und Passwort Ihres Mail-Anbieters, dazu die Absenderadresse. Optional
-legen Sie einen Standard-Empfänger, Betreff und Text fest.</p>
-<p>Empfänger, Betreff und Text können Sie zusätzlich in jedem Workflow-Ziel einzeln festlegen; leere Felder nehmen den Standard der
-Verbindung. Empfänger sind immer feste Adressen. Ohne Empfänger an Ziel oder Verbindung bleibt der Workflow deaktiviert.
-Mit <span class="ui">Nach zusätzlichem Empfänger fragen</span> kann die Person im Kiosk eine weitere Adresse angeben, die eine Kopie erhält.</p>
+<table>
+  <tr><th>Feld</th><th>Standard / Hinweis</th></tr>
+  <tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Server Ihres Mail-Anbieters, Port 587. Die App passt den Port <b>nicht</b> automatisch an die Verschlüsselung an.</td></tr>
+  <tr><td><span class="ui">Verschlüsselung</span></td><td><span class="ui">STARTTLS</span> (Standard), <span class="ui">TLS/SSL</span> oder <span class="ui">Unverschlüsselt</span>. Bei „Unverschlüsselt“ warnt die App.</td></tr>
+  <tr><td><span class="ui">Benutzername</span>, <span class="ui">Passwort</span></td><td>Anmeldung beim Mail-Server. Ohne Benutzername ist kein Passwort nötig.</td></tr>
+  <tr><td><span class="ui">Absenderadresse</span></td><td>Ist das Feld leer, nimmt die App den Benutzernamen als Absender.</td></tr>
+  <tr><td><span class="ui">Absendername (optional)</span></td><td>Anzeigename des Absenders</td></tr>
+  <tr><td><span class="ui">Standard-Empfänger (optional, Komma oder Semikolon)</span></td><td>Auch Leerraum trennt Adressen. Ungültige Adressen markiert die App rot (<span class="ui">Ungültige Adresse(n)</span>), die Zustellung bräche dauerhaft ab.</td></tr>
+  <tr><td><span class="ui">Standard-Betreff</span></td><td><code>Neues Formular: {formName}</code></td></tr>
+  <tr><td><span class="ui">Standard-Text</span></td><td><code>Im Anhang finden Sie das ausgefüllte Formular „{formName}“ vom {yyyy-MM-dd}.</code></td></tr>
+  <tr><td><span class="ui">Nach zusätzlichem Empfänger fragen</span></td><td>Aus. Siehe unten.</td></tr>
+</table>
+<p>Nachrichten sind reiner Text, kein HTML. Das PDF hängt als Anhang an. Bei großen Anhängen verlängert die App das Zeitlimit. SMTP-Fehler gelten als vorübergehend (neuer Versuch), eine ungültige Empfängeradresse als
+dauerhaft.</p>
+
+<h3 id="mailziel">Empfänger, Betreff und Text pro Ziel</h3>
+<p>Die Werte der Verbindung sind Standardwerte. Im Zustelldialog eines Workflows (Abschnitt <span class="ui">E-Mail</span>) können Sie für jedes Ziel einen
+eigenen <span class="ui">Empfänger</span>, <span class="ui">Betreff</span> und <span class="ui">Text</span> eintragen. Leere Felder nehmen den Standard der Verbindung; er steht grau als Vorschlag
+im Feld („Standard: …“ bzw. „Pflicht: a@firma.de, b@firma.de“, wenn die Verbindung keinen Standard-Empfänger hat). So können mehrere Ziele
+dieselbe Mail-Verbindung mit verschiedenen Empfängern nutzen. In Ziellisten steht dann „E-Mail an …“ mit der Adresse.</p>
+<ul>
+  <li><b>Empfänger sind immer feste Adressen.</b> Platzhalter wie <code>{var:E-Mail}</code> sind im Feld <span class="ui">Empfänger</span> nicht möglich; die App
+      weist sie mit einer roten Meldung zurück. Mehrere Adressen trennen Sie mit Komma, Semikolon oder Leerraum.</li>
+  <li><b>Betreff und Text</b> dürfen Platzhalter enthalten (siehe <a href="#platzhalter">Platzhalter</a>). Variablenwerte bleiben darin
+      unverändert, auch Sonderzeichen wie „&amp;“ oder „:“. Der Betreff ist eine einzige Zeile mit höchstens 200 Zeichen; Zeilenumbrüche
+      werden zu Leerzeichen. Am Ziel sind Vorlagen bis 500 Zeichen (Betreff) bzw. 10&nbsp;000 Zeichen (Text) möglich.</li>
+  <li>Ohne Empfänger am Ziel <b>und</b> ohne Standard-Empfänger in der Verbindung bleibt der Workflow deaktiviert. Löschen Sie den
+      Standard-Empfänger einer Verbindung, setzt die App betroffene aktive Workflows auf inaktiv und meldet das (<span class="ui">Workflows deaktiviert</span>).
+      Wählen Sie ein Mail-Ersatzziel, braucht auch dessen Verbindung einen Standard-Empfänger.</li>
+  <li>Wechseln Sie das Ziel auf eine Verbindung, die kein E-Mail-Typ ist, löscht die App die E-Mail-Angaben des Ziels.</li>
+  <li>Die Ziel-Felder gelten erst ab dieser App-Version. Bringen Sie vor dem Verteilen alle iPads auf die aktuelle Version. Eine ältere App
+      lehnt eine Konfiguration von einer neueren Version mit dem Hinweis ab, die App zu aktualisieren.</li>
+</ul>
+<p><b>Nach zusätzlichem Empfänger fragen:</b> Ist der Schalter an (SMTP und Microsoft 365), kann die Person im Kiosk beim Absenden optional
+eine weitere Adresse eintragen. Sie erhält das Dokument als <b>Blindkopie (BCC)</b>; die anderen Empfänger sehen die Adresse nicht. Im Ablauf
+gibt es am Baustein <span class="ui">Senden</span> außerdem das Feld <span class="ui">Zusätzliche Empfänger als Blindkopie (BCC) — optional</span> mit Platzhaltern, z.&nbsp;B.
+<code>{var:E-Mail}</code>.</p>
+<p><b>Senden ohne Dokument:</b> Hat ein Ablauf an einem <span class="ui">Senden</span>-Baustein kein Dokument, gehen an E-Mail-Ziele nur Betreff und
+Text (aus Ziel oder Verbindung, mit <code>{var:…}</code>), an Webhooks die erfassten Werte (siehe Webhook).</p>
 
 <h2 id="platzhalter">Dateinamen, Ordner und Platzhalter</h2>
-<p>In Dateiname, Unterordner, Betreff und Text setzen Sie Platzhalter über das <kbd>+</kbd>-Menü ein:</p>
+<p>In <span class="ui">Unterordner</span>, <span class="ui">Dateiname</span> (bei Mail-Zielen <span class="ui">Name des Anhangs</span>), Betreff und Text setzen Sie Platzhalter über das
+<kbd>+</kbd>-Menü ein. Die Vorschau unter dem Feld zeigt das Ergebnis mit Beispielwerten. Standard-Dateiname:
+<code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>.</p>
 <table>
   <tr><th>Platzhalter</th><th>wird zu</th></tr>
   <tr><td><code>{workflowName}</code></td><td>Name des Workflows</td></tr>
-  <tr><td><code>{stepName}</code></td><td>Name des Schritts</td></tr>
-  <tr><td><code>{var:Name}</code></td><td>ein erfasster Wert, z.&nbsp;B. Kennzeichen oder Lieferscheinnummer</td></tr>
-  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code></td><td>Datum und Uhrzeit, zu der das Dokument entstanden ist</td></tr>
+  <tr><td><code>{formName}</code></td><td>dasselbe wie <code>{workflowName}</code> (Betreff und Text bieten es im Menü an; vorhandene Vorlagen nutzen es)</td></tr>
+  <tr><td><code>{stepName}</code></td><td>Name des Schritts. Im Ablauf steht es für den Namen des Dokuments.</td></tr>
+  <tr><td><code>{var:Name}</code></td><td>ein erfasster Wert, z.&nbsp;B. Kennzeichen oder Lieferscheinnummer. Das Menü listet die Variablen des Workflows unter <span class="ui">Variablen</span>.</td></tr>
+  <tr><td><code>{field:Name}</code></td><td>dasselbe wie <code>{var:Name}</code> (für ältere Vorlagen)</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code>, <code>{yyyy-MM}</code>, <code>{HHmmss}</code></td><td>Datum und Uhrzeit, zu der das Dokument gesendet wurde. Das Menü bietet diese vier unter <span class="ui">Datum/Uhrzeit</span> an.</td></tr>
+  <tr><td>jedes andere Datumsmuster, z.&nbsp;B. <code>{yyyy}</code>, <code>{MM}</code>, <code>{dd}</code>, <code>{HH}</code></td><td>der entsprechende Teil des Datums</td></tr>
 </table>
-<p>Beispiel: Unterordner <code>Übergaben/{yyyy}</code>, Dateiname <code>{var:Kennzeichen}_{yyyy-MM-dd}.pdf</code>. Zeichen, die in Dateinamen nicht erlaubt sind,
-ersetzt die App durch einen Bindestrich. Ohne Datum oder Variable im Namen ersetzt jedes neue Dokument das vorige; die App weist
-darauf hin.</p>
+<p>Die Variablen eines Ablaufs und Formulars, ihre Namen und woher ihre Werte kommen, beschreibt die Seite <a href="variablen.html">Variablen</a>.</p>
+<ul>
+  <li><b>Jede Angabe in geschweiften Klammern, die kein Platzhalter von oben ist, liest die App als Datumsmuster.</b> Aus <code>{Kennzeichen}</code> wird
+      dann kein leerer Text, sondern ein Datumsstück aus Buchstaben. Schreiben Sie Variablen immer als <code>{var:Name}</code>. Bei
+      <code>{var:…}</code> mit unbekanntem Namen warnt die App („Unbekannte Variable“); der Platzhalter bleibt leer.</li>
+  <li><b>Unerlaubte Zeichen</b> in eingesetzten Werten (Workflow-, Schritt- und Variablenwerte) ersetzt die App durch einen Bindestrich:
+      <code>/ \ : * ? " &lt; &gt; | # % &amp; { }</code> sowie Zeilenumbrüche. Beim Betreff und Text gilt das nicht.</li>
+  <li><b>Unterordner:</b> Mit <code>/</code> bilden Sie mehrere Ebenen, z.&nbsp;B. <code>Übergaben/{yyyy}</code>. Führende, abschließende und doppelte
+      Schrägstriche entfallen, Segmente nur aus Punkten (<code>.</code>, <code>..</code>) werden zu <code>-</code>. Ein Feldwert kann den Zielordner
+      so nicht aus der Basis herausschieben. Mail- und Webhook-Ziele kennen keinen Unterordner.</li>
+  <li><b>Dateiname:</b> Ist er leer, nimmt die App den Workflow-Namen. Fehlt <code>.pdf</code>, ergänzt sie es.</li>
+  <li><b>Leere Variable:</b> Ergibt eine <code>{var:…}</code> im Unterordner oder Dateinamen einen leeren Wert, hängt die App <code>_HHmmss_</code> und
+      6&nbsp;Zeichen der Lauf-Kennung an den Namen an, damit verschiedene Läufe nicht dieselbe Datei erzeugen.</li>
+  <li><b>Gleicher Name, gleiche Datei:</b> Ohne Datum oder Variable im Namen ersetzt jedes neue Dokument das vorige im Ziel. Die App zeigt dazu
+      eine orange Warnung (nur bei Ordner- und Server-Zielen).</li>
+</ul>
+<p>Beispiel: Unterordner <code>Übergaben/{yyyy}</code>, Dateiname <code>{var:Kennzeichen}_{yyyy-MM-dd}.pdf</code> ergibt
+<code>Übergaben/2026/B-AB-123_2026-12-10.pdf</code>.</p>
+
+<h3 id="konflikt">Bei vorhandener Datei</h3>
+<p>Was geschieht, wenn eine Datei gleichen Namens im Ziel schon liegt, hängt vom Ziel ab:</p>
+<ul>
+  <li><b>Im Ablauf</b> (Baustein <span class="ui">Senden</span>): Auswahl <span class="ui">Bei vorhandener Datei</span>. <span class="ui">Überschreiben</span> (Standard): Sendet der Ablauf dasselbe
+      Dokument im selben Lauf später erneut an diese Verbindung, ersetzt er die Datei vom ersten Senden, auch wenn die Vorlage eine Uhrzeit enthält.
+      <span class="ui">Neue Datei anlegen</span>: Jedes Senden erzeugt eine eigene Datei. Dafür muss der Name ein Zeit-Token oder eine Variable enthalten,
+      sonst zeigt die App eine orange Warnung.</li>
+  <li><b>Im mehrphasigen Workflow</b> (Abschnitt <span class="ui">Mehrphasig</span>, sichtbar bei aktivierter Mehrphasigkeit oder Entwürfen): <span class="ui">Upload-Phase</span>
+      (<span class="ui">Beide</span>, <span class="ui">Zwischenstand</span>, <span class="ui">Abschluss</span>) und <span class="ui">Bei erneutem Upload</span>: <span class="ui">Original überschreiben</span> (Standard) oder
+      <span class="ui">Versionen behalten</span>. Die erste Einstellung friert den Namen beim ersten Upload ein, der Abschluss ersetzt dieselbe Datei. Die zweite löst pro Phase
+      einen neuen Namen auf und braucht ebenfalls ein Zeit-Token oder eine Variable.</li>
+  <li><b>Technisch:</b> SharePoint ersetzt die Datei und behält frühere Fassungen im SharePoint-Versionsverlauf. FTP, SFTP, SMB und der lokale
+      Ordner überschreiben ohne Verlauf.</li>
+</ul>
 
 <h2 id="webhook">Webhook</h2>
-<p>Schickt das fertige PDF zusammen mit den erfassten Werten per HTTP POST an eine Adresse, z.&nbsp;B. Power Automate, n8n oder
-Ihre eigene Schnittstelle. Wählbar sind Multipart (Datei und JSON) oder ein JSON-Objekt mit dem PDF in Base64, als Anmeldung
-keine, Bearer-Token oder Basic Auth. Ins Internet nur über https.</p>
+<p>Schickt das fertige PDF zusammen mit den erfassten Werten per HTTP <b>POST</b> an eine Adresse, z.&nbsp;B. Power Automate, n8n oder
+Ihre eigene Schnittstelle.</p>
+<table>
+  <tr><th>Feld</th><th>Standard / Hinweis</th></tr>
+  <tr><td><span class="ui">URL</span></td><td>Adresse des Empfängers. Eine Adresse ohne <code>http</code> oder <code>https</code> lehnt die App als ungültig ab. Bei <code>http://</code> warnt sie; ins Internet nur über https. Nur im lokalen Netz ist <code>http://</code> vertretbar.</td></tr>
+  <tr><td><span class="ui">Format</span></td><td><span class="ui">Multipart (Datei + JSON)</span> (Standard) oder JSON (PDF base64)</td></tr>
+  <tr><td><span class="ui">Methode</span></td><td><span class="ui">Keine</span> (Standard), Bearer-Token (Header <code>Authorization: Bearer …</code>) oder Basic Auth (Benutzername und Passwort)</td></tr>
+</table>
+
+<h3>Inhalt bei einem Dokument</h3>
+<pre>{
+  "formName": "Fahrzeugübergabe",
+  "fileName": "Fahrzeugübergabe_2026-12-10_142305.pdf",
+  "remotePath": "Übergaben/2026",
+  "submittedAt": "2026-12-10T14:23:05Z",
+  "fields": { "Kennzeichen": "B-AB-123", "Kilometerstand": "48210" }
+}</pre>
+<ul>
+  <li><code>formName</code> ist der Name des Workflows, <code>remotePath</code> der aufgelöste Unterordner, <code>submittedAt</code> der Zeitpunkt der Zustellung (ISO&nbsp;8601),
+      <code>fields</code> enthält alle erfassten Variablen (Name → Wert).</li>
+  <li><b>Multipart (Datei + JSON):</b> Zwei Teile. <code>metadata</code> mit obigem JSON (<code>application/json</code>) und <code>file</code> mit dem PDF unter dem
+      Dateinamen.</li>
+  <li><b>JSON (PDF base64):</b> Ein JSON-Objekt (<code>Content-Type: application/json</code>) mit denselben Feldern und zusätzlich
+      <code>pdfBase64</code> (das PDF, Base64-codiert).</li>
+</ul>
+
+<h3>Inhalt ohne Dokument</h3>
+<p>Ein Ablauf ohne Dokument am <span class="ui">Senden</span>-Baustein schickt ein JSON-Ereignis:</p>
+<pre>{ "event": "flow.send", "workflow": "…", "runID": "…", "timestamp": "2026-12-10T14:23:05Z", "values": { "Name": "Wert" } }</pre>
+
+<h3>Anwesenheit</h3>
+<p>Für Anwesenheitslisten kann die App jede Buchung per Webhook melden (Schalter <span class="ui">An REST-Backend übertragen</span>, Auswahl
+<span class="ui">Webhook-Verbindung</span>, Pro). Es ist ein JSON-Ereignis ohne PDF; es wird auch nachgeholt, wenn das Netz fehlte:</p>
+<pre>{
+  "event": "checkin",            // oder "checkout"
+  "bookingId": "…",              // eindeutig je Buchung, zum Zuordnen im Backend
+  "list": "Besucherliste",
+  "firstName": "Erika", "lastName": "Muster",
+  "arrivedAt": "…", "departedAt": "…",   // departedAt nur beim Check-out
+  "autoClosed": false,
+  "fields": { "Firma": "Beispiel GmbH" },
+  "signaturePngBase64": "…"      // nur Check-out, nur mit <span class="ui">Unterschrift mitschicken</span> und vorhandener Unterschrift
+}</pre>
+<p>Bei automatisch abgeschlossenen Buchungen gibt es keine Unterschrift. Mehr dazu unter <a href="anwesenheit.html">Anwesenheit</a>.</p>
+
+<h3>Antworten des Empfängers</h3>
+<table>
+  <tr><th>Antwort</th><th>Bedeutung für die App</th></tr>
+  <tr><td>2xx</td><td>zugestellt</td></tr>
+  <tr><td>429, 500 bis 599</td><td>vorübergehend: neuer Versuch später</td></tr>
+  <tr><td>alle übrigen Codes</td><td>dauerhaft: Fehler mit den ersten 200 Zeichen der Antwort, keine Wiederholung</td></tr>
+  <tr><td>Netzfehler</td><td>immer neuer Versuch</td></tr>
+</table>
+<p>Der Empfänger sollte also zügig mit 2xx antworten und doppelte Zustellungen vertragen (<code>bookingId</code> bzw. <code>runID</code> helfen beim Erkennen).
+Ein Ersatzziel gibt es für Webhook-Ereignisse nicht.</p>
 
 <h2 id="ersatzziel">Ersatzziel</h2>
-<p>In jedem Ziel eines Workflows können Sie ein <span class="ui">Ersatzziel</span> wählen. Schlägt die Zustellung dreimal hintereinander oder
-endgültig fehl, geht dieselbe Datei dorthin, z.&nbsp;B. per E-Mail, wenn das NAS nicht erreichbar ist.</p>
+<p>In jedem Ziel eines Workflows können Sie ein <span class="ui">Ersatzziel</span> wählen (Standard: <span class="ui">Keines</span>). Es darf nicht dieselbe Verbindung
+sein. Schlägt die Zustellung dauerhaft oder beim dritten erfolglosen Versuch fehl, geht dieselbe Datei an das Ersatzziel, z.&nbsp;B. per
+E-Mail, wenn das NAS nicht erreichbar ist. In der Warteschlange steht dann „… nicht erreichbar, weiter an Ersatzziel“.</p>
+<ul>
+  <li>Eigene E-Mail-Angaben des Ziels (Empfänger, Betreff, Text) gelten nur, wenn Ziel und Ersatzziel beide E-Mail sind. Wechselt der Typ
+      (z.&nbsp;B. NAS zu E-Mail), gelten die Standardwerte der Ersatz-Verbindung.</li>
+  <li>Nur Datei-Zustellungen haben ein Ersatzziel. Nicht für Listeneinträge und Webhook-Ereignisse.</li>
+  <li>Auch das Ersatzziel wird bei vorübergehenden Fehlern wiederholt; für das Ersatzziel gibt es keinen weiteren Ersatz.</li>
+</ul>
 
 <h2 id="warteschlange">Warteschlange: wenn das Netz weg ist</h2>
-<p>Jedes Dokument wird zuerst auf dem iPad gespeichert und dann zugestellt. Ist ein Ziel nicht erreichbar, versucht die App es in
-wachsenden Abständen erneut (bis zu einmal pro Stunde) und sofort, wenn das Netz zurück ist. Nichts geht verloren.</p>
-<p>Unter <span class="ui">Warteschlange</span> im Admin-Bereich sehen Sie alle Dokumente mit Status. Bei Problemen helfen:</p>
+<p>Jedes Dokument wird zuerst auf dem iPad gespeichert und dann zugestellt. Die Besucher im Kiosk warten nicht auf den Server.</p>
+<h3>Wiederholungen</h3>
 <ul>
-  <li><span class="ui">Jetzt erneut versuchen</span>: z.&nbsp;B. nachdem Sie ein Passwort korrigiert haben.</li>
-  <li><span class="ui">Dokument teilen</span>: das PDF von Hand weitergeben.</li>
-  <li><span class="ui">Löschen</span>: verwirft das Dokument, es wird <b>nicht</b> zugestellt.</li>
+  <li><b>Vorübergehende Fehler</b> (Server oder Netz nicht erreichbar, Zeitüberschreitung, Webhook 429/5xx, FTP 4xx): Die App versucht es erneut,
+      zuerst nach 30 Sekunden, dann mit jeweils doppeltem Abstand, ab dem achten Versuch höchstens einmal pro Stunde (plus bis zu 10 Sekunden
+      Zufall). Kehrt das Netz zurück oder tippen Sie auf <span class="ui">Jetzt übertragen</span>, entfällt die Wartezeit.</li>
+  <li><b>Dauerhafte Fehler</b> (abgelehnte SFTP-Anmeldung, FTP-Antwort 5xx, Anhang über 3&nbsp;MB bei Microsoft 365, nicht bestätigter SFTP-Fingerabdruck,
+      ungültige URL oder Adresse, Webhook-Antwort außerhalb von 2xx, 429 und 5xx, fehlendes Passwort): Der Status wird <span class="ui">Fehlgeschlagen</span>. Die App wiederholt nicht von selbst. Beheben Sie die Ursache und
+      tippen Sie auf <span class="ui">Jetzt erneut versuchen</span>.</li>
+  <li>Vorübergehende Fehler führen nie dazu, dass ein Dokument verworfen wird. Bei dauerhaften Fehlern bleibt das Dokument erhalten, wird aber
+      nicht zugestellt, bis Sie eingreifen.</li>
+</ul>
+
+<h3>Die Ansicht</h3>
+<p>Unter <span class="ui">Warteschlange</span> im Admin-Bereich sehen Sie alle Dokumente, das neueste oben, mit Workflow, Zeitpunkt, dem Status und je Ziel dem
+letzten Fehler. Der Status eines Dokuments:</p>
+<table>
+  <tr><th>Status</th><th>Bedeutung</th></tr>
+  <tr><td><span class="ui">Wartend</span></td><td>noch nicht zugestellt oder wartet auf den nächsten Versuch</td></tr>
+  <tr><td><span class="ui">Wird übertragen</span></td><td>läuft gerade; Löschen und erneutes Versuchen sind solange gesperrt</td></tr>
+  <tr><td><span class="ui">Teilweise zugestellt</span></td><td>ein Ziel ist angekommen, ein anderes noch nicht</td></tr>
+  <tr><td><span class="ui">Zugestellt</span></td><td>an allen Zielen angekommen (grün)</td></tr>
+  <tr><td><span class="ui">Fehlgeschlagen</span></td><td>dauerhafter Fehler, kein automatischer neuer Versuch</td></tr>
+</table>
+<p>Der Filter <span class="ui">Anzeige</span> schaltet zwischen <span class="ui">Alle</span> und <span class="ui">Probleme</span> (fehlgeschlagen, teilweise zugestellt oder mit fehlerhaftem Ziel) um.</p>
+<ul>
+  <li><span class="ui">Jetzt übertragen</span> (oben rechts): versucht alle wartenden Dokumente sofort, ohne Wartezeit.</li>
+  <li><span class="ui">Alle fehlgeschlagenen erneut versuchen</span>: erscheint, sobald fehlgeschlagene Dokumente da sind, z.&nbsp;B. nach einem korrigierten Passwort.</li>
+  <li><span class="ui">Jetzt erneut versuchen</span>: dasselbe für ein einzelnes Dokument.</li>
+  <li><span class="ui">Dokument teilen</span>: gibt das PDF von Hand weiter, z.&nbsp;B. bei einem zu großen Anhang oder einer gelöschten Verbindung.</li>
+  <li><span class="ui">Löschen</span>: verwirft das Dokument nach Rückfrage (<span class="ui">Diesen Job endgültig löschen?</span>), es wird <b>nicht</b> zugestellt. So leeren Sie die Warteschlange von Hand.</li>
+  <li>Bei Zugestellten: <span class="ui">Beleg öffnen / teilen</span> zeigt das archivierte PDF.</li>
+  <li>Bei einer verweigerten Berechtigung „Lokales Netzwerk“: <span class="ui">Einstellungen öffnen</span>.</li>
 </ul>
 <figure class="device"><img src="bilder/warteschlange.webp" alt="Warteschlange mit einem wartenden Dokument" loading="lazy"><figcaption>Die Warteschlange: Das NAS war nicht erreichbar, die App versucht es selbst erneut.</figcaption></figure>
-<p>Zugestellte Dokumente bleiben als Beleg 30 Tage erhalten; die Dauer stellen Sie unter Einstellungen ein.</p>
+<h3>Was die Person im Kiosk sieht</h3>
+<p>Der Kiosk zeigt nur kurz eine Rückmeldung zum Upload, und nur für das Dokument der gerade abgeschlossenen Sitzung (innerhalb von zwei Minuten
+nach dem Senden), wenn es zugestellt wurde oder endgültig fehlschlug. Wiederholungen alter Dokumente im Hintergrund melden sich dort nicht;
+Probleme sehen nur Sie in der Warteschlange. Bei einem Ziel „Lokaler Ordner“ spricht die Meldung nicht von einem Upload.</p>
+<h3>Aufbewahrung</h3>
+<p>Zugestellte Dokumente bleiben als Beleg 30 Tage lokal archiviert und werden danach gelöscht. Die Dauer (1 bis 365 Tage, ab dem
+Zeitpunkt der Zustellung) stellen Sie unter Einstellungen im Abschnitt <span class="ui">Archiv</span> ein.</p>
 
   <nav class="pager"><a href="anwesenheit.html">← Anwesenheit</a><a href="flotte.html">Mehrere iPads →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

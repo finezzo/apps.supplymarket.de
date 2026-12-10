@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connections: where documents go — FormsAutomator</title>
-<meta name="description" content="Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders and understand the queue.">
+<meta name="description" content="Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders, understand fallback destinations and the queue.">
 <link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
 <link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/verbindungen.html">
 <link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/connections.html">
@@ -15,14 +15,14 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/connections.html">
 <meta property="og:title" content="Connections: where documents go — FormsAutomator">
-<meta property="og:description" content="Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders and understand the queue.">
+<meta property="og:description" content="Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders, understand fallback destinations and the queue.">
 <meta name="apple-itunes-app" content="app-id=6787531859">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Connections: where documents go",
-  "description": "Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders and understand the queue.",
+  "description": "Set up SharePoint with your own app registration, network shares, FTP/SFTP, email and webhooks, build file names with placeholders, understand fallback destinations and the queue.",
   "url": "https://apps.supplymarket.de/formsautomator/help/connections.html",
   "inLanguage": "en",
   "dateModified": "2026-12-10",
@@ -127,17 +127,18 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/verbindungen.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=13e8fae43f" data-page="connections.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="connections.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Connections</div>
   <h1>Connections: where documents go</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-connection-is">What a connection is</a></li><li><a href="#for-all-connections">For all connections</a></li><li><a href="#sharepoint">SharePoint Online</a></li><li><a href="#email-via-microsoft-365">Email via Microsoft 365</a></li><li><a href="#network-share-smb">Network share (SMB)</a></li><li><a href="#ftp-ftps-and-sftp">FTP, FTPS and SFTP</a></li><li><a href="#email">Email (SMTP)</a></li><li><a href="#placeholders">File names, folders and placeholders</a></li><li><a href="#webhook">Webhook</a></li><li><a href="#fallback">Fallback destination</a></li><li><a href="#queue">Queue: when the network is down</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-connection-is">What a connection is</a></li><li><a href="#create-and-manage-a-connection">Create and manage a connection</a></li><li><a href="#test">Test the connection</a></li><li><a href="#for-all-connections">For all connections</a></li><li><a href="#local">Local folder</a></li><li><a href="#sharepoint">SharePoint Online</a></li><li><a href="#graphmail">Email via Microsoft 365</a></li><li><a href="#smb">Network share (SMB)</a></li><li><a href="#ftp">FTP, FTPS and SFTP</a></li><li><a href="#email">Email (SMTP)</a></li><li><a href="#placeholders">File names, folders and placeholders</a></li><li><a href="#webhook">Webhook</a></li><li><a href="#fallback">Fallback destination</a></li><li><a href="#queue">Queue: when the network is down</a></li></ol></nav>
 
 <h2 id="what-a-connection-is">What a connection is</h2>
 <p>A connection (connector) is a destination the app sends finished documents to: a SharePoint library, a network share, an FTP or
 SFTP server, an email mailbox or a webhook. You create each connection once under <span class="ui">Connections</span> and then pick it as a
-destination in as many workflows as you like.</p>
+destination in as many workflows and flows as you like. There the choice is called <span class="ui">Connector</span>, the dialog
+<span class="ui">Delivery destination</span>.</p>
 <figure class="device"><img src="images/verbindungen.webp" alt="List of connections" loading="lazy"><figcaption>Under Connections: Microsoft credentials at the top, connectors below.</figcaption></figure>
 <table>
   <tr><th>Type</th><th>Suitable for</th><th>Tier</th></tr>
@@ -148,17 +149,63 @@ destination in as many workflows as you like.</p>
   <tr><td><span class="ui">Email (SMTP)</span>, <span class="ui">Email via Microsoft 365</span></td><td>sending as an attachment to fixed addresses</td><td>Pro</td></tr>
   <tr><td>Webhook (HTTP)</td><td>Power Automate, n8n or your own API</td><td>Pro</td></tr>
 </table>
+<p>Creating a <span class="ui">Microsoft credential</span> is also part of Pro.</p>
+
+<h2 id="create-and-manage-a-connection">Create and manage a connection</h2>
+<ol class="steps">
+  <li><span class="ui">Connections</span> › <kbd>+</kbd> (<span class="ui">Add</span>) and choose the type. The new connection is first called
+      “New: type name”, e.g. “New: SMB share”.</li>
+  <li>Tap the connection. Under <span class="ui">General</span> change the <span class="ui">Name</span>. Use descriptive names, because the name is all you have to tell
+      connections apart in the destination picker later.</li>
+  <li>Fill in the fields of the type (see below) and tap <span class="ui">Test connection</span>.</li>
+</ol>
+<ul>
+  <li><b>Saving:</b> The app saves when you leave the dialog and before every test. <span class="ui">Save</span> at the top right closes the dialog.</li>
+  <li><b>Deleting:</b> Swipe the row to the left or press and hold it. If workflows, sync sources or waiting documents still use the
+      connection, the app says <span class="ui">Connection still in use</span> and deletes nothing. Deleting also removes the stored credentials. The same
+      applies to Microsoft credentials (<span class="ui">Login still in use</span> as long as a connector uses one).</li>
+  <li><b>Missing passwords:</b> If a connection has no password on this iPad, e.g. after a restore from a backup or after an import, the list shows an
+      orange line: <span class="ui">Password missing — please re-enter</span>. For Microsoft credentials it reads <span class="ui">Secret missing — please re-enter</span>, and on the
+      SharePoint or Microsoft 365 connector it points to the credential. While the password is missing, delivery fails permanently. Enter it again in the
+      connection and tap <span class="ui">Retry all failed</span> in the queue. No password is needed for FTP with user <code>anonymous</code> or <code>ftp</code>,
+      SMB with user <code>guest</code>, SMTP without a username and a webhook without authentication.</li>
+</ul>
+
+<h2 id="test">Test the connection</h2>
+<p><span class="ui">Test connection</span> saves the connection and tries it right away. The result appears in the <span class="ui">Test result</span> dialog:
+<span class="ui">Connection successful. ✓</span> or “Error:” with the server's message. What the test checks:</p>
+<table>
+  <tr><th>Type</th><th>The test</th></tr>
+  <tr><td><span class="ui">Local folder</span></td><td>Creates the subfolder.</td></tr>
+  <tr><td>SharePoint Online</td><td>Resolves the site and reads the chosen library. Without a <span class="ui">Site URL</span> the app says
+      “Please enter the site URL first.” For access errors it shows “Access denied” (see SharePoint).</td></tr>
+  <tr><td><span class="ui">SMB share</span></td><td>Connects to the share, reads its root and creates a given base path.</td></tr>
+  <tr><td>FTP / FTPS</td><td>Signs in and creates a given base directory.</td></tr>
+  <tr><td>SFTP (SSH)</td><td>The first time, the fingerprint confirmation comes first, then the sign-in (see SFTP).</td></tr>
+  <tr><td>Email (SMTP and Microsoft 365)</td><td>Sends a <b>real test message</b> to the <span class="ui">Default recipient</span>. If none is set, it goes to the
+      sender address; the app notes this in the test result. Subject: “FormsAutomator: Testnachricht”.</td></tr>
+  <tr><td>Webhook (HTTP)</td><td>Sends a POST with <code>{"test":true,"app":"FormsAutomator","sentAt":"…"}</code>. Any response other than 2xx counts as an error.</td></tr>
+</table>
+<p>After a successful test, the app immediately retries sync sources of this connection whose last sync failed.</p>
 
 <h2 id="for-all-connections">For all connections</h2>
 <ul>
-  <li><b>Testing:</b> <span class="ui">Test connection</span> saves and tries the connection right away. For email connections a real test message
-      goes to the default recipient.</li>
   <li><b>Passwords:</b> passwords, tokens and secrets are kept only in the iPad's keychain. They are not in the exported configuration
       file and reach other iPads only via the encrypted QR code, the MDM profile or central distribution (see
-      <a href="fleet.html">Multiple iPads</a>).</li>
+      <a href="fleet.html">Multiple iPads</a>). The Microsoft credential itself (name, application ID, directory ID, expiry date) is part of the
+      configuration; only the client secret is missing.</li>
+  <li><b>Ports:</b> 1 to 65535 are allowed. For other values the app shows <span class="ui">Invalid port — allowed values are 1 to 65535.</span>.</li>
   <li><b>Local network:</b> for servers with a private address, iOS asks once for the “Local Network” permission. If it was denied,
-      turn it back on under iOS Settings › Privacy &amp; Security › Local Network › FormsAutomator.</li>
+      turn it back on under iOS Settings › Privacy &amp; Security › Local Network › FormsAutomator. Until then the documents stay in the queue and
+      the app keeps trying. The row has the button <span class="ui">Open Settings</span>.</li>
+  <li><b>Delivered documents</b> stay on the iPad as a receipt (see <a href="#queue">Queue</a>).</li>
 </ul>
+
+<h2 id="local">Local folder</h2>
+<p>One field: <span class="ui">Subfolder in Documents</span>, default <code>Delivered</code>. If left empty, the app also uses <code>Delivered</code>. The documents appear
+in the Files app under “On My iPad › FormsAutomator” in the given subfolder. This type needs no credentials, works in the Free tier and is good
+for testing. It exists only on this iPad, so it cannot serve as the source for central distribution of the configuration (that works via
+SharePoint, FTP, SFTP or SMB).</p>
 
 <h2 id="sharepoint">SharePoint Online</h2>
 <p>The app signs in as an application, not with a user account. So there is no sign-in on the iPad, no multi-factor prompt and no
@@ -171,10 +218,11 @@ trouble with Conditional Access policies. In return, each company needs its own 
   <li>From the overview page, note the <span class="ui">Application (client) ID</span> and the <span class="ui">Directory (tenant) ID</span>.</li>
   <li><span class="ui">Certificates &amp; secrets</span> › <span class="ui">New client secret</span>. Copy the <b>Value</b> right away (it is shown only once) and
       note the expiry date.</li>
-  <li><span class="ui">API permissions</span> › <span class="ui">Add a permission</span> › Microsoft Graph › <span class="ui">Application permissions</span>:
+  <li><span class="ui">API permissions</span> › <span class="ui">Add a permission</span> › Microsoft Graph › <span class="ui">Application permissions</span>
+      (not “Delegated”):
       <ul>
         <li>recommended <code>Sites.Selected</code>: the app only sees sites you explicitly grant;</li>
-        <li>or for a quick start <code>Sites.ReadWrite.All</code>: access to all sites.</li>
+        <li>or for a quick start <code>Sites.ReadWrite.All</code>: access to all sites. The risk is higher if the secret is lost.</li>
       </ul>
       Then <span class="ui">Grant admin consent</span>.</li>
   <li>Only with <code>Sites.Selected</code>: grant the app access to each target site, e.g. with PnP PowerShell (requires an
@@ -184,91 +232,301 @@ trouble with Conditional Access policies. In return, each company needs its own 
 
 <h3>2. Microsoft credential in the app</h3>
 <ol class="steps">
-  <li><span class="ui">Connections</span> › <kbd>+</kbd> › <span class="ui">Microsoft credential</span>.</li>
-  <li>Enter <span class="ui">Application (client) ID</span>, <span class="ui">Directory (tenant) ID</span> and <span class="ui">Client secret (value)</span>.</li>
-  <li><span class="ui">Fetch expiry date from Entra</span> reads the secret's expiry date. 30 days before, the app warns in the admin area so you can
-      create a new secret in time.</li>
+  <li><span class="ui">Connections</span> › <kbd>+</kbd> › <span class="ui">Microsoft credential</span>. The new credential is called <span class="ui">New credential</span>; change the
+      <span class="ui">Name</span>.</li>
+  <li>Enter <span class="ui">Application (client) ID</span>, <span class="ui">Directory (tenant) ID</span> and <span class="ui">Client secret (value)</span>. The app removes spaces and line
+      breaks at the edges of the secret when saving.</li>
+  <li><span class="ui">Fetch expiry date from Entra</span> reads the secret's expiry date. An app can usually read its own registration object. If the app reports
+      “Access denied”, add the application permission <code>Application.Read.All</code> in Entra or enter the date by hand: switch
+      <span class="ui">Set expiry date (warning)</span>, field <span class="ui">Expires on</span>.</li>
+  <li>If you replace the secret later, the app discards the old expiry date when saving and tries to fetch the new one itself. Otherwise enter it.</li>
 </ol>
-<p>One credential serves any number of sites, libraries and lists. The steps from part 1 are also in the app under
-<span class="ui">Setup guide</span>.</p>
+<p>One credential serves any number of sites, libraries and lists; the <span class="ui">Used by</span> field shows how many connectors use it. The steps from
+part 1 are also in the app under <span class="ui">Setup guide</span>.</p>
+<p><b>Secret expiry:</b> 30 days before the expiry date the app shows warnings: on the credential (warning symbol in the list), in the SharePoint and
+Microsoft 365 connections, and as a notice for visitors at the kiosk (“Please contact the administrator …”). After expiry, transfers fail until you
+create a new secret in Entra and enter it in the credential. With several iPads, distribute the renewed secret with
+<span class="ui">Distribute renewed secret to the fleet</span> (see <a href="fleet.html">Multiple iPads</a>).</p>
 
 <h3>3. Create the SharePoint connection</h3>
 <ol class="steps">
-  <li><kbd>+</kbd> › SharePoint Online, then under <span class="ui">Sign-in</span> choose the Microsoft credential you just created.</li>
-  <li>Enter the <span class="ui">Site URL</span>, e.g. <code>https://company.sharepoint.com/sites/Forms</code>. If you paste a library address
+  <li><kbd>+</kbd> › SharePoint Online, then under <span class="ui">Sign-in</span> choose the Microsoft credential you just created. If there is none yet, the app
+      says so. If there are some, the app pre-selects the first one.</li>
+  <li>Enter the <span class="ui">Site URL</span>, e.g. <code>https://example.sharepoint.com/sites/Forms</code>. If you paste a library address
       copied from the browser, the app shortens it to the site.</li>
-  <li><span class="ui">Choose library …</span> loads the site's document libraries; pick the destination.</li>
+  <li><span class="ui">Choose library …</span> loads the site's document libraries; pick the destination. Later the button reads <span class="ui">Change library …</span>.</li>
   <li><span class="ui">Test connection</span>. If the app reports “access denied”, with <code>Sites.Selected</code> the grant from step 1.5 is usually missing.</li>
 </ol>
+<p>If you later change the site URL to another site, the app discards the chosen library; choose it again. If you type the old URL again, the app
+restores the library. List exports that still store the old site are not changed by the app: choose <span class="ui">Load lists</span> there and pick the list
+again.</p>
+<p>If an uploaded file has the same name as an existing one, SharePoint replaces it and keeps the earlier version in the version history. The app
+uploads files over 4&nbsp;MB in 5&nbsp;MB blocks.</p>
 <p>Besides files, a workflow can also write its values to a SharePoint list (<span class="ui">List export</span> section in the workflow). For
 attendance see <a href="attendance.html#sharepoint-list">Attendance</a>.</p>
 
-<h2 id="email-via-microsoft-365">Email via Microsoft 365</h2>
-<p>Uses the same Microsoft credential. In addition, the app registration needs the application permission <code>Mail.Send</code>
-with admin consent, and a real, licensed mailbox as <span class="ui">Sender mailbox</span>. Without further restriction the app may send from any
+<h2 id="graphmail">Email via Microsoft 365</h2>
+<p>Uses the same Microsoft credential, but without a mailbox password on the device and without SMTP. In addition, the app registration needs the
+application permission <code>Mail.Send</code> with admin consent (step 4 of part 1, choose <code>Mail.Send</code> there), and a real, licensed mailbox
+as <span class="ui">Sender mailbox</span>. There is no signed-in user; the app always sends from this mailbox. Without further restriction it may send from any
 mailbox. We recommend restricting it to one mailbox with an Exchange Online policy:</p>
 <pre>New-ApplicationAccessPolicy -AppId &lt;Client-ID&gt; -PolicyScopeGroupId &lt;sender mailbox&gt; -AccessRight RestrictAccess</pre>
-<div class="box warn"><b>At most 3 MB per attachment.</b> The app does not send larger documents via Microsoft 365. Use SMTP, SharePoint
-or a network share for those.</div>
+<p>The fields: <span class="ui">Sign-in</span>, <span class="ui">Sender mailbox</span>, <span class="ui">Default recipient (optional, comma or semicolon)</span>, <span class="ui">Default subject</span>,
+<span class="ui">Default text</span> and the switch <span class="ui">Ask for an additional recipient</span> (as with SMTP, see below). The same short guide is in the app under
+<span class="ui">Set up in Microsoft 365 (guide)</span>.</p>
+<div class="box warn"><b>At most 3 MB per attachment.</b> The app does not send larger documents via Microsoft 365; they are rejected permanently and
+not retried. Use SMTP, SharePoint or a network share for those, or share the PDF from the queue by hand. The responses 401, 403 and 404 from Microsoft
+also count as permanent errors, 429 and 5xx as temporary.</div>
 
-<h2 id="network-share-smb">Network share (SMB)</h2>
-<p>For a share on a Windows server or NAS (SMB 2/3). Enter <span class="ui">Host</span>, port (default 445), <span class="ui">Share name</span> and optionally a
-subfolder, plus username, password and the domain if needed. The app creates missing folders. A file with the same name is
-overwritten.</p>
+<h2 id="smb">Network share (SMB)</h2>
+<p>For a share on a Windows server or NAS (SMB 2/3).</p>
+<table>
+  <tr><th>Field</th><th>Default / note</th></tr>
+  <tr><td><span class="ui">Host</span></td><td>name or address of the server</td></tr>
+  <tr><td><span class="ui">Port</span></td><td>445</td></tr>
+  <tr><td><span class="ui">Share name</span></td><td>name of the share</td></tr>
+  <tr><td><span class="ui">Base path within the share (optional)</span></td><td>folder inside the share that receives all documents of this connection</td></tr>
+  <tr><td><span class="ui">Domain (optional)</span>, <span class="ui">Username</span>, <span class="ui">Password</span></td><td>sign-in. For guest access use user <code>guest</code>.</td></tr>
+</table>
+<p>The app creates missing folders. A file with the same name is overwritten (the app deletes it and writes it again). There is no version history.</p>
 
-<h2 id="ftp-ftps-and-sftp">FTP, FTPS and SFTP</h2>
-<ul>
-  <li><b>FTP / FTPS:</b> choose the encryption (default: explicit FTPS with AUTH TLS, port 21). The app works in passive mode only.
-      Servers that require TLS session reuse on the data connection (e.g. some vsftpd or FileZilla settings) do not work.</li>
-  <li><b>SFTP (SSH):</b> many hosting providers offer only SFTP (usually port 22, Hetzner Storage Box port 23). Password login only,
-      no key files. On the first <span class="ui">Test connection</span> the app shows the server's fingerprint. Compare it with your provider's
-      details and tap <span class="ui">Trust and test</span>. If the fingerprint changes later, the app stops sending to this server.</li>
-</ul>
+<h2 id="ftp">FTP, FTPS and SFTP</h2>
+<h3>FTP / FTPS</h3>
+<table>
+  <tr><th>Field</th><th>Default / note</th></tr>
+  <tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Port 21. When you switch the encryption to implicit, the app sets 990, and back to 21, but only while the port
+      still equals the default of the previous setting. It leaves a custom port (e.g. 2121) alone.</td></tr>
+  <tr><td><span class="ui">Encryption</span></td><td><span class="ui">Explicit FTPS (AUTH TLS)</span> (default), <span class="ui">Implicit FTPS (port 990)</span> or
+      <span class="ui">Unencrypted (FTP)</span>. With “Unencrypted” the app warns: username, password and PDFs travel in clear text.</td></tr>
+  <tr><td><span class="ui">Base directory (optional)</span></td><td>start folder for all documents; the app creates it if missing.</td></tr>
+  <tr><td><span class="ui">Username</span>, <span class="ui">Password</span></td><td>sign-in. Anonymous with <code>anonymous</code> or <code>ftp</code> without a password.</td></tr>
+</table>
+<p>The app works in passive mode only. It treats server replies in the 4xx range as temporary (retry), 5xx as permanent. The control connection has
+20 seconds, listing and download 60, an upload 300 seconds. With FTPS there is no fingerprint check as with SFTP; the app uses the system's TLS encryption for it.</p>
+
+<h3 id="sftp">SFTP (SSH)</h3>
+<p>Many hosting providers offer only SFTP. Then create a connection of type <span class="ui">SFTP (SSH)</span>, not FTP. SFTP is not the same as FTPS.</p>
+<table>
+  <tr><th>Field</th><th>Default / note</th></tr>
+  <tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>Port 22; Hetzner Storage Box uses 23. If you change host or port, the app discards the stored fingerprint.</td></tr>
+  <tr><td><span class="ui">Base directory (optional)</span></td><td>relative to the sign-in's start folder, without a leading slash. Empty = the user's start folder.</td></tr>
+  <tr><td><span class="ui">Username</span>, <span class="ui">Password</span></td><td>password sign-in only.</td></tr>
+</table>
+<p>Provider notes from the app: with IONOS the directory is sealed off, so give paths relative and without a leading slash. With Strato, all-inkl and
+others, the SFTP credentials are in the provider's customer area. <b>Not supported</b> are sign-in with a key file and servers that only offer older
+SSH methods (RSA host key). The app offers key exchange with curve25519/ECDH, host keys ed25519/ECDSA and AES-GCM encryption.</p>
+
+<h4>Server identity and fingerprint</h4>
+<p>So that nobody can slip a wrong server to the app, it remembers the server's fingerprint (SHA256). The process:</p>
+<ol class="steps">
+  <li>On the first <span class="ui">Test connection</span> the app reads the fingerprint without sending credentials. The section <span class="ui">Confirm server identity</span>
+      shows it.</li>
+  <li>Compare it with your provider's details (customer area or support) and tap <span class="ui">Trust and test</span>. <span class="ui">Cancel</span> discards it.</li>
+  <li>Afterwards the section <span class="ui">Server identity</span> shows the stored <span class="ui">Fingerprint</span>. Until you confirm (<span class="ui">Not yet confirmed</span>) the app
+      sends nothing to this server, not even in the background; documents wait in the queue.</li>
+  <li>If the fingerprint changes later, sending to this server stops. With <span class="ui">Reset fingerprint</span> and a new confirmation it continues. Reset it only if your
+      provider has actually changed the server.</li>
+</ol>
+<p>The fingerprint is not a secret and travels with the configuration to other iPads. The errors “sign-in rejected”, “host key not confirmed” and “host key
+changed” count as permanent; timeouts and dropped connections as temporary. Time limits: connecting 15 seconds, requests 30 seconds idle.</p>
 
 <h2 id="email">Email (SMTP)</h2>
-<p>Server, port (default 587 with STARTTLS), username and password of your mail provider, plus the sender address. Optionally set a
-default recipient, subject and text.</p>
-<p>You can also set recipients, subject and text for each workflow destination; empty fields use the connection's default.
-Recipients are always fixed addresses. Without a recipient on the destination or the connection, the workflow stays deactivated.
-With <span class="ui">Ask for an additional recipient</span>, the person at the kiosk can enter one more address that receives a copy.</p>
+<table>
+  <tr><th>Field</th><th>Default / note</th></tr>
+  <tr><td><span class="ui">Host</span>, <span class="ui">Port</span></td><td>your mail provider's server, port 587. The app does <b>not</b> adjust the port to the encryption automatically.</td></tr>
+  <tr><td><span class="ui">Encryption</span></td><td><span class="ui">STARTTLS</span> (default), <span class="ui">TLS/SSL</span> or <span class="ui">Unencrypted</span>. With “Unencrypted” the app warns.</td></tr>
+  <tr><td><span class="ui">Username</span>, <span class="ui">Password</span></td><td>sign-in to the mail server. Without a username no password is needed.</td></tr>
+  <tr><td><span class="ui">Sender address</span></td><td>If empty, the app uses the username as sender.</td></tr>
+  <tr><td><span class="ui">Sender name (optional)</span></td><td>display name of the sender</td></tr>
+  <tr><td><span class="ui">Default recipient (optional, comma or semicolon)</span></td><td>Whitespace also separates addresses. The app marks invalid addresses red (<span class="ui">Invalid address(es)</span>); delivery would fail permanently.</td></tr>
+  <tr><td><span class="ui">Default subject</span></td><td><code>New form: {formName}</code></td></tr>
+  <tr><td><span class="ui">Default text</span></td><td><code>Please find attached the completed form “{formName}” dated {yyyy-MM-dd}.</code></td></tr>
+  <tr><td><span class="ui">Ask for an additional recipient</span></td><td>Off. See below.</td></tr>
+</table>
+<p>Messages are plain text, not HTML. The PDF is attached. For large attachments the app extends the time limit. SMTP errors count as temporary (retry), an invalid recipient address as permanent.</p>
+
+<h3 id="mailtarget">Recipients, subject and text per destination</h3>
+<p>The connection's values are defaults. In a workflow's delivery dialog (section <span class="ui">Email</span>) you can enter a separate <span class="ui">Recipients</span>,
+<span class="ui">Subject</span> and <span class="ui">Text</span> for each destination. Empty fields take the connection's default; it appears grey as a suggestion in the field
+(“Default: …” or “Required: a@firma.de, b@firma.de” if the connection has no default recipient). So several destinations can use the same mail
+connection with different recipients. In destination lists you then see “Email to …” with the address.</p>
+<ul>
+  <li><b>Recipients are always fixed addresses.</b> Placeholders such as <code>{var:Email}</code> are not possible in the <span class="ui">Recipients</span> field; the app rejects them
+      with a red message. Separate several addresses with a comma, semicolon or whitespace.</li>
+  <li><b>Subject and text</b> may contain placeholders (see <a href="#placeholders">Placeholders</a>). Variable values stay unchanged in them,
+      including special characters such as “&amp;” or “:”. The subject is a single line of at most 200 characters; line breaks become spaces. On a
+      destination, templates of up to 500 characters (subject) or 10,000 characters (text) are possible.</li>
+  <li>Without a recipient on the destination <b>and</b> without a default recipient in the connection, the workflow stays deactivated. If you clear a
+      connection's default recipient, the app sets affected active workflows to inactive and tells you (<span class="ui">Workflows deactivated</span>). If you choose a
+      mail fallback destination, its connection needs a default recipient too.</li>
+  <li>If you switch the destination to a connection that is not an email type, the app clears the destination's email fields.</li>
+  <li>The destination fields exist only from this app version on. Bring all iPads to the current version before distributing. An older app rejects a
+      configuration from a newer version with the note to update the app.</li>
+</ul>
+<p><b>Ask for an additional recipient:</b> With the switch on (SMTP and Microsoft 365), the person at the kiosk can optionally enter one more address when sending.
+It receives the document as a <b>blind copy (BCC)</b>; the other recipients do not see the address. In a flow, the <span class="ui">Send</span> block also has the field
+<span class="ui">Additional recipients as blind copy (BCC) — optional</span> with placeholders, e.g. <code>{var:Email}</code>.</p>
+<p><b>Sending without a document:</b> If a flow has no document at a <span class="ui">Send</span> block, email destinations get only subject and text (from the destination or the
+connection, with <code>{var:…}</code>), and webhooks get the captured values (see Webhook).</p>
 
 <h2 id="placeholders">File names, folders and placeholders</h2>
-<p>In the file name, subfolder, subject and text you insert placeholders from the <kbd>+</kbd> menu:</p>
+<p>In <span class="ui">Subfolder</span>, <span class="ui">File name</span> (for email destinations <span class="ui">Attachment name</span>), subject and text you insert placeholders from the
+<kbd>+</kbd> menu. The preview below the field shows the result with sample values. Default file name:
+<code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>.</p>
 <table>
   <tr><th>Placeholder</th><th>becomes</th></tr>
   <tr><td><code>{workflowName}</code></td><td>name of the workflow</td></tr>
-  <tr><td><code>{stepName}</code></td><td>name of the step</td></tr>
-  <tr><td><code>{var:Name}</code></td><td>a captured value, e.g. license plate or delivery note number</td></tr>
-  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code></td><td>date and time the document was created</td></tr>
+  <tr><td><code>{formName}</code></td><td>the same as <code>{workflowName}</code> (subject and text offer it in the menu; existing templates use it)</td></tr>
+  <tr><td><code>{stepName}</code></td><td>name of the step. In a flow it stands for the name of the document.</td></tr>
+  <tr><td><code>{var:Name}</code></td><td>a captured value, e.g. license plate or delivery note number. The menu lists the workflow's variables under <span class="ui">Variables</span>.</td></tr>
+  <tr><td><code>{field:Name}</code></td><td>the same as <code>{var:Name}</code> (for older templates)</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code>, <code>{yyyy-MM}</code>, <code>{HHmmss}</code></td><td>date and time the document was sent. The menu offers these four under <span class="ui">Date/time</span>.</td></tr>
+  <tr><td>any other date pattern, e.g. <code>{yyyy}</code>, <code>{MM}</code>, <code>{dd}</code>, <code>{HH}</code></td><td>the corresponding part of the date</td></tr>
 </table>
-<p>Example: subfolder <code>Handovers/{yyyy}</code>, file name <code>{var:Plate}_{yyyy-MM-dd}.pdf</code>. Characters not allowed in file names are replaced by a
-hyphen. Without a date or variable in the name, each new document replaces the previous one; the app points this out.</p>
+<p>The page <a href="variables.html">Variables</a> describes the variables of a flow or form, their names and where their values come from.</p>
+<ul>
+  <li><b>Anything in curly braces that is not a placeholder from above is read as a date pattern.</b> <code>{Plate}</code> does not become empty text but a
+      piece of date made of letters. Always write variables as <code>{var:Name}</code>. For <code>{var:…}</code> with an unknown name the app warns
+      (“Unknown variable”); the placeholder stays empty.</li>
+  <li><b>Forbidden characters</b> in inserted values (workflow, step and variable values) are replaced by a hyphen:
+      <code>/ \ : * ? " &lt; &gt; | # % &amp; { }</code> and line breaks. This does not apply to the subject and text.</li>
+  <li><b>Subfolder:</b> Use <code>/</code> for several levels, e.g. <code>Handovers/{yyyy}</code>. Leading, trailing and doubled slashes are dropped, segments
+      made only of dots (<code>.</code>, <code>..</code>) become <code>-</code>. A field value cannot push the destination folder out of the base this way.
+      Email and webhook destinations have no subfolder.</li>
+  <li><b>File name:</b> If empty, the app uses the workflow name. If <code>.pdf</code> is missing, it adds it.</li>
+  <li><b>Empty variable:</b> If a <code>{var:…}</code> in the subfolder or file name resolves to an empty value, the app appends <code>_HHmmss_</code> and 6 characters of
+      the run ID to the name, so different runs do not produce the same file.</li>
+  <li><b>Same name, same file:</b> Without a date or variable in the name, each new document replaces the previous one at the destination. The app shows an
+      orange warning for this (folder and server destinations only).</li>
+</ul>
+<p>Example: subfolder <code>Handovers/{yyyy}</code>, file name <code>{var:Plate}_{yyyy-MM-dd}.pdf</code> gives
+<code>Handovers/2026/B-AB-123_2026-12-10.pdf</code>.</p>
+
+<h3 id="conflict">If a file already exists</h3>
+<p>What happens when a file of the same name already exists at the destination depends on the destination:</p>
+<ul>
+  <li><b>In a flow</b> (<span class="ui">Send</span> block): choice <span class="ui">If a file already exists</span>. <span class="ui">Overwrite</span> (default): if the flow sends the same document to this
+      connection again in the same run, it replaces the file from the first send, even if the template contains a time. <span class="ui">Create new file</span>: every send creates its own
+      file. The name must then contain a time token or a variable, otherwise the app shows an orange warning.</li>
+  <li><b>In a multi-phase workflow</b> (section <span class="ui">Multi-phase</span>, visible when multi-phase or drafts are enabled): <span class="ui">Upload phase</span>
+      (<span class="ui">Both</span>, <span class="ui">Interim</span>, <span class="ui">Final</span>) and <span class="ui">On re-upload</span>: <span class="ui">Overwrite original</span> (default) or <span class="ui">Keep versions</span>. The first
+      freezes the name at the first upload, so the final upload replaces the same file. The second resolves a new name per phase and also needs a time token
+      or a variable.</li>
+  <li><b>Technically:</b> SharePoint replaces the file and keeps earlier versions in the SharePoint version history. FTP, SFTP, SMB and the local folder
+      overwrite without history.</li>
+</ul>
 
 <h2 id="webhook">Webhook</h2>
-<p>Sends the finished PDF together with the captured values via HTTP POST to an address, e.g. Power Automate, n8n or your own API.
-You choose multipart (file and JSON) or one JSON object with the PDF in Base64, and as authentication none, bearer token or basic
-auth. Over the internet, https only.</p>
+<p>Sends the finished PDF together with the captured values via HTTP <b>POST</b> to an address, e.g. Power Automate, n8n or your own API.</p>
+<table>
+  <tr><th>Field</th><th>Default / note</th></tr>
+  <tr><td><span class="ui">URL</span></td><td>address of the receiver. The app rejects an address without <code>http</code> or <code>https</code> as invalid. With <code>http://</code> it warns; over the internet, https only. <code>http://</code> is only acceptable on a local network.</td></tr>
+  <tr><td><span class="ui">Format</span></td><td><span class="ui">Multipart (file + JSON)</span> (default) or JSON (PDF base64)</td></tr>
+  <tr><td><span class="ui">Method</span></td><td><span class="ui">None</span> (default), bearer token (header <code>Authorization: Bearer …</code>) or basic auth (username and password)</td></tr>
+</table>
+
+<h3>Content with a document</h3>
+<pre>{
+  "formName": "Vehicle handover",
+  "fileName": "Vehicle handover_2026-12-10_142305.pdf",
+  "remotePath": "Handovers/2026",
+  "submittedAt": "2026-12-10T14:23:05Z",
+  "fields": { "Plate": "B-AB-123", "Mileage": "48210" }
+}</pre>
+<ul>
+  <li><code>formName</code> is the workflow's name, <code>remotePath</code> the resolved subfolder, <code>submittedAt</code> the time of delivery (ISO&nbsp;8601),
+      <code>fields</code> holds all captured variables (name → value).</li>
+  <li><b>Multipart (file + JSON):</b> Two parts. <code>metadata</code> with the JSON above (<code>application/json</code>) and <code>file</code> with the PDF under its file name.</li>
+  <li><b>JSON (PDF base64):</b> One JSON object (<code>Content-Type: application/json</code>) with the same fields plus <code>pdfBase64</code> (the PDF, Base64-encoded).</li>
+</ul>
+
+<h3>Content without a document</h3>
+<p>A flow without a document at the <span class="ui">Send</span> block sends a JSON event:</p>
+<pre>{ "event": "flow.send", "workflow": "…", "runID": "…", "timestamp": "2026-12-10T14:23:05Z", "values": { "Name": "Value" } }</pre>
+
+<h3>Attendance</h3>
+<p>For attendance lists the app can report each booking by webhook (switch <span class="ui">Send to REST backend</span>, choice <span class="ui">Webhook connection</span>, Pro). It is
+a JSON event without a PDF; it is also sent later if the network was down:</p>
+<pre>{
+  "event": "checkin",            // or "checkout"
+  "bookingId": "…",              // unique per booking, for matching in the backend
+  "list": "Visitor list",
+  "firstName": "Erika", "lastName": "Muster",
+  "arrivedAt": "…", "departedAt": "…",   // departedAt only on check-out
+  "autoClosed": false,
+  "fields": { "Company": "Example Ltd" },
+  "signaturePngBase64": "…"      // check-out only, only with <span class="ui">Include signature</span> and an existing signature
+}</pre>
+<p>Automatically closed bookings have no signature. More under <a href="attendance.html">Attendance</a>.</p>
+
+<h3>The receiver's responses</h3>
+<table>
+  <tr><th>Response</th><th>Meaning for the app</th></tr>
+  <tr><td>2xx</td><td>delivered</td></tr>
+  <tr><td>429, 500 to 599</td><td>temporary: retry later</td></tr>
+  <tr><td>all other codes</td><td>permanent: error with the first 200 characters of the response, no retry</td></tr>
+  <tr><td>network error</td><td>always retry</td></tr>
+</table>
+<p>So the receiver should answer 2xx quickly and tolerate duplicate deliveries (<code>bookingId</code> or <code>runID</code> help to spot them). There is no
+fallback destination for webhook events.</p>
 
 <h2 id="fallback">Fallback destination</h2>
-<p>In each destination of a workflow you can choose a <span class="ui">Fallback destination</span>. If delivery fails three times in a row or
-permanently, the same file goes there, e.g. by email when the NAS is not reachable.</p>
+<p>In each destination of a workflow you can choose a <span class="ui">Fallback destination</span> (default: <span class="ui">None</span>). It must not be the same connection. If delivery
+fails permanently or on the third unsuccessful attempt, the same file goes to the fallback destination, e.g. by email when the NAS is not reachable. The
+queue then shows “… unreachable, continuing with fallback destination”.</p>
+<ul>
+  <li>A destination's own email fields (recipients, subject, text) apply only if destination and fallback are both email. If the type changes (e.g. NAS to email),
+      the defaults of the fallback connection apply.</li>
+  <li>Only file deliveries have a fallback destination. Not list entries and webhook events.</li>
+  <li>The fallback destination is also retried on temporary errors; there is no further fallback after it.</li>
+</ul>
 
 <h2 id="queue">Queue: when the network is down</h2>
-<p>Every document is first saved on the iPad and then delivered. If a destination is unreachable, the app retries at growing
-intervals (up to once an hour) and immediately when the network is back. Nothing is lost.</p>
-<p>Under <span class="ui">Queue</span> in the admin area you see all documents with their status. If there are problems:</p>
+<p>Every document is first saved on the iPad and then delivered. Visitors at the kiosk do not wait for the server.</p>
+<h3>Retries</h3>
 <ul>
-  <li><span class="ui">Retry now</span>: e.g. after you corrected a password.</li>
-  <li><span class="ui">Share document</span>: pass the PDF on by hand.</li>
-  <li><span class="ui">Delete</span>: discards the document, it is <b>not</b> delivered.</li>
+  <li><b>Temporary errors</b> (server or network unreachable, timeout, webhook 429/5xx, FTP 4xx): The app retries, first after 30 seconds, then with a doubled
+      interval each time, from the eighth attempt at most once an hour (plus up to 10 seconds of random delay). When the network returns, or when you tap
+      <span class="ui">Transfer now</span>, the wait is skipped.</li>
+  <li><b>Permanent errors</b> (rejected SFTP sign-in, FTP 5xx reply, attachment over 3&nbsp;MB with Microsoft 365, unconfirmed SFTP fingerprint,
+      invalid URL or address, webhook response other than 2xx, 429 and 5xx, missing password): The status becomes <span class="ui">Failed</span>. The app does not retry by itself. Fix the cause and tap <span class="ui">Retry now</span>.</li>
+  <li>Temporary errors never cause a document to be discarded. With permanent errors the document is kept but not delivered until you step in.</li>
+</ul>
+
+<h3>The view</h3>
+<p>Under <span class="ui">Queue</span> in the admin area you see all documents, newest first, with workflow, time, status and, per destination, the last error.
+A document's status:</p>
+<table>
+  <tr><th>Status</th><th>Meaning</th></tr>
+  <tr><td><span class="ui">Waiting</span></td><td>not yet delivered, or waiting for the next attempt</td></tr>
+  <tr><td><span class="ui">Transferring</span></td><td>running right now; deleting and retrying are blocked meanwhile</td></tr>
+  <tr><td><span class="ui">Partially delivered</span></td><td>one destination has arrived, another has not yet</td></tr>
+  <tr><td><span class="ui">Delivered</span></td><td>arrived at all destinations (green)</td></tr>
+  <tr><td><span class="ui">Failed</span></td><td>permanent error, no automatic retry</td></tr>
+</table>
+<p>The <span class="ui">Show</span> filter switches between <span class="ui">All</span> and <span class="ui">Problems</span> (failed, partially delivered or with a faulty destination).</p>
+<ul>
+  <li><span class="ui">Transfer now</span> (top right): tries all waiting documents immediately, without waiting.</li>
+  <li><span class="ui">Retry all failed</span>: appears as soon as failed documents exist, e.g. after a corrected password.</li>
+  <li><span class="ui">Retry now</span>: the same for a single document.</li>
+  <li><span class="ui">Share document</span>: pass the PDF on by hand, e.g. for an oversized attachment or a deleted connection.</li>
+  <li><span class="ui">Delete</span>: discards the document after confirmation (<span class="ui">Permanently delete this job?</span>), it is <b>not</b> delivered. This is how you clear the queue by hand.</li>
+  <li>For delivered documents: <span class="ui">Open / share receipt</span> shows the archived PDF.</li>
+  <li>For a denied “Local Network” permission: <span class="ui">Open Settings</span>.</li>
 </ul>
 <figure class="device"><img src="images/warteschlange.webp" alt="Queue with a waiting document" loading="lazy"><figcaption>The queue: the NAS was unreachable, the app retries on its own.</figcaption></figure>
-<p>Delivered documents are kept as a receipt for 30 days; you set the duration under Settings.</p>
+<h3>What the person at the kiosk sees</h3>
+<p>The kiosk shows only a brief upload message, and only for the document of the session that has just ended (within two minutes of sending), when it was
+delivered or finally failed. Background retries of older documents do not report there; only you see problems in the queue. For a “Local folder”
+destination the message does not talk about an upload.</p>
+<h3>Retention</h3>
+<p>Delivered documents stay archived locally as a receipt for 30 days and are then deleted. You set the duration (1 to 365 days, counted from the time of
+delivery) under Settings in the <span class="ui">Archive</span> section.</p>
 
   <nav class="pager"><a href="attendance.html">← Attendance</a><a href="fleet.html">Multiple iPads →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

@@ -127,17 +127,18 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/attendance.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="anwesenheit.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="anwesenheit.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Anwesenheit</div>
   <h1>Anwesenheits-Station am Empfang</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#wofuer-die-anwesenheits-station-da-ist">Wofür die Anwesenheits-Station da ist</a></li><li><a href="#station-einrichten">Station einrichten</a></li><li><a href="#so-laeuft-es-im-kiosk">So läuft es im Kiosk</a></li><li><a href="#der-pdf-beleg">Der PDF-Beleg</a></li><li><a href="#sharepoint-liste">Buchungen in eine SharePoint-Liste schreiben</a></li><li><a href="#vergessene-abmeldungen">Vergessene Abmeldungen</a></li><li><a href="#dunkelmodus-der-station">Dunkelmodus der Station</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#wofuer-die-anwesenheits-station-da-ist">Wofür die Anwesenheits-Station da ist</a></li><li><a href="#station-einrichten">Station einrichten</a></li><li><a href="#kiosk-darstellung-und-inaktivitaet">Kiosk-Darstellung und Inaktivität</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#zusatzfelder">Zusatzfelder</a></li><li><a href="#so-laeuft-es-im-kiosk">So läuft es im Kiosk</a></li><li><a href="#zeiten-beim-gehen">Zeiten beim Gehen</a></li><li><a href="#der-pdf-beleg">Der PDF-Beleg</a></li><li><a href="#sharepoint-liste">Buchungen in eine SharePoint-Liste schreiben</a></li><li><a href="#rest-webhook">An ein eigenes Backend senden (REST / Webhook)</a></li><li><a href="#vergessene-abmeldungen">Vergessene Abmeldungen</a></li><li><a href="#buchungen-ansehen">Buchungen ansehen, abschließen und löschen</a></li><li><a href="#dunkelmodus-der-station">Dunkelmodus der Station</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
 
 <h2 id="wofuer-die-anwesenheits-station-da-ist">Wofür die Anwesenheits-Station da ist</h2>
 <p>Die Station ersetzt die Besucherliste auf Papier am Empfang. Besucher, Fremdfirmen oder Lieferanten tragen sich beim
 <span class="ui">Ankommen</span> ein und melden sich beim <span class="ui">Gehen</span> mit Unterschrift wieder ab. Die Station zeigt jederzeit, wie viele Personen
-anwesend sind. Beim Gehen entsteht ein PDF-Beleg, und auf Wunsch landet jede Buchung in einer SharePoint-Liste.</p>
+anwesend sind. Beim Gehen entsteht ein PDF-Beleg, und auf Wunsch landet jede Buchung in einer SharePoint-Liste oder bei einem
+eigenen Backend.</p>
 <p>Die Anwesenheit gehört zur Stufe Pro. Jede Buchung wird zuerst auf dem iPad gespeichert und dann über die Warteschlange zugestellt,
 auch wenn das Netz zwischendurch weg ist.</p>
 <figure class="device"><img src="bilder/anwesenheit-station.webp" alt="Anwesenheits-Station mit Logo und den Knöpfen Ankommen und Gehen" loading="lazy"><figcaption>Die Station im Kiosk: Logo, Begrüßung, Zahl der Anwesenden und zwei große Knöpfe.</figcaption></figure>
@@ -151,60 +152,260 @@ auch wenn das Netz zwischendurch weg ist.</p>
       Geh-Zeit sowie die Unterschrift sind immer dabei.</li>
   <li>Unter <span class="ui">Beleg-Ziele</span> wählen Sie, wohin die PDF-Belege gehen (z.&nbsp;B. SharePoint, Netzlaufwerk oder E-Mail).
       Dafür muss vorher eine <a href="verbindungen.html">Verbindung</a> angelegt sein.</li>
-  <li>Optional: <span class="ui">Datenschutzhinweis</span>, SharePoint-Liste, <span class="ui">Auto-Abschluss</span> und <span class="ui">Dunkelmodus</span> einstellen, dann
-      <span class="ui">Speichern</span>.</li>
+  <li>Optional: <span class="ui">Datenschutzhinweis</span>, SharePoint-Liste, REST / Webhook, <span class="ui">Auto-Abschluss</span> und <span class="ui">Dunkelmodus</span> einstellen,
+      dann <span class="ui">Speichern</span>.</li>
 </ol>
+<p>Der Editor ist von oben nach unten so aufgebaut: <span class="ui">Allgemein</span> (Name und der Schalter <span class="ui">Aktiv</span>), <span class="ui">Symbol</span>, <span class="ui">Inaktivität</span>,
+<span class="ui">Kiosk-Darstellung</span>, <span class="ui">Dunkelmodus</span>, <span class="ui">Datenschutzhinweis</span>, <span class="ui">Zusatzfelder</span>, <span class="ui">Beleg-Ziele</span>, <span class="ui">SharePoint-Liste</span>,
+<span class="ui">REST / Webhook</span>, <span class="ui">Auto-Abschluss</span>, <span class="ui">Zeiten beim Gehen</span> und <span class="ui">Buchungen</span>. Änderungen speichert die App kurz nach dem
+Tippen von selbst, beim Verlassen des Editors und wenn die App in den Hintergrund geht. <span class="ui">Speichern</span> oben rechts speichert und
+schließt den Editor. Aktive Workflows erscheinen als Kachel auf dem Startbildschirm. Das Einschalten von <span class="ui">Aktiv</span> verlangt
+die Stufe Pro.</p>
 <figure class="device"><img src="bilder/anwesenheit-canvas.webp" alt="Editor der Anwesenheitsliste" loading="lazy"><figcaption>Der Editor: Name, Symbol, Inaktivität, Kiosk-Darstellung mit Logo und weiter unten Zusatzfelder, Ziele und Auto-Abschluss.</figcaption></figure>
 
+<h2 id="kiosk-darstellung-und-inaktivitaet">Kiosk-Darstellung und Inaktivität</h2>
+<h3>Titel und Logo</h3>
+<p>Unter <span class="ui">Kiosk-Darstellung</span> tragen Sie bei <span class="ui">Titel im Kiosk (optional)</span> die Begrüßung ein. Sie steht groß auf der Station. Ohne
+eigenen Titel zeigt die Station den Namen des Workflows. Die Kachel auf dem Startbildschirm trägt immer den Namen des Workflows.</p>
+<p>Das Logo holen Sie mit <span class="ui">Logo aus Fotos wählen</span> oder <span class="ui">Logo aus Dateien importieren</span>. Die App verkleinert es auf höchstens
+1024 Pixel und speichert es mit der Konfiguration, es wird also mit exportiert und verteilt. <span class="ui">Logo entfernen</span> löscht es. Im
+Dunkelmodus liegt das Logo auf einer weißen Plakette, damit auch dunkle oder transparente Logos lesbar bleiben.</p>
+<h3>Inaktivität</h3>
+<p>Im Abschnitt <span class="ui">Inaktivität</span> legen Sie fest, wann die Station nach Ruhe zum Startbildschirm zurückkehrt. Ohne eigene Einstellung gilt
+der globale Wert aus den <a href="einstellungen.html">Einstellungen</a>. Mit <span class="ui">Eigener Timeout</span> wählen Sie 1 bis 120 Minuten. Mit
+<span class="ui">Kein Timeout (nie zurücksetzen)</span> bleibt die Station offen, bis sie von Hand geschlossen wird. Die Zeit einer Anwesenheitsliste hat
+Vorrang vor dem globalen Wert.</p>
+
+<h2 id="datenschutzhinweis">Datenschutzhinweis</h2>
+<p>Im Abschnitt <span class="ui">Datenschutzhinweis</span> schalten Sie <span class="ui">Datenschutzhinweis anzeigen</span> ein und tragen unter
+<span class="ui">Text des Datenschutzhinweises</span> Ihren Text ein. <span class="ui">Vorlage einfügen</span> füllt das Feld mit einer Vorlage. Ist schon Text da,
+fragt die App vorher, ob sie ihn ersetzen soll. Die Vorlage gliedert sich nach Art. 13 DSGVO (Verantwortlicher, Zweck, Rechtsgrundlage, Empfänger, Speicherdauer, Rechte, Beschwerderecht) und enthält Platzhalter in eckigen Klammern. Ersetzen Sie sie durch Ihre
+Angaben, sonst sähen Ihre Besucher sie im Kiosk. Die App warnt, solange noch Platzhalter im Text stehen. Ohne Text zeigt die Station
+keinen Hinweis, auch wenn der Schalter an ist.</p>
+<p>Der Hinweis erscheint nur vor dem Ankommen, bei jedem neuen Eintrag, mit <span class="ui">Weiter</span> und <span class="ui">Abbrechen</span>. Es gibt kein
+Einwilligungs-Häkchen. <span class="ui">Abbrechen</span> schließt nur den Hinweis, es wird nichts angelegt. Beim Gehen erscheint der Hinweis nicht, weil
+dort keine neuen Daten erhoben werden. Der Text ist Ihr Text. Die App gibt keine Rechtsberatung.</p>
+
+<h2 id="zusatzfelder">Zusatzfelder</h2>
+<p>Zusatzfelder werden beim Ankommen unter <span class="ui">Weitere Angaben</span> abgefragt, in der Reihenfolge, in der sie im Editor stehen. Mit
+<span class="ui">Zusatzfeld hinzufügen</span> legen Sie ein neues Feld an. Es heißt zuerst „Neues Feld“ (bei Bedarf mit 2, 3 …). Zum Löschen wischen Sie
+die Zeile nach links.</p>
+<table>
+  <tr><th>Einstellung</th><th>Bedeutung</th></tr>
+  <tr><td><span class="ui">Feldname</span></td><td>Beschriftung im Kiosk, auf dem Beleg und in der Spaltenzuordnung. Der Feldname darf nicht leer sein.</td></tr>
+  <tr><td><span class="ui">Pflicht</span></td><td>Neue Felder sind Pflichtfelder. Der Kiosk markiert sie mit * und lässt das Eintragen erst zu, wenn sie
+      ausgefüllt sind.</td></tr>
+  <tr><td><span class="ui">Typ</span>: <span class="ui">Freitext</span></td><td>Normales Textfeld.</td></tr>
+  <tr><td><span class="ui">Typ</span>: <span class="ui">Zahl</span></td><td>Textfeld mit Zahlen-Tastatur.</td></tr>
+  <tr><td><span class="ui">Typ</span>: <span class="ui">Datum (Picker)</span></td><td>Datumsauswahl, vorbelegt mit dem heutigen Tag.</td></tr>
+  <tr><td><span class="ui">Typ</span>: <span class="ui">Auswahlliste</span></td><td>Der Besucher wählt aus Ihren Optionen (<span class="ui">Option hinzufügen</span>). Leere und
+      doppelte Optionen entfernt die App. Eine Auswahlliste ohne Option zeigt der Kiosk nicht an. Ein Pflichtfeld ohne Optionen warnt
+      der Editor, weil sich dort nichts auswählen ließe.</td></tr>
+</table>
+<h3>Interner Name und reservierte Namen</h3>
+<p>Der Feldname ist zugleich der Name der Variable, mit der Sie das Feld in Beleg-Zielen und in der Listen-Zuordnung verwenden
+(<code>{var:Firma}</code>). Geschweifte Klammern und Leerraum am Rand entfernt die App. Die Namen <code>Vorname</code>, <code>Nachname</code>,
+<code>arrivedAt</code>, <code>departedAt</code> und <code>autoClosed</code> sind reserviert, und kein Name darf doppelt vorkommen. Ist ein Name
+vergeben oder reserviert, hängt die App „ 2“, „ 3“ … an und weist unter dem Feld darauf hin. Benennen Sie ein Feld um, ziehen Beleg-Ziele und
+Listen-Spalten, die den alten Namen nutzen, automatisch mit.</p>
+<p>Verweisen Beleg-Ziele oder Listen-Spalten noch auf ein Feld, das Sie löschen, fragt die App mit „Variable wird noch verwendet“ nach.
+Wählen Sie <span class="ui">Trotzdem entfernen</span>, bleiben diese Teile beim Senden leer.</p>
+
 <h2 id="so-laeuft-es-im-kiosk">So läuft es im Kiosk</h2>
+<h3>Die Station</h3>
+<p>Die Station zeigt Logo und Titel, darunter „1 Person anwesend“ bzw. „N Personen anwesend“, sobald jemand eingetragen ist, und zwei große
+Knöpfe: <span class="ui">Ankommen</span> („Ich trage mich ein“) und <span class="ui">Gehen</span> („Ich melde mich ab“). Solange niemand anwesend ist, ist <span class="ui">Gehen</span> grau, und die
+Station sagt: „Zum Abmelden bitte zuerst beim Ankommen eintragen.“ Ist die Liste deaktiviert und es sind noch Personen eingetragen, bleibt die
+Kachel mit <span class="ui">Nur Abmelden möglich</span> stehen. Dann gibt es nur <span class="ui">Gehen</span>. Nach dem Ankommen und nach dem Gehen erscheint drei Sekunden lang eine
+Bestätigung („Willkommen, Erika! Sie sind eingetragen.“ bzw. „Auf Wiedersehen, Erika! Bis bald.“).</p>
+<p>Oben links hat die Station <span class="ui">Abbrechen</span> und führt zurück zum Startbildschirm. Ist die Station der einzige aktive Workflow
+und <span class="ui">Einziges aktives Formular automatisch öffnen</span> an, entfällt der Knopf.</p>
 <h3>Ankommen</h3>
-<p>Die Person gibt Vor- und Nachnamen und die Zusatzfelder ein. Die Ankunftszeit ist vorbelegt und darf nicht in der Zukunft liegen.
-Ist ein Datenschutzhinweis eingestellt, erscheint er vor jedem Eintrag. Beim Ankommen wird nicht unterschrieben.</p>
+<p>Ist ein Datenschutzhinweis eingestellt, erscheint er zuerst. Danach öffnet sich das Fenster <span class="ui">Ankommen</span>. Unter <span class="ui">Ihre Angaben</span>
+trägt die Person Vor- und Nachnamen ein. <span class="ui">Angekommen um</span> ist mit der aktuellen Uhrzeit vorbelegt. Sie darf höchstens 5 Minuten in der
+Zukunft liegen, sonst warnt die Station und lässt das Eintragen nicht zu. Unter <span class="ui">Weitere Angaben</span> folgen Ihre Zusatzfelder.
+<span class="ui">Eintragen</span> wird erst aktiv, wenn Vorname, Nachname und alle Pflichtfelder ausgefüllt sind. Beim Ankommen wird nicht unterschrieben.
+Wer schon etwas eingegeben hat und <span class="ui">Abbrechen</span> tippt, wird gefragt, ob die Eingaben verworfen werden sollen.</p>
 <h3>Gehen</h3>
-<p>Unter <span class="ui">Wer geht?</span> wählt die Person ihren Eintrag (mit Suche), prüft die Geh-Zeit, unterschreibt und tippt auf
-<span class="ui">Abschließen</span>. Danach wird der Beleg erzeugt und zugestellt.</p>
+<p>Im Fenster <span class="ui">Gehen</span> wählt die Person unter <span class="ui">Wer geht?</span> ihren Eintrag. Jede Zeile zeigt Namen, Ankunftszeit und das erste ausgefüllte
+Zusatzfeld. Sind mehr als 8 Personen eingetragen, erscheint oben ein Suchfeld (<span class="ui">Name suchen</span>), das Name, Ankunftszeit und Zusatzfeld durchsucht.
+Danach prüft die Person die Geh-Zeit, tippt unter <span class="ui">Unterschrift</span> auf <span class="ui">Zum Unterschreiben tippen</span>, unterschreibt und tippt auf
+<span class="ui">Abschließen</span>. Der Knopf wird erst aktiv, wenn ein Eintrag gewählt, unterschrieben und die Zeit gültig ist. Danach wird der Beleg erzeugt
+und zugestellt. Hat eines Ihrer Beleg-Ziele eine E-Mail-Verbindung mit der Option <span class="ui">Nach zusätzlichem Empfänger fragen</span>, fragt die Station vor
+dem Abschließen nach einer weiteren Adresse, die eine Kopie bekommt.</p>
 <figure class="device"><img src="bilder/anwesenheit-abmelden.webp" alt="Abmelden: Liste der anwesenden Personen" loading="lazy"><figcaption>Beim Gehen wählt die Person ihren Eintrag aus der Liste der Anwesenden.</figcaption></figure>
 
+<h2 id="zeiten-beim-gehen">Zeiten beim Gehen</h2>
+<p>Im Abschnitt <span class="ui">Zeiten beim Gehen</span> legen Sie fest, welche Zeiten die Person im Fenster <span class="ui">Gehen</span> ändern darf.</p>
+<table>
+  <tr><th>Schalter</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Ankunftszeit beim Gehen änderbar</span></td><td>aus</td><td>Ist er an, erscheint im Fenster <span class="ui">Gehen</span> der Abschnitt
+      <span class="ui">Ankunftszeit</span> mit <span class="ui">Angekommen um</span> und dem Hinweis „Bei Bedarf die Ankunftszeit korrigieren.“ Die Person kann eine falsch
+      eingetragene Ankunft berichtigen.</td></tr>
+  <tr><td><span class="ui">Geh-Zeit beim Gehen änderbar</span></td><td>an</td><td>Ist er an, kann die Person <span class="ui">Gegangen um</span> ändern. Ist er aus, steht
+      <span class="ui">Gegangen um</span> fest. Es gilt die Uhrzeit, zu der <span class="ui">Abschließen</span> getippt wird (die Anzeige aktualisiert sich jede Minute).</td></tr>
+</table>
+<p>Die Station prüft die Zeiten und zeigt sonst eine Meldung: „Die Geh-Zeit muss nach der Ankunft (… Uhr) liegen.“, „Die Geh-Zeit darf nicht in der
+Zukunft liegen.“ und „Die Ankunftszeit darf nicht in der Zukunft liegen.“ Eine Toleranz von 5 Minuten gilt für „Zukunft“. Als Vorschlag für die
+Geh-Zeit nimmt die Station die aktuelle Uhrzeit, mindestens eine Minute nach der Ankunft.</p>
+
 <h2 id="der-pdf-beleg">Der PDF-Beleg</h2>
-<p>Der Beleg trägt den Namen der Anwesenheitsliste als Titel, Vor- und Nachname, Ankunft, Abgang, die ausgefüllten Zusatzfelder und
-die Unterschrift. Belege sind immer hell, auch wenn die Station im Dunkelmodus läuft.</p>
+<p>Der Beleg trägt den Namen der Anwesenheitsliste als Titel und darunter „Anwesenheitsbeleg“. Er enthält Vorname, Nachname, Angekommen, Gegangen,
+die ausgefüllten Zusatzfelder (leere werden weggelassen) und die Unterschrift. Belege sind immer hell, auch wenn die Station im
+Dunkelmodus läuft. Bei automatisch oder von Hand geschlossenen Buchungen steht statt der Unterschrift der Vermerk „Automatisch abgeschlossen —
+keine Unterschrift“.</p>
+<h3>Beleg-Ziele</h3>
+<p>Unter <span class="ui">Beleg-Ziele</span> stehen die Ziele, an die der Beleg beim Gehen geliefert wird. <span class="ui">Beleg-Ziel hinzufügen</span> legt ein Ziel an. Sie
+brauchen dafür mindestens eine <a href="verbindungen.html">Verbindung</a>, sonst weist die App darauf hin. Tippen Sie ein Ziel an, um Unterordner
+und Dateiname zu bearbeiten. Zum Löschen wischen Sie die Zeile nach links. Ein neues Ziel startet mit dem Unterordner
+<code>Anwesenheit/{yyyy-MM}</code> und dem Dateinamen <code>{workflowName}_{var:Nachname}_{yyyy-MM-dd_HHmmss}.pdf</code>. In Ordner, Dateiname
+und bei E-Mail-Zielen in Betreff und Text können Sie <code>{var:Vorname}</code>, <code>{var:Nachname}</code>, <code>{var:arrivedAt}</code>,
+<code>{var:departedAt}</code> und Ihre Zusatzfelder verwenden (siehe <a href="verbindungen.html#platzhalter">Platzhalter</a>). Die App hängt vor der
+Endung eine kurze Buchungs-Kennung an den Dateinamen an, damit Belege mit gleichem Nachnamen sich nicht überschreiben. Ein E-Mail-Ziel ohne
+Empfänger markiert der Editor mit einem Hinweis. Ohne Beleg-Ziel entsteht kein PDF-Versand.</p>
 
 <h2 id="sharepoint-liste">Buchungen in eine SharePoint-Liste schreiben</h2>
 <p>Mit <span class="ui">In SharePoint-Liste übertragen</span> legt jedes Ankommen eine Zeile an; beim Gehen trägt die App die Geh-Zeit in dieselbe
-Zeile nach. Die Liste legen Sie selbst in SharePoint an, die App erstellt keine Listen.</p>
+Zeile nach, auch offline, die Übertragung holt alles nach. Die Liste legen Sie selbst in SharePoint an, die App erstellt keine Listen
+(das würde die weitreichende Berechtigung Sites.Manage.All erfordern). Sie schreibt nur Einträge in die vorhandene Liste. Der Schalter
+verlangt die Stufe Pro und eine SharePoint-Verbindung. Gibt es keine, weist die App darauf hin.</p>
 <ol class="steps">
   <li>In Ihrer SharePoint-Website: <span class="ui">+ Neu</span> › <span class="ui">Liste</span> › <span class="ui">Leere Liste</span>, z.&nbsp;B. „Anwesenheit“.</li>
-  <li>Die Spalte „Titel“ nimmt den Nachnamen auf. Legen Sie eine Textspalte „Vorname“ an.</li>
+  <li>Die Spalte „Titel“ gibt es in jeder Liste. Sie nimmt den Nachnamen auf. Legen Sie eine Textspalte „Vorname“ an.</li>
   <li>Legen Sie zwei Spalten vom Typ „Datum und Uhrzeit“ an, „Ankunft“ und „Gehen“, jeweils mit <span class="ui">Uhrzeit einbeziehen</span>.
       Sonst geht die Uhrzeit verloren.</li>
   <li>Optional weitere Spalten für Ihre Zusatzfelder (Text, Zahl oder Datum).</li>
+  <li>Optional eine Spalte vom Typ „Ja/Nein“, z.&nbsp;B. „Automatisch abgeschlossen“. Sie zeigt, welche Buchungen ohne Abmeldung geschlossen wurden.</li>
   <li>In der App: <span class="ui">Listen-Zuordnung bearbeiten</span> › Verbindung wählen › <span class="ui">Listen laden</span> › Liste wählen und Spalten zuordnen.</li>
 </ol>
 <p>Voraussetzung ist eine SharePoint-Verbindung mit eigener App-Registrierung, siehe
 <a href="verbindungen.html#sharepoint">Verbindungen</a>.</p>
 
+<h3>Der Bildschirm Listen-Zuordnung</h3>
+<p><span class="ui">Listen-Zuordnung bearbeiten</span> öffnet den Bildschirm <span class="ui">Listen-Zuordnung</span> mit diesen Abschnitten:</p>
+<ul>
+  <li><span class="ui">SharePoint-Verbindung</span>: Bei <span class="ui">Konnektor</span> wählen Sie die Verbindung. <span class="ui">Listen laden</span> holt die Listen Ihrer Website.
+      Wechseln Sie die Verbindung, verwirft die App Liste und Zuordnung der alten.</li>
+  <li><span class="ui">Ziel-Liste</span>: Bei <span class="ui">Liste</span> wählen Sie die Liste. Wählen Sie eine andere Liste, verwirft die App die bisherige Zuordnung.
+      Hat sich die Website der Verbindung geändert, warnt die App, dass die gespeicherte Liste zur alten Website gehört. Laden Sie dann die
+      Listen neu und wählen Sie die Liste noch einmal.</li>
+  <li><span class="ui">Kern-Spalten</span>: Für <span class="ui">Vorname</span>, <span class="ui">Nachname</span>, <span class="ui">Ankunftszeit</span> und <span class="ui">Geh-Zeit</span> wählen Sie je eine Spalte oder
+      <span class="ui">Keine Zuordnung</span>. Die Auswahl zeigt den Anzeigenamen und in Klammern den internen Spaltennamen (Umlaute im Anzeigenamen sind
+      unkritisch). Vor dem ersten Laden der Listen tippen Sie stattdessen den internen Namen ein. Die Zeiten schreibt die App als Datum
+      und Uhrzeit (ISO), die Spalten sollten deshalb vom Typ „Datum und Uhrzeit“ sein.</li>
+  <li><span class="ui">Automatisch abgeschlossen</span>: siehe unten.</li>
+  <li><span class="ui">Zusatzfelder</span>: Dieser Abschnitt erscheint, sobald Sie Zusatzfelder haben. Jedes Feld ordnen Sie einer Spalte zu. Die App schreibt
+      es je nach Feldtyp als Datum, Zahl oder Text. Ohne Zuordnung steht das Zusatzfeld nur auf dem Beleg.</li>
+  <li><span class="ui">Anleitung: Liste in SharePoint anlegen</span>: eine aufklappbare Anleitung mit den Schritten oben.</li>
+</ul>
+<p><span class="ui">Speichern</span> übernimmt die Zuordnung. Wählen Sie Spalten, ohne dass eine gültige Liste (Website und Liste) gewählt ist, würden die
+Buchungen nicht in die Liste gelangen. Die App warnt dann, und das Schließen per Wischgeste ist gesperrt. Sie können mit <span class="ui">Verwerfen</span> abbrechen, oder
+<span class="ui">Speichern</span> fragt „Keine gültige Liste gewählt“ und bietet <span class="ui">Trotzdem speichern</span> bzw. <span class="ui">Weiter bearbeiten</span> an. Ein Ankommen erzeugt nur dann einen
+Listen-Auftrag, wenn mindestens eine Spalte zugeordnet ist.</p>
+
+<h3 id="auto-abgeschlossen-spalte">Die Spalte „Automatisch abgeschlossen“</h3>
+<p>Im Abschnitt <span class="ui">Automatisch abgeschlossen</span> schalten Sie <span class="ui">Auto-Abschluss in die Liste schreiben</span> ein (Standard aus) und wählen bei
+<span class="ui">Ja/Nein-Spalte</span> die Spalte. Die Auswahl zeigt nur Spalten vom Typ Ja/Nein. Hat die Liste keine, weist die App darauf hin: Legen Sie in
+SharePoint eine an und tippen Sie <span class="ui">Listen laden</span>. Das ist nötig, weil SharePoint einen Wahr/Falsch-Wert in einer Textspalte ablehnt und dann den
+ganzen Listen-Auftrag samt Geh-Zeit verwirft.</p>
+<ul>
+  <li>Beim Ankommen schreibt die App immer „Nein“, beim Gehen „Ja“ oder „Nein“.</li>
+  <li>„Ja“ heißt: Die Buchung wurde automatisch geschlossen oder in <span class="ui">Buchungen ansehen</span> von Hand abgeschlossen. Hat die Person selbst unterschrieben,
+      steht „Nein“ in der Spalte.</li>
+  <li>Die Spalte ist optional. Ohne Zuordnung schreibt die App nichts.</li>
+</ul>
+
+<h2 id="rest-webhook">An ein eigenes Backend senden (REST / Webhook)</h2>
+<p>Der Abschnitt <span class="ui">REST / Webhook</span> sendet jede Buchung als JSON-Ereignis an einen Webhook, etwa für n8n, Power Automate, Zapier oder eine
+eigene Schnittstelle. Das geschieht ohne PDF und wird bei fehlendem Netz über die Warteschlange nachgeholt. Der Schalter
+<span class="ui">An REST-Backend übertragen</span> verlangt die Stufe Pro und einen Webhook-Konnektor (siehe <a href="verbindungen.html">Verbindungen</a>). Gibt es
+keinen, weist die App darauf hin. Bei <span class="ui">Webhook-Verbindung</span> wählen Sie den Konnektor. <span class="ui">Unterschrift mitschicken</span> (Standard aus)
+fügt dem Check-out-Ereignis die Unterschrift an.</p>
+<p>Es entsteht je ein Ereignis beim Ankommen (<code>checkin</code>) und beim Gehen (<code>checkout</code>). Beide tragen dieselbe
+<code>bookingId</code>, damit Ihr Backend sie zuordnen kann. Die App legt den Inhalt beim Einreihen fest und sendet ihn unverändert, auch wenn er erst später zugestellt wird.</p>
+<pre>{
+  "event": "checkout",
+  "bookingId": "0F8A2C1E-…",
+  "list": "Besucher",
+  "firstName": "Erika",
+  "lastName": "Muster",
+  "arrivedAt": "2026-12-10T07:15:00Z",
+  "autoClosed": false,
+  "fields": { "Firma": "Beispiel GmbH" },
+  "departedAt": "2026-12-10T10:40:00Z",
+  "signaturePngBase64": "iVBORw0KGgo…"
+}</pre>
+<table>
+  <tr><th>Feld</th><th>Inhalt</th></tr>
+  <tr><td><code>event</code></td><td><code>"checkin"</code> oder <code>"checkout"</code></td></tr>
+  <tr><td><code>bookingId</code></td><td>Kennung der Buchung (UUID), bei beiden Ereignissen gleich</td></tr>
+  <tr><td><code>list</code></td><td>Name der Anwesenheitsliste (des Workflows)</td></tr>
+  <tr><td><code>firstName</code>, <code>lastName</code></td><td>Vor- und Nachname</td></tr>
+  <tr><td><code>arrivedAt</code></td><td>Ankunftszeit nach ISO 8601, in UTC (Endung Z)</td></tr>
+  <tr><td><code>autoClosed</code></td><td><code>true</code> oder <code>false</code> (Wahrheitswert, kein Text). Beim <code>checkin</code> immer
+      <code>false</code>. Beim <code>checkout</code> <code>true</code>, wenn die Buchung automatisch oder in <span class="ui">Buchungen ansehen</span> von Hand geschlossen wurde.</td></tr>
+  <tr><td><code>fields</code></td><td>Objekt mit Ihren Zusatzfeldern. Der Schlüssel ist der Feldname (die Variable), der Wert der Text der Eingabe.
+      Vorname, Nachname und die Zeiten stehen nicht darin.</td></tr>
+  <tr><td><code>departedAt</code></td><td>Geh-Zeit, ISO 8601 in UTC. Nur beim <code>checkout</code>. Beim <code>checkin</code> fehlt der Schlüssel.</td></tr>
+  <tr><td><code>signaturePngBase64</code></td><td>Unterschrift als PNG, Base64-kodiert. Nur beim <code>checkout</code>, nur mit <span class="ui">Unterschrift mitschicken</span> und
+      nur, wenn die Person unterschrieben hat. Bei automatisch oder von Hand geschlossenen Buchungen fehlt der Schlüssel.</td></tr>
+</table>
+
 <h2 id="vergessene-abmeldungen">Vergessene Abmeldungen</h2>
-<p><span class="ui">Vergessene Check-outs automatisch abschließen</span> ist eingeschaltet, standardmäßig um 23:59 Uhr. Offene Buchungen bekommen dann
-diese Uhrzeit als Geh-Zeit, und der Beleg trägt den Vermerk „Automatisch abgeschlossen — keine Unterschrift“. Die App prüft das beim
-Start und jede Minute, solange sie läuft. War das iPad zur eingestellten Zeit aus, wird beim nächsten Start nachgeholt.</p>
-<p>Unter <span class="ui">Buchungen ansehen</span> können Sie offene Buchungen auch von Hand abschließen oder löschen. Bereits übertragene Daten
-(z.&nbsp;B. die SharePoint-Zeile) bleiben dabei erhalten.</p>
+<p>Der Abschnitt <span class="ui">Auto-Abschluss</span> schließt Buchungen, bei denen sich jemand nicht abgemeldet hat. <span class="ui">Vergessene Check-outs automatisch abschließen</span>
+ist standardmäßig an. Eine automatisch geschlossene Buchung bekommt einen berechneten Abschluss-Zeitpunkt als Geh-Zeit, nicht die Zeit der
+Prüfung. Der Beleg trägt den Vermerk „Automatisch abgeschlossen — keine Unterschrift“, und ein REST-Ereignis meldet <code>autoClosed: true</code>. Die App
+prüft beim Start und jede Minute, solange sie läuft. War das iPad zum Abschluss-Zeitpunkt aus, holt sie das beim nächsten Start nach und
+setzt trotzdem den berechneten Zeitpunkt als Geh-Zeit. Ist der Schalter aus, bleiben offene Buchungen offen, bis sich die Person abmeldet oder Sie sie
+von Hand abschließen.</p>
+<p>Bei <span class="ui">Art des Abschlusses</span> gibt es zwei Arten:</p>
+<table>
+  <tr><th>Art</th><th>Einstellung</th><th>Verhalten</th></tr>
+  <tr><td><span class="ui">Zur Uhrzeit</span> (Standard)</td><td><span class="ui">Abschluss um</span>, Standard 23:59 Uhr</td><td>Offene Buchungen werden zu dieser Uhrzeit
+      geschlossen, auch wer erst kurz davor gekommen ist. Kam die Person erst nach dieser Uhrzeit, gilt die Uhrzeit des Folgetags. Bei Betrieb über
+      Mitternacht passt <span class="ui">Nach Dauer</span> besser.</td></tr>
+  <tr><td><span class="ui">Nach Dauer</span></td><td>„Abschluss N Std. nach dem Check-in“, 1 bis 72 Stunden, Standard 4</td><td>Jede Buchung wird N Stunden nach ihrem Ankommen
+      geschlossen, auch über Mitternacht hinweg. Wer um 23 Uhr kommt, wird bei 4 Stunden um 3 Uhr des Folgetags geschlossen.</td></tr>
+</table>
+
+<h2 id="buchungen-ansehen">Buchungen ansehen, abschließen und löschen</h2>
+<p>Im Abschnitt <span class="ui">Buchungen</span> öffnet <span class="ui">Buchungen ansehen</span> den Bildschirm <span class="ui">Buchungen</span>. Er hat zwei Listen:</p>
+<ul>
+  <li><span class="ui">Offen (N)</span>: alle noch nicht abgemeldeten Personen, die zuletzt Angekommenen zuerst. Jede Zeile zeigt Name und „Seit …“ mit der Ankunftszeit.
+      Gibt es keine, steht dort „Keine offenen Buchungen.“</li>
+  <li><span class="ui">Abgeschlossen (letzte N)</span>: die zuletzt abgeschlossenen Buchungen, höchstens 50, die zuletzt Gegangenen zuerst. Jede Zeile zeigt
+      Ankunft und Geh-Zeit. Ein orangefarbenes <span class="ui">Auto</span> kennzeichnet Buchungen, die automatisch oder von Hand geschlossen wurden.</li>
+</ul>
+<p>Wischen Sie eine Zeile nach links oder halten Sie sie gedrückt (Kontextmenü). Bei offenen Buchungen erscheinen <span class="ui">Abschließen</span> und <span class="ui">Löschen</span>, bei
+abgeschlossenen nur <span class="ui">Löschen</span>.</p>
+<ul>
+  <li><span class="ui">Abschließen</span> schließt eine offene Buchung von Hand. Als Geh-Zeit setzt die App die aktuelle Uhrzeit, mindestens eine Minute nach der Ankunft.
+      Der Beleg entsteht ohne Unterschrift und mit dem Vermerk „Automatisch abgeschlossen“, die Zeile bekommt <span class="ui">Auto</span>. SharePoint-Liste und REST-Ereignis
+      behandeln die Buchung wie eine automatisch geschlossene (<code>autoClosed</code> ist „Ja“ bzw. <code>true</code>).</li>
+  <li><span class="ui">Löschen</span> fragt zuerst „Buchung löschen?“. Bereits übertragene Daten (SharePoint-Zeile, REST- und Webhook-Ereignisse) bleiben bestehen.
+      Noch nicht zugestellte Belege dieser Buchung werden verworfen, und die Buchung samt ihrer lokalen Dateien verschwindet vom iPad. Eine
+      gelöschte offene Buchung taucht auch beim Gehen nicht mehr auf.</li>
+</ul>
 
 <h2 id="dunkelmodus-der-station">Dunkelmodus der Station</h2>
-<p>Unter <span class="ui">Dunkelmodus</span> wählen Sie <span class="ui">Automatisch</span> (folgt der Einstellung des iPads), <span class="ui">Ein</span> oder <span class="ui">Aus</span>. Das gilt
-nur für den Anwesenheits-Bildschirm; der übrige Kiosk folgt immer dem iPad.</p>
+<p>Unter <span class="ui">Dunkelmodus</span> wählen Sie <span class="ui">Automatisch</span> (folgt der Einstellung Hell/Dunkel des iPads unter Einstellungen › Anzeige &amp; Helligkeit), <span class="ui">Ein</span> oder <span class="ui">Aus</span>.
+Das gilt nur für den Anwesenheits-Bildschirm; der übrige Kiosk folgt immer dem iPad. Belege und PDFs sind immer hell.</p>
 
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
 <ul>
   <li>Wird eine Anwesenheitsliste deaktiviert, solange noch Personen eingetragen sind, bleibt die Kachel mit
       <span class="ui">Nur Abmelden möglich</span> stehen.</li>
   <li>Beim Verteilen auf andere iPads (Export oder Synchronisation) wird nur die Einrichtung übertragen, nicht die Buchungen.</li>
+  <li>Ein Ankommen erzeugt nur dann sofort einen Zustell-Auftrag, wenn eine SharePoint-Liste mit Spaltenzuordnung oder REST / Webhook eingerichtet ist.
+      Sonst entsteht beim Ankommen nichts. Der Beleg kommt beim Gehen.</li>
+  <li>Der <a href="einstellungen.html">Bildschirmschoner</a> erscheint auch auf der Anwesenheits-Station, wenn sie der einzige aktive Workflow ist und
+      sich automatisch öffnet, solange niemand etwas eingegeben hat.</li>
 </ul>
 
   <nav class="pager"><a href="scannen.html">← Scannen und Texterkennung</a><a href="verbindungen.html">Verbindungen →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

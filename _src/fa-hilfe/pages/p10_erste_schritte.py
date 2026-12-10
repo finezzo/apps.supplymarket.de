@@ -12,13 +12,22 @@ DE = f"""
 <p>Beim ersten Start zeigt die App {ui("Willkommen bei FormsAutomator")}. Unten legen Sie die Admin-PIN fest. Sie schützt den
 Verwaltungsbereich mit Formularen, Verbindungen und Warteschlange.</p>
 <ol class="steps">
-  <li>PIN zweimal eingeben ({ui("PIN")} und {ui("PIN wiederholen")}). Die PIN besteht nur aus Ziffern, mindestens 4.</li>
+  <li>PIN zweimal eingeben ({ui("PIN")} und {ui("PIN wiederholen")}). Die PIN besteht nur aus Ziffern, mindestens 4. Dafür öffnet die App
+      einen eigenen Ziffernblock (siehe unten).</li>
   <li>{ui("Einrichtung abschließen")} tippen.</li>
   <li>Den Hinweis {ui("PIN gut merken!")} mit {ui("PIN gemerkt – Einrichtung abschließen")} bestätigen. Danach öffnet sich der Verwaltungsbereich.</li>
 </ol>
 <div class="box warn"><p><strong>Die PIN lässt sich nicht wiederherstellen.</strong> Ist sie vergessen, hilft nur, die App zu löschen und
 neu zu installieren. Dabei gehen alle Formulare, Verbindungen und noch nicht zugestellten Dokumente auf diesem iPad verloren.
 Auf Geräten, die Ihre IT per MDM verwaltet, kann die PIN zentral vorgegeben werden (siehe <a href="mdm-intune.html">MDM mit Intune</a>).</p></div>
+<p>Der Einrichtungsbildschirm nennt auch gleich den Rückweg aus dem Kiosk: 5-mal schnell oben rechts tippen, dann die PIN eingeben
+(siehe <a href="#kiosk-modus-starten-und-verlassen">Kiosk-Modus starten und verlassen</a>).</p>
+<h3>Der Ziffernblock</h3>
+<p>Alle PIN-Felder (Einrichtung, Entsperren, PIN ändern) zeigen statt der iPad-Tastatur einen eigenen Ziffernblock mit 0 bis 9, einer Löschtaste und einer
+Bestätigungstaste. Sie trägt je nach Feld die Beschriftung {ui("Weiter")}, {ui("Fertig")}, {ui("Entsperren")} oder {ui("PIN speichern")}.
+So tippt niemand versehentlich Buchstaben. Eingaben von einer angeschlossenen Tastatur oder aus der Zwischenablage nimmt das Feld nur als Ziffern an.</p>
+<p>Ändern können Sie die PIN später unter {ui("Einstellungen")} › {ui("Sicherheit")} › {ui("Admin-PIN ändern")}. Dort geben Sie {ui("Aktuelle PIN")}, {ui("Neue PIN (mind. 4 Ziffern)")}
+und {ui("Neue PIN bestätigen")} ein und tippen {ui("PIN speichern")}. Danach meldet die App {ui("PIN geändert.")}</p>
 <p>Gibt es schon ein eingerichtetes iPad? Dann tippen Sie vor der PIN auf {ui("Von anderem iPad übernehmen")} und scannen dessen QR-Code.
 Die Verbindungen samt Passwörtern kommen dann mit, die Formulare folgen über die Synchronisation
 (siehe <a href="flotte.html">Mehrere iPads</a>).</p>
@@ -52,8 +61,30 @@ mit {ui("Kiosk-Modus starten")}.</p>
 <div class="box"><p><strong>Zurück in den Verwaltungsbereich:</strong> Tippen Sie 5-mal schnell hintereinander (innerhalb von 3 Sekunden)
 oben rechts in die Ecke des Bildschirms und geben Sie die Admin-PIN ein. Das funktioniert auf allen Kiosk-Bildschirmen, auch in einem
 geöffneten Formular.</p></div>
+<h3>Hinweis nach dem Verlassen der Verwaltung</h3>
+<p>Solange {ui("Einrichtungshilfen anzeigen")} eingeschaltet ist (Voreinstellung; {ui("Einstellungen")} › {ui("Hilfe")}), geschieht Folgendes:</p>
 <ul>
-  <li>Nach 5 falschen PINs sperrt die Eingabe für 1 Minute. Weitere Fehlversuche verlängern die Sperre schrittweise bis auf 60 Minuten.</li>
+  <li><strong>Einmalige Rückfrage:</strong> Beim ersten Tipp auf {ui("Kiosk-Modus starten")} fragt die App {ui("Kiosk-Modus starten?")} und erklärt den Rückweg.
+      Mit {ui("Kiosk starten")} geht es in den Kiosk, mit {ui("Abbrechen")} bleiben Sie im Verwaltungsbereich. Danach fragt sie nicht mehr.</li>
+  <li><strong>Hinweis im Kiosk:</strong> Nach dem Verlassen des Verwaltungsbereichs blendet der Kiosk 8 Sekunden lang oben rechts {ui("Zurück zur Verwaltung")} ein:
+      „5-mal schnell hier oben rechts tippen, dann die Admin-PIN eingeben.“ Er verschwindet von selbst oder sobald jemand in die Ecke tippt.</li>
+  <li>{ui("Hinweise zurücksetzen")} (ebenfalls unter {ui("Hilfe")}) zeigt die Rückfrage und die Hinweise wieder an. Schalten Sie {ui("Einrichtungshilfen anzeigen")} aus,
+      erscheinen weder Rückfrage noch Hinweis.</li>
+</ul>
+
+<h3>Sperre nach falschen PINs</h3>
+<p>Nach 5 falschen PINs sperrt die Eingabe. Die Sperre wird mit jeder weiteren Serie von 5 Fehlversuchen länger:</p>
+<table>
+  <tr><th>Sperre</th><th>Dauer</th></tr>
+  <tr><td>1.</td><td>1 Minute</td></tr>
+  <tr><td>2.</td><td>5 Minuten</td></tr>
+  <tr><td>3.</td><td>15 Minuten</td></tr>
+  <tr><td>4.</td><td>30 Minuten</td></tr>
+  <tr><td>5. und jede weitere</td><td>60 Minuten</td></tr>
+</table>
+<p>Die Stufe bleibt, bis die richtige PIN eingegeben wird. Erst dann beginnt es wieder bei 1 Minute. Sie wird im Schlüsselbund des iPads gespeichert: Ein Neustart der App
+und {ui("Alle Daten zurücksetzen")} heben sie nicht auf, und eine zurückgestellte Uhr verkürzt die Sperre nicht. Nur ein Löschen und Neuinstallieren der App setzt sie zurück.</p>
+<ul>
   <li>Ein unbenutzter Verwaltungsbereich schließt sich nach 10 Minuten von selbst (nie früher als die Kiosk-Rückkehrzeit).</li>
   <li>Ist kein Formular aktiv, zeigt der Kiosk {ui("Keine Angebote verfügbar")} und, solange die Einrichtungshilfen an sind,
       den Hinweis auf die 5 Tipps oben rechts.</li>
@@ -99,13 +130,22 @@ EN = f"""
 <p>On first launch the app shows {ui("Welcome to FormsAutomator")}. At the bottom you set the admin PIN. It protects the
 admin area with forms, connections and the queue.</p>
 <ol class="steps">
-  <li>Enter the PIN twice ({ui("PIN")} and {ui("Repeat PIN")}). The PIN consists of digits only, at least 4.</li>
+  <li>Enter the PIN twice ({ui("PIN")} and {ui("Repeat PIN")}). The PIN consists of digits only, at least 4. The app opens
+      its own number pad for this (see below).</li>
   <li>Tap {ui("Finish setup")}.</li>
   <li>Confirm the {ui("Remember your PIN!")} notice with {ui("PIN memorized – finish setup")}. The admin area opens.</li>
 </ol>
 <div class="box warn"><p><strong>The PIN cannot be recovered.</strong> If it is forgotten, the only way out is to delete and reinstall
 the app. All forms, connections and undelivered documents on this iPad are lost. On devices your IT manages via MDM, the PIN can be set
 centrally (see <a href="mdm-intune.html">MDM with Intune</a>).</p></div>
+<p>The setup screen also names the way back out of the kiosk right away: tap the top right 5 times in quick succession, then enter the PIN
+(see <a href="#start-and-leave-kiosk-mode">Start and leave kiosk mode</a>).</p>
+<h3>The number pad</h3>
+<p>All PIN fields (setup, unlock, change PIN) show their own number pad with 0 to 9, a delete key and a confirm key instead of the iPad keyboard. Depending on the field,
+the confirm key is labeled {ui("Next")}, {ui("Done")}, {ui("Unlock")} or {ui("Save PIN")}.
+This way nobody types letters by accident. Input from a connected keyboard or the clipboard is accepted by the field as digits only.</p>
+<p>You can change the PIN later under {ui("Settings")} › {ui("Security")} › {ui("Change admin PIN")}. There you enter {ui("Current PIN")}, {ui("New PIN (at least 4 digits)")}
+and {ui("Confirm new PIN")} and tap {ui("Save PIN")}. The app then reports {ui("PIN changed.")}</p>
 <p>Is there already a configured iPad? Then tap {ui("Adopt from another iPad")} before setting the PIN and scan its QR code.
 Connections including passwords are transferred; the forms follow via synchronization (see <a href="fleet.html">Multiple iPads</a>).</p>
 {fig("en", "einrichtung-start", "First-run setup with admin PIN", "First-run setup: the admin PIN at the bottom, adopting from another iPad above it.")}
@@ -137,8 +177,30 @@ Connections including passwords are transferred; the forms follow via synchroniz
 {fig("en", "kiosk-start", "Kiosk start screen with tiles", "The kiosk shows each active form as a tile.")}
 <div class="box"><p><strong>Back to the admin area:</strong> tap the top right corner of the screen 5 times in quick succession
 (within 3 seconds) and enter the admin PIN. This works on every kiosk screen, including an open form.</p></div>
+<h3>Hint after leaving the admin area</h3>
+<p>As long as {ui("Show setup hints")} is turned on (the default; {ui("Settings")} › {ui("Help")}), the following happens:</p>
 <ul>
-  <li>After 5 wrong PINs, input is locked for 1 minute. Further failed attempts extend the lock step by step up to 60 minutes.</li>
+  <li><strong>One-time question:</strong> The first time you tap {ui("Start kiosk mode")}, the app asks {ui("Start kiosk mode?")} and explains the way back.
+      {ui("Start kiosk")} takes you to the kiosk, {ui("Cancel")} keeps you in the admin area. After that it does not ask again.</li>
+  <li><strong>Hint in the kiosk:</strong> After you leave the admin area, the kiosk shows {ui("Back to the admin area")} at the top right for 8 seconds:
+      “Tap here at the top right 5 times in quick succession, then enter the admin PIN.” It disappears by itself or as soon as someone taps the corner.</li>
+  <li>{ui("Reset hints")} (also under {ui("Help")}) shows the question and the hints again. If you turn {ui("Show setup hints")} off,
+      neither the question nor the hint appears.</li>
+</ul>
+
+<h3>Lock after wrong PINs</h3>
+<p>After 5 wrong PINs, input is locked. The lock grows longer with each further series of 5 failed attempts:</p>
+<table>
+  <tr><th>Lock</th><th>Duration</th></tr>
+  <tr><td>1st</td><td>1 minute</td></tr>
+  <tr><td>2nd</td><td>5 minutes</td></tr>
+  <tr><td>3rd</td><td>15 minutes</td></tr>
+  <tr><td>4th</td><td>30 minutes</td></tr>
+  <tr><td>5th and every further one</td><td>60 minutes</td></tr>
+</table>
+<p>The level stays until the correct PIN is entered; only then does it start again at 1 minute. It is stored in the iPad's keychain: restarting the app
+and {ui("Reset all data")} do not clear it, and setting the clock back does not shorten the lock. Only deleting and reinstalling the app resets it.</p>
+<ul>
   <li>An unused admin area closes by itself after 10 minutes (never sooner than the kiosk reset time).</li>
   <li>If no form is active, the kiosk shows {ui("No offers available")} and, while setup hints are on, the hint about the
       5 taps at the top right.</li>

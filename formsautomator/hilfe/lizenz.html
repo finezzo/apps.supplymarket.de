@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/license.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="lizenz.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="lizenz.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Lizenz</div>
   <h1>Lizenz und Stufen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#startphase-alles-kostenlos">Startphase: alles kostenlos</a></li><li><a href="#die-stufen">Die Stufen</a></li><li><a href="#firmenlizenz">Firmenlizenz für iPads ohne Apple-ID</a></li><li><a href="#was-nicht-zaehlt">Was nicht zählt</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#startphase-alles-kostenlos">Startphase: alles kostenlos</a></li><li><a href="#die-stufen">Die Stufen</a></li><li><a href="#was-in-free-gilt">Was in Free gilt</a></li><li><a href="#was-max-zusaetzlich-bringt">Was Max zusätzlich bringt</a></li><li><a href="#firmenlizenz">Firmenlizenz für iPads ohne Apple-ID</a></li><li><a href="#was-nicht-zaehlt">Was nicht zählt</a></li></ol></nav>
 
 <h2 id="startphase-alles-kostenlos">Startphase: alles kostenlos</h2>
 <p>Zurzeit sind alle Funktionen (Stufe Max) kostenlos. Wer FormsAutomator jetzt aus dem App Store lädt, behält Max auch nach dem
@@ -150,8 +150,33 @@ Ende der Startphase dauerhaft und kostenlos, je Apple-ID bzw. Gerät. Die genaue
   <tr><td>Scannen mit Texterkennung, Fotos, Abläufe, Anwesenheit, Mehrphasen, SharePoint-Listen</td><td>–</td><td>✓</td><td>✓</td></tr>
   <tr><td>Zentrale Verteilung, Geräte-Status, Einrichtung per QR-Code und MDM</td><td>–</td><td>–</td><td>✓</td></tr>
 </table>
-<p>Sollte eine Stufe später nicht mehr gelten, deaktiviert die App nur die betroffenen Workflows. Dokumente, die schon in der
-Warteschlange liegen, werden immer noch zugestellt.</p>
+<h2 id="was-in-free-gilt">Was in Free gilt</h2>
+<p>Free ist dauerhaft nutzbar, aber begrenzt. Ein Workflow darf in Free nur aktiv sein, wenn er alle diese Regeln einhält:</p>
+<ul>
+  <li><strong>Nur 1 aktiver Workflow.</strong> Weitere lassen sich anlegen, aber nicht aktivieren. Die App meldet: „In der Free-Stufe kann nur ein Workflow aktiv sein.“</li>
+  <li><strong>Höchstens 3 Schritte</strong> je Workflow (Scan- und PDF-Formular-Schritte zusammengezählt).</li>
+  <li><strong>Nur der lokale Ordner als Ziel.</strong> Jedes andere Ziel (SharePoint, FTP, SFTP, SMB, E-Mail, Webhook) und der SharePoint-Listen-Export sind gesperrt.</li>
+  <li><strong>Gesperrt sind außerdem:</strong> Anwesenheits-Stationen, Scan-Schritte, Foto-Anhänge, mehrphasige Dokumente und Abläufe (der Ablauf-Modus).</li>
+</ul>
+<p>Erlaubt bleiben PDF-Formular-Schritte mit Pflichtfeldern, Feldtypen und Unterschrift, der Kiosk-Modus und die Offline-Warteschlange.</p>
+<p>Wenn Sie einen gesperrten Workflow aktivieren wollen, nennt die App den Grund, z.&nbsp;B. „Dieser Workflow nutzt Scan-Schritte — das gehört nicht zur Free-Stufe.“
+Entfernen Sie die genannte Funktion oder wechseln Sie auf Pro.</p>
+
+<h3>Wenn eine Stufe endet</h3>
+<p>Sollte eine Stufe später nicht mehr gelten (Abo beendet, Firmenlizenz abgelaufen), deaktiviert die App nur die betroffenen Workflows, also die, die Pro-Funktionen nutzen,
+und alle bis auf einen, wenn mehrere aktiv sind. Die App nennt je Workflow den Grund. Zum Reaktivieren entfernen Sie die Funktion, stellen die Ziele auf den lokalen Ordner um oder kürzen auf höchstens 3 Schritte.
+Dokumente, die schon in der Warteschlange liegen, werden immer noch zugestellt.</p>
+
+<h2 id="was-max-zusaetzlich-bringt">Was Max zusätzlich bringt</h2>
+<p>Max enthält alles aus Pro und ergänzt Funktionen für mehrere iPads:</p>
+<ul>
+  <li><strong>Vorgänge auf anderen iPads fortsetzen:</strong> ein Ablauf-Haltepunkt kann auf einem anderen iPad der Flotte weiterlaufen
+      (der Abgleich erfolgt etwa im Minutentakt, nicht in Echtzeit).</li>
+  <li><strong>Online-Datenlisten auf SharePoint:</strong> Nachschlage-Listen in Abläufen liegen auf SharePoint und gelten so auf mehreren iPads.</li>
+  <li><strong>Secrets verteilen:</strong> <span class="ui">Erneuertes Secret an die Flotte verteilen</span> gibt ein erneuertes Client-Secret an alle iPads weiter.</li>
+  <li><strong>Zentrale Verwaltung:</strong> Sync-Quellen (Auto-Sync), Einrichtung weiterer Geräte per QR-Code, Export für MDM und der Geräte-Status.
+      Ohne Max pausiert der Auto-Sync.</li>
+</ul>
 
 <h2 id="firmenlizenz">Firmenlizenz für iPads ohne Apple-ID</h2>
 <p>iPads, denen Ihre IT die App per MDM zuweist, haben oft keine Apple-ID und können nichts im App Store kaufen. Für sie gibt es die
@@ -161,19 +186,30 @@ Firmenlizenz: einen Schlüssel, der mit <code>FALIC1.</code> beginnt. Er wird oh
   <li><b>Per MDM:</b> Schlüssel <code>licenseKey</code> (Werttyp Zeichenfolge bzw. String) in der App-Konfiguration, siehe
       <a href="mdm-intune.html#schluessel">MDM und Intune</a>.</li>
 </ul>
-<p>Die Lizenz nennt Ihre Firma, die Stufe und die Zahl der Geräte. 60 Tage vor Ablauf weist die App darauf hin. Für eine
+<p>Die Lizenz nennt Ihre Firma, die Stufe (Pro oder Max) und die Zahl der Geräte. Mit <span class="ui">Firmenlizenz entfernen</span> nehmen Sie den Schlüssel wieder heraus.</p>
+<ul>
+  <li><strong>Ablauf:</strong> 60 Tage vor Ablauf weist die App darauf hin.</li>
+  <li><strong>Kulanz:</strong> Nach dem Ablaufdatum gilt die Lizenz noch <strong>7 Tage</strong> weiter. Die App warnt in dieser Zeit:
+      „Firmenlizenz abgelaufen — noch n Tage Kulanz, danach werden Server-Ziele deaktiviert. Bitte Lizenz erneuern.“
+      Danach gilt der Schlüssel nicht mehr. Gibt es keine andere Quelle für Pro oder Max, fällt das Gerät auf Free zurück:
+      Workflows mit Server-Zielen und alle weiteren Pro-Funktionen werden deaktiviert (siehe oben). Schon eingereihte Dokumente werden weiter zugestellt.</li>
+  <li><strong>Gerätezahl:</strong> Die Lizenz erlaubt die gebuchten Geräte plus 10&nbsp;% Toleranz (aufgerundet). Liegt die Flotte darüber, warnt die App, und nach 14 Tagen
+      werden die zuletzt hinzugefügten Geräte auf Free zurückgestuft.</li>
+</ul>
+<p>Für eine
 Firmenlizenz schreiben Sie an <a href="mailto:FormsAutomator@supplymarket.de">FormsAutomator@supplymarket.de</a>.</p>
 
 <h2 id="was-nicht-zaehlt">Was nicht zählt</h2>
 <ul>
   <li>Die <a href="flotte.html#mac">Verwaltungsstation am Mac</a> braucht keine Lizenz und zählt nicht als Gerät.</li>
+  <li>Geräte, die sich seit mehr als 90 Tagen nicht gemeldet haben, und im Geräte-Status ausgemusterte Geräte zählen nicht auf die Gerätezahl.</li>
   <li>Ein Neuinstallieren der App oder <span class="ui">Alle Daten zurücksetzen</span> ändert nichts an einem dauerhaft freigeschalteten Gerät.</li>
 </ul>
 
   <nav class="pager"><a href="einstellungen.html">← Einstellungen</a><a href="faq.html">Häufige Fragen →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

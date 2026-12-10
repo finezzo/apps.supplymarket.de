@@ -127,47 +127,82 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/settings.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="einstellungen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="einstellungen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Einstellungen</div>
   <h1>Einstellungen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#kiosk">Kiosk</a></li><li><a href="#bildschirmschoner">Bildschirmschoner</a></li><li><a href="#sprache-und-darstellung">Sprache und Darstellung</a></li><li><a href="#geraet-archiv-und-entwuerfe">Gerät, Archiv und Entwürfe</a></li><li><a href="#konfiguration-sichern-und-uebertragen">Konfiguration sichern und übertragen</a></li><li><a href="#hilfe-und-sicherheit">Hilfe und Sicherheit</a></li><li><a href="#zuruecksetzen">Alle Daten zurücksetzen</a></li></ol></nav>
 
-<p>Die Einstellungen finden Sie im Admin-Bereich unter <span class="ui">Einstellungen</span>. Alle Änderungen wirken sofort.</p>
+<p>Die Einstellungen finden Sie im Admin-Bereich unter <span class="ui">Einstellungen</span>. Alle Änderungen wirken sofort. Oben rechts erscheint
+nach einer Änderung <span class="ui">Speichern</span>. Das Antippen speichert nichts zusätzlich. Es bestätigt nur kurz mit <span class="ui">Gespeichert</span>
+(etwa 2 Sekunden), danach verschwindet der Knopf wieder. Wer die Einstellungen ohne Antippen verlässt, verliert also nichts.</p>
 <figure class="device"><img src="bilder/einstellungen.webp" alt="Einstellungen mit Kiosk und Bildschirmschoner" loading="lazy"><figcaption>Die Einstellungen: Kiosk, Bildschirmschoner, Sprache, Darstellung, Gerät und Archiv.</figcaption></figure>
 
 <h2 id="kiosk">Kiosk</h2>
 <ul>
   <li><span class="ui">Titel auf dem Startbildschirm</span>: steht über den Kacheln, ohne Eintrag „Willkommen“.</li>
-  <li><span class="ui">Zurücksetzen nach N Minuten Inaktivität</span> (Standard 3 Minuten): Rührt niemand das iPad an, fragt die App
-      <span class="ui">Sind Sie noch da?</span> und kehrt nach 20 Sekunden zum Startbildschirm zurück. Angefangene Eingaben bleiben als Entwurf auf dem
-      iPad. Mit <span class="ui">Kein Timeout (nie zurücksetzen)</span> schalten Sie das ab. Einzelne Workflows können eine eigene Zeit haben.</li>
-  <li><span class="ui">Einziges aktives Formular automatisch öffnen</span>: Gibt es nur eine Kachel, startet sie direkt.</li>
+  <li><span class="ui">Zurücksetzen nach N Minuten Inaktivität</span> (Standard 3 Minuten, einstellbar von 1 bis 30): Rührt niemand das iPad an,
+      fragt die App <span class="ui">Sind Sie noch da?</span> und kehrt nach 20 Sekunden zum Startbildschirm zurück. Angefangene Eingaben bleiben als
+      Entwurf auf dem iPad. Mit <span class="ui">Kein Timeout (nie zurücksetzen)</span> schalten Sie das ab. Schalten Sie es wieder aus, steht der Wert
+      auf 3 Minuten.</li>
+  <li>Einzelne Workflows können eine eigene Zeit haben, und die hat Vorrang vor der globalen Einstellung. Bei normalen Workflows
+      stellen Sie sie in den Workflow-Einstellungen unter <span class="ui">Kiosk-Verhalten</span> ein (0 bis 60 Minuten; bei 0 gilt die globale
+      Einstellung). Bei einer Anwesenheitsliste gibt es im Editor den Abschnitt <span class="ui">Inaktivität</span>: <span class="ui">Eigener Timeout</span>
+      (1 bis 120 Minuten) oder <span class="ui">Kein Timeout (nie zurücksetzen)</span>, dann bleibt die Station offen, bis sie von Hand geschlossen wird.</li>
+  <li><span class="ui">Einziges aktives Formular automatisch öffnen</span> (Standard an): Gibt es nur eine Kachel, startet sie direkt, und der
+      Auswahl-Bildschirm entfällt. Solange dort noch nichts eingegeben wurde, läuft kein Inaktivitäts-Timer. Der Admin-Einstieg
+      (fünfmal oben rechts tippen) funktioniert auf allen Kiosk-Bildschirmen.</li>
 </ul>
 
 <h2 id="bildschirmschoner">Bildschirmschoner</h2>
 <p>Zeigt nach einer einstellbaren Ruhezeit einen Schriftzug, Uhr, Datum, Ihr Logo oder ein Video, auf Wunsch nachts stärker
 abgedunkelt. Der Inhalt wandert langsam, damit sich nichts ins Display einbrennt. Er erscheint nur auf dem Startbildschirm und auf
-einem automatisch geöffneten Formular, solange noch nichts eingegeben wurde. Das Video wird nicht an andere iPads verteilt.</p>
+dem automatisch geöffneten Einzel-Workflow, solange dort noch nichts eingegeben wurde. Dazu zählt auch die Anwesenheits-Station,
+wenn sie der einzige aktive Workflow ist und automatisch öffnet. Mitten in einer Eingabe erscheint er nie. Auf einer
+Verwaltungsstation am Mac und im Admin-Bereich erscheint er nie. Die Berührung, die ihn beendet, weckt nur das Display und
+zählt noch nicht als Eingabe.</p>
+<p>Der Bildschirmschoner ist standardmäßig aus. Nach <span class="ui">Bildschirmschoner aktiv</span> stellen Sie ein:</p>
+<ul>
+  <li><span class="ui">Nach N Minuten Ruhe</span>: 1 bis 60 Minuten, Standard 10.</li>
+  <li><span class="ui">Schriftzug</span>: freier Text, standardmäßig leer.</li>
+  <li><span class="ui">Uhr anzeigen</span> (Standard an) mit <span class="ui">Uhr-Format</span>: <span class="ui">24 Stunden</span> (Standard) oder <span class="ui">12 Stunden (AM/PM)</span>.</li>
+  <li><span class="ui">Datum anzeigen</span> (Standard an).</li>
+  <li><span class="ui">Logo anzeigen</span> (Standard aus): <span class="ui">Logo wählen</span> bzw. <span class="ui">Logo ändern</span> nimmt ein Bild aus Fotos, <span class="ui">Logo entfernen</span>
+      löscht es. Das Logo wird mit der Konfiguration exportiert und verteilt.</li>
+  <li><span class="ui">Video anzeigen</span> (Standard aus): <span class="ui">Video wählen</span> bzw. <span class="ui">Video ändern</span> nimmt eine Videodatei aus Dateien (.mov oder
+      .mp4), <span class="ui">Video entfernen</span> löscht sie. Das Video bleibt auf diesem iPad und wird nicht verteilt. Empfohlen ist ein kurzer,
+      dunkler Loop.</li>
+  <li><span class="ui">Abdunkeln</span>: Regler von 0 bis 100 %, Standard 60 %.</li>
+  <li><span class="ui">Nachts stärker abdunkeln</span> (Standard aus): dunkelt nachts zusätzlich ab, statt mit einem festen Wert.</li>
+</ul>
 
 <h2 id="sprache-und-darstellung">Sprache und Darstellung</h2>
 <ul>
-  <li><span class="ui">Sprache</span>: <span class="ui">Wie iOS-System</span>, Deutsch oder English. Tastatur und Systemdialoge folgen erst nach einem Neustart der App.</li>
-  <li><span class="ui">Schriftgröße</span>: von Klein bis Maximal, für die ganze App und unabhängig von der Einstellung des iPads.</li>
+  <li><span class="ui">Sprache</span>: <span class="ui">Wie iOS-System</span>, Deutsch oder English. Die Oberfläche wechselt sofort. Tastatur und Systemdialoge folgen
+      erst nach einem Neustart der App.</li>
+  <li><span class="ui">Schriftgröße</span>: <span class="ui">Klein</span>, <span class="ui">Standard</span>, <span class="ui">Groß</span>, <span class="ui">Sehr groß</span> oder <span class="ui">Maximal</span>. Sie wirkt sofort auf die ganze
+      App und ist unabhängig von der Einstellung des iPads.</li>
 </ul>
 
 <h2 id="geraet-archiv-und-entwuerfe">Gerät, Archiv und Entwürfe</h2>
 <ul>
-  <li><span class="ui">Gerätename</span> und <span class="ui">Standort</span> erscheinen im <a href="flotte.html#geraete">Geräte-Status</a>.</li>
-  <li><span class="ui">Archiv</span>: Zugestellte Dokumente bleiben als Beleg 30 Tage auf dem iPad (1 bis 365 Tage).</li>
-  <li><span class="ui">Entwürfe</span>: Angefangene Formulare werden nach der eingestellten Zahl von Tagen verworfen, bei 0 nie.</li>
+  <li><span class="ui">Gerätename</span> und <span class="ui">Standort</span> erscheinen im <a href="flotte.html#geraete">Geräte-Status</a>, damit Sie Ihre iPads
+      eindeutig zuordnen können. Per <a href="mdm-intune.html#anwendung">MDM</a> lassen sich beide Werte ebenfalls vorgeben.</li>
+  <li><span class="ui">Zugestellte Dokumente N Tage aufbewahren</span> (Abschnitt <span class="ui">Archiv</span>): Erfolgreich zugestellte PDFs bleiben zur Sicherheit
+      lokal archiviert und werden danach automatisch gelöscht. Standard 30 Tage, einstellbar von 1 bis 365 Tage.</li>
+  <li><span class="ui">Entwürfe automatisch verwerfen</span> (Abschnitt <span class="ui">Entwürfe</span>): Gespeicherte Entwürfe enthalten Eingaben, Unterschriften und
+      Fotos. Ohne Änderung seit der eingestellten Zahl von Tagen werden sie samt Dateien gelöscht. Standard 30 Tage, einstellbar von 0
+      bis 365. Bei 0 steht dort <span class="ui">Entwürfe nie automatisch verwerfen</span>. Das gilt nicht für offene Anwesenheits-Buchungen und nicht
+      für mehrphasige Workflows, die eine eigene Aufbewahrung haben.</li>
 </ul>
 
 <h2 id="konfiguration-sichern-und-uebertragen">Konfiguration sichern und übertragen</h2>
 <ul>
-  <li><span class="ui">Konfiguration exportieren</span> / <span class="ui">Konfiguration importieren</span>: Formulare mit PDFs, Verbindungen und Einstellungen als
-      Datei. Passwörter und Microsoft-Anmeldungen sind nicht enthalten. Gut als Sicherung.</li>
+  <li><span class="ui">Konfiguration exportieren</span> / <span class="ui">Konfiguration importieren</span>: Formulare mit PDFs, Verbindungen und Kiosk-Einstellungen als
+      Datei (JSON). Passwörter und Microsoft-Anmeldungen sind aus Sicherheitsgründen nicht enthalten und müssen je iPad neu erfasst
+      werden. Gut als Sicherung. Nach dem Import zeigt die App eine Zusammenfassung und übernimmt die importierten Einstellungen in die
+      Ansicht.</li>
   <li><span class="ui">Weiteres iPad</span>: <span class="ui">Neues iPad einrichten (QR)</span> und <span class="ui">provisioningProfile für MDM exportieren</span>, siehe
       <a href="flotte.html#qr">Mehrere iPads</a> und <a href="mdm-intune.html#profil">MDM und Intune</a>.</li>
 </ul>
@@ -175,23 +210,34 @@ einem automatisch geöffneten Formular, solange noch nichts eingegeben wurde. Da
 <h2 id="hilfe-und-sicherheit">Hilfe und Sicherheit</h2>
 <ul>
   <li><span class="ui">Einrichtungshilfen anzeigen</span>, <span class="ui">Einrichtungsassistent starten</span> und <span class="ui">Hinweise zurücksetzen</span> gelten nur für
-      dieses iPad.</li>
-  <li><span class="ui">Admin-PIN ändern</span>: aktuelle PIN, dann zweimal die neue PIN (nur Ziffern, mindestens 4).</li>
-  <li>Unter <span class="ui">Info</span> stehen die Version und der Hinweis zum Geführten Zugriff, unter <span class="ui">Rechtliches</span> Impressum,
-      Datenschutzerklärung und Nutzungsbedingungen.</li>
+      dieses iPad. Die Hilfen zeigen den Einrichtungsassistenten und kurze Hinweise zum nächsten Schritt. <span class="ui">Hinweise zurücksetzen</span>
+      zeigt ausgeblendete Hinweise und die Rückfrage vor dem Kiosk-Start erneut.</li>
+  <li><span class="ui">Admin-PIN ändern</span>: Im Fenster <span class="ui">PIN ändern</span> geben Sie die aktuelle PIN und zweimal die neue PIN ein (nur Ziffern,
+      mindestens 4), mit einem eigenen Ziffernblock. <span class="ui">PIN speichern</span> schließt die Änderung ab, die App meldet <span class="ui">PIN geändert.</span>
+      und schließt das Fenster. Bei falscher aktueller PIN, zu kurzer oder nicht übereinstimmender neuer PIN zeigt die App eine
+      Meldung. Nach zu vielen Fehlversuchen sperrt sie die Eingabe vorübergehend.</li>
+  <li>Unter <span class="ui">Info</span> stehen die Version mit Build-Nummer und der Hinweis zum Geführten Zugriff (aktivieren unter iOS-Einstellungen
+      › Bedienungshilfen › Geführter Zugriff, starten per Dreifachklick auf die Seitentaste). Der Code des Geführten Zugriffs sollte
+      nicht mit der Admin-PIN identisch sein. Unter <span class="ui">Rechtliches</span> öffnen <span class="ui">Impressum</span>, <span class="ui">Datenschutzerklärung</span> und
+      <span class="ui">Nutzungsbedingungen (EULA)</span> die jeweilige Seite im Browser.</li>
 </ul>
+<div class="box warn"><b>Die PIN kann nicht wiederhergestellt werden.</b> Bei Verlust ist der Admin-Bereich gesperrt. Nur Löschen und
+Neuinstallieren der App setzt die PIN zurück, dabei gehen alle Formulare, Verbindungen und wartenden Dokumente auf diesem iPad
+verloren. Sichern Sie die Konfiguration deshalb vorab per Export.</div>
 
 <h2 id="zuruecksetzen">Alle Daten zurücksetzen</h2>
 <p><span class="ui">Alle Daten zurücksetzen</span> löscht Formulare, Verbindungen, Anmeldungen, die Admin-PIN und noch nicht zugestellte Dokumente.
-Das iPad startet danach mit der Ersteinrichtung. Vorher nennt die App, was verloren ginge (offene Dokumente, anwesende Personen,
-Entwürfe). Leeren Sie deshalb zuerst die <a href="verbindungen.html#warteschlange">Warteschlange</a>. Läuft gerade eine Zustellung,
-bricht die App ab und löscht nichts.</p>
+Das iPad startet danach mit der Ersteinrichtung. Vor dem Zurücksetzen fragt die App <span class="ui">Wirklich alles zurücksetzen?</span> und nennt,
+was verloren ginge (nicht zugestellte Dokumente, noch eingecheckte Personen, Entwürfe bzw. offene Läufe). Erst
+<span class="ui">Endgültig zurücksetzen</span> löscht. Leeren Sie deshalb zuerst die <a href="verbindungen.html#warteschlange">Warteschlange</a>. Läuft
+gerade eine Zustellung, wartet die App bis zu 20 Sekunden (<span class="ui">Wird zurückgesetzt …</span>). Kommt die Zustellung nicht zur Ruhe,
+meldet sie <span class="ui">Zurücksetzen nicht möglich</span> und löscht nichts.</p>
 <p>Auf MDM-verwalteten iPads wird die per MDM vorgegebene Konfiguration samt PIN danach automatisch wieder angewendet.</p>
 
   <nav class="pager"><a href="mdm-intune.html">← MDM und Intune</a><a href="lizenz.html">Lizenz →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

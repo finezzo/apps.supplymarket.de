@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables, placeholders and pre-filled values — FormsAutomator</title>
+<meta name="description" content="Where variables come from, how to use placeholders like {var:Name} in file names, emails, conditions and templates, and what the app pre-fills.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/variables.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/variablen.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/variables.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/variables.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/variables.html">
+<meta property="og:title" content="Variables, placeholders and pre-filled values — FormsAutomator">
+<meta property="og:description" content="Where variables come from, how to use placeholders like {var:Name} in file names, emails, conditions and templates, and what the app pre-fills.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Variables, placeholders and pre-filled values",
+  "description": "Where variables come from, how to use placeholders like {var:Name} in file names, emails, conditions and templates, and what the app pre-fills.",
+  "url": "https://apps.supplymarket.de/formsautomator/help/variables.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+<script src="search.js?v=c830340dfa" defer></script>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../hilfe/variablen.html" hreflang="de" lang="de">Deutsche Version</a>
+  </nav>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="variables.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="crumb"><a href="./">Help</a> › Variables</div>
+  <h1>Variables, placeholders and pre-filled values</h1>
+  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#how-to-write-a-placeholder">How to write a placeholder</a></li><li><a href="#where-values-come-from">Where values come from</a></li><li><a href="#rules-for-names">Rules for names</a></li><li><a href="#when-a-variable-does-not-exist-or-is-empty">When a variable does not exist or is empty</a></li><li><a href="#what-values-look-like">What values look like</a></li><li><a href="#where-you-can-use-variables">Where you can use variables</a></li><li><a href="#pre-filled-values-what-the-app-enters-and-what-it-does-not">Pre-filled values: what the app enters and what it does not</a></li><li><a href="#examples">Examples</a></li><li><a href="#when-something-does-not-look-as-expected">When something does not look as expected</a></li></ol></nav>
+
+<p>A variable is a name with a value that the app remembers during a process, e.g. <code>LicensePlate</code> with the value
+"BOR-AB 123". A placeholder inserts the value elsewhere: in a file name, a folder, an email, a notice or a condition. This page
+explains where values come from, how names work and where you can use placeholders.</p>
+
+<h2 id="how-to-write-a-placeholder">How to write a placeholder</h2>
+<p>A placeholder is written in curly braces. The app knows these forms:</p>
+<table>
+  <tr><th>Placeholder</th><th>becomes</th></tr>
+  <tr><td><code>{var:Name}</code></td><td>the value of the variable "Name". <code>{field:Name}</code> is an equivalent older spelling.</td></tr>
+  <tr><td><code>{workflowName}</code></td><td>the name of the workflow. <code>{formName}</code> is an equivalent older spelling.</td></tr>
+  <tr><td><code>{stepName}</code></td><td>the name of the step. For "Send" in a flow it is the name of the document (for CSV tables, the table name).
+      Outside a step it stays empty.</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code>, <code>{dd.MM.yyyy}</code> &hellip;</td>
+      <td>the current date and time in the given pattern. Common letters are <code>yyyy</code> (year), <code>MM</code> (month),
+      <code>dd</code> (day), <code>HH</code> (hour), <code>mm</code> (minute) and <code>ss</code> (second).</td></tr>
+</table>
+<p>The app reads anything else in curly braces as a date pattern. A typo such as <code>{LicensePlate}</code> instead of
+<code>{var:LicensePlate}</code> therefore does not give empty text, but unexpected letters in the file name. Month names appear in the
+content language of the app (German or English).</p>
+<p>In the fields for file name, subfolder, subject and text, the <kbd>+</kbd> menu inserts the placeholders. It has the groups
+<span class="ui">General</span>, <span class="ui">Variables</span> (all variables of the workflow) and <span class="ui">Date/time</span>. You also find the placeholder table for destinations under
+<a href="connections.html#placeholders">Connections</a>.</p>
+
+<h2 id="where-values-come-from">Where values come from</h2>
+<p>A variable exists as soon as a block or a field carries a variable name. The table shows the sources.</p>
+<table>
+  <tr><th>Source</th><th>Name of the variable</th><th>Value</th></tr>
+  <tr><td><b>Inputs at run start</b> (workflows with scan or PDF steps): card <span class="ui">Run start</span> in the workflow editor, <span class="ui">Add input field</span></td>
+      <td><span class="ui">Variable name</span> of the field</td>
+      <td>text, number, date or the chosen entry. The kiosk asks for them under "Before you start", before the process begins.</td></tr>
+  <tr><td><b>Inputs after the scan</b> (on the scan step)</td><td><span class="ui">Variable name</span> of the field</td><td>as above, asked after the scan</td></tr>
+  <tr><td><b>Value zones when scanning</b> (see <a href="scanning.html">Scanning and OCR</a>)</td>
+      <td><span class="ui">Variable name</span> of the zone</td><td>the text of the zone read by text recognition</td></tr>
+  <tr><td><b>Fields of a PDF form</b></td><td>the field name in the PDF</td>
+      <td>the text the person enters. Checkboxes and option fields give "Ja" (yes) or "Nein" (no), or the export value of the chosen option.
+      Empty fields do not set a variable.</td></tr>
+  <tr><td>Block <span class="ui">Selection</span></td><td><span class="ui">Result variable</span></td>
+      <td>the chosen answer. With <span class="ui">Multiple selection</span> a list, inserted as "A, B".</td></tr>
+  <tr><td>Block <span class="ui">Input</span></td><td><span class="ui">Variable name</span> per field</td><td>like the start inputs</td></tr>
+  <tr><td>Info block with <span class="ui">Require confirmation</span></td><td><span class="ui">Variable for the time</span></td><td>time of the confirmation as <code>yyyy-MM-dd HH:mm</code></td></tr>
+  <tr><td>Block <span class="ui">Signature</span></td><td><span class="ui">Variable for the time</span></td><td>time of the signature as <code>yyyy-MM-dd HH:mm</code></td></tr>
+  <tr><td>Block <span class="ui">Scan code</span></td><td><span class="ui">Variable for the code</span></td><td>the barcode or QR code read, as text</td></tr>
+  <tr><td>Block <span class="ui">Scan document</span></td><td>zones and inputs as above; <span class="ui">Variable “attempts used up” (becomes “Ja”)</span></td>
+      <td>as for zones; the attempts variable is set to "Ja" when the allowed scan attempts are used up</td></tr>
+  <tr><td>Block <span class="ui">Calculate</span></td><td><span class="ui">Result variable</span></td><td>the result as text (see below)</td></tr>
+  <tr><td>Block <span class="ui">Look up</span></td><td><span class="ui">Variable prefix</span> plus column name, e.g. <code>Article.Description</code></td>
+      <td>the values of the row found (see <a href="data-lists.html">Data lists</a>)</td></tr>
+  <tr><td>Block <span class="ui">Checklist / Quiz</span></td><td>one variable per check item, plus optionally number of "No", score, "passed" and a table</td>
+      <td>"Ja", "Nein" or "entfällt"; number or score as a number; "passed" as "Ja" or "Nein"</td></tr>
+  <tr><td>Block <span class="ui">Positions</span></td><td>table, total, deviation in percent and number of deviations (each optional)</td>
+      <td>numbers as text; the table has the columns "Ist", "Abweichung" and "Kommentar" per position</td></tr>
+  <tr><td>Block <span class="ui">Repeat</span></td><td>counter (default <code>Nr</code>), with "for each item" the current item (default <code>Eintrag</code>), optionally a table</td>
+      <td>the number of the pass, the item, one table row per pass with the captured values</td></tr>
+  <tr><td><span class="ui">Attendance</span></td><td><code>Vorname</code>, <code>Nachname</code>, <code>arrivedAt</code>, <code>departedAt</code>, <code>autoClosed</code> and your <span class="ui">Extra fields</span></td>
+      <td>arrival and departure as date with time in ISO 8601 format, <code>autoClosed</code> as "true" or "false"</td></tr>
+</table>
+<p>In a flow you see the variables on the canvas cards as <code>{Name}</code>. Variables are shared across the whole workflow. A variable that
+is created in an earlier step is available in all later ones.</p>
+
+<h2 id="rules-for-names">Rules for names</h2>
+<ul>
+  <li><b>Unique:</b> Each variable name may be used only once in a workflow. The editor reports duplicates with
+      "Variable names must be unique across the workflow". New flow blocks automatically get a free name.</li>
+  <li><b>Spelling:</b> Upper and lower case matter. <code>{var:LicensePlate}</code> and <code>{var:licenseplate}</code> are
+      different variables. Conditions and lookups, however, compare values without regard to case.</li>
+  <li><b>Characters:</b> We recommend letters, digits and the underscore, without spaces. The closing brace <code>}</code> must not appear in a name,
+      because it ends the placeholder. A dot is allowed and is used by lookups (<code>Article.Description</code>).</li>
+  <li><b>Reserved:</b> For attendance, <code>Vorname</code>, <code>Nachname</code>, <code>arrivedAt</code>, <code>departedAt</code> and
+      <code>autoClosed</code> are taken. Extra fields must not use these names.</li>
+</ul>
+
+<h2 id="when-a-variable-does-not-exist-or-is-empty">When a variable does not exist or is empty</h2>
+<ul>
+  <li><b>Reference without a variable:</b> If a file name, subfolder, subject, text or list column refers to a variable that the
+      workflow does not (or no longer) define, the editor shows "References to undefined variables" with the places. When sending,
+      that part stays empty. The same happens when you rename or delete a field. When you delete, the app asks first if references still exist.</li>
+  <li><b>In a flow:</b> If a block uses a variable that only gets a value further down in the flow, the card warns:
+      "The variable … is used here but only gets a value further down in the flow. At this point it is still empty."
+      Then move the block behind the place that sets the value.</li>
+  <li><b>Empty when sending:</b> A placeholder without a value gives no text. Without a value, <code>LS_{var:DeliveryNo}.pdf</code> becomes <code>LS_.pdf</code>.
+      So that two processes do not overwrite each other in that case, the app automatically appends the time and an ID of the process to a file name or
+      subfolder with an empty variable, e.g. <code>LS__142305_1A2B3C.pdf</code>. In email subject and text the spot simply stays empty.</li>
+  <li><b>Warning about identical names:</b> If file name and subfolder contain neither a date with time nor a variable, the editor points out that each
+      new document replaces the previous one.</li>
+</ul>
+
+<h2 id="what-values-look-like">What values look like</h2>
+<ul>
+  <li><b>Everything is text.</b> Numbers and dates are text too. For calculating and comparing, the app reads them as a number or a date.</li>
+  <li><b>Numbers:</b> Decimal comma and decimal point are recognized. "1.234,5" counts as 1234.5.</li>
+  <li><b>Date in an input field</b> (type <span class="ui">Date (picker)</span>): The field always starts with today's date. The value is stored as <code>yyyy-MM-dd</code>,
+      e.g. <code>2026-12-10</code>. You cannot change this format in the app. A default value has no effect on date fields.</li>
+  <li><b>Date in a PDF field</b> (field type <span class="ui">Date (picker)</span>, see <a href="forms.html">PDF forms</a>): the default format is <code>dd.MM.yyyy</code>, e.g. <code>10.12.2026</code>.</li>
+  <li><b>Comparing and calculating dates:</b> Conditions and <span class="ui">Calculate</span> understand <code>yyyy-MM-dd</code> and <code>dd.MM.yyyy</code>; <span class="ui">Calculate</span> also understands <code>d.M.yyyy</code>.
+      Results of "Date plus days" take the format of the date entered (<code>yyyy-MM-dd</code> or <code>dd.MM.yyyy</code>).</li>
+  <li><b>Yes/No:</b> Checkboxes, checklists and flags such as "attempts used up" give the German words "Ja" and "Nein", even in an English app.
+      So compare with "Ja" or "Nein" in conditions.</li>
+  <li><b>Lists and tables:</b> A multiple selection is a list. In a file name it is inserted separated by commas. A table (from Repeat,
+      Look up, Checklist or Positions) has columns and rows. It is used for "for each item", "Calculate" (sum, count &hellip;), reports,
+      CSV attachments and the rows of a SharePoint list.</li>
+</ul>
+
+<h2 id="where-you-can-use-variables">Where you can use variables</h2>
+<table>
+  <tr><th>Place</th><th>What applies</th></tr>
+  <tr><td>File name and subfolder of a destination</td>
+      <td>All placeholders. The app replaces characters that are not allowed in values (<code>/ \ : * ? " &lt; &gt; | # % &amp; { }</code> and line breaks) with a hyphen.
+      Path parts that consist only of dots become "-". See <a href="connections.html#placeholders">Connections</a>.</td></tr>
+  <tr><td>Subject and text of an email (on the destination)</td>
+      <td>All placeholders. The values stay unchanged (umlauts, "&amp;" etc.). In the subject, line breaks become a space, and it has at most 200 characters.</td></tr>
+  <tr><td>Recipients of an email on the destination</td><td>Fixed addresses only, no placeholders.</td></tr>
+  <tr><td>Block <span class="ui">Send</span>: additional recipients</td><td>A placeholder such as <code>{var:CustomerMail}</code> is allowed, several addresses separated by commas. They receive the email in addition.</td></tr>
+  <tr><td>Texts in a flow</td><td>Titles, notices and texts of the blocks (e.g. Info) insert <code>{var:Name}</code> when displayed. Date and workflow name are not available there.</td></tr>
+  <tr><td>Info block with <span class="ui">Show captured values</span></td><td>Lists the values captured so far as a summary.</td></tr>
+  <tr><td>Block <span class="ui">If/Else</span></td>
+      <td>Conditions check a variable ("is equal to", "contains", "is empty", "greater than" &hellip;). With <span class="ui">Compare with another variable</span> a variable also stands on the right.
+      Enter the name here without braces.</td></tr>
+  <tr><td>Block <span class="ui">Calculate</span></td>
+      <td>The values A and B are numbers, <code>{var:&hellip;}</code> or a date placeholder, e.g. <code>{dd.MM.yyyy}</code> for today. The result is a variable.
+      Operations: numbers (e.g. <span class="ui">Percent of</span>, <span class="ui">Round</span>, <span class="ui">Increase counter</span>), columns of a table (<span class="ui">Sum of a column</span>, <span class="ui">Number of rows</span> &hellip;),
+      dates (<span class="ui">Date plus days</span>, <span class="ui">Days between two dates</span>, <span class="ui">Working days between two dates</span>, <span class="ui">Age in years</span>) and text
+      (<span class="ui">Compose text</span>, <span class="ui">Mapping (value table)</span>). If something cannot be calculated (no date, division by 0), the result is empty.</td></tr>
+  <tr><td>Block <span class="ui">Look up</span></td><td>The field <span class="ui">Value to look up</span> takes a placeholder, e.g. <code>{var:ArticleNumber}</code>.</td></tr>
+  <tr><td>Block <span class="ui">Selection</span> with <span class="ui">Answers from data list</span></td><td>The <span class="ui">Filter value</span> takes a placeholder, e.g. <code>{var:Department}</code>.</td></tr>
+  <tr><td>Block <span class="ui">Repeat</span></td><td>"n times" takes a number or <code>{var:Count}</code>. "For each item" takes the name of a list or table.</td></tr>
+  <tr><td>Block <span class="ui">Split pages</span></td><td>Page ranges may contain variables, e.g. <code>1-{var:PagesPowerOfAttorney}</code>.</td></tr>
+  <tr><td>Block <span class="ui">Fill template</span></td><td>One text with placeholders per field, e.g. <code>{var:FirstName} {var:LastName}</code>. See the next section.</td></tr>
+  <tr><td>Block <span class="ui">Create report</span>, <span class="ui">Positions</span></td><td>Choose variables and tables from the list of existing names.</td></tr>
+  <tr><td>SharePoint list (<span class="ui">Export values to a SharePoint list</span>)</td>
+      <td>One <span class="ui">Value template</span> per column with variables, workflow placeholders and date patterns (see <a href="connections.html">Connections</a>).</td></tr>
+  <tr><td>Display name in open processes</td><td>The app shows the first variable of the workflow that has a value (for workflows with scan or PDF, after the workflow name). So define
+      first the variable by which you recognize a process, e.g. the license plate.</td></tr>
+  <tr><td>Webhook</td><td>The app sends all variables of the process as <code>fields</code> (variable name and value).</td></tr>
+</table>
+
+<h2 id="pre-filled-values-what-the-app-enters-and-what-it-does-not">Pre-filled values: what the app enters and what it does not</h2>
+<h3>Default value and help text</h3>
+<p>An input field has these settings: <span class="ui">Label</span>, <span class="ui">Variable name</span>, <span class="ui">Type</span>
+(<span class="ui">Free text</span>, <span class="ui">Number</span>, <span class="ui">Date (picker)</span>, <span class="ui">Choice list</span>), <span class="ui">Required</span> (on by default),
+<span class="ui">Choices</span> (for a choice list), <span class="ui">Format mask</span> (for free text and number), <span class="ui">Default value</span> and <span class="ui">Help text</span>.</p>
+<ul>
+  <li>The <span class="ui">Default value</span> is already in the field in the kiosk; the person can change it. It only applies if there is no value yet.
+      For date fields, today's date always applies.</li>
+  <li>The <span class="ui">Format mask</span> validates the entry: <code>#</code> a digit, <code>A</code> an uppercase letter, <code>a</code> a letter,
+      <code>?</code> any character, <code>*</code> any sequence, <code>\</code> removes the special meaning of a character.
+      <code>####</code> requires four digits, <code>PO-####</code> a number with a prefix. If the value does not match, the field reports
+      "The value does not match the expected format" and the process does not continue.</li>
+  <li>If a required field is empty, the person cannot continue. If a field is not <span class="ui">Required</span>, it may stay empty. A choice list without a single choice
+      is not shown in the kiosk and counts as optional.</li>
+  <li>In a flow, an input or capture screen shows an already set value again when the person goes back. In a loop, each new pass starts empty.</li>
+</ul>
+
+<h3>Fill template</h3>
+<p>The block <span class="ui">Fill template</span> fills a PDF without a screen from the values of the process and stores it as a flat document, e.g. for an archive copy.
+The order of sources for each field:</p>
+<ol class="steps">
+  <li>Table rows: with <span class="ui">Table — optional</span> filled in, row 2 of the column "Menge" fills the field <code>Menge_2</code> (also <code>Menge2</code> or <code>Menge 2</code>).</li>
+  <li>Variable with the same name: if a PDF field is named like a variable, it takes its value automatically.</li>
+  <li>Own mapping under <span class="ui">Fields</span>: a text with placeholders. It wins over the two other sources. If you leave the text box empty, the variable with the same name applies. If the text gives nothing after insertion (e.g. an empty variable), the field stays empty. Checkboxes take "Ja" or "Nein".</li>
+</ol>
+<p>With <span class="ui">Insert signature</span> you place a signature from a <span class="ui">Signature</span> block into a field. With <span class="ui">Template per value</span>, the block uses a different PDF depending on the language
+of the process or the value of a variable; if no variant matches, the main template applies. The block <span class="ui">PDF form</span> offers this too.
+If a <span class="ui">Fill template</span> block sits in the flow before the block that creates a value or a signature, the field stays empty. The card then warns you.</p>
+
+<h3>What does not happen automatically</h3>
+<ul>
+  <li><b>Start inputs do not fill PDF fields.</b> A value from <span class="ui">Inputs at run start</span> is then available as a variable (for file names, email, conditions). The app does not write it into a field
+      of the same name in a PDF form step. The person types it in again there. The kiosk opens the form as it is prepared in the template.
+      You can fill a PDF automatically only with the block <span class="ui">Fill template</span> in a flow.</li>
+  <li><b>Variables of a PDF form only take effect after filling it in.</b> The fields of a PDF form become variables when it is submitted. Before that they are empty.</li>
+  <li><b>Variables apply within one process only.</b> A new process starts without values. Data lists are the exception: they apply to all processes (see <a href="data-lists.html">Data lists</a>).</li>
+  <li><b>Values of a process are not shared between iPads</b>, except for a pause point that can be continued on other iPads (see <a href="flows.html">Flows</a>).</li>
+</ul>
+
+<h2 id="examples">Examples</h2>
+<table>
+  <tr><th>Goal</th><th>Setting</th></tr>
+  <tr><td>File a delivery note per supplier and day</td>
+      <td>Subfolder <code>GoodsReceipt/{var:Supplier}</code>, file name <code>DeliveryNote_{var:Supplier}_{yyyy-MM-dd_HHmmss}.pdf</code></td></tr>
+  <tr><td>Check a number and use it in the name</td>
+      <td>Start input with variable name <code>OrderNo</code> and format mask <code>PO-####</code>; file name <code>{var:OrderNo}.pdf</code></td></tr>
+  <tr><td>Email with a reference</td>
+      <td>Subject <code>New report {var:LicensePlate} from {dd.MM.yyyy}</code>, text <code>Report for {var:LicensePlate} in workflow {workflowName}.</code></td></tr>
+  <tr><td>Customer gets a copy</td>
+      <td>In the block <span class="ui">Send</span> under additional recipients <code>{var:CustomerMail}</code>, if the destination is an email</td></tr>
+  <tr><td>Continue a flow only for a high value</td>
+      <td><span class="ui">Calculate</span> with "Sum of a column" into the variable <code>Total</code>, then <span class="ui">If/Else</span> with the condition "Total greater than 500"</td></tr>
+  <tr><td>Show an article from the list</td>
+      <td><span class="ui">Look up</span> with value to look up <code>{var:ArticleNumber}</code> and prefix <code>Article</code>; an info text then shows <code>{var:Article.Description}</code></td></tr>
+</table>
+
+<h2 id="when-something-does-not-look-as-expected">When something does not look as expected</h2>
+<ul>
+  <li><b>The file name contains "-" instead of characters:</b> The app replaces characters that are not allowed in values. This is intended.</li>
+  <li><b>The file name contains letters instead of a value:</b> Check whether <code>var:</code> is missing. A placeholder without <code>var:</code> counts as a date pattern.</li>
+  <li><b>The placeholder is empty:</b> Check spelling and case of the name. On the canvas you see the warning about undefined variables.</li>
+  <li><b>The flow takes the wrong path:</b> In "If/Else" the variable name is entered without braces. A variable that is not set counts as empty.</li>
+  <li><b>A value is missing in the PDF of the template:</b> Is the field named like the variable? Otherwise create a mapping under <span class="ui">Fields</span>.</li>
+</ul>
+
+  <nav class="pager"><a href="flows.html">← Flows</a><a href="data-lists.html">Data lists →</a></nav>
+  <footer>
+    <strong>All help pages</strong>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
+    No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
+    <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

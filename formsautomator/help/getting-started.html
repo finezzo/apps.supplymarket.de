@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/erste-schritte.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=13e8fae43f" data-page="getting-started.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="getting-started.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Getting started</div>
   <h1>Getting started with FormsAutomator</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
@@ -145,13 +145,22 @@
 <p>On first launch the app shows <span class="ui">Welcome to FormsAutomator</span>. At the bottom you set the admin PIN. It protects the
 admin area with forms, connections and the queue.</p>
 <ol class="steps">
-  <li>Enter the PIN twice (<span class="ui">PIN</span> and <span class="ui">Repeat PIN</span>). The PIN consists of digits only, at least 4.</li>
+  <li>Enter the PIN twice (<span class="ui">PIN</span> and <span class="ui">Repeat PIN</span>). The PIN consists of digits only, at least 4. The app opens
+      its own number pad for this (see below).</li>
   <li>Tap <span class="ui">Finish setup</span>.</li>
   <li>Confirm the <span class="ui">Remember your PIN!</span> notice with <span class="ui">PIN memorized – finish setup</span>. The admin area opens.</li>
 </ol>
 <div class="box warn"><p><strong>The PIN cannot be recovered.</strong> If it is forgotten, the only way out is to delete and reinstall
 the app. All forms, connections and undelivered documents on this iPad are lost. On devices your IT manages via MDM, the PIN can be set
 centrally (see <a href="mdm-intune.html">MDM with Intune</a>).</p></div>
+<p>The setup screen also names the way back out of the kiosk right away: tap the top right 5 times in quick succession, then enter the PIN
+(see <a href="#start-and-leave-kiosk-mode">Start and leave kiosk mode</a>).</p>
+<h3>The number pad</h3>
+<p>All PIN fields (setup, unlock, change PIN) show their own number pad with 0 to 9, a delete key and a confirm key instead of the iPad keyboard. Depending on the field,
+the confirm key is labeled <span class="ui">Next</span>, <span class="ui">Done</span>, <span class="ui">Unlock</span> or <span class="ui">Save PIN</span>.
+This way nobody types letters by accident. Input from a connected keyboard or the clipboard is accepted by the field as digits only.</p>
+<p>You can change the PIN later under <span class="ui">Settings</span> › <span class="ui">Security</span> › <span class="ui">Change admin PIN</span>. There you enter <span class="ui">Current PIN</span>, <span class="ui">New PIN (at least 4 digits)</span>
+and <span class="ui">Confirm new PIN</span> and tap <span class="ui">Save PIN</span>. The app then reports <span class="ui">PIN changed.</span></p>
 <p>Is there already a configured iPad? Then tap <span class="ui">Adopt from another iPad</span> before setting the PIN and scan its QR code.
 Connections including passwords are transferred; the forms follow via synchronization (see <a href="fleet.html">Multiple iPads</a>).</p>
 <figure class="device"><img src="images/einrichtung-start.webp" alt="First-run setup with admin PIN" loading="lazy"><figcaption>First-run setup: the admin PIN at the bottom, adopting from another iPad above it.</figcaption></figure>
@@ -183,8 +192,30 @@ Connections including passwords are transferred; the forms follow via synchroniz
 <figure class="device"><img src="images/kiosk-start.webp" alt="Kiosk start screen with tiles" loading="lazy"><figcaption>The kiosk shows each active form as a tile.</figcaption></figure>
 <div class="box"><p><strong>Back to the admin area:</strong> tap the top right corner of the screen 5 times in quick succession
 (within 3 seconds) and enter the admin PIN. This works on every kiosk screen, including an open form.</p></div>
+<h3>Hint after leaving the admin area</h3>
+<p>As long as <span class="ui">Show setup hints</span> is turned on (the default; <span class="ui">Settings</span> › <span class="ui">Help</span>), the following happens:</p>
 <ul>
-  <li>After 5 wrong PINs, input is locked for 1 minute. Further failed attempts extend the lock step by step up to 60 minutes.</li>
+  <li><strong>One-time question:</strong> The first time you tap <span class="ui">Start kiosk mode</span>, the app asks <span class="ui">Start kiosk mode?</span> and explains the way back.
+      <span class="ui">Start kiosk</span> takes you to the kiosk, <span class="ui">Cancel</span> keeps you in the admin area. After that it does not ask again.</li>
+  <li><strong>Hint in the kiosk:</strong> After you leave the admin area, the kiosk shows <span class="ui">Back to the admin area</span> at the top right for 8 seconds:
+      “Tap here at the top right 5 times in quick succession, then enter the admin PIN.” It disappears by itself or as soon as someone taps the corner.</li>
+  <li><span class="ui">Reset hints</span> (also under <span class="ui">Help</span>) shows the question and the hints again. If you turn <span class="ui">Show setup hints</span> off,
+      neither the question nor the hint appears.</li>
+</ul>
+
+<h3>Lock after wrong PINs</h3>
+<p>After 5 wrong PINs, input is locked. The lock grows longer with each further series of 5 failed attempts:</p>
+<table>
+  <tr><th>Lock</th><th>Duration</th></tr>
+  <tr><td>1st</td><td>1 minute</td></tr>
+  <tr><td>2nd</td><td>5 minutes</td></tr>
+  <tr><td>3rd</td><td>15 minutes</td></tr>
+  <tr><td>4th</td><td>30 minutes</td></tr>
+  <tr><td>5th and every further one</td><td>60 minutes</td></tr>
+</table>
+<p>The level stays until the correct PIN is entered; only then does it start again at 1 minute. It is stored in the iPad's keychain: restarting the app
+and <span class="ui">Reset all data</span> do not clear it, and setting the clock back does not shorten the lock. Only deleting and reinstalling the app resets it.</p>
+<ul>
   <li>An unused admin area closes by itself after 10 minutes (never sooner than the kiosk reset time).</li>
   <li>If no form is active, the kiosk shows <span class="ui">No offers available</span> and, while setup hints are on, the hint about the
       5 taps at the top right.</li>
@@ -220,7 +251,7 @@ for that:</p>
   <nav class="pager"><a href="./">← Overview</a><a href="forms.html">Forms →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

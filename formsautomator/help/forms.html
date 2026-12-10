@@ -127,23 +127,50 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/formulare.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=13e8fae43f" data-page="forms.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="forms.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Forms</div>
   <h1>Fill in and sign PDF forms</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#which-pdfs-work">Which PDFs work</a></li><li><a href="#create-a-form">Create a form</a></li><li><a href="#the-canvas">The canvas</a></li><li><a href="#fields-required-fields-and-field-types">Fields, required fields and field types</a></li><li><a href="#signatures">Signatures</a></li><li><a href="#inputs-at-start-and-file-names">Inputs at start and file names</a></li><li><a href="#privacy-notice">Privacy notice</a></li><li><a href="#testing">Testing</a></li><li><a href="#drafts">Drafts</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#which-pdfs-work">Which PDFs work</a></li><li><a href="#messages-on-import">Messages on import</a></li><li><a href="#pdf-without-form-fields">PDF without form fields</a></li><li><a href="#create-a-form">Create a form</a></li><li><a href="#the-workflow-list">The workflow list</a></li><li><a href="#the-canvas">The canvas</a></li><li><a href="#activate">Activating: what the app checks</a></li><li><a href="#exports-combined-pdf-and-sharepoint-list">Exports: combined PDF and SharePoint list</a></li><li><a href="#fields-required-fields-and-field-types">Fields, required fields and field types</a></li><li><a href="#photo-attachments">Photo attachments</a></li><li><a href="#signatures">Signatures</a></li><li><a href="#inputs-at-start-and-file-names">Inputs at start and file names</a></li><li><a href="#privacy-notice">Privacy notice</a></li><li><a href="#workflow-settings">Workflow settings</a></li><li><a href="#drafts">Drafts</a></li><li><a href="#multi-phase-documents">Multi-phase documents</a></li><li><a href="#testing">Testing</a></li></ol></nav>
 
 <h2 id="which-pdfs-work">Which PDFs work</h2>
 <ul>
   <li><strong>Fillable PDFs (AcroForm)</strong>, for example from Adobe Acrobat or LibreOffice. Test elaborately designed forms in the kiosk early on.</li>
   <li>A PDF <strong>without form fields</strong> can be imported, but it can only be signed, not filled in.
       See <a href="fillable-pdf.html">Make a PDF fillable</a> for how to add fields.</li>
-  <li>Password-protected PDFs and PDFs without pages are rejected.</li>
+  <li>Password-protected PDFs and PDFs without pages are rejected (see <a href="#messages-on-import">Messages on import</a>).</li>
   <li>PDFs saved with the Preview app on a Mac often lose their form fields. Use the original.</li>
 </ul>
 <p>Text fields, checkboxes, radio buttons and choice lists are recognized. If a field is named e.g. “Signature” or “Unterschrift”,
 the app suggests it as the signature field automatically.</p>
+
+<h2 id="messages-on-import">Messages on import</h2>
+<p>The app checks the file on import. If it is unusable, <span class="ui">Import failed</span> appears with one of these messages:</p>
+<table>
+  <tr><th>Message</th><th>Cause and remedy</th></tr>
+  <tr><td><span class="ui">The PDF is password-protected. Please import a version without password protection.</span></td>
+      <td>The PDF requires a password to open. Save a version without that password. A PDF that is only protected against copying or printing
+          can still be imported and filled in.</td></tr>
+  <tr><td><span class="ui">The PDF contains no pages.</span></td><td>The file is empty. Export the PDF again.</td></tr>
+  <tr><td><span class="ui">The file is not a readable PDF.</span></td><td>The file is not a PDF or is damaged.</td></tr>
+</table>
+<p>The same check applies when you replace the template with <span class="ui">Replace PDF…</span>.</p>
+
+<h2 id="pdf-without-form-fields">PDF without form fields</h2>
+<p>A PDF without form fields (no AcroForm) can be imported. The app then reports:
+<span class="ui">Note: the PDF does not contain fillable form fields (AcroForm). It can only be signed, not filled in.</span>
+When importing on the canvas, <span class="ui">Open guide</span> leads to <a href="fillable-pdf.html">Make a PDF fillable</a>.</p>
+<ul>
+  <li><strong>To fill in</strong>, the PDF needs form fields. Add them in a PDF editor and replace the template with
+      <span class="ui">Replace PDF…</span>. If the document only has to be signed, the PDF works as it is.</li>
+  <li><strong>Signature:</strong> The import only turns on <span class="ui">Signature required</span> if it detects a signature field in the PDF
+      (a name such as “Signature” or “Unterschrift”). Otherwise the switch stays off; turn it on yourself in the step editor.</li>
+  <li><strong>Position:</strong> If no signature field is chosen, the app places the signature at the bottom right of the last page.
+      The area is 210 × 80 points (about 7.4 × 2.8 cm). The step editor then warns with
+      <span class="ui">No signature field chosen …</span>. For an exact spot, create a read-only text field in the PDF as a placeholder
+      and select it as the <span class="ui">Signature field</span>.</li>
+</ul>
 
 <h2 id="create-a-form">Create a form</h2>
 <p>The fastest way is the <a href="getting-started.html#the-setup-guide">setup guide</a>. Without the guide:</p>
@@ -156,12 +183,42 @@ the app suggests it as the signature field automatically.</p>
 </ol>
 <figure class="crop"><img src="images/formulare-canvas.webp" alt="Canvas of a form workflow" loading="lazy"><figcaption>The canvas: run start on the left, steps in the middle with their destinations below, upload on the right.</figcaption></figure>
 
+<h2 id="the-workflow-list">The workflow list</h2>
+<p><span class="ui">Workflows</span> in the admin area shows all workflows. Each row has an icon, the name and below it what the workflow contains:
+<span class="ui">n steps</span>, for an attendance list <span class="ui">Attendance</span>, for a flow <span class="ui">Flow · n building blocks</span>. If a step comes from a newer app version,
+<span class="ui">(+n needs a newer version)</span> follows. On the right is the <span class="ui">Active</span> switch: only active workflows appear in the kiosk.
+Tapping the row opens the canvas.</p>
+<p>The <kbd>+</kbd> at the top right (<span class="ui">Add</span>) offers:</p>
+<table>
+  <tr><th>Entry</th><th>What it does</th></tr>
+  <tr><td><span class="ui">Assistant: Set up a PDF form …</span></td><td>starts the <a href="getting-started.html#the-setup-guide">setup guide</a></td></tr>
+  <tr><td><span class="ui">Workflow</span></td><td>creates an empty workflow “New workflow”, without steps and initially inactive. You fill it on the canvas with
+      scan and PDF form steps, for example for <a href="scanning.html">scanning</a> or multi-step processes. Part of the Pro tier.</td></tr>
+  <tr><td><span class="ui">Flow (with conditions)</span></td><td>empty flow, inactive, Pro (see <a href="flows.html">Flows</a>)</td></tr>
+  <tr><td><span class="ui">Flow from template …</span></td><td>flow from one of the templates, Pro</td></tr>
+  <tr><td><span class="ui">Import PDF form</span></td><td>creates a one-step workflow from a PDF, named after the file, inactive. Also possible in Free.</td></tr>
+  <tr><td><span class="ui">Attendance list</span></td><td>creates an attendance station, Pro (see <a href="attendance.html">Attendance</a>)</td></tr>
+  <tr><td><span class="ui">Load demo form</span></td><td>creates the bundled demo form as a workflow with the local folder as destination and a required signature.
+      There is a German and an English version; the form is not created twice. In Free it starts inactive if another workflow is already active.</td></tr>
+</table>
+<p><strong>Actions per row:</strong> swipe a row to the left or press and hold it (context menu).</p>
+<ul>
+  <li><span class="ui">Delete</span> asks first. The workflow including its PDF templates and reference scans is permanently removed. The app states how many open runs and drafts
+      are discarded with it. Deliveries that are already queued are kept.</li>
+  <li><span class="ui">Duplicate</span> creates a copy with the suffix “(Copy)”, inactive. PDF templates and reference scans are copied, not shared.</li>
+  <li><span class="ui">As flow</span> (Pro, not for flows and attendance lists) creates a copy as a flow (“(Flow)”, inactive). The original stays unchanged.
+      The app shows notes about the conversion.</li>
+</ul>
+<p><strong>Edit and order:</strong> The <span class="ui">Edit</span> button at the top left shows red delete symbols and, from two workflows on, handles for moving.
+Drag the workflows into the desired order: <strong>this is how the tiles appear in the kiosk.</strong> Centrally managed workflows (from a
+sync source) may lose their position again at the next sync if the source specifies a different order.</p>
+
 <h2 id="the-canvas">The canvas</h2>
 <p>A workflow is a chain of steps. Each step is a PDF form or a scan. Each step's destinations hang below it.</p>
 <ul>
   <li><strong>Run start</strong>: inputs asked for before filling in (see below).</li>
   <li><strong>Insert step</strong>: the <kbd>+</kbd> on the connecting line, then <span class="ui">Scan step</span> or <span class="ui">PDF form step</span>.
-      Use a step's <kbd>⋯</kbd> menu to move or remove it.</li>
+      The <kbd>⋯</kbd> menu at the top right of a step (or a long press) offers <span class="ui">Move left</span>, <span class="ui">Move right</span> and <span class="ui">Delete step</span>.</li>
   <li><strong>Destinations</strong>: <span class="ui">+ Destination</span> below a step. A step can go to several destinations, e.g. SharePoint and email.</li>
   <li><strong>Exports</strong>: <span class="ui">Add export</span> adds a <span class="ui">Combined PDF</span> (all steps in one file) or an entry in a
       <span class="ui">SharePoint list</span>.</li>
@@ -170,14 +227,69 @@ the app suggests it as the signature field automatically.</p>
 <p>If a workflow has several steps, the kiosk shows a checklist with <span class="ui">Fill in</span> or <span class="ui">Scan</span> per step and
 <span class="ui">Complete</span> at the end. Steps can be marked optional.</p>
 
+<h3>Delete a step</h3>
+<p><span class="ui">Delete step</span> asks Delete “<em>Name</em>”? first. The step including its imported PDF template (for scan steps: including reference scan and OCR zones)
+is permanently removed. The message also states how many open runs or drafts may still contain the step (they are not discarded),
+and which variables will point to nothing afterwards: file names, folders and templates that refer to them stay empty when sending.</p>
+
+<h3>The end of the chain</h3>
+<p>The last node is called <span class="ui">Upload &amp; done</span>. Below it you see <span class="ui">Thank-you screen</span> or, if <span class="ui">Keep local copy</span> is on,
+<span class="ui">Keeps a local copy</span>. For a multi-phase workflow it is called <span class="ui">Upload — awaits completion</span>. Tapping it opens the
+<a href="#workflow-settings">workflow settings</a>.</p>
+
+<h3>Warnings on the canvas</h3>
+<p>The canvas points out configuration errors before they show up in the kiosk:</p>
+<ul>
+  <li><span class="ui">Choice list without options — nothing can be selected in the kiosk: …</span>: An input field of type choice list has no answers.
+      If it is required, nobody could proceed.</li>
+  <li><span class="ui">Variable names must be unique across the workflow. Duplicated: …</span>: Two inputs, zones or fields have the same variable name.</li>
+  <li><span class="ui">References to undefined variables: … — in …</span>: A file name, subfolder or other template names a variable that does not (or no longer) exist,
+      for example after renaming a zone or after <span class="ui">Replace PDF…</span>. These parts stay empty when sending.
+      More under <a href="variables.html">Variables</a>.</li>
+</ul>
+
+<h2 id="activate">Activating: what the app checks</h2>
+<p>The app only turns on the <span class="ui">Active</span> switch (in the list and in the workflow settings) if the workflow is complete.
+Otherwise it shows a note with the next step:</p>
+<ul>
+  <li>No step: “This workflow has no steps yet. Please add at least one scan or PDF form step first.”</li>
+  <li>A PDF form step without a template: “… doesn’t have a PDF template yet. Please choose a PDF on the canvas first.”</li>
+  <li>No destination: tap <span class="ui">+ Destination</span> under a step or turn on <span class="ui">Keep local copy</span>. If there is no connection yet,
+      the note first points to <span class="ui">Connections</span>.</li>
+  <li>Email destination without a recipient (neither in the destination nor as the connection's default recipient) or with an invalid address: enter fixed addresses,
+      separated by commas. Placeholders are not possible for recipients.</li>
+  <li>Free tier: only one workflow active at a time, and no Pro features (see <a href="license.html">License</a>).</li>
+</ul>
+
+<h2 id="exports-combined-pdf-and-sharepoint-list">Exports: combined PDF and SharePoint list</h2>
+<p>With <span class="ui">Add export</span> below the steps you add two exports, each at most once per workflow.</p>
+<ul>
+  <li><strong><span class="ui">Combined PDF (all steps in one file)</span>:</strong> The PDFs of all steps of a run are merged into one document.
+      In the <span class="ui">Combined PDF</span> node you set under <span class="ui">Delivery destinations</span> where it goes. Each destination has its own subfolder and file name.
+      Variables from all steps are available. The node shows the number of destinations.</li>
+  <li><strong><span class="ui">SharePoint list export</span> (Pro):</strong> The values of a run (read and entered) are written as one row to a SharePoint list,
+      for example delivery note number and scan date into a goods-receipt register. Turn on <span class="ui">Export values to a SharePoint list</span>.
+      This only works once a SharePoint connection exists. Then choose the <span class="ui">SharePoint connector</span> (connection), load the lists with <span class="ui">Load lists</span>,
+      pick the <span class="ui">List</span> and, under <span class="ui">Column mapping</span> (after <span class="ui">Load columns</span>), assign a value to each column.
+      A mapping may mix variables, workflow tokens and date patterns. For <a href="#multi-phase-documents">multi-phase</a> workflows the first upload creates the row;
+      with <span class="ui">Update the entry on completion</span> the completion changes the same row, so there are no duplicates.
+      The node is called <span class="ui">SharePoint list</span>. A list export is a server destination and therefore not part of the Free tier.</li>
+</ul>
+<p>To remove one, press and hold the node and choose <span class="ui">Remove combined PDF</span> or <span class="ui">Remove list export</span>.</p>
+
 <h2 id="fields-required-fields-and-field-types">Fields, required fields and field types</h2>
 <p>Tap a PDF step on the canvas. In the step editor you set:</p>
 <ul>
   <li><span class="ui">Required fields</span>: one switch per field. If one is missing, the kiosk shows e.g. <span class="ui">1 required field is still missing</span> and jumps there when tapped.</li>
   <li><span class="ui">Field types</span>: text fields can be a date (with calendar), a number or a choice list. The kiosk then shows the matching input instead of the keyboard.</li>
-  <li><span class="ui">Photo attachments</span>: visitors add up to 10 photos; they are appended to the PDF as extra pages.</li>
+  <li><span class="ui">Photo attachments</span>: visitors add photos (Pro); they are appended to the PDF as extra pages. You set the maximum (see <a href="#photo-attachments">Photo attachments</a>).</li>
   <li><span class="ui">Replace PDF…</span>: upload a new version of the form. Required fields, field types and signatures are kept as long as the field names stay the same.</li>
 </ul>
+
+<h2 id="photo-attachments">Photo attachments</h2>
+<p>In the step editor of a PDF form, turn on <span class="ui">Allow photo attachments</span> under <span class="ui">Photo attachments</span>. This is part of the Pro tier.
+With <span class="ui">Up to n photos</span> you set the maximum: <strong>1 to 10, the default is 3.</strong> In the kiosk, visitors tap <span class="ui">Add photo</span>
+and take a photo with the camera or choose one from the photo library. The photos are appended to the finished PDF as extra pages.</p>
 
 <h2 id="signatures">Signatures</h2>
 <ul>
@@ -206,19 +318,88 @@ recipients, storage period and rights. Adapt it to your company; the template is
 In an attendance list it appears at every check-in.</p>
 <figure class="device"><img src="images/formulare-datenschutz.webp" alt="Privacy notice in the kiosk" loading="lazy"><figcaption>The privacy notice before a process starts.</figcaption></figure>
 
+<h2 id="workflow-settings">Workflow settings</h2>
+<p>Open the settings with the slider icon at the top right of the canvas or by tapping the last node (<span class="ui">Workflow settings</span>).
+The sections from top to bottom:</p>
+<table>
+  <tr><th>Section and field</th><th>Meaning</th></tr>
+  <tr><td><span class="ui">Workflow</span> › <span class="ui">Workflow name</span></td><td>Name in the list and kiosk. It is also part of file names (<code>{workflowName}</code>).</td></tr>
+  <tr><td><span class="ui">Kiosk headline</span></td><td>optional. Replaces the name as the headline in the kiosk, e.g. “Goods receipt — North warehouse”.</td></tr>
+  <tr><td><span class="ui">Active</span></td><td>shows or hides the tile in the kiosk. Turning it on triggers the <a href="#activate">checks</a>.</td></tr>
+  <tr><td><span class="ui">Icon</span></td><td>icon of the tile, chosen from a grid.</td></tr>
+  <tr><td><span class="ui">Synchronization</span></td><td>only for centrally managed workflows. See below.</td></tr>
+  <tr><td><span class="ui">Kiosk guidance texts</span> › <span class="ui">Introduction</span></td><td>text above the checklist in the kiosk. Only for workflows with more than one step: the kiosk opens a single PDF form directly, without a checklist.</td></tr>
+  <tr><td><span class="ui">Completion message</span></td><td>text on the thank-you screen, e.g. “Please put the original back into the folder.” Also applies to a single form.</td></tr>
+  <tr><td><span class="ui">Privacy notice</span></td><td>see <a href="#privacy-notice">Privacy notice</a>.</td></tr>
+  <tr><td><span class="ui">Drafts / resumable documents</span></td><td>only for exactly one PDF form step. See <a href="#drafts">Drafts</a>.</td></tr>
+  <tr><td><span class="ui">Multi-phase</span></td><td>see <a href="#multi-phase-documents">Multi-phase documents</a>. Flows do not have this section.</td></tr>
+  <tr><td><span class="ui">Kiosk behavior</span> › <span class="ui">Keep local copy</span></td><td>In addition to each destination, stores a copy of the finished PDF on the iPad, in a folder named after the workflow (Files app, On My iPad ›
+      FormsAutomator). The copy counts as a delivery path: a workflow that uses only this can be activated.</td></tr>
+  <tr><td><span class="ui">Inactivity timeout</span></td><td>0 to 60 minutes. At 0 the global setting applies (see <a href="settings.html">Settings</a>); otherwise, after this time without input in this workflow,
+      the kiosk returns to the start.</td></tr>
+</table>
+<p>For flows, the texts (Info, End) live in the blocks; the sections <span class="ui">Kiosk guidance texts</span> and <span class="ui">Multi-phase</span> do not apply there.</p>
+
+<h3>Detach from sync</h3>
+<p>Workflows distributed by a sync source carry the <span class="ui">Synchronization</span> section. As long as they are centrally managed, the next fetch replaces local changes with the source's state.
+For workflows from a file, the section shows the <span class="ui">Source file</span> and the button <span class="ui">Detach from sync</span>. Afterwards the workflow is purely local and sync no longer touches it.
+More under <a href="fleet.html">Multiple iPads</a>.</p>
+
+<h2 id="drafts">Drafts</h2>
+<p>With <span class="ui">Allow drafts</span> people can partially fill in a form, save it and complete it later. This is meant for personally used iPads; leave it off on
+visitor kiosks.</p>
+<ul>
+  <li><strong>Prerequisite:</strong> The workflow consists of exactly one PDF form step. With several steps, scan workflows and flows the section is missing.
+      Drafts and <a href="#multi-phase-documents">multi-phase</a> are mutually exclusive: if the workflow is multi-phase, the switch is not available.</li>
+</ul>
+<p>When drafts are on, four sub-options appear:</p>
+<table>
+  <tr><th>Option</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Confirm before completing</span></td><td>on</td><td>Before the final completion the kiosk asks <span class="ui">Complete permanently?</span> with <span class="ui">Complete now</span> and <span class="ui">Cancel</span>:
+      “The document is uploaded as the final version and the draft is removed. This cannot be undone.”</td></tr>
+  <tr><td><span class="ui">Upload interim version on save</span></td><td>off</td><td>Saving uploads the interim version to the destination right away. Each interim version replaces the same destination file.</td></tr>
+  <tr><td><span class="ui">Upload automatically on timeout</span></td><td>off</td><td>If the session ends through the inactivity timeout or the app moves to the background, the current state is uploaded, provided something was entered. An untouched form is not sent.</td></tr>
+  <tr><td><span class="ui">Show recent documents</span></td><td>off</td><td>Shows completed documents of this form again (see below). Plus <span class="ui">Last n documents</span>: 1 to 50, default 5.</td></tr>
+</table>
+<p><strong>In the kiosk</strong> the form has, instead of the single send button:</p>
+<ul>
+  <li>The <span class="ui">Draft</span> menu with <span class="ui">Save as draft</span> and <span class="ui">Upload interim version</span>. If <span class="ui">Upload interim version on save</span> is on, the button
+      <span class="ui">Save &amp; upload</span> appears instead.</li>
+  <li>The <span class="ui">Complete</span> button: uploads the final version and removes the draft. Required fields and required signatures must be filled in for this.</li>
+</ul>
+<p>A draft is also backed up locally when the inactivity timeout runs out or the person returns to the start. How long unfinished drafts are kept is set under
+<a href="settings.html">Settings</a>.</p>
+
+<h3>Resume drafts and recent documents</h3>
+<ul>
+  <li><strong>Resume:</strong> Saved drafts appear on the kiosk start screen under <span class="ui">Continue document</span> as tiles with name and time.
+      A tap opens the draft. Open runs of multi-phase workflows are listed there too. Runs of deactivated workflows only reappear once the workflow is active again.</li>
+  <li><strong>Recent documents:</strong> If <span class="ui">Show recent documents</span> is on, pressing and holding the workflow's tile opens the <span class="ui">Recent documents</span> list with name and date.
+      The app keeps only the newest n completed documents; older ones are removed. The list shows names and PDFs of earlier users, so turn it on only on personally used devices.</li>
+</ul>
+
+<h2 id="multi-phase-documents">Multi-phase documents</h2>
+<p>A multi-phase document is processed in two phases: first scan and upload, later (for example after the paper document was completed by hand) scan again and complete.
+The setting is called <span class="ui">Multi-phase document</span> and is part of the Pro tier.</p>
+<ul>
+  <li>It applies to scan and multi-step workflows. For a workflow of <strong>a single PDF form step</strong> it cannot be turned on; the app points to
+      <span class="ui">Allow drafts</span>. The reverse also holds: while drafts are on, <span class="ui">Multi-phase document</span> stays locked.</li>
+  <li><span class="ui">Discard open runs after n days</span> (0 to 365): runs that are never completed are removed after this time. At 0 it reads
+      <span class="ui">Keep open runs forever</span>.</li>
+  <li>Open runs appear in the kiosk under <span class="ui">Continue document</span>. On the canvas the end is called <span class="ui">Upload — awaits completion</span>.</li>
+  <li>Scan steps get the option <span class="ui">Re-scan in completion phase</span> (on by default).</li>
+  <li>Destinations set to <span class="ui">Overwrite original</span> replace the first upload with the completed version.</li>
+</ul>
+
 <h2 id="testing">Testing</h2>
 <p>Plain form workflows have no separate test run. Activate the workflow, fill it in once in the kiosk and check the result at the
 destination; for the local folder, in the Files app. Scan steps and flows have their own test functions
 (see <a href="scanning.html#testing">Scanning</a> and <a href="flows.html#test-run">Flows</a>).</p>
 
-<h2 id="drafts">Drafts</h2>
-<p>For workflows with exactly one form step you can turn on <span class="ui">Allow drafts</span>. The kiosk then offers
-<span class="ui">Save as draft</span>. This is meant for personally used iPads; leave it off on visitor kiosks.</p>
-
   <nav class="pager"><a href="getting-started.html">← Getting started</a><a href="fillable-pdf.html">Make a PDF fillable →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

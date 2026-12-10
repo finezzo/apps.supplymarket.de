@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/mdm-intune.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="mdm-intune.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="mdm-intune.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › MDM und Intune</div>
   <h1>Bereitstellung über MDM / VPP (Intune)</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
@@ -232,6 +232,27 @@ Speichern Sie ihn nicht ungeschützt, schicken Sie ihn nicht per E-Mail und erze
 <div class="box"><b>Immer Werttyp Zeichenfolge (String).</b> Auch die PIN muss als Zeichenfolge eingetragen sein, nicht als
 <span class="ui">Ganze Zahl</span>. Werte mit anderem Typ ignoriert die App.</div>
 
+<h3 id="anwendung">So wendet die App die Schlüssel an</h3>
+<p>Die App behandelt die Konfiguration in vier Teilen. Jeder Teil wird für sich angewendet und für sich vermerkt. Ein Teil wird erst
+wieder angewendet, wenn Sie in Ihrem MDM genau seine Werte ändern. Fehlt ein Schlüssel ganz, tut die App für diesen Teil nichts.</p>
+<table>
+  <tr><th>Teil</th><th>Schlüssel</th><th>Verhalten</th></tr>
+  <tr><td>Profil</td><td><code>provisioningProfile</code></td><td>Wird übernommen, wenn der Text ein gültiges Profil mit Inhalt ist und
+      sich anwenden lässt. Ist der Text leer, ungültig oder schlägt das Anwenden fehl, bleibt der Teil offen, und die App versucht es
+      jede Minute erneut. Ist der Wert gar kein String, ignoriert die App ihn und prüft ihn nicht erneut.</td></tr>
+  <tr><td>Admin-PIN</td><td><code>adminPIN</code></td><td>Wird gesetzt, wenn der Wert nur aus Ziffern besteht, mindestens 4 Ziffern
+      hat und das iPad noch keine PIN hat. Ein leerer Wert, andere Zeichen, weniger als 4 Ziffern oder eine vorhandene PIN
+      führen dazu, dass die App den Wert ohne Meldung verwirft. Sie versucht es nicht erneut, bis Sie den Wert im MDM ändern.</td></tr>
+  <tr><td>Geräteangaben</td><td><code>deviceName</code>, <code>deviceLocation</code>, <code>deviceSerial</code></td><td>Werden als
+      Gruppe angewendet. Name und Seriennummer übernimmt die App nur, wenn der Wert nicht leer ist. Der Standort wird auch als leerer
+      Wert übernommen und leert dann den Standort. Ändern Sie einen dieser drei Werte, wendet die App alle vorhandenen Werte der Gruppe
+      erneut an. Ein am iPad geänderter Name oder Standort wird dabei überschrieben. Dieser Teil wird nicht wiederholt.</td></tr>
+  <tr><td>Lizenz</td><td><code>licenseKey</code></td><td>Wird übernommen, wenn der Schlüssel gültig ist und die App ihn annimmt.
+      Sonst bleibt der Teil offen, und die App versucht es jede Minute erneut. Das hilft zum Beispiel, wenn die Uhr des iPads beim
+      ersten Start noch nicht stimmt.</td></tr>
+</table>
+<p>Nimmt das MDM einen Schlüssel aus der Konfiguration und trägt ihn später mit demselben Wert wieder ein, wendet die App ihn erneut an.</p>
+
 <h3>Alternativ: XML-Daten</h3>
 <p>Statt des Designers können Sie <span class="ui">XML-Daten eingeben</span> wählen. Zeichen wie <code>&amp;</code>, <code>&lt;</code> und
 <code>&gt;</code> im JSON müssen dort als <code>&amp;amp;</code>, <code>&amp;lt;</code> und <code>&amp;gt;</code> geschrieben werden.
@@ -253,7 +274,8 @@ Der Designer ist deshalb der einfachere Weg.</p>
 <ul>
   <li>Die App liest die Konfiguration beim Start und danach etwa jede Minute. Intune liefert die Werte oft erst nach dem ersten
       Start; nach ein bis zwei Minuten ist das iPad eingerichtet, die Ersteinrichtung entfällt.</li>
-  <li>Ändern Sie später einen Wert in Intune, übernimmt die App nur diesen Teil. Was am iPad eingestellt wurde, bleibt sonst erhalten.</li>
+  <li>Ändern Sie später einen Wert in Intune, übernimmt die App nur den betroffenen Teil (siehe <a href="#anwendung">oben</a>). Was am iPad
+      eingestellt wurde, bleibt sonst erhalten. Bei den Geräteangaben gilt: Ein geänderter Wert wendet alle drei erneut an.</li>
   <li>Entfernen Sie die Konfiguration, bleibt die Einrichtung auf dem iPad bestehen.</li>
   <li>Setzt jemand die App unter Einstellungen › <span class="ui">Alle Daten zurücksetzen</span> zurück, wendet sie die MDM-Konfiguration samt PIN
       danach wieder an.</li>
@@ -282,7 +304,12 @@ Einzel-App-Modus heben Sie nur in Intune auf.</p>
   <tr><td>Das iPad zeigt weiter die Ersteinrichtung.</td><td>Die Konfiguration ist noch nicht da. Lassen Sie die App ein bis zwei
       Minuten offen. Prüfen Sie in Intune, ob die Richtlinie der richtigen Gruppe zugewiesen und für die App „FormsAutomator“ ist.</td></tr>
   <tr><td>Die PIN aus Intune gilt nicht.</td><td>Das iPad hatte schon eine PIN (die App überschreibt sie nie), oder der Wert ist nicht
-      vom Werttyp Zeichenfolge (String) oder hat weniger als 4 Ziffern.</td></tr>
+      vom Werttyp Zeichenfolge (String), ist leer, enthält etwas anderes als Ziffern oder hat weniger als 4 Ziffern. Die App meldet das
+      nicht und versucht es nicht erneut. Korrigieren Sie den Wert in Intune, dann wendet sie ihn neu an.</td></tr>
+  <tr><td>Gerätename oder Seriennummer ändert sich nicht.</td><td>Ein leerer Wert wird für Name und Seriennummer ignoriert. Tragen Sie
+      einen Text ein.</td></tr>
+  <tr><td>Die Firmenlizenz wird nicht übernommen.</td><td>Der Schlüssel ist ungültig oder nicht vollständig kopiert
+      (<code>FALIC1.…</code>). Die App versucht es jede Minute erneut. Korrigieren Sie den Wert in Intune.</td></tr>
   <tr><td>Im Geräte-Status steht <code>{{serialnumber}}</code> oder nichts.</td><td>Schreibweise prüfen: genau
       <code>{{serialnumber}}</code>, klein geschrieben.</td></tr>
   <tr><td>Keine Verbindungen auf dem iPad.</td><td>Das Profil wurde nicht vollständig kopiert, oder ein Zeichen wurde in den
@@ -294,7 +321,7 @@ Einzel-App-Modus heben Sie nur in Intune auf.</p>
   <nav class="pager"><a href="flotte.html">← Mehrere iPads</a><a href="einstellungen.html">Einstellungen →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variablen, Platzhalter und Vorbelegung — FormsAutomator</title>
+<meta name="description" content="Woher Variablen kommen, wie Sie Platzhalter wie {var:Name} in Dateinamen, E-Mails, Bedingungen und Vorlagen verwenden und was die App vorbelegt.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/variablen.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/variablen.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/variables.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/variables.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/variablen.html">
+<meta property="og:title" content="Variablen, Platzhalter und Vorbelegung — FormsAutomator">
+<meta property="og:description" content="Woher Variablen kommen, wie Sie Platzhalter wie {var:Name} in Dateinamen, E-Mails, Bedingungen und Vorlagen verwenden und was die App vorbelegt.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Variablen, Platzhalter und Vorbelegung",
+  "description": "Woher Variablen kommen, wie Sie Platzhalter wie {var:Name} in Dateinamen, E-Mails, Bedingungen und Vorlagen verwenden und was die App vorbelegt.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/variablen.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+<script src="search.js?v=c830340dfa" defer></script>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/variables.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="variablen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="crumb"><a href="./">Hilfe</a> › Variablen</div>
+  <h1>Variablen, Platzhalter und Vorbelegung</h1>
+  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#so-schreiben-sie-einen-platzhalter">So schreiben Sie einen Platzhalter</a></li><li><a href="#woher-die-werte-kommen">Woher die Werte kommen</a></li><li><a href="#regeln-fuer-namen">Regeln für Namen</a></li><li><a href="#wenn-eine-variable-nicht-existiert-oder-leer-ist">Wenn eine Variable nicht existiert oder leer ist</a></li><li><a href="#wie-werte-aussehen">Wie Werte aussehen</a></li><li><a href="#wo-sie-variablen-verwenden-koennen">Wo Sie Variablen verwenden können</a></li><li><a href="#vorbelegung-was-die-app-eintraegt-und-was-nicht">Vorbelegung: was die App einträgt und was nicht</a></li><li><a href="#beispiele">Beispiele</a></li><li><a href="#wenn-etwas-nicht-wie-erwartet-erscheint">Wenn etwas nicht wie erwartet erscheint</a></li></ol></nav>
+
+<p>Eine Variable ist ein Name mit einem Wert, den die App während eines Vorgangs merkt, z.&nbsp;B. <code>Kennzeichen</code> mit dem
+Wert „BOR-AB 123“. Mit einem Platzhalter setzen Sie den Wert an anderer Stelle wieder ein: im Dateinamen, im Ordner, in einer
+E-Mail, in einem Hinweistext oder in einer Bedingung. Diese Seite erklärt, woher die Werte kommen, wie die Namen aufgebaut sind und
+wo Sie Platzhalter verwenden können.</p>
+
+<h2 id="so-schreiben-sie-einen-platzhalter">So schreiben Sie einen Platzhalter</h2>
+<p>Ein Platzhalter steht in geschweiften Klammern. Die App kennt diese Formen:</p>
+<table>
+  <tr><th>Platzhalter</th><th>wird zu</th></tr>
+  <tr><td><code>{var:Name}</code></td><td>dem Wert der Variable „Name“. <code>{field:Name}</code> ist eine gleichwertige ältere Schreibweise.</td></tr>
+  <tr><td><code>{workflowName}</code></td><td>dem Namen des Workflows. <code>{formName}</code> ist eine gleichwertige ältere Schreibweise.</td></tr>
+  <tr><td><code>{stepName}</code></td><td>dem Namen des Schritts. Bei „Senden“ im Ablauf ist es der Name des Dokuments (bei CSV-Tabellen der Tabellenname).
+      Außerhalb eines Schritts bleibt es leer.</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code>, <code>{dd.MM.yyyy}</code> &hellip;</td>
+      <td>dem aktuellen Datum und der Uhrzeit im angegebenen Muster. Üblich sind <code>yyyy</code> (Jahr), <code>MM</code> (Monat),
+      <code>dd</code> (Tag), <code>HH</code> (Stunde), <code>mm</code> (Minute) und <code>ss</code> (Sekunde).</td></tr>
+</table>
+<p>Alles andere in geschweiften Klammern liest die App als Datumsmuster. Ein Tippfehler wie <code>{Kennzeichen}</code> statt
+<code>{var:Kennzeichen}</code> ergibt deshalb keinen leeren Text, sondern unerwartete Buchstaben im Dateinamen. Monatsnamen
+erscheinen in der Inhaltssprache der App (Deutsch oder Englisch).</p>
+<p>In Eingabefeldern für Dateiname, Unterordner, Betreff und Text fügt das <kbd>+</kbd>-Menü die Platzhalter ein. Es hat die Gruppen
+<span class="ui">Allgemein</span>, <span class="ui">Variablen</span> (alle Variablen des Workflows) und <span class="ui">Datum/Uhrzeit</span>. Die Tabelle der Platzhalter für Ziele finden Sie
+auch unter <a href="verbindungen.html#platzhalter">Verbindungen</a>.</p>
+
+<h2 id="woher-die-werte-kommen">Woher die Werte kommen</h2>
+<p>Eine Variable entsteht, sobald ein Baustein oder ein Feld einen Variablennamen trägt. Die Tabelle zeigt die Quellen.</p>
+<table>
+  <tr><th>Quelle</th><th>Name der Variable</th><th>Wert</th></tr>
+  <tr><td><b>Eingaben bei Laufstart</b> (Workflows mit Scan- oder PDF-Schritten): Karte <span class="ui">Laufstart</span> im Workflow-Editor, <span class="ui">Eingabefeld hinzufügen</span></td>
+      <td><span class="ui">Variablenname</span> des Feldes</td>
+      <td>Text, Zahl, Datum oder gewählter Eintrag. Der Kiosk fragt sie unter „Bevor Sie beginnen“ ab, bevor der Vorgang startet.</td></tr>
+  <tr><td><b>Eingaben nach dem Scan</b> (am Scan-Schritt)</td><td><span class="ui">Variablenname</span> des Feldes</td><td>wie oben, nach dem Scan abgefragt</td></tr>
+  <tr><td><b>Wert-Zonen beim Scannen</b> (siehe <a href="scannen.html">Scannen und Texterkennung</a>)</td>
+      <td><span class="ui">Variablenname</span> der Zone</td><td>der per Texterkennung gelesene Text der Zone</td></tr>
+  <tr><td><b>Felder eines PDF-Formulars</b></td><td>der Feldname im PDF</td>
+      <td>der Text, den die Person eingibt. Kontrollkästchen und Optionsfelder liefern „Ja“ oder „Nein“ bzw. den Exportwert der gewählten Option.
+      Leere Felder setzen keine Variable.</td></tr>
+  <tr><td>Baustein <span class="ui">Auswahl</span></td><td><span class="ui">Ergebnis-Variable</span></td>
+      <td>die gewählte Antwort. Bei <span class="ui">Mehrfachauswahl</span> eine Liste, die als „A, B“ eingesetzt wird.</td></tr>
+  <tr><td>Baustein <span class="ui">Eingabe</span></td><td><span class="ui">Variablenname</span> je Feld</td><td>wie die Start-Eingaben</td></tr>
+  <tr><td>Baustein Info mit <span class="ui">Bestätigung verlangen</span></td><td><span class="ui">Variable für den Zeitpunkt</span></td><td>Zeitpunkt der Bestätigung als <code>yyyy-MM-dd HH:mm</code></td></tr>
+  <tr><td>Baustein <span class="ui">Unterschrift</span></td><td><span class="ui">Variable für den Zeitpunkt</span></td><td>Zeitpunkt der Unterschrift als <code>yyyy-MM-dd HH:mm</code></td></tr>
+  <tr><td>Baustein <span class="ui">Code scannen</span></td><td><span class="ui">Variable für den Code</span></td><td>der gelesene Barcode oder QR-Code als Text</td></tr>
+  <tr><td>Baustein <span class="ui">Dokument scannen</span></td><td>Zonen und Eingaben wie oben; <span class="ui">Variable „Versuche aufgebraucht“ (wird „Ja“)</span></td>
+      <td>wie bei den Zonen; die Versuchs-Variable steht auf „Ja“, wenn die erlaubten Scan-Versuche aufgebraucht sind</td></tr>
+  <tr><td>Baustein <span class="ui">Berechnen</span></td><td><span class="ui">Ergebnis-Variable</span></td><td>das Ergebnis als Text (siehe unten)</td></tr>
+  <tr><td>Baustein <span class="ui">Nachschlagen</span></td><td><span class="ui">Präfix der Variablen</span> plus Spaltenname, z.&nbsp;B. <code>Artikel.Bezeichnung</code></td>
+      <td>die Werte der gefundenen Zeile (siehe <a href="datenlisten.html">Datenlisten</a>)</td></tr>
+  <tr><td>Baustein <span class="ui">Prüfliste / Quiz</span></td><td>eine Variable je Prüfpunkt sowie optional Anzahl „Nein“, Punktzahl, „bestanden“ und eine Tabelle</td>
+      <td>„Ja“, „Nein“ oder „entfällt“; Anzahl bzw. Punktzahl als Zahl; „bestanden“ als „Ja“ oder „Nein“</td></tr>
+  <tr><td>Baustein <span class="ui">Positionen</span></td><td>Tabelle, Summe, Abweichung in Prozent und Anzahl der Abweichungen (je optional)</td>
+      <td>Zahlen als Text; die Tabelle enthält je Position die Spalten „Ist“, „Abweichung“ und „Kommentar“</td></tr>
+  <tr><td>Baustein <span class="ui">Wiederholen</span></td><td>Zähler (Standard <code>Nr</code>), bei „für jedes Element“ das aktuelle Element (Standard <code>Eintrag</code>), optional eine Tabelle</td>
+      <td>die Nummer des Durchlaufs, das Element, je Durchlauf eine Tabellenzeile mit den erfassten Werten</td></tr>
+  <tr><td><span class="ui">Anwesenheit</span></td><td><code>Vorname</code>, <code>Nachname</code>, <code>arrivedAt</code>, <code>departedAt</code>, <code>autoClosed</code> sowie Ihre <span class="ui">Zusatzfelder</span></td>
+      <td>Ankunft und Gehen als Datum mit Uhrzeit im Format ISO 8601, <code>autoClosed</code> als „true“ oder „false“</td></tr>
+</table>
+<p>Variablen aus dem Ablauf sehen Sie auf der Leinwand an den Karten als <code>{Name}</code>. Die Variablen sind im ganzen
+Workflow gemeinsam. Eine Variable, die in einem früheren Schritt entsteht, steht in allen späteren zur Verfügung.</p>
+
+<h2 id="regeln-fuer-namen">Regeln für Namen</h2>
+<ul>
+  <li><b>Eindeutig:</b> Jeder Variablenname darf im Workflow nur einmal vergeben sein. Doppelte Namen meldet der Editor mit
+      „Variablennamen müssen im gesamten Workflow eindeutig sein“. Neue Ablauf-Bausteine bekommen automatisch einen freien Namen.</li>
+  <li><b>Schreibweise:</b> Groß- und Kleinschreibung zählt. <code>{var:Kennzeichen}</code> und <code>{var:kennzeichen}</code> sind
+      verschiedene Variablen. Bedingungen und Nachschlagen vergleichen die Werte dagegen ohne Beachtung der Groß-/Kleinschreibung.</li>
+  <li><b>Zeichen:</b> Wir empfehlen Buchstaben, Ziffern und den Unterstrich, ohne Leerzeichen. Die geschweifte Klammer <code>}</code> darf nicht im Namen vorkommen,
+      weil sie den Platzhalter beendet. Ein Punkt ist erlaubt und wird beim Nachschlagen genutzt (<code>Artikel.Bezeichnung</code>).</li>
+  <li><b>Reserviert:</b> Bei Anwesenheit sind <code>Vorname</code>, <code>Nachname</code>, <code>arrivedAt</code>, <code>departedAt</code> und
+      <code>autoClosed</code> belegt. Zusatzfelder dürfen diese Namen nicht verwenden.</li>
+</ul>
+
+<h2 id="wenn-eine-variable-nicht-existiert-oder-leer-ist">Wenn eine Variable nicht existiert oder leer ist</h2>
+<ul>
+  <li><b>Verweis ohne Variable:</b> Verweist ein Dateiname, Unterordner, Betreff, Text oder eine Listen-Spalte auf eine Variable, die der
+      Workflow nicht (mehr) definiert, zeigt der Editor „Verweise auf nicht definierte Variablen“ mit den Stellen an. Beim Senden bleibt
+      dieser Teil leer. Dasselbe passiert, wenn Sie ein Feld umbenennen oder löschen. Beim Löschen fragt die App vorher nach, wenn noch Verweise bestehen.</li>
+  <li><b>Im Ablauf:</b> Benutzt ein Baustein eine Variable, die erst weiter unten im Ablauf einen Wert bekommt, warnt die Karte:
+      „Die Variable … wird hier schon benutzt, bekommt aber erst weiter unten im Ablauf einen Wert. An dieser Stelle ist sie noch leer.“
+      Schieben Sie dann den Baustein hinter die Stelle, die den Wert setzt.</li>
+  <li><b>Leer beim Senden:</b> Ein Platzhalter ohne Wert ergibt keinen Text. Aus <code>LS_{var:Lieferscheinnr}.pdf</code> wird ohne Wert <code>LS_.pdf</code>.
+      Damit sich zwei Vorgänge dann nicht gegenseitig überschreiben, hängt die App bei einer leeren Variable im Dateinamen oder Unterordner
+      automatisch Uhrzeit und Kennung des Vorgangs an, z.&nbsp;B. <code>LS__142305_1A2B3C.pdf</code>. In E-Mail-Betreff und -Text bleibt die Stelle einfach leer.</li>
+  <li><b>Warnung bei gleichen Namen:</b> Enthalten Dateiname und Unterordner weder ein Datum mit Uhrzeit noch eine Variable, weist der Editor darauf hin, dass jedes
+      neue Dokument das vorige ersetzt.</li>
+</ul>
+
+<h2 id="wie-werte-aussehen">Wie Werte aussehen</h2>
+<ul>
+  <li><b>Alles ist Text.</b> Auch Zahlen und Daten sind Text. Zum Rechnen und Vergleichen liest die App sie als Zahl oder Datum.</li>
+  <li><b>Zahlen:</b> Dezimalkomma und Dezimalpunkt werden erkannt. „1.234,5“ gilt als 1234,5.</li>
+  <li><b>Datum in einem Eingabefeld</b> (Typ <span class="ui">Datum (Picker)</span>): Das Feld beginnt immer mit dem heutigen Datum. Der Wert wird als <code>yyyy-MM-dd</code>
+      gespeichert, z.&nbsp;B. <code>2026-12-10</code>. In der App lässt sich dieses Format nicht ändern. Ein Standardwert wirkt bei Datumsfeldern nicht.</li>
+  <li><b>Datum in einem PDF-Feld</b> (Feldtyp <span class="ui">Datum (Picker)</span>, siehe <a href="formulare.html">PDF-Formulare</a>): Standardformat ist <code>dd.MM.yyyy</code>, z.&nbsp;B. <code>10.12.2026</code>.</li>
+  <li><b>Daten vergleichen und rechnen:</b> Bedingungen und <span class="ui">Berechnen</span> verstehen <code>yyyy-MM-dd</code> und <code>dd.MM.yyyy</code>; <span class="ui">Berechnen</span> versteht außerdem <code>d.M.yyyy</code>.
+      Ergebnisse von „Datum plus Tage“ erhalten das Format des eingegebenen Datums (<code>yyyy-MM-dd</code> oder <code>dd.MM.yyyy</code>).</li>
+  <li><b>Ja/Nein:</b> Kontrollkästchen, Prüflisten und Kennzeichen wie „Versuche aufgebraucht“ liefern die deutschen Wörter „Ja“ und „Nein“, auch in einer englischen App.
+      Vergleichen Sie in Bedingungen deshalb mit „Ja“ bzw. „Nein“.</li>
+  <li><b>Listen und Tabellen:</b> Eine Mehrfachauswahl ist eine Liste. In einem Dateinamen wird sie kommagetrennt eingesetzt. Eine Tabelle (aus Wiederholen,
+      Nachschlagen, Prüfliste oder Positionen) hat Spalten und Zeilen. Sie wird für „für jedes Element“, „Berechnen“ (Summe, Anzahl &hellip;), Berichte,
+      CSV-Anhänge und die Zeilen einer SharePoint-Liste verwendet.</li>
+</ul>
+
+<h2 id="wo-sie-variablen-verwenden-koennen">Wo Sie Variablen verwenden können</h2>
+<table>
+  <tr><th>Stelle</th><th>Was gilt</th></tr>
+  <tr><td>Dateiname und Unterordner eines Ziels</td>
+      <td>Alle Platzhalter. Unzulässige Zeichen in Werten (<code>/ \ : * ? " &lt; &gt; | # % &amp; { }</code> und Zeilenumbrüche) ersetzt die App durch einen Bindestrich.
+      Pfadteile, die nur aus Punkten bestehen, werden zu „-“. Siehe <a href="verbindungen.html#platzhalter">Verbindungen</a>.</td></tr>
+  <tr><td>Betreff und Text einer E-Mail (am Ziel)</td>
+      <td>Alle Platzhalter. Die Werte bleiben unverändert (Umlaute, „&amp;“ usw.). Im Betreff werden Zeilenumbrüche zu einem Leerzeichen, er hat höchstens 200 Zeichen.</td></tr>
+  <tr><td>Empfänger einer E-Mail am Ziel</td><td>Nur feste Adressen, keine Platzhalter.</td></tr>
+  <tr><td>Baustein <span class="ui">Senden</span>: zusätzliche Empfänger</td><td>Ein Platzhalter wie <code>{var:Kundenmail}</code> ist erlaubt, mehrere Adressen durch Komma getrennt. Sie erhalten die E-Mail zusätzlich.</td></tr>
+  <tr><td>Texte im Ablauf</td><td>Titel, Hinweise und Texte der Bausteine (z.&nbsp;B. Info) setzen <code>{var:Name}</code> beim Anzeigen ein. Datum und Workflow-Name sind dort nicht verfügbar.</td></tr>
+  <tr><td>Baustein <span class="ui">Info</span> mit <span class="ui">Erfasste Werte anzeigen</span></td><td>Listet die bisher erfassten Werte als Zusammenfassung.</td></tr>
+  <tr><td>Baustein <span class="ui">Wenn/Sonst</span></td>
+      <td>Bedingungen prüfen eine Variable („ist gleich“, „enthält“, „ist leer“, „größer als“ &hellip;). Mit <span class="ui">Mit anderer Variable vergleichen</span> steht rechts ebenfalls eine Variable.
+      Hier tragen Sie den Namen ohne Klammern ein.</td></tr>
+  <tr><td>Baustein <span class="ui">Berechnen</span></td>
+      <td>Die Werte A und B sind Zahlen, <code>{var:&hellip;}</code> oder ein Datumsplatzhalter, z.&nbsp;B. <code>{dd.MM.yyyy}</code> für heute. Ergebnis ist eine Variable.
+      Rechenarten: Zahlen (z.&nbsp;B. <span class="ui">Prozent von</span>, <span class="ui">Runden</span>, <span class="ui">Zähler erhöhen</span>), Spalten einer Tabelle (<span class="ui">Summe einer Spalte</span>, <span class="ui">Anzahl Zeilen</span> &hellip;),
+      Datum (<span class="ui">Datum plus Tage</span>, <span class="ui">Tage zwischen zwei Daten</span>, <span class="ui">Arbeitstage zwischen zwei Daten</span>, <span class="ui">Alter in Jahren</span>) und Text
+      (<span class="ui">Text zusammensetzen</span>, <span class="ui">Zuordnung (Wertetabelle)</span>). Ist etwas nicht berechenbar (kein Datum, Division durch 0), ist das Ergebnis leer.</td></tr>
+  <tr><td>Baustein <span class="ui">Nachschlagen</span></td><td>Das Feld <span class="ui">Gesuchter Wert</span> nimmt einen Platzhalter, z.&nbsp;B. <code>{var:Artikelnummer}</code>.</td></tr>
+  <tr><td>Baustein <span class="ui">Auswahl</span> mit <span class="ui">Antworten aus Datenliste</span></td><td>Der <span class="ui">Filterwert</span> nimmt einen Platzhalter, z.&nbsp;B. <code>{var:Abteilung}</code>.</td></tr>
+  <tr><td>Baustein <span class="ui">Wiederholen</span></td><td>„n-mal“ nimmt eine Zahl oder <code>{var:Anzahl}</code>. „Für jedes Element“ nimmt den Namen einer Liste oder Tabelle.</td></tr>
+  <tr><td>Baustein <span class="ui">Seiten trennen</span></td><td>Seitenangaben dürfen Variablen enthalten, z.&nbsp;B. <code>1-{var:SeitenVollmacht}</code>.</td></tr>
+  <tr><td>Baustein <span class="ui">Vorlage befüllen</span></td><td>Pro Feld ein Text mit Platzhaltern, z.&nbsp;B. <code>{var:Vorname} {var:Nachname}</code>. Siehe nächster Abschnitt.</td></tr>
+  <tr><td>Baustein <span class="ui">Bericht erzeugen</span>, <span class="ui">Positionen</span></td><td>Wählen Sie Variablen und Tabellen aus der Liste der vorhandenen Namen.</td></tr>
+  <tr><td>SharePoint-Liste (<span class="ui">Werte in eine SharePoint-Liste exportieren</span>)</td>
+      <td>Je Spalte ein <span class="ui">Wert-Template</span> mit Variablen, Workflow-Platzhaltern und Datumsmustern (siehe <a href="verbindungen.html">Verbindungen</a>).</td></tr>
+  <tr><td>Anzeigename in „Offene Vorgänge“</td><td>Die App zeigt die erste Variable des Workflows, die einen Wert hat (bei Workflows mit Scan oder PDF nach dem Workflow-Namen). Vergeben Sie
+      deshalb als Erstes die Variable, an der Sie einen Vorgang erkennen, z.&nbsp;B. das Kennzeichen.</td></tr>
+  <tr><td>Webhook</td><td>Die App schickt alle Variablen des Vorgangs als <code>fields</code> mit (Variablenname und Wert).</td></tr>
+</table>
+
+<h2 id="vorbelegung-was-die-app-eintraegt-und-was-nicht">Vorbelegung: was die App einträgt und was nicht</h2>
+<h3>Standardwert und Hilfetext</h3>
+<p>Ein Eingabefeld hat diese Einstellungen: <span class="ui">Bezeichnung</span>, <span class="ui">Variablenname</span>, <span class="ui">Typ</span>
+(<span class="ui">Freitext</span>, <span class="ui">Zahl</span>, <span class="ui">Datum (Picker)</span>, <span class="ui">Auswahlliste</span>), <span class="ui">Erforderlich</span> (standardmäßig an),
+<span class="ui">Auswahlmöglichkeiten</span> (bei einer Auswahlliste), <span class="ui">Format-Maske</span> (bei Freitext und Zahl), <span class="ui">Standardwert</span> und <span class="ui">Hilfetext</span>.</p>
+<ul>
+  <li>Der <span class="ui">Standardwert</span> steht im Kiosk schon im Feld, die Person kann ihn ändern. Er wirkt nur, wenn noch kein Wert vorhanden ist.
+      Bei Datumsfeldern gilt immer das heutige Datum.</li>
+  <li>Die <span class="ui">Format-Maske</span> prüft die Eingabe: <code>#</code> eine Ziffer, <code>A</code> ein Großbuchstabe, <code>a</code> ein Buchstabe,
+      <code>?</code> ein beliebiges Zeichen, <code>*</code> eine beliebige Folge, <code>\</code> hebt die Bedeutung eines Zeichens auf.
+      <code>####</code> verlangt vier Ziffern, <code>PO-####</code> eine Nummer mit Präfix. Passt der Wert nicht, meldet das Feld
+      „Der Wert entspricht nicht dem erwarteten Format“ und der Vorgang geht nicht weiter.</li>
+  <li>Ist ein Pflichtfeld leer, kommt die Person nicht weiter. Ist ein Feld nicht <span class="ui">Erforderlich</span>, darf es leer bleiben. Eine Auswahlliste ohne eine einzige Auswahlmöglichkeit
+      wird im Kiosk nicht angezeigt und gilt als optional.</li>
+  <li>Im Ablauf zeigt eine Eingabe oder ein Erfassen-Bildschirm einen schon gesetzten Wert wieder an, wenn die Person zurückgeht. In einer Schleife beginnt jeder neue Durchlauf leer.</li>
+</ul>
+
+<h3>Vorlage befüllen</h3>
+<p>Der Baustein <span class="ui">Vorlage befüllen</span> füllt ein PDF ohne Bildschirm aus den Werten des Vorgangs und legt es als flaches Dokument ab, z.&nbsp;B. für ein Archiv-Exemplar.
+Die Reihenfolge der Quellen für jedes Feld:</p>
+<ol class="steps">
+  <li>Tabellenzeilen: Mit <span class="ui">Tabelle — optional</span> gewählt, füllt Zeile 2 der Spalte „Menge“ das Feld <code>Menge_2</code> (auch <code>Menge2</code> oder <code>Menge 2</code>).</li>
+  <li>Gleichnamige Variable: Heißt ein PDF-Feld wie eine Variable, übernimmt es deren Wert automatisch.</li>
+  <li>Eigene Zuordnung unter <span class="ui">Felder</span>: ein Text mit Platzhaltern. Sie gewinnt gegen die beiden anderen Quellen. Lassen Sie das Textfeld leer, gilt die gleichnamige Variable. Ergibt der Text nach dem Einsetzen nichts (z.&nbsp;B. eine leere Variable), bleibt das Feld leer. Ankreuzfelder nehmen „Ja“ oder „Nein“.</li>
+</ol>
+<p>Unterschriften setzen Sie mit <span class="ui">Unterschrift einsetzen</span> aus einem Baustein <span class="ui">Unterschrift</span> in ein Feld ein. Mit <span class="ui">Vorlage je Wert</span> nimmt der Baustein je nach Sprache
+des Vorgangs oder je nach Wert einer Variable ein anderes PDF; passt keine Variante, gilt die Hauptvorlage. Das gibt es auch beim Baustein <span class="ui">PDF-Formular</span>.
+Liegt ein Baustein <span class="ui">Vorlage befüllen</span> im Ablauf vor dem Baustein, der einen Wert oder eine Unterschrift erzeugt, bleibt das Feld leer. Die Karte warnt dann.</p>
+
+<h3>Was nicht automatisch passiert</h3>
+<ul>
+  <li><b>Start-Eingaben füllen keine PDF-Felder.</b> Ein Wert aus <span class="ui">Eingaben bei Laufstart</span> steht danach als Variable zur Verfügung (für Dateinamen, E-Mail, Bedingungen). In ein gleichnamiges
+      Feld eines PDF-Formular-Schritts schreibt ihn die App nicht. Die Person tippt es dort noch einmal ein. Der Kiosk öffnet das Formular so, wie es in der Vorlage vorbereitet ist.
+      Automatisch füllen können Sie ein PDF nur mit dem Baustein <span class="ui">Vorlage befüllen</span> im Ablauf.</li>
+  <li><b>Variablen eines PDF-Formulars wirken erst nach dem Ausfüllen.</b> Die Felder eines PDF-Formulars werden mit dem Absenden zu Variablen. Vorher sind sie leer.</li>
+  <li><b>Variablen gelten nur in einem Vorgang.</b> Ein neuer Vorgang beginnt ohne Werte. Eine Ausnahme sind Datenlisten: Die gelten für alle Vorgänge (siehe <a href="datenlisten.html">Datenlisten</a>).</li>
+  <li><b>Werte eines Vorgangs werden nicht zwischen iPads geteilt</b>, außer bei einem Haltepunkt, der auf anderen iPads fortsetzbar ist (siehe <a href="ablaeufe.html">Abläufe</a>).</li>
+</ul>
+
+<h2 id="beispiele">Beispiele</h2>
+<table>
+  <tr><th>Ziel</th><th>Einstellung</th></tr>
+  <tr><td>Lieferschein pro Lieferant und Tag ablegen</td>
+      <td>Unterordner <code>Wareneingang/{var:Lieferant}</code>, Dateiname <code>Lieferschein_{var:Lieferant}_{yyyy-MM-dd_HHmmss}.pdf</code></td></tr>
+  <tr><td>Nummer prüfen und im Namen verwenden</td>
+      <td>Start-Eingabe mit Variablenname <code>Bestellnr</code> und Format-Maske <code>PO-####</code>; Dateiname <code>{var:Bestellnr}.pdf</code></td></tr>
+  <tr><td>E-Mail mit Bezug</td>
+      <td>Betreff <code>Neue Meldung {var:Kennzeichen} vom {dd.MM.yyyy}</code>, Text <code>Meldung zu {var:Kennzeichen} im Workflow {workflowName}.</code></td></tr>
+  <tr><td>Kunde bekommt eine Kopie</td>
+      <td>Im Baustein <span class="ui">Senden</span> bei den zusätzlichen Empfängern <code>{var:Kundenmail}</code>, wenn das Ziel eine E-Mail ist</td></tr>
+  <tr><td>Ablauf nur bei hohem Wert fortsetzen</td>
+      <td><span class="ui">Berechnen</span> mit „Summe einer Spalte“ in der Variable <code>Gesamt</code>, danach <span class="ui">Wenn/Sonst</span> mit der Bedingung „Gesamt größer als 500“</td></tr>
+  <tr><td>Artikel aus der Liste anzeigen</td>
+      <td><span class="ui">Nachschlagen</span> mit Gesuchtem Wert <code>{var:Artikelnummer}</code> und Präfix <code>Artikel</code>; ein Info-Text zeigt danach <code>{var:Artikel.Bezeichnung}</code></td></tr>
+</table>
+
+<h2 id="wenn-etwas-nicht-wie-erwartet-erscheint">Wenn etwas nicht wie erwartet erscheint</h2>
+<ul>
+  <li><b>Der Dateiname enthält „-“ statt Zeichen:</b> Die App ersetzt unzulässige Zeichen aus Werten. Das ist gewollt.</li>
+  <li><b>Der Dateiname enthält Buchstaben statt Wert:</b> Prüfen Sie, ob <code>var:</code> fehlt. Ein Platzhalter ohne <code>var:</code> gilt als Datumsmuster.</li>
+  <li><b>Der Platzhalter ist leer:</b> Prüfen Sie Schreibweise und Groß-/Kleinschreibung des Namens. Auf der Leinwand sehen Sie die Warnung zu nicht definierten Variablen.</li>
+  <li><b>Der Ablauf nimmt den falschen Weg:</b> In „Wenn/Sonst“ steht der Variablenname ohne Klammern. Eine nicht gesetzte Variable gilt als leer.</li>
+  <li><b>Ein Wert fehlt im PDF der Vorlage:</b> Heißt das Feld wie die Variable? Sonst legen Sie eine Zuordnung unter <span class="ui">Felder</span> an.</li>
+</ul>
+
+  <nav class="pager"><a href="ablaeufe.html">← Abläufe</a><a href="datenlisten.html">Datenlisten →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

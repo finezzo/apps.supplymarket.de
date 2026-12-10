@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/getting-started.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="erste-schritte.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="erste-schritte.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Erste Schritte</div>
   <h1>Erste Schritte mit FormsAutomator</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
@@ -145,13 +145,22 @@
 <p>Beim ersten Start zeigt die App <span class="ui">Willkommen bei FormsAutomator</span>. Unten legen Sie die Admin-PIN fest. Sie schützt den
 Verwaltungsbereich mit Formularen, Verbindungen und Warteschlange.</p>
 <ol class="steps">
-  <li>PIN zweimal eingeben (<span class="ui">PIN</span> und <span class="ui">PIN wiederholen</span>). Die PIN besteht nur aus Ziffern, mindestens 4.</li>
+  <li>PIN zweimal eingeben (<span class="ui">PIN</span> und <span class="ui">PIN wiederholen</span>). Die PIN besteht nur aus Ziffern, mindestens 4. Dafür öffnet die App
+      einen eigenen Ziffernblock (siehe unten).</li>
   <li><span class="ui">Einrichtung abschließen</span> tippen.</li>
   <li>Den Hinweis <span class="ui">PIN gut merken!</span> mit <span class="ui">PIN gemerkt – Einrichtung abschließen</span> bestätigen. Danach öffnet sich der Verwaltungsbereich.</li>
 </ol>
 <div class="box warn"><p><strong>Die PIN lässt sich nicht wiederherstellen.</strong> Ist sie vergessen, hilft nur, die App zu löschen und
 neu zu installieren. Dabei gehen alle Formulare, Verbindungen und noch nicht zugestellten Dokumente auf diesem iPad verloren.
 Auf Geräten, die Ihre IT per MDM verwaltet, kann die PIN zentral vorgegeben werden (siehe <a href="mdm-intune.html">MDM mit Intune</a>).</p></div>
+<p>Der Einrichtungsbildschirm nennt auch gleich den Rückweg aus dem Kiosk: 5-mal schnell oben rechts tippen, dann die PIN eingeben
+(siehe <a href="#kiosk-modus-starten-und-verlassen">Kiosk-Modus starten und verlassen</a>).</p>
+<h3>Der Ziffernblock</h3>
+<p>Alle PIN-Felder (Einrichtung, Entsperren, PIN ändern) zeigen statt der iPad-Tastatur einen eigenen Ziffernblock mit 0 bis 9, einer Löschtaste und einer
+Bestätigungstaste. Sie trägt je nach Feld die Beschriftung <span class="ui">Weiter</span>, <span class="ui">Fertig</span>, <span class="ui">Entsperren</span> oder <span class="ui">PIN speichern</span>.
+So tippt niemand versehentlich Buchstaben. Eingaben von einer angeschlossenen Tastatur oder aus der Zwischenablage nimmt das Feld nur als Ziffern an.</p>
+<p>Ändern können Sie die PIN später unter <span class="ui">Einstellungen</span> › <span class="ui">Sicherheit</span> › <span class="ui">Admin-PIN ändern</span>. Dort geben Sie <span class="ui">Aktuelle PIN</span>, <span class="ui">Neue PIN (mind. 4 Ziffern)</span>
+und <span class="ui">Neue PIN bestätigen</span> ein und tippen <span class="ui">PIN speichern</span>. Danach meldet die App <span class="ui">PIN geändert.</span></p>
 <p>Gibt es schon ein eingerichtetes iPad? Dann tippen Sie vor der PIN auf <span class="ui">Von anderem iPad übernehmen</span> und scannen dessen QR-Code.
 Die Verbindungen samt Passwörtern kommen dann mit, die Formulare folgen über die Synchronisation
 (siehe <a href="flotte.html">Mehrere iPads</a>).</p>
@@ -185,8 +194,30 @@ mit <span class="ui">Kiosk-Modus starten</span>.</p>
 <div class="box"><p><strong>Zurück in den Verwaltungsbereich:</strong> Tippen Sie 5-mal schnell hintereinander (innerhalb von 3 Sekunden)
 oben rechts in die Ecke des Bildschirms und geben Sie die Admin-PIN ein. Das funktioniert auf allen Kiosk-Bildschirmen, auch in einem
 geöffneten Formular.</p></div>
+<h3>Hinweis nach dem Verlassen der Verwaltung</h3>
+<p>Solange <span class="ui">Einrichtungshilfen anzeigen</span> eingeschaltet ist (Voreinstellung; <span class="ui">Einstellungen</span> › <span class="ui">Hilfe</span>), geschieht Folgendes:</p>
 <ul>
-  <li>Nach 5 falschen PINs sperrt die Eingabe für 1 Minute. Weitere Fehlversuche verlängern die Sperre schrittweise bis auf 60 Minuten.</li>
+  <li><strong>Einmalige Rückfrage:</strong> Beim ersten Tipp auf <span class="ui">Kiosk-Modus starten</span> fragt die App <span class="ui">Kiosk-Modus starten?</span> und erklärt den Rückweg.
+      Mit <span class="ui">Kiosk starten</span> geht es in den Kiosk, mit <span class="ui">Abbrechen</span> bleiben Sie im Verwaltungsbereich. Danach fragt sie nicht mehr.</li>
+  <li><strong>Hinweis im Kiosk:</strong> Nach dem Verlassen des Verwaltungsbereichs blendet der Kiosk 8 Sekunden lang oben rechts <span class="ui">Zurück zur Verwaltung</span> ein:
+      „5-mal schnell hier oben rechts tippen, dann die Admin-PIN eingeben.“ Er verschwindet von selbst oder sobald jemand in die Ecke tippt.</li>
+  <li><span class="ui">Hinweise zurücksetzen</span> (ebenfalls unter <span class="ui">Hilfe</span>) zeigt die Rückfrage und die Hinweise wieder an. Schalten Sie <span class="ui">Einrichtungshilfen anzeigen</span> aus,
+      erscheinen weder Rückfrage noch Hinweis.</li>
+</ul>
+
+<h3>Sperre nach falschen PINs</h3>
+<p>Nach 5 falschen PINs sperrt die Eingabe. Die Sperre wird mit jeder weiteren Serie von 5 Fehlversuchen länger:</p>
+<table>
+  <tr><th>Sperre</th><th>Dauer</th></tr>
+  <tr><td>1.</td><td>1 Minute</td></tr>
+  <tr><td>2.</td><td>5 Minuten</td></tr>
+  <tr><td>3.</td><td>15 Minuten</td></tr>
+  <tr><td>4.</td><td>30 Minuten</td></tr>
+  <tr><td>5. und jede weitere</td><td>60 Minuten</td></tr>
+</table>
+<p>Die Stufe bleibt, bis die richtige PIN eingegeben wird. Erst dann beginnt es wieder bei 1 Minute. Sie wird im Schlüsselbund des iPads gespeichert: Ein Neustart der App
+und <span class="ui">Alle Daten zurücksetzen</span> heben sie nicht auf, und eine zurückgestellte Uhr verkürzt die Sperre nicht. Nur ein Löschen und Neuinstallieren der App setzt sie zurück.</p>
+<ul>
   <li>Ein unbenutzter Verwaltungsbereich schließt sich nach 10 Minuten von selbst (nie früher als die Kiosk-Rückkehrzeit).</li>
   <li>Ist kein Formular aktiv, zeigt der Kiosk <span class="ui">Keine Angebote verfügbar</span> und, solange die Einrichtungshilfen an sind,
       den Hinweis auf die 5 Tipps oben rechts.</li>
@@ -222,7 +253,7 @@ steht unter <a href="mdm-intune.html#einzel-app-modus">MDM mit Intune</a>.</p>
   <nav class="pager"><a href="./">← Übersicht</a><a href="formulare.html">Formulare →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

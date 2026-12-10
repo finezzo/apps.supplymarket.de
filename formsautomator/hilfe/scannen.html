@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/scanning.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="scannen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="scannen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Scannen und Texterkennung</div>
   <h1>Dokumente scannen und Werte auslesen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-der-scan-kann">Was der Scan kann</a></li><li><a href="#einen-scan-schritt-anlegen">Einen Scan-Schritt anlegen</a></li><li><a href="#referenzscan-und-ocr-zonen">Referenzscan und OCR-Zonen</a></li><li><a href="#formatmasken">Formatmasken</a></li><li><a href="#falsche-dokumente-abweisen">Falsche Dokumente abweisen</a></li><li><a href="#testen">Mit einem Beispieldokument testen</a></li><li><a href="#so-sieht-es-im-kiosk-aus">So sieht es im Kiosk aus</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-der-scan-kann">Was der Scan kann</a></li><li><a href="#einen-scan-workflow-anlegen">Einen Scan-Workflow anlegen</a></li><li><a href="#einen-scan-schritt-anlegen">Einen Scan-Schritt anlegen</a></li><li><a href="#referenzscan-und-ocr-zonen">Referenzscan und OCR-Zonen</a></li><li><a href="#suchtoleranz-der-zonen">Suchtoleranz der Zonen</a></li><li><a href="#formatmasken">Formatmasken</a></li><li><a href="#falsche-dokumente-abweisen">Falsche Dokumente abweisen</a></li><li><a href="#testen">Mit einem Beispieldokument testen</a></li><li><a href="#so-sieht-es-im-kiosk-aus">So sieht es im Kiosk aus</a></li><li><a href="#texterkennung-und-sprachen">Texterkennung und Sprachen</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
 
 <h2 id="was-der-scan-kann">Was der Scan kann</h2>
 <p>Ein Scan-Schritt fotografiert Papierdokumente wie Lieferscheine, Rechnungen oder Ausweiskopien mit der Kamera des iPads. Die App
@@ -141,12 +141,30 @@ Lieferscheinnummer landen automatisch in Variablen, die Sie im Dateinamen oder i
 <p>Texterkennung und Prüfung laufen vollständig auf dem iPad (Apple Vision). Kein Bild und kein Text geht dafür an einen fremden Dienst.
 Scan-Schritte gehören zur Stufe Pro.</p>
 
+<h2 id="einen-scan-workflow-anlegen">Einen Scan-Workflow anlegen</h2>
+<p>Scan-Workflows legen Sie ohne den Einrichtungsassistenten an, der nur PDF-Formulare einrichtet:</p>
+<ol class="steps">
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> (<span class="ui">Hinzufügen</span>) › <span class="ui">Workflow</span>. Das gehört zur Stufe Pro; in Free zeigt die App die Lizenzübersicht.
+      Es entsteht ein leerer Workflow „Neuer Workflow“ ohne Schritte. Er ist zunächst inaktiv und erscheint noch nicht im Kiosk.</li>
+  <li>Tippen Sie auf die Zeile, um die Leinwand zu öffnen. Benennen Sie den Workflow unter <span class="ui">Workflow-Einstellungen</span> (Regler-Symbol oben rechts).</li>
+  <li>Fügen Sie Schritte ein (siehe unten) und legen Sie unter einem Schritt mit <span class="ui">+ Ziel</span> fest, wohin die Scans gehen.
+      Mehr zur Leinwand, zu Zielen und zum Aktivieren steht unter <a href="formulare.html">Formulare</a>.</li>
+  <li>Schalten Sie den Workflow auf <span class="ui">Aktiv</span>. Ohne Schritt und ohne Ziel lässt er sich nicht aktivieren.</li>
+</ol>
+<p>Dauert ein Vorgang länger, etwa weil das Papierdokument erst später abgeschlossen wird, schalten Sie <span class="ui">Mehrphasiges Dokument</span> ein
+(siehe <a href="formulare.html#mehrphasige-dokumente">Mehrphasige Dokumente</a>).</p>
+
 <h2 id="einen-scan-schritt-anlegen">Einen Scan-Schritt anlegen</h2>
 <ol class="steps">
   <li>Öffnen Sie den Workflow und tippen Sie auf das <kbd>+</kbd> auf der Verbindungslinie, dann <span class="ui">Scan-Schritt</span>.</li>
-  <li>Tippen Sie auf den neuen Schritt. Geben Sie <span class="ui">Schrittname</span> und <span class="ui">Anleitung</span> ein, z.&nbsp;B. „Legen Sie den Lieferschein flach auf den Tisch“.</li>
-  <li>Legen Sie fest, ob der Schritt <span class="ui">Erforderlich</span> ist und wie viele Seiten erlaubt sind (Mindest- und Höchstanzahl).</li>
+  <li>Tippen Sie auf den neuen Schritt. Geben Sie <span class="ui">Schrittname</span> und <span class="ui">Anleitung</span> ein, z.&nbsp;B. „Legen Sie den Lieferschein flach auf den Tisch“.
+      Der Name erscheint auf der Kiosk-Checkliste, die Anleitung vor dem Scannen.</li>
+  <li>Legen Sie fest, ob der Schritt <span class="ui">Erforderlich</span> ist. Mit <span class="ui">Mindestanzahl Seiten</span> (1 bis 50) und <span class="ui">Höchstanzahl Seiten</span>
+      (bis 100, voreingestellt <span class="ui">unbegrenzt</span>) begrenzen Sie die Seitenzahl.</li>
   <li><span class="ui">Seiten automatisch drehen</span> ist eingeschaltet: Quer oder kopfüber gescannte Seiten werden vor der Texterkennung gerade gestellt.</li>
+  <li>Bei einem mehrphasigen Workflow gibt es zusätzlich <span class="ui">In der Abschlussphase erneut scannen</span> (voreingestellt an).</li>
+  <li>Unter <span class="ui">Eingaben nach diesem Scan</span> fügen Sie mit <span class="ui">Eingabefeld hinzufügen</span> Felder hinzu, die zusammen mit den erkannten Werten nach dem Scan abgefragt werden.
+      Ihre Werte werden zu Variablen.</li>
 </ol>
 <figure class="crop"><img src="bilder/scan-canvas.webp" alt="Workflow Wareneingang mit zwei Scan-Schritten" loading="lazy"><figcaption>Ein Workflow mit zwei Scan-Schritten: Lieferschein (mit Texterkennung) und optionale Schadensmeldung.</figcaption></figure>
 
@@ -163,6 +181,19 @@ Scan-Schritte gehören zur Stufe Pro.</p>
       optional eine <span class="ui">Formatmaske</span> und ob der Wert Pflicht ist.</li>
   <li>Mit <span class="ui">OCR testen</span> sehen Sie sofort, was die App auf dem Beispiel erkennt.</li>
 </ol>
+<p>Im Schritt gibt es außerdem <span class="ui">Referenzscan ersetzen</span> und <span class="ui">Referenzscan entfernen</span>. Beim Entfernen verschwinden auch alle Zonen darauf; Variablen,
+auf die Dateinamen oder Vorlagen verweisen, bleiben danach leer. Eine einzelne Zone entfernen Sie im Inspektor mit <span class="ui">Zone löschen</span> bzw. <span class="ui">Prüf-Zone löschen</span>.</p>
+
+<h2 id="suchtoleranz-der-zonen">Suchtoleranz der Zonen</h2>
+<p>Gescannte Seiten sitzen nie exakt gleich wie der Referenzscan. Damit eine Zone trotzdem trifft, sucht die App etwas über ihren Rand hinaus.
+Wie weit, stellen Sie im Inspektor mit dem Regler <span class="ui">Suchtoleranz</span> ein. Er zeigt den Wert als Anteil der Seite, z.&nbsp;B. <span class="ui">Suchtoleranz: 4% der Seite</span>:
+Das Rechteck wird an jeder Kante um diesen Anteil der Seitenbreite bzw. -höhe vergrößert.</p>
+<ul>
+  <li>Der Regler reicht von 0 bis 15&nbsp;%.</li>
+  <li>Voreinstellung bei einer <span class="ui">Wert-Zone</span>: <strong>4&nbsp;%</strong>. Bei einer <span class="ui">Prüf-Zone</span>: <strong>6&nbsp;%</strong>.</li>
+  <li>Zu klein: Wenn die Seite leicht verrutscht oder schief liegt, fehlt der Text, und der Wert bleibt leer oder die Prüfung schlägt fehl.</li>
+  <li>Zu groß: Die Zone nimmt Text aus der Nachbarschaft mit. Prüfen Sie das mit <span class="ui">OCR testen</span>.</li>
+</ul>
 <figure class="device"><img src="bilder/scan-zonen.webp" alt="Zonen-Editor mit Wert-Zone und Prüf-Zone auf einem Lieferschein" loading="lazy"><figcaption>Zonen-Editor: grün die Prüf-Zone „LIEFERSCHEIN“, orange die Wert-Zone für die Lieferscheinnummer.</figcaption></figure>
 <div class="box"><b>Zonen nur auf Seite 1.</b> Zonen und Prüfbereiche gelten für die erste Seite des Referenzscans. Stehen wichtige
 Angaben auf späteren Seiten, nehmen Sie einen zweiten Scan-Schritt oder eine Prüfung ohne festen Bereich.</div>
@@ -185,10 +216,15 @@ Rechnungsnummern. Alle anderen Zeichen müssen genau so im Dokument stehen (Gro�
 <h2 id="falsche-dokumente-abweisen">Falsche Dokumente abweisen</h2>
 <p>Unter <span class="ui">Dokumenten-Verifikation</span> legen Sie fest, woran die App das richtige Dokument erkennt. Jede Prüfung hat eine
 Beschreibung (wird bei Fehlschlag angezeigt) und einen Text oder eine Maske, die im Dokument stehen muss. Mit einer Prüf-Zone muss
-der Text in diesem Bereich stehen, sonst irgendwo im Dokument.</p>
+der Text in diesem Bereich stehen, sonst irgendwo im Dokument. Der Text wird ohne Beachtung von Groß- und Kleinschreibung gesucht. Mit
+<span class="ui">Format-Maske verwenden</span> gilt stattdessen eine Maske (siehe oben). <span class="ui">Bereich lösen</span> macht eine bereichsgebundene Prüfung wieder zu einer Prüfung für das ganze Dokument.</p>
 <p>Der Scan wird nur angenommen, wenn <b>alle</b> Prüfungen zutreffen. Sonst meldet der Kiosk <span class="ui">Das sieht nicht wie das erwartete Dokument aus</span>, nennt die fehlenden Merkmale und bietet <span class="ui">Erneut scannen</span> an. Die Seiten eines abgewiesenen Scans werden nicht gespeichert.</p>
 <figure class="device"><img src="bilder/scan-abweisung.webp" alt="Kiosk-Meldung: Das sieht nicht wie das erwartete Dokument aus" loading="lazy"><figcaption>Ein falsches Dokument wird abgewiesen, bevor es irgendwo abgelegt wird.</figcaption></figure>
-<p>In Abläufen können Sie zusätzlich eine Höchstzahl an Versuchen festlegen. Danach geht der Vorgang ohne das Dokument weiter.</p>
+<h3>Scan-Versuche</h3>
+<p>Im Ablauf-Baustein <span class="ui">Dokument scannen</span> legen Sie fest, wie oft jemand ein abgewiesenes Dokument neu scannen darf. Standard ist
+<span class="ui">Bei Ablehnung beliebig oft neu scannen</span>. Mit <span class="ui">Höchstens n Scan-Versuche</span> (1 bis 10) begrenzen Sie das. Sind die Versuche aufgebraucht,
+geht der Vorgang ohne das Dokument weiter, und eine Variable wird auf „Ja“ gesetzt. Ihren Namen tragen Sie unter <span class="ui">Variable „Versuche aufgebraucht“ (wird „Ja“)</span> ein;
+ein späterer Baustein kann sie auswerten. Mehr dazu unter <a href="ablaeufe.html">Abläufe</a>.</p>
 
 <h2 id="testen">Mit einem Beispieldokument testen</h2>
 <p>Im Scan-Schritt unter <span class="ui">Test</span> wählen Sie <span class="ui">Mit Beispieldokument testen …</span> und eine PDF-, JPEG- oder PNG-Datei.
@@ -204,6 +240,11 @@ welche Werte sie erkannt hat und wie der Dateiname aussähe. Es wird dabei nicht
   <li><span class="ui">Weiter</span> übernimmt den Scan, <span class="ui">Scan verwerfen</span> setzt den Schritt zurück.</li>
 </ol>
 
+<h2 id="texterkennung-und-sprachen">Texterkennung und Sprachen</h2>
+<p>Die Texterkennung nutzt die Apple-Funktion auf dem iPad und ist auf <strong>Englisch und Deutsch</strong> eingestellt. Die Sprachkorrektur ist ausgeschaltet: Seriennummern, Bestell- und
+Lieferscheinnummern sollen nicht zu Wörtern „verbessert“ werden. Für andere Schriften oder Sprachen gibt es keine Einstellung.
+Sichere Ergebnisse bekommen Sie bei gedrucktem Text und einer Formatmaske, die den erwarteten Aufbau beschreibt.</p>
+
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
 <ul>
   <li>Ein neuer Scan ersetzt alle Seiten des Schritts. Einzelne Seiten lassen sich nicht nachträglich umsortieren.</li>
@@ -213,10 +254,10 @@ welche Werte sie erkannt hat und wie der Dateiname aussähe. Es wird dabei nicht
       genauso verarbeitet.</li>
 </ul>
 
-  <nav class="pager"><a href="ablaeufe.html">← Abläufe</a><a href="anwesenheit.html">Anwesenheit →</a></nav>
+  <nav class="pager"><a href="datenlisten.html">← Datenlisten</a><a href="anwesenheit.html">Anwesenheit →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

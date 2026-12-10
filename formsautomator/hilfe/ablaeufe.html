@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/flows.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="ablaeufe.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="ablaeufe.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Abläufe</div>
   <h1>Abläufe mit mehreren Bildschirmen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-ein-ablauf-ist">Was ein Ablauf ist</a></li><li><a href="#einen-ablauf-anlegen">Einen Ablauf anlegen</a></li><li><a href="#die-wichtigsten-bausteine">Die wichtigsten Bausteine</a></li><li><a href="#pdf-vorlagen-mit-erfassten-werten-fuellen">PDF-Vorlagen mit erfassten Werten füllen</a></li><li><a href="#testlauf">Testlauf</a></li><li><a href="#mehrsprachige-ablaeufe">Mehrsprachige Abläufe</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-ein-ablauf-ist">Was ein Ablauf ist</a></li><li><a href="#anlegen">Einen Ablauf anlegen</a></li><li><a href="#vorlagen">Vorlagen</a></li><li><a href="#umwandeln">Klassischen Workflow umwandeln</a></li><li><a href="#bausteine">Die Bausteine</a></li><li><a href="#wege">Wege und Verschachtelung</a></li><li><a href="#variablen">Variablen im Ablauf</a></li><li><a href="#testlauf">Testlauf</a></li><li><a href="#mehrsprachig">Mehrsprachige Abläufe</a></li><li><a href="#pausieren">Pausieren und fortsetzen</a></li><li><a href="#vorlage-befuellen">PDF-Vorlagen mit erfassten Werten füllen</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
 
 <h2 id="was-ein-ablauf-ist">Was ein Ablauf ist</h2>
 <p>Ein Ablauf führt durch mehrere Bildschirme nacheinander: Fragen, Eingaben, Hinweise, Fotos, Scans und Unterschriften. Je nach
@@ -141,39 +141,297 @@ wieder zusammen. Am Ende entstehen Dokumente, die an Ihre Ziele gehen.</p>
 <p>Abläufe gehören zur Stufe Pro (in der Startphase hat jeder Max, siehe <a href="lizenz.html">Lizenz</a>).</p>
 <figure class="device"><img src="bilder/ablauf-kiosk.webp" alt="Ablauf im Kiosk: Auswahl Neue Schäden" loading="lazy"><figcaption>Ein Bildschirm im Kiosk: eine Auswahl, deren Antwort den weiteren Weg bestimmt.</figcaption></figure>
 
-<h2 id="einen-ablauf-anlegen">Einen Ablauf anlegen</h2>
+<h2 id="anlegen">Einen Ablauf anlegen</h2>
+<p>Es gibt drei Wege zu einem Ablauf. Alle drei legen einen neuen, <strong>inaktiven</strong> Ablauf an und setzen die Stufe Pro voraus.</p>
 <ol class="steps">
-  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Ablauf (mit Bedingungen)</span> legt einen leeren, inaktiven Ablauf an und öffnet den Editor.</li>
-  <li>Oder <span class="ui">Ablauf aus Vorlage …</span>: fertige Vorlagen wie <span class="ui">Besucheranmeldung (mehrsprachig)</span>, <span class="ui">Unterweisung mit Quiz</span>
-      oder <span class="ui">Schadens- und Unfallmeldung</span>. Tragen Sie danach an den Bausteinen <span class="ui">Senden</span> Ihre Ziele ein und passen Sie die Texte an.</li>
-  <li>Mit <span class="ui">Baustein hinzufügen</span> ergänzen Sie Bausteine aus den Gruppen <span class="ui">Bildschirme</span>, <span class="ui">Logik</span> und <span class="ui">Dokumente und Senden</span>.</li>
-  <li><span class="ui">Testlauf</span> ausprobieren (siehe unten) und den Ablauf aktivieren.</li>
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Ablauf (mit Bedingungen)</span> legt einen leeren Ablauf an und öffnet den Editor.</li>
+  <li><span class="ui">Workflows</span> › <kbd>+</kbd> › <span class="ui">Ablauf aus Vorlage …</span> legt einen fertigen Ablauf an (siehe <a href="#vorlagen">Vorlagen</a>).
+      Tragen Sie danach an den Bausteinen <span class="ui">Senden</span> Ihre Ziele ein und passen Sie die Texte an.</li>
+  <li>Ein vorhandener, klassischer Workflow lässt sich in einen Ablauf umwandeln (siehe <a href="#umwandeln">Klassischen Workflow umwandeln</a>).</li>
 </ol>
+<p>Im Editor ergänzen Sie mit <span class="ui">Baustein hinzufügen</span> Bausteine aus den Gruppen <span class="ui">Bildschirme</span>, <span class="ui">Logik</span> und
+<span class="ui">Dokumente und Senden</span>. Probieren Sie den Ablauf mit dem <span class="ui">Testlauf</span> aus (siehe <a href="#testlauf">unten</a>) und aktivieren Sie ihn dann.</p>
 <figure class="device"><img src="bilder/ablauf-editor.webp" alt="Ablauf-Editor im Kompaktmodus" loading="lazy"><figcaption>Der Ablauf-Editor (Ansicht kompakt): von oben nach unten so, wie der Kiosk die Bildschirme zeigt.</figcaption></figure>
 
-<h2 id="die-wichtigsten-bausteine">Die wichtigsten Bausteine</h2>
+<h2 id="vorlagen">Vorlagen</h2>
+<p><span class="ui">Ablauf aus Vorlage …</span> bietet fünf fertige Abläufe. Jede Vorlage wird als neuer, inaktiver Ablauf angelegt und lässt sich
+danach frei ändern.</p>
+<table>
+  <tr><th>Vorlage</th><th>Was sie zeigt</th></tr>
+  <tr><td><span class="ui">Besucheranmeldung (mehrsprachig)</span></td><td>Sprachwahl (Deutsch, English, Türkçe), Angaben, Sicherheitshinweise mit Bestätigung, Unterschrift, Besucherausweis als Bericht</td></tr>
+  <tr><td><span class="ui">Unterweisung mit Quiz</span></td><td>Info-Seiten, Quiz mit Bestehensgrenze, Wiederholung bei Nichtbestehen, Nachweis mit Unterschrift</td></tr>
+  <tr><td><span class="ui">Schadens- und Unfallmeldung</span></td><td>Art, Ort, Beschreibung, Fotos; bei Personenschaden ein Erste-Hilfe-Hinweis; Meldung als PDF</td></tr>
+  <tr><td><span class="ui">Wareneingang mit Prüfung</span></td><td>Lieferschein scannen (OCR), Sichtprüfung als Prüfliste mit Mängelfotos, Unterschrift, alles in ein PDF</td></tr>
+  <tr><td><span class="ui">Übergabe mit zwei Unterschriften</span></td><td>Partner A unterschreibt, Haltepunkt, Partner B setzt später fort und unterschreibt</td></tr>
+</table>
+
+<h2 id="umwandeln">Klassischen Workflow umwandeln</h2>
+<p>In der Liste unter <span class="ui">Workflows</span> wischen Sie einen klassischen Workflow nach links (oder halten ihn gedrückt) und tippen auf
+<span class="ui">Als Ablauf</span>. Die App legt eine <strong>Kopie</strong> als Ablauf an, der Name endet auf „(Ablauf)“. Der Ablauf ist inaktiv, das
+Original bleibt unverändert. Scan- und PDF-Formular-Schritte werden zu Bausteinen, die Ziele zu <span class="ui">Senden</span>-Bausteinen. Was sich nicht
+übernehmen ließ, nennt die App in einem Hinweis. Für Anwesenheits-Workflows und Abläufe gibt es <span class="ui">Als Ablauf</span> nicht.</p>
+
+<h2 id="bausteine">Die Bausteine</h2>
+<p>Der Katalog hat 22 Bausteine in drei Gruppen. Die Tabellen geben den Überblick, danach folgt jeder Baustein mit seinen Optionen.</p>
+
+<h3>Gruppe <span class="ui">Bildschirme</span></h3>
+<p>Diese Bausteine zeigen einen Bildschirm im Kiosk.</p>
 <table>
   <tr><th>Baustein</th><th>Wofür</th></tr>
-  <tr><td><span class="ui">Auswahl</span></td><td>Frage mit Antworten, auch Mehrfachauswahl. Mit <span class="ui">Eigener Weg je Antwort</span> verzweigt der Ablauf.</td></tr>
-  <tr><td><span class="ui">Eingabe</span></td><td>Text, Zahl, Datum oder Auswahl, auf Wunsch mit Format-Maske</td></tr>
-  <tr><td>Info</td><td>Hinweis, Warnung oder Notfall, auf Wunsch mit Bestätigung oder Übergabe an eine andere Person</td></tr>
-  <tr><td><span class="ui">Wenn/Sonst</span></td><td>Fälle nach Bedingungen auf erfasste Werte, z.&nbsp;B. „ist gleich“, „enthält“, „größer als“</td></tr>
-  <tr><td><span class="ui">Wiederholen</span></td><td>„Weitere hinzufügen?“, für jedes Element oder n-mal; die Ergebnisse werden zur Tabelle</td></tr>
-  <tr><td><span class="ui">Berechnen</span></td><td>Rechnen, Summen, Datum plus Tage, Werktage, Alter, Text zusammensetzen</td></tr>
-  <tr><td><span class="ui">Fotos</span>, <span class="ui">Dokument scannen</span>, <span class="ui">Code scannen</span></td><td>Kamera: Fotos, Papierdokumente mit Prüfung, Barcodes/QR-Codes</td></tr>
-  <tr><td><span class="ui">Unterschrift</span></td><td>Unterschriftsseite mit Erklärung, Rolle und Uhrzeit</td></tr>
-  <tr><td><span class="ui">PDF-Formular</span>, <span class="ui">Vorlage befüllen</span></td><td>ein PDF im Kiosk ausfüllen lassen oder ein PDF im Hintergrund mit den erfassten Werten füllen</td></tr>
-  <tr><td><span class="ui">Haltepunkt</span></td><td>Vorgang speichern; eine andere Person setzt ihn später fort</td></tr>
-  <tr><td><span class="ui">Senden</span></td><td>Dokumente an Ihre Ziele schicken, Tabellen auch als CSV</td></tr>
-  <tr><td><span class="ui">Ende</span></td><td>Abschluss mit Text, oder Abbruch ohne zu senden</td></tr>
+  <tr><td><span class="ui">Auswahl</span></td><td>Frage mit großen Knöpfen, auch Mehrfachauswahl, auf Wunsch mit eigenem Weg je Antwort oder als Sprachwahl</td></tr>
+  <tr><td><span class="ui">Eingabe</span></td><td>Eingabefelder für Text, Zahl, Datum oder Auswahlliste</td></tr>
+  <tr><td><span class="ui">Info</span></td><td>Hinweis, Warnung oder Notfall, auf Wunsch mit Bestätigung, Wartezeit oder Übergabe an eine andere Person</td></tr>
+  <tr><td><span class="ui">PDF-Formular</span></td><td>Ein PDF-Formular im Kiosk ausfüllen und unterschreiben</td></tr>
+  <tr><td><span class="ui">Dokument scannen</span></td><td>Papierdokument mit der Kamera scannen, mit Prüfung und OCR</td></tr>
+  <tr><td><span class="ui">Fotos</span></td><td>Ein oder mehrere Fotos aufnehmen</td></tr>
+  <tr><td><span class="ui">Code scannen</span></td><td>Barcode oder QR-Code in eine Variable lesen</td></tr>
+  <tr><td><span class="ui">Unterschrift</span></td><td>Unterschrift mit Erklärung, ergibt eine Signaturseite</td></tr>
+  <tr><td><span class="ui">Prüfliste / Quiz</span></td><td>Ja/Nein-Punkte, bei „Nein“ Kommentar oder Foto; als Quiz mit Bestehensgrenze</td></tr>
+  <tr><td><span class="ui">Positionen</span></td><td>Zeilen aus einer Tabelle oder Liste mit Ist-Menge oder Haken, Abweichung mit Grund</td></tr>
 </table>
-<p>Wege können bis zu drei Ebenen tief ineinander liegen. Über das Menü <span class="ui">Ansicht</span> klappen Sie Wege ein und aus, stellen sie
-nebeneinander oder untereinander und schalten auf <span class="ui">Kompakt</span>.</p>
 
-<h2 id="pdf-vorlagen-mit-erfassten-werten-fuellen">PDF-Vorlagen mit erfassten Werten füllen</h2>
-<p>Der Baustein <span class="ui">Vorlage befüllen</span> füllt ein ausfüllbares PDF ohne eigenen Bildschirm. Heißen Variablen und PDF-Felder gleich,
-geht das automatisch; andere Felder ordnen Sie mit <code>{var:Name}</code> zu. Unterschriften aus einem Unterschrift-Baustein
-können als Bild in ein Feld, Tabellenzeilen füllen nummerierte Felder wie <code>Menge_2</code>.</p>
+<h3>Gruppe <span class="ui">Logik</span></h3>
+<p>Diese Bausteine steuern den Weg. Sie zeigen meist keinen eigenen Bildschirm.</p>
+<table>
+  <tr><th>Baustein</th><th>Wofür</th></tr>
+  <tr><td><span class="ui">Wenn/Sonst</span></td><td>Verzweigen je nach erfassten Werten</td></tr>
+  <tr><td><span class="ui">Wiederholen</span></td><td>Bausteine mehrmals durchlaufen: weitere hinzufügen, für jedes Element oder n-mal</td></tr>
+  <tr><td><span class="ui">Berechnen</span></td><td>Zahlen, Summen, Datum, Text oder Zuordnung in eine Variable</td></tr>
+  <tr><td><span class="ui">Nachschlagen</span></td><td>In einer Datenliste (CSV) oder SharePoint-Liste per Schlüssel suchen, mit Weg „nicht gefunden“</td></tr>
+  <tr><td><span class="ui">Zurück zu</span></td><td>Zu einem früheren Bildschirm zurückspringen, z.&nbsp;B. um erneut zu scannen</td></tr>
+  <tr><td><span class="ui">Haltepunkt</span></td><td>Vorgang speichern; eine andere Person setzt ihn später fort</td></tr>
+  <tr><td><span class="ui">Ende</span></td><td>Ablauf hier beenden: abschließen oder abbrechen</td></tr>
+</table>
+
+<h3>Gruppe <span class="ui">Dokumente und Senden</span></h3>
+<p>Diese Bausteine erzeugen, verändern und verschicken Dokumente.</p>
+<table>
+  <tr><th>Baustein</th><th>Wofür</th></tr>
+  <tr><td><span class="ui">Zusammenführen</span></td><td>Mehrere Dokumente zu einem PDF zusammenfügen</td></tr>
+  <tr><td><span class="ui">Seiten trennen</span></td><td>Seiten eines Dokuments auf mehrere Dokumente aufteilen</td></tr>
+  <tr><td><span class="ui">Bericht erzeugen</span></td><td>PDF aus Werten, Tabellen und Fotos, z.&nbsp;B. Teilnehmerliste, Quittung, Mängelliste</td></tr>
+  <tr><td><span class="ui">Vorlage befüllen</span></td><td>Ein weiteres PDF-Formular ohne Eingabe aus den Werten füllen, z.&nbsp;B. Archivfassung oder Ausweis</td></tr>
+  <tr><td><span class="ui">Senden</span></td><td>Dokumente oder Werte an Ihre Ziele zustellen</td></tr>
+</table>
+<p>Tippen Sie im Editor auf einen Baustein, um seine Optionen zu öffnen. Mit <span class="ui">Baustein löschen</span> am Ende der Maske entfernen Sie ihn.</p>
+
+<h3 id="b-auswahl"><span class="ui">Auswahl</span></h3>
+<p>Eine Frage mit Antworten als große Knöpfe, zum Beispiel für das Anliegen oder die Sprache.</p>
+<ul>
+  <li><span class="ui">Titel</span> und ein optionaler Hinweis unter dem Titel.</li>
+  <li><span class="ui">Antworten</span>: je Antwort ein Text und ein Symbol, eine Flagge oder ein eigenes Emoji. <span class="ui">Gespeicherter Wert (leer = Antworttext)</span> legt fest, was in der Variable und in Bedingungen steht, unabhängig von der Anzeigesprache.</li>
+  <li><span class="ui">Ergebnis-Variable</span>: Name der Variable für die Antwort.</li>
+  <li><span class="ui">Mehrfachauswahl</span>: mehrere Antworten sind möglich. Dann ist kein eigener Weg je Antwort möglich.</li>
+  <li><span class="ui">Eigener Weg je Antwort</span>: unter der Auswahl erscheint je Antwort ein Weg, der nur bei dieser Antwort läuft. Danach laufen alle Wege wieder zusammen.</li>
+  <li><span class="ui">Antwort erforderlich</span>: ist standardmäßig an.</li>
+  <li><span class="ui">Als Sprache des Vorgangs verwenden</span> und je Antwort <span class="ui">Sprachcode, z.B. en</span>: macht aus der Auswahl eine Sprachwahl (siehe <a href="#mehrsprachig">Mehrsprachige Abläufe</a>).</li>
+  <li><span class="ui">Antworten aus Datenliste</span>: Die Antworten kommen aus einer Spalte einer Datenliste, auf Wunsch gefiltert (<span class="ui">Filtern nach Spalte</span> mit einem Filterwert wie <code>{var:Abteilung}</code>). Dann entfallen feste Antworten und eigene Wege. Mehr dazu auf der Seite <a href="datenlisten.html">Datenlisten</a>.</li>
+</ul>
+
+<h3 id="b-eingabe"><span class="ui">Eingabe</span></h3>
+<p>Ein Bildschirm mit einem oder mehreren Eingabefeldern. Neben <span class="ui">Titel</span> und Hinweis legen Sie die Felder an. Je Feld gibt es:</p>
+<ul>
+  <li>Bezeichnung (über dem Feld) und Variablenname (als <code>{var:Name}</code> nutzbar).</li>
+  <li><span class="ui">Typ</span>: <span class="ui">Freitext</span>, <span class="ui">Zahl</span>, <span class="ui">Datum</span> oder <span class="ui">Auswahlliste</span>. Bei der Auswahlliste tragen Sie die Auswahlmöglichkeiten ein, eine je Zeile.</li>
+  <li><span class="ui">Erforderlich</span>: ist standardmäßig an.</li>
+  <li>Format-Maske, die die Eingabe prüft: <code>#</code> Ziffer, <code>A</code> Großbuchstabe, <code>a</code> beliebiger Buchstabe, <code>?</code> beliebiges Zeichen, <code>*</code> beliebige Folge. Beispiel: <code>PO-####</code>.</li>
+  <li>Standardwert (im Kiosk vorausgefüllt) und Hilfetext (im Kiosk unter dem Feld).</li>
+</ul>
+
+<h3 id="b-info"><span class="ui">Info</span></h3>
+<p>Ein Text für Hinweise, Unterweisungen, Übergaben oder eine Zusammenfassung.</p>
+<ul>
+  <li><span class="ui">Titel</span>, Text und <span class="ui">Darstellung</span>: <span class="ui">Normal</span>, <span class="ui">Hinweis</span>, <span class="ui">Warnung</span> oder <span class="ui">Notfall</span>.</li>
+  <li><span class="ui">Erfasste Werte anzeigen</span>: zeigt die bisher erfassten Werte auf dem Bildschirm.</li>
+  <li><span class="ui">Bestätigung verlangen</span>: Der Besucher muss bestätigen, bevor es weitergeht. Der Text der Bestätigung lässt sich ändern. In einer optionalen Variable wird der Zeitpunkt gespeichert.</li>
+  <li>Wartezeit: „Weiter“ ist erst nach einer Zeit von 5 bis 300 Sekunden möglich (Standard: sofort). Mit „Automatisch weiter“ geht es nach 5 bis 600 Sekunden von selbst weiter (Standard: aus).</li>
+  <li><span class="ui">Übergabe an eine andere Person</span>: für Texte wie „Bitte bringen Sie das iPad zurück zur Rezeption“. Mit <span class="ui">Weiter nur mit Admin-PIN</span> kann nur das Personal weitertippen.</li>
+</ul>
+
+<h3 id="b-pdfformular"><span class="ui">PDF-Formular</span></h3>
+<p>Ein PDF-Formular, das im Kiosk ausgefüllt und unterschrieben wird. Die Optionen entsprechen dem PDF-Formular-Schritt eines Workflows
+(siehe <a href="formulare.html">Formulare</a>). Gesendet wird nicht hier, sondern mit einem <span class="ui">Senden</span>-Baustein. Mit „Vorlage je Wert“ kann
+je Sprache des Vorgangs oder je Wert einer Variable ein anderes PDF gelten. Passt kein Wert, gilt die Hauptvorlage.</p>
+
+<h3 id="b-scan"><span class="ui">Dokument scannen</span></h3>
+<p>Ein Papierdokument wird mit der Kamera gescannt.</p>
+<ul>
+  <li><span class="ui">Titel</span> (leer = Dokumentname), Anleitung und <span class="ui">Erforderlich</span> (Standard: an).</li>
+  <li><span class="ui">Dokumentname — für Zusammenführen, Senden und {stepName}</span>: unter diesem Namen steht das Dokument später in den Bausteinen <span class="ui">Zusammenführen</span> und <span class="ui">Senden</span> bereit.</li>
+  <li><span class="ui">Seiten, Prüfungen und OCR-Zonen</span>: öffnet dieselben Einstellungen wie ein Scan-Schritt (siehe <a href="scannen.html">Dokumente scannen</a>).</li>
+  <li>Scan-Versuche: Standardmäßig darf der Besucher beliebig oft neu scannen, wenn ein Scan abgelehnt wird. Sie können auf 1 bis 10 Versuche begrenzen. Dann nennen Sie eine Variable „Versuche aufgebraucht“, die danach „Ja“ enthält. Mit <span class="ui">Wenn/Sonst</span> leiten Sie solche Fälle auf einen anderen Weg.</li>
+</ul>
+
+<h3 id="b-fotos"><span class="ui">Fotos</span></h3>
+<p>Ein Bildschirm zum Aufnehmen von Fotos. Die Fotos werden ein PDF.</p>
+<ul>
+  <li>Dokumentname für das PDF, Titel, Anleitung und <span class="ui">Erforderlich</span>.</li>
+  <li><span class="ui">Mindestens</span> (ab 1) und <span class="ui">Höchstens</span> (bis zu 30) Fotos. Eine neue Foto-Seite startet mit mindestens 1 und höchstens 10 Fotos.</li>
+  <li><span class="ui">Feste Positionen — optional, durch Komma getrennt</span>, z.&nbsp;B. „Front, Heck, Links, Rechts“. Dann fragt der Kiosk die Fotos der Reihe nach ab („Foto aufnehmen: Front“).</li>
+</ul>
+
+<h3 id="b-code"><span class="ui">Code scannen</span></h3>
+<p>Liest Barcodes und QR-Codes mit der Kamera in eine Variable. Der Code lässt sich auch von Hand eingeben. Sie legen Titel, Anleitung,
+<span class="ui">Erforderlich</span> und den Namen der Variable fest.</p>
+
+<h3 id="b-unterschrift"><span class="ui">Unterschrift</span></h3>
+<p>Eine Unterschriftsseite mit Erklärung. Sie legen den Titel, die Erklärung über dem Unterschriftsfeld und eine Rolle unter der Unterschrift
+fest (z.&nbsp;B. „Kunde“). Das Ergebnis ist eine Seite mit Erklärung, Unterschrift, Rolle und Zeitpunkt. Der Dokumentname der Signaturseite
+(Standard „Unterschrift“) dient dem Zusammenführen mit anderen Dokumenten. In einer optionalen Variable wird der Zeitpunkt gespeichert.</p>
+
+<h3 id="b-pruefliste"><span class="ui">Prüfliste / Quiz</span></h3>
+<p>Eine Liste von Prüfpunkten, die mit „Ja“, „Nein“ oder „entfällt“ beantwortet werden. Als Quiz gelten richtige Antworten und eine Bestehensgrenze.</p>
+<ul>
+  <li><span class="ui">Titel</span>, Hinweis und die Prüfpunkte (jeweils Text, optional eine eigene Variable für die Antwort).</li>
+  <li><span class="ui">„Entfällt“ anbieten</span>: ist standardmäßig an.</li>
+  <li><span class="ui">Bei „Nein“ Kommentar verlangen</span> und <span class="ui">Bei „Nein“ Foto verlangen</span>: Ohne den Kommentar bzw. das Foto lässt sich die Seite nicht abschließen. Die Fotos ergeben ein Dokument mit dem eingestellten Namen.</li>
+  <li><span class="ui">Quiz (richtige Antworten, Bestehensgrenze)</span>: je Prüfpunkt legen Sie die richtige Antwort „Ja“ oder „Nein“ fest. <span class="ui">Bestanden ab n richtigen Antworten</span> setzt die Grenze.</li>
+  <li>Ergebnis-Variablen: Anzahl „Nein“ (z.&nbsp;B. Mängel), Punktzahl (nur Quiz), „bestanden“ mit Ja/Nein und optional eine Tabelle aller Antworten mit den Spalten Punkt, Antwort und Kommentar.</li>
+</ul>
+<p>Ohne Quiz gilt „bestanden“, wenn kein Punkt mit „Nein“ beantwortet wurde. Ein nicht bestandenes Quiz wiederholen Sie mit <span class="ui">Wenn/Sonst</span> und <span class="ui">Zurück zu</span>. Die Vorlage <span class="ui">Unterweisung mit Quiz</span> zeigt das.</p>
+
+<h3 id="b-positionen"><span class="ui">Positionen</span></h3>
+<p>Zeilen aus einer Tabelle oder Liste werden mit Ist-Menge oder Haken erfasst, zum Beispiel die Positionen eines Lieferscheins.</p>
+<ul>
+  <li><span class="ui">Erfassung</span>: <span class="ui">Ist-Menge eingeben</span> oder <span class="ui">Abhaken</span>.</li>
+  <li>Quelle: eine Tabellen-Variable (z.&nbsp;B. aus <span class="ui">Nachschlagen</span>), mit den Spalten für Bezeichnung und optional Soll-Menge. Ohne Variable tragen Sie feste Positionen ein, eine je Zeile.</li>
+  <li>Einheit (optional). <span class="ui">Ist mit Soll vorbelegen</span> (Standard: an) trägt die Soll-Menge als Ist-Menge vor.</li>
+  <li>Bei Abweichung: <span class="ui">Kommentar verlangen</span> (Standard: an) und <span class="ui">Foto verlangen</span> (Standard: aus, mit Dokumentname der Fotos).</li>
+  <li>Ergebnis: eine Tabelle mit allen Spalten der Quelle plus Ist, Abweichung und Kommentar, eine Variable für die Summe, eine für die Gesamtabweichung in Prozent und eine für die Anzahl abweichender Positionen.</li>
+</ul>
+<p>Beispiel: „Wenn AbweichungProzent größer als 5, dann Mail an die Disposition“.</p>
+
+<h3 id="b-wenn"><span class="ui">Wenn/Sonst</span></h3>
+<p>Verzweigt je nach erfassten Werten. Jeder Fall hat eine Bezeichnung (optional), eine oder mehrere Bedingungen und einen eigenen Weg. Der erste
+zutreffende Fall läuft, sonst der Weg <span class="ui">Sonst</span>.</p>
+<ul>
+  <li>Bedingung: eine Variable, ein Vergleich und ein Wert. Vergleiche: <span class="ui">ist gleich</span>, <span class="ui">ist ungleich</span>, <span class="ui">enthält</span>, <span class="ui">enthält nicht</span>, <span class="ui">ist leer</span>, <span class="ui">ist ausgefüllt</span>, <span class="ui">größer als</span>, <span class="ui">größer oder gleich</span>, <span class="ui">kleiner als</span>, <span class="ui">kleiner oder gleich</span>.</li>
+  <li><span class="ui">Mit anderer Variable vergleichen</span>: Der Vergleichswert ist dann eine zweite Variable.</li>
+  <li>Bei mehreren Bedingungen: <span class="ui">Alle müssen zutreffen</span> oder <span class="ui">Eine genügt</span>.</li>
+  <li>Zahlen (auch mit Komma) und Daten werden als solche verglichen. Bei Mehrfachauswahl prüft „enthält“, ob die Antwort gewählt wurde.</li>
+</ul>
+
+<h3 id="b-wiederholen"><span class="ui">Wiederholen</span></h3>
+<p>Die Bausteine im Weg <span class="ui">Je Durchlauf</span> laufen mehrmals. Der Kiosk zeigt dabei z.&nbsp;B. „2 von 5“.</p>
+<ul>
+  <li><span class="ui">Weitere hinzufügen?</span>: Nach jedem Durchlauf erscheint eine Frage (z.&nbsp;B. „Weitere Person hinzufügen?“). Höchstens 1 bis 200 Durchläufe (Standard 20).</li>
+  <li><span class="ui">Für jedes Element</span>: Der Weg läuft für jeden Eintrag einer Liste oder Tabelle, z.&nbsp;B. aus einer Mehrfachauswahl. Eine Variable enthält den aktuellen Eintrag (Standard „Eintrag“).</li>
+  <li><span class="ui">n-mal</span>: feste Anzahl oder <code>{var:Anzahl}</code> (Standard 1).</li>
+  <li>Eine Variable für die Nummer des Durchlaufs (Standard „Nr“).</li>
+  <li>Optional ein Tabellenname: Jeder Durchlauf wird eine Zeile mit den Werten der Bausteine in der Schleife. Dokumente aus der Schleife werden je Name gesammelt: <span class="ui">Zusammenführen</span> nimmt alle, <span class="ui">Senden</span> schickt jedes einzeln (nummeriert).</li>
+</ul>
+
+<h3 id="b-berechnen"><span class="ui">Berechnen</span></h3>
+<p>Ein Assistent statt einer Formelsprache: Sie wählen eine Berechnung, geben die Werte an und nennen die Ergebnis-Variable. Werte dürfen
+<code>{var:…}</code> enthalten. Zahlen dürfen ein Dezimalkomma haben, Daten sind TT.MM.JJJJ oder JJJJ-MM-TT. Ist ein Wert nicht berechenbar, bleibt das
+Ergebnis leer. Prüfen Sie das mit <span class="ui">Wenn/Sonst</span> und „ist leer“.</p>
+<table>
+  <tr><th>Gruppe</th><th>Berechnungen</th></tr>
+  <tr><td>Zahlen</td><td><span class="ui">Addieren</span>, <span class="ui">Subtrahieren</span>, <span class="ui">Multiplizieren</span>, <span class="ui">Dividieren</span>, <span class="ui">Prozent von</span>, <span class="ui">Runden</span>, <span class="ui">Zähler erhöhen</span></td></tr>
+  <tr><td>Tabellenspalte</td><td><span class="ui">Summe einer Spalte</span>, <span class="ui">Anzahl Zeilen</span>, <span class="ui">Minimum einer Spalte</span>, <span class="ui">Maximum einer Spalte</span>, <span class="ui">Durchschnitt einer Spalte</span> (aus einer Tabelle, z.&nbsp;B. von <span class="ui">Wiederholen</span>)</td></tr>
+  <tr><td>Datum</td><td><span class="ui">Datum plus Tage</span> (auch negativ), <span class="ui">Tage zwischen zwei Daten</span>, <span class="ui">Arbeitstage zwischen zwei Daten</span>, <span class="ui">Alter in Jahren</span> (am Stichtag, leer = heute)</td></tr>
+  <tr><td>Text</td><td><span class="ui">Text zusammensetzen</span> aus Platzhaltern, <span class="ui">Zuordnung (Wertetabelle)</span> (z.&nbsp;B. Mietvertrag → MV, mit einem Wert <span class="ui">Ohne Treffer</span>; Groß-/Kleinschreibung wird ignoriert)</td></tr>
+</table>
+<p>Für „heute“ nutzen Sie ein Datums-Token wie <code>{dd.MM.yyyy}</code>. Bei Zahlen und Tabellen stellen Sie die Nachkommastellen ein (0 bis 6, Standard 2).</p>
+
+<h3 id="b-nachschlagen"><span class="ui">Nachschlagen</span></h3>
+<p>Sucht per Schlüssel in einer Datenliste und liefert die Werte der Zeile. Es gibt zwei Wege: <span class="ui">Gefunden</span> und <span class="ui">Nicht gefunden</span>.
+Bausteine für „nicht gefunden“ fügen Sie in der Ablauf-Übersicht ein, z.&nbsp;B. einen Hinweis mit <span class="ui">Zurück zu</span>.</p>
+<ul>
+  <li><span class="ui">Quelle</span>: <span class="ui">Datenliste (CSV)</span> (funktioniert offline) oder <span class="ui">SharePoint-Liste (online)</span> (Stufe Max, braucht eine SharePoint-Verbindung; wird beim Erreichen frisch gelesen).</li>
+  <li><span class="ui">Suchen in Spalte</span> und <span class="ui">Gesuchter Wert — z.B. {var:Artikelnummer}</span>. Groß-/Kleinschreibung und Leerzeichen am Rand werden ignoriert.</li>
+  <li><span class="ui">Ergebnis</span>: <span class="ui">Erste passende Zeile</span> liefert je Spalte eine Variable <code>{var:Präfix.Spalte}</code>. <span class="ui">Alle passenden Zeilen (Tabelle)</span> liefert eine Tabelle, die z.&nbsp;B. <span class="ui">Positionen</span> oder <span class="ui">Wiederholen</span> weiterverwenden.</li>
+  <li>Bei einer Online-Liste ohne Verbindung kann der Besucher es erneut versuchen oder „ohne Liste weiter“ wählen, das zählt wie „nicht gefunden“.</li>
+</ul>
+<p>Datenlisten pflegen Sie unter <span class="ui">Datenlisten verwalten</span>, siehe <a href="datenlisten.html">Datenlisten</a>.</p>
+
+<h3 id="b-zurueck"><span class="ui">Zurück zu</span></h3>
+<p>Springt zu einem früheren Bildschirm des Ablaufs, z.&nbsp;B. um erneut zu scannen oder ein Quiz zu wiederholen. Sie wählen das Ziel unter den
+früheren Bildschirmen. <span class="ui">Höchstens n×</span> begrenzt die Versuche (1 bis 20, Standard 3). Mit 0 gilt <span class="ui">Beliebig oft</span>.
+Sind die Versuche aufgebraucht, läuft der Weg <span class="ui">Wenn keine Versuche mehr übrig sind</span>, z.&nbsp;B. mit einem Hinweis und einem Abbruch.</p>
+
+<h3 id="b-haltepunkt"><span class="ui">Haltepunkt</span></h3>
+<p>Speichert den Vorgang. Eine andere Person setzt ihn später fort. Mehr dazu unter <a href="#pausieren">Pausieren und fortsetzen</a>.</p>
+<ul>
+  <li><span class="ui">Titel in „Offene Vorgänge“</span>, z.&nbsp;B. „Wartet auf Freigabe“, und ein Text auf dem Bildschirm.</li>
+  <li><span class="ui">Bisherige Sendungen jetzt als Zwischenstand senden</span>: Ein späteres Senden an dasselbe Ziel ersetzt den Zwischenstand (Einstellung „Überschreiben“).</li>
+  <li><span class="ui">Fortsetzen nur mit Admin-PIN</span>.</li>
+  <li><span class="ui">Auch auf anderen iPads fortsetzbar</span>: siehe <a href="#pausieren">Pausieren und fortsetzen</a>.</li>
+</ul>
+
+<h3 id="b-ende"><span class="ui">Ende</span></h3>
+<p>Beendet den Ablauf an dieser Stelle.</p>
+<ul>
+  <li><span class="ui">Abbrechen (nichts senden)</span>: verwirft alle gesammelten Sendungen. Ohne diese Option schließt der Ablauf ab.</li>
+  <li><span class="ui">Text auf dem Abschluss-Bildschirm</span>.</li>
+  <li>„Zurück zum Start nach n s“: 5 bis 120 Sekunden in Schritten von 5 (Standard 5 s).</li>
+</ul>
+<p>Endet der Ablauf ohne diesen Baustein, gilt er am Ende der Liste als abgeschlossen. Gesendet wird bei „Ende“.</p>
+
+<h3 id="b-zusammenfuehren"><span class="ui">Zusammenführen</span></h3>
+<p>Fügt mehrere Dokumente zu einem PDF zusammen. Sie wählen die Dokumente mit <span class="ui">Dokument hinzufügen</span> und bringen sie in die gewünschte
+Reihenfolge. <span class="ui">Name des Ergebnisses</span> ist der Name des neuen Dokuments (Vorgabe „Gesamtdokument“), das dann z.&nbsp;B. <span class="ui">Senden</span> verwendet.
+Ein Dokument, das im Vorgang nicht entstanden ist (etwa weil ein anderer Weg lief), wird übersprungen.</p>
+
+<h3 id="b-trennen"><span class="ui">Seiten trennen</span></h3>
+<p>Teilt die Seiten eines Dokuments auf mehrere neue Dokumente auf. Sie wählen das Dokument und legen je Teil die Seiten und den
+<span class="ui">Name des Teils</span> fest. Eine neue Vorlage enthält zwei Teile: Seite 1 und die restlichen Seiten (<code>2-</code>).</p>
+<ul>
+  <li>Einzelne Seite: <code>1</code>. Bereich: <code>2-5</code>.</li>
+  <li>Bis zum Ende: <code>2-</code> oder <code>ab 2</code>. Bis Seite 3: <code>bis 3</code>.</li>
+  <li>Letzte Seite: <code>-1</code> oder <code>letzte</code>.</li>
+  <li>Mehrere Angaben mit Komma: <code>1,3</code>. Auch mit Variablen: <code>1-{var:Seiten}</code>.</li>
+</ul>
+<p>Beispiel: Seite 1 geht an die Buchhaltung, der Rest ins Archiv.</p>
+
+<h3 id="b-bericht"><span class="ui">Bericht erzeugen</span></h3>
+<p>Erzeugt ein PDF aus erfassten Werten, Tabellen und Bildern, z.&nbsp;B. eine Teilnehmerliste, eine Quittung, eine Mängelliste oder einen Besucherausweis.</p>
+<ul>
+  <li><span class="ui">Überschrift — mit {var:…}</span>, <span class="ui">Einleitung — optional</span>, <span class="ui">Fußzeile — optional</span> und <span class="ui">Dokumentname</span> (Vorgabe „Bericht“).</li>
+  <li><span class="ui">Werte</span>: Wählen Sie, welche Variablen erscheinen. Nichts gewählt = alle erfassten Werte in der Reihenfolge des Ablaufs.</li>
+  <li><span class="ui">Tabellen</span>: Wählen Sie Tabellen, z.&nbsp;B. aus <span class="ui">Wiederholen</span>, <span class="ui">Prüfliste / Quiz</span>, <span class="ui">Positionen</span> oder <span class="ui">Nachschlagen</span> (alle passenden Zeilen).</li>
+  <li><span class="ui">Bilder</span>: Wählen Sie Dokumente, deren Fotos oder Unterschriften als Bilder in den Bericht kommen. Bei Dokumenten aus einer Schleife kommen alle Einträge.</li>
+</ul>
+
+<h3 id="b-vorlage-befuellen"><span class="ui">Vorlage befüllen</span></h3>
+<p>Füllt ein ausfüllbares PDF im Hintergrund, ohne eigenen Bildschirm, aus den erfassten Werten. Das Ergebnis ist ein flaches PDF, z.&nbsp;B. eine Archivfassung neben der Gast-Fassung. Sie wählen beim Einfügen die PDF-Datei. Dann legen Sie den Dokumentnamen fest.</p>
+<ul>
+  <li>Felder: Heißen Variable und PDF-Feld gleich, füllt die App das Feld automatisch. Andere Felder ordnen Sie mit <code>{var:Name}</code> zu. Ankreuzfelder nehmen „Ja“ oder „Nein“.</li>
+  <li>Unterschriften aus einem <span class="ui">Unterschrift</span>-Baustein können als Bild in ein Feld.</li>
+  <li>Tabellenzeilen (z.&nbsp;B. aus <span class="ui">Wiederholen</span> oder <span class="ui">Positionen</span>) füllen nummerierte Felder: Spalte „Menge“, Zeile 2 → Feld <code>Menge_2</code> oder <code>Menge2</code>.</li>
+  <li><span class="ui">Vorlage je Wert</span>: Mit <span class="ui">Vorlage wählen nach</span> wählen Sie je <span class="ui">Sprache des Vorgangs</span> oder je Wert einer Variable ein anderes PDF. Passt kein Wert, gilt die Hauptvorlage.</li>
+</ul>
+
+<h3 id="b-senden"><span class="ui">Senden</span></h3>
+<p>Stellt Dokumente oder Werte an Ihre Ziele zu. Gesendet wird bei „Ende“, bei einem Haltepunkt als Zwischenstand oder, mit <span class="ui">Sofort senden</span>, sofort. Steht der Baustein in einem Weg, wird nur gesendet, wenn der Weg durchlaufen wurde.</p>
+<ul>
+  <li>Dokumente: Sie wählen, welche Dokumente des Ablaufs gesendet werden. Ohne Dokument gehen nur die Werte hinaus: an Webhooks die Werte, an E-Mail-Ziele Betreff und Text des Ziels.</li>
+  <li><span class="ui">Als Einzelbilder (JPEG je Seite)</span>: sendet jede Seite als JPEG statt als PDF.</li>
+  <li><span class="ui">Zustellziele</span>: die Ziele dieses Bausteins. <code>{stepName}</code> im Dateinamen steht für den Dokumentnamen.</li>
+  <li><span class="ui">Zusätzliche Empfänger als Blindkopie (BCC) — optional</span>, z.&nbsp;B. <code>{var:E-Mail}</code>: geht an E-Mail-Ziele als Blindkopie.</li>
+  <li><span class="ui">Tabellen als CSV</span>: gewählte Tabellen gehen als CSV-Datei an die Ziele (für Excel mit „;“ und UTF-8). <code>{stepName}</code> ist dann der Tabellenname.</li>
+  <li><span class="ui">SharePoint-Listenzeile schreiben</span>: schreibt eine Zeile in eine SharePoint-Liste, auf Wunsch je Zeile einer Tabelle (<span class="ui">Je Zeile der Tabelle</span>). Mit <span class="ui">Vorhandene Zeile aktualisieren</span> und einer Schlüsselspalte wird die Zeile mit gleichem Wert aktualisiert, sonst neu angelegt. Die Spaltenzuordnung gilt für den ganzen Workflow.</li>
+  <li><span class="ui">Sofort senden</span>: Die Sendung wird beim Erreichen des Bausteins eingereiht, nicht erst bei „Ende“. So sehen z.&nbsp;B. andere iPads einen Status gleich, oder eine Alarm-Mail geht sofort hinaus. „Zurück“ und „Abbrechen“ nehmen eine solche Sendung nicht mehr zurück.</li>
+</ul>
+<p>Ein Ablauf lässt sich ohne <span class="ui">Senden</span>-Baustein mit mindestens einem Ziel nicht aktivieren.</p>
+
+<h2 id="wege">Wege und Verschachtelung</h2>
+<p><span class="ui">Auswahl</span>, <span class="ui">Wenn/Sonst</span>, <span class="ui">Wiederholen</span>, <span class="ui">Nachschlagen</span> und <span class="ui">Zurück zu</span> arbeiten mit eigenen Wegen. Wege laufen danach
+automatisch wieder zusammen. Wege können bis zu drei Ebenen tief ineinander liegen. Über das Menü <span class="ui">Ansicht</span> klappen Sie Wege ein und aus
+(<span class="ui">Alle Wege einklappen</span>), stellen sie nebeneinander oder untereinander (<span class="ui">Wege nebeneinander</span>, <span class="ui">Wege untereinander</span>) und schalten
+auf <span class="ui">Kompakt</span>.</p>
+
+<h2 id="variablen">Variablen im Ablauf</h2>
+<p>Viele Bausteine speichern, was erfasst wurde, in einer <strong>Variable</strong>. Andere Bausteine lesen diese Variablen und verwenden sie in
+Texten, Bedingungen, Berechnungen, Berichten, Dateinamen und PDF-Feldern. Eine Variable schreiben Sie als <code>{var:Name}</code>.</p>
+<ul>
+  <li>Erzeugt werden Variablen von <span class="ui">Auswahl</span>, <span class="ui">Eingabe</span> (je Feld), <span class="ui">Code scannen</span>, <span class="ui">Prüfliste / Quiz</span>, <span class="ui">Positionen</span>, <span class="ui">Berechnen</span>, <span class="ui">Nachschlagen</span> und <span class="ui">Wiederholen</span>.</li>
+  <li>Verwendet werden sie z.&nbsp;B. in <span class="ui">Wenn/Sonst</span>, <span class="ui">Berechnen</span>, Titeln und Texten der Bildschirme, <span class="ui">Bericht erzeugen</span>, <span class="ui">Vorlage befüllen</span> und <span class="ui">Senden</span>.</li>
+  <li>Tabellen entstehen aus <span class="ui">Wiederholen</span>, <span class="ui">Prüfliste / Quiz</span>, <span class="ui">Positionen</span> und <span class="ui">Nachschlagen</span>. Sie gehen z.&nbsp;B. in Berichte, in <span class="ui">Berechnen</span> oder als CSV an Ihre Ziele.</li>
+  <li>An vielen Variablen-Feldern öffnet ein Listen-Symbol (<span class="ui">Variable wählen</span>) die bereits bekannten Variablen zur Auswahl.</li>
+</ul>
+<p>Eine ausführliche Erklärung, auch zu Platzhaltern in Dateinamen und zur Vorbelegung, steht auf der Seite
+<a href="variablen.html">Variablen, Platzhalter und Vorbelegung</a>. Datenlisten beschreibt die Seite <a href="datenlisten.html">Datenlisten</a>.</p>
 
 <h2 id="testlauf">Testlauf</h2>
 <p><span class="ui">Testlauf</span> (Play-Symbol oben rechts) spielt den Ablauf durch wie im Kiosk, sendet aber nichts und speichert keinen Vorgang.
@@ -181,21 +439,54 @@ Am Ende zeigt die App, was <span class="ui">Würde gesendet</span> werden, mit Z
 die <span class="ui">Erfasste Werte</span>. Danach markiert der Editor die durchlaufenen Bausteine.</p>
 <figure class="device"><img src="bilder/ablauf-testlauf.webp" alt="Ergebnis eines Testlaufs" loading="lazy"><figcaption>Nach dem Testlauf: was gesendet würde, welche Dokumente entstanden sind und welche Werte erfasst wurden.</figcaption></figure>
 
-<h2 id="mehrsprachige-ablaeufe">Mehrsprachige Abläufe</h2>
-<p>Mit einem Sprachauswahl-Baustein wählen Besucher ihre Sprache. Für jede Sprache hinterlegen Sie die Texte über das Globus-Symbol am
-jeweiligen Text. Arabisch, Hebräisch, Persisch und Urdu werden von rechts nach links dargestellt.</p>
+<h2 id="mehrsprachig">Mehrsprachige Abläufe</h2>
+<p>Eine Sprachwahl ist kein eigener Baustein, sondern eine <span class="ui">Auswahl</span>:</p>
+<ol class="steps">
+  <li>Fügen Sie eine <span class="ui">Auswahl</span> ein und schalten Sie <span class="ui">Als Sprache des Vorgangs verwenden</span> ein.</li>
+  <li>Tragen Sie je Antwort einen <span class="ui">Sprachcode, z.B. en</span> ein, z.&nbsp;B. <code>de</code>, <code>en</code>, <code>tr</code>. Mit dem Symbol vor der Antwort wählen Sie ein Symbol, eine Flagge oder ein Emoji.</li>
+  <li>Im Kiosk zeigt der Ablauf danach alle Texte in der gewählten Sprache.</li>
+</ol>
+<p>Für jede Sprache hinterlegen Sie die Texte über das Globus-Symbol am jeweiligen Text. Die Sprache, in der Sie die Texte im Editor schreiben, stellen Sie
+mit <span class="ui">Texte geschrieben auf</span> ein. Ohne Auswahl gilt die erste Antwort der Sprachwahl. Der Editor zeigt, ob <span class="ui">Alle Texte übersetzt</span> sind, sonst
+die Zahl der Bausteine mit fehlender Übersetzung. Fehlt eine Übersetzung, zeigt der Kiosk den Basistext. Arabisch, Hebräisch, Persisch und Urdu
+werden von rechts nach links dargestellt.</p>
+<p>Mit <span class="ui">Vorlage je Wert</span> kann in <span class="ui">PDF-Formular</span> und <span class="ui">Vorlage befüllen</span> je Sprache ein übersetztes PDF verwendet werden.</p>
+
+<h2 id="pausieren">Pausieren und fortsetzen</h2>
+<p>Ein <span class="ui">Haltepunkt</span> unterbricht den Ablauf, zum Beispiel für eine Freigabe oder eine zweite Unterschrift. Der Vorgang wird gespeichert und
+der Kiosk kehrt zum Start zurück. Die Vorlage <span class="ui">Übergabe mit zwei Unterschriften</span> zeigt das.</p>
+<ul>
+  <li>Der Vorgang erscheint auf dem Startbildschirm unter <span class="ui">Dokument fortsetzen</span>, mit dem Titel aus dem Haltepunkt. Wer ihn öffnet, macht hinter dem Haltepunkt weiter. Hinter einem Haltepunkt gibt es kein „Zurück“.</li>
+  <li>Mit <span class="ui">Fortsetzen nur mit Admin-PIN</span> kann nur das Personal den Vorgang öffnen.</li>
+  <li>Ein offener Vorgang an einem Haltepunkt läuft nicht von selbst ab. Er bleibt, bis er fortgesetzt oder gelöscht wird. Das Personal löscht ihn am Startbildschirm: Kachel gedrückt halten, <span class="ui">Lauf löschen</span>, bestätigen.</li>
+  <li>Läufe eines deaktivierten Ablaufs erscheinen erst wieder, wenn der Ablauf aktiv ist.</li>
+</ul>
+<h3>Auf einem anderen iPad fortsetzen</h3>
+<p>Mit <span class="ui">Auch auf anderen iPads fortsetzbar</span> liegt der Vorgang verschlüsselt im Sync-Ordner. Er erscheint dann auf allen iPads der Flotte
+unter <span class="ui">Dokument fortsetzen</span> mit dem Namen des Geräts, von dem er stammt. Wer ihn öffnet, übernimmt ihn. Die anderen iPads geben ihre Kopie ab.</p>
+<ul>
+  <li>Voraussetzung: die Stufe Max, eine Synchronisations-Quelle und der Flotten-Schlüssel (siehe <a href="flotte.html">Flotte</a>). Fehlt etwas, zeigt der Editor am Schalter einen Hinweis.</li>
+  <li>Der Abgleich läuft etwa im Minutentakt. Es gibt keine Echtzeit-Sperre. Zwei iPads sollten deshalb nicht gleichzeitig denselben Vorgang öffnen.</li>
+</ul>
+
+<h2 id="vorlage-befuellen">PDF-Vorlagen mit erfassten Werten füllen</h2>
+<p>Der Baustein <span class="ui">Vorlage befüllen</span> füllt ein ausfüllbares PDF ohne eigenen Bildschirm. Heißen Variablen und PDF-Felder gleich,
+geht das automatisch; andere Felder ordnen Sie mit <code>{var:Name}</code> zu. Unterschriften aus einem Unterschrift-Baustein
+können als Bild in ein Feld, Tabellenzeilen füllen nummerierte Felder wie <code>Menge_2</code>. Die Optionen stehen oben unter
+<a href="#b-vorlage-befuellen">Vorlage befüllen</a>.</p>
 
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
 <ul>
   <li>Ein laufender Vorgang behält die Fassung des Ablaufs, mit der er begonnen hat. Änderungen im Editor betreffen nur neue Vorgänge.</li>
   <li>Ohne <span class="ui">Senden</span>-Baustein mit Ziel lässt sich ein Ablauf nicht aktivieren.</li>
   <li>Einen Vorgang an einem Haltepunkt auf einem <em>anderen</em> iPad fortzusetzen, braucht eine eingerichtete Synchronisation und die Stufe Max.</li>
+  <li>Ein Baustein aus einer neueren App-Version bleibt im Ablauf erhalten, wird im Kiosk aber übersprungen.</li>
 </ul>
 
-  <nav class="pager"><a href="pdf-ausfuellbar.html">← PDF ausfüllbar machen</a><a href="scannen.html">Scannen und Texterkennung →</a></nav>
+  <nav class="pager"><a href="pdf-ausfuellbar.html">← PDF ausfüllbar machen</a><a href="variablen.html">Variablen →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

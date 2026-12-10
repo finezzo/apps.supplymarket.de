@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenlisten — FormsAutomator</title>
+<meta name="description" content="Stammdaten als CSV importieren oder über den Sync-Ordner verteilen, im Ablauf nachschlagen, Antworten aus einer Liste beziehen und SharePoint-Listen online lesen.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/datenlisten.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/datenlisten.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/data-lists.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/data-lists.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/datenlisten.html">
+<meta property="og:title" content="Datenlisten — FormsAutomator">
+<meta property="og:description" content="Stammdaten als CSV importieren oder über den Sync-Ordner verteilen, im Ablauf nachschlagen, Antworten aus einer Liste beziehen und SharePoint-Listen online lesen.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Datenlisten",
+  "description": "Stammdaten als CSV importieren oder über den Sync-Ordner verteilen, im Ablauf nachschlagen, Antworten aus einer Liste beziehen und SharePoint-Listen online lesen.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/datenlisten.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+<script src="search.js?v=c830340dfa" defer></script>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/data-lists.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="search" role="search" hidden data-index="search-index.js?v=dc8d70070f" data-page="datenlisten.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="crumb"><a href="./">Hilfe</a> › Datenlisten</div>
+  <h1>Datenlisten</h1>
+  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-eine-datenliste-ist">Was eine Datenliste ist</a></li><li><a href="#eine-datenliste-anlegen">Eine Datenliste anlegen</a></li><li><a href="#so-muss-die-csv-datei-aussehen">So muss die CSV-Datei aussehen</a></li><li><a href="#daten-aus-dem-sync-ordner">Daten aus dem Sync-Ordner</a></li><li><a href="#nachschlagen-im-ablauf">Nachschlagen im Ablauf</a></li><li><a href="#antworten-aus-einer-datenliste">Antworten aus einer Datenliste</a></li><li><a href="#sharepoint-listen-online-stufe-max">SharePoint-Listen online (Stufe Max)</a></li><li><a href="#grenzen-und-fehler">Grenzen und Fehler</a></li></ol></nav>
+
+<h2 id="was-eine-datenliste-ist">Was eine Datenliste ist</h2>
+<p>Eine Datenliste ist eine Tabelle mit Stammdaten, die ein Ablauf nachschlagen kann: Artikel mit Bezeichnung und Lagerort, Mitarbeiter mit Abteilung,
+Fahrzeuge mit Kennzeichen. Die erste Zeile der Datei enthält die Spaltennamen, jede weitere Zeile ist ein Eintrag. Die Liste liegt auf dem iPad und
+funktioniert deshalb auch ohne Netz.</p>
+<p>Datenlisten werden in <a href="ablaeufe.html">Abläufen</a> verwendet (Stufe Pro). Es gibt zwei Einsatzzwecke:</p>
+<ul>
+  <li>Der Baustein <span class="ui">Nachschlagen</span> sucht in einer Spalte nach einem Wert und liefert die Werte der gefundenen Zeile als <a href="variablen.html">Variablen</a>.</li>
+  <li>Der Baustein <span class="ui">Auswahl</span> kann seine Antworten aus einer Spalte der Liste beziehen, statt feste Antworten zu verwenden.</li>
+</ul>
+<p>Eine Datenliste wird nicht in der App bearbeitet. Sie pflegen die Datei in Excel oder einem anderen Programm und laden sie neu in die App.</p>
+
+<h2 id="eine-datenliste-anlegen">Eine Datenliste anlegen</h2>
+<p>Verwalten Sie Datenlisten im Editor eines Ablaufs: Auf der Leinwand öffnet <span class="ui">Datenlisten</span> die Verwaltung, in der Listenansicht des Editors ebenso. Im Baustein
+<span class="ui">Nachschlagen</span> führt <span class="ui">Datenlisten verwalten</span> dorthin.</p>
+<ol class="steps">
+  <li>Speichern Sie die Tabelle als CSV-Datei. In Excel wählen Sie „CSV (Trennzeichen-getrennt)“.</li>
+  <li>Tippen Sie unter <span class="ui">Datenlisten</span> auf <span class="ui">CSV importieren</span> und wählen Sie die Datei aus.</li>
+  <li>Die App meldet, wie viele Zeilen und welche Spalten sie gelesen hat. Der Name der Liste ist der Dateiname ohne „.csv“, z.&nbsp;B. <code>Artikel.csv</code> wird zu „Artikel“.</li>
+  <li>Tippen Sie auf eine Liste, um die ersten 200 Zeilen anzusehen. Wischen Sie nach links oder halten Sie die Zeile gedrückt, um sie zu <span class="ui">Löschen</span>.</li>
+</ol>
+<p>Importieren Sie eine Datei mit demselben Namen noch einmal, ersetzt sie die vorhandene Liste. Das Löschen fragt nach („Datenliste löschen?“), weil Abläufe, die diese Liste nachschlagen, danach nichts mehr finden.
+Beim Zurücksetzen der App werden die Datenlisten ebenfalls gelöscht.</p>
+
+<h2 id="so-muss-die-csv-datei-aussehen">So muss die CSV-Datei aussehen</h2>
+<ul>
+  <li><b>Kopfzeile:</b> Die erste Zeile enthält die Spaltennamen. Ein leerer Name wird zu „Spalte1“, „Spalte2“ usw. Doppelte Namen erhalten eine Nummer („Name“, „Name2“).</li>
+  <li><b>Trennzeichen:</b> Semikolon, Komma oder Tabulator. Die App erkennt es an der Kopfzeile: Es gilt das Zeichen, das dort am häufigsten vorkommt.</li>
+  <li><b>Zeichensatz:</b> UTF-8 (auch mit BOM) oder Windows-1252. Beides erzeugt Excel.</li>
+  <li><b>Anführungszeichen:</b> Felder dürfen in Anführungszeichen stehen und dann Trennzeichen und Zeilenumbrüche enthalten. Ein Anführungszeichen im Feld schreiben Sie doppelt (<code>""</code>).</li>
+  <li><b>Leerzeichen und leere Zeilen:</b> Leerzeichen am Rand der Werte entfernt die App. Leere Zeilen, z.&nbsp;B. am Dateiende, werden ignoriert. Fehlt in einer Zeile ein Wert, ist er leer.</li>
+  <li><b>Spaltennamen als Variablen:</b> Die Spaltennamen werden zu Teilen von Variablennamen (<code>Artikel.Lagerort</code>). Vermeiden Sie deshalb geschweifte Klammern im Namen.</li>
+</ul>
+<p>Ist die Datei nicht lesbar, meldet die App „Die Datei ist keine lesbare CSV-Datei.“ und behält die bisherige Liste.</p>
+
+<h2 id="daten-aus-dem-sync-ordner">Daten aus dem Sync-Ordner</h2>
+<p>Haben Sie die <a href="flotte.html#sync">zentrale Verwaltung</a> eingerichtet (Stufe Max), übernimmt die App CSV-Dateien aus dem Sync-Ordner automatisch als Datenlisten:
+entweder direkt im Ordner (<code>Artikel.csv</code>) oder im Unterordner <code>lists</code> (<code>lists/Artikel.csv</code>). So pflegt die IT eine Liste an einer Stelle,
+und alle iPads erhalten die Änderung beim nächsten Abgleich. Der Abgleich läuft im Takt der Sync-Quelle (<span class="ui">Intervall</span>).</p>
+<ul>
+  <li>Die App lädt nur Dateien neu, die sich seit dem letzten Abgleich geändert haben.</li>
+  <li>Eine Datei, die nicht als CSV lesbar ist, überspringt die App und vermerkt „Übersprungen (keine lesbare CSV-Datei)“ in den Änderungen der Sync-Quelle.
+      Erfolgreiche Listen erscheinen dort als „Datenliste aktualisiert: Name (n Zeilen)“.</li>
+  <li>Eine importierte Datei mit gleichem Namen und eine Datei aus dem Sync-Ordner sind dieselbe Liste. Die zuletzt geladene Fassung gilt.</li>
+</ul>
+
+<h2 id="nachschlagen-im-ablauf">Nachschlagen im Ablauf</h2>
+<p>Der Baustein <span class="ui">Nachschlagen</span> hat zwei Wege: <b>Gefunden</b> und <b>Nicht gefunden</b>. Die Einstellungen:</p>
+<table>
+  <tr><th>Einstellung</th><th>Bedeutung</th></tr>
+  <tr><td><span class="ui">Quelle</span></td><td><span class="ui">Datenliste (CSV)</span> oder <span class="ui">SharePoint-Liste (online)</span> (siehe unten).</td></tr>
+  <tr><td><span class="ui">Datenliste</span></td><td>die Liste, in der gesucht wird. Fehlt sie auf dem iPad, steht sie mit dem Zusatz „fehlt“ in der Auswahl.</td></tr>
+  <tr><td><span class="ui">Suchen in Spalte</span></td><td>die Spalte, die den Schlüssel enthält, z.&nbsp;B. die Artikelnummer.</td></tr>
+  <tr><td><span class="ui">Gesuchter Wert</span></td><td>der Wert, nach dem gesucht wird, meist ein Platzhalter wie <code>{var:Artikelnummer}</code>, den ein früherer Baustein gesetzt hat.</td></tr>
+  <tr><td><span class="ui">Ergebnis</span></td><td><span class="ui">Erste passende Zeile</span>: Die Werte einer Zeile werden zu Variablen.
+      <span class="ui">Alle passenden Zeilen (Tabelle)</span>: Alle Treffer werden eine Tabelle in einer Variable.</td></tr>
+  <tr><td><span class="ui">Präfix der Variablen</span> bzw. <span class="ui">Name der Tabelle</span></td><td>Standard ist der Name der Liste.</td></tr>
+</table>
+<ul>
+  <li><b>Genauer Vergleich:</b> Die App sucht den Wert genau, ohne Beachtung der Groß-/Kleinschreibung und ohne Leerzeichen am Rand. „abc-1“ findet „ABC-1“. Ein Teil des Wertes genügt nicht.
+      Ein leerer Suchwert findet nie etwas.</li>
+  <li><b>Mehrere Treffer:</b> Bei <span class="ui">Erste passende Zeile</span> gilt die erste passende Zeile der Datei.</li>
+  <li><b>Gefunden:</b> Jede Spalte der Zeile wird zu einer Variable <code>Präfix.Spalte</code>, z.&nbsp;B. <code>{var:Artikel.Bezeichnung}</code> und <code>{var:Artikel.Lagerort}</code>.
+      Sie nutzen sie in Texten, Bedingungen, Dateinamen und Vorlagen (siehe <a href="variablen.html">Variablen</a>).</li>
+  <li><b>Nicht gefunden:</b> Die App folgt dem Weg „Nicht gefunden“ und löscht die Variablen eines früheren Treffers. Das gilt auch, wenn die Liste auf dem iPad fehlt oder nicht lesbar ist.
+      Bauen Sie dort z.&nbsp;B. einen Info-Hinweis und <span class="ui">Zurück zu</span> ein, damit die Person die Nummer erneut eingeben kann.</li>
+  <li><b>Tabelle:</b> Das Ergebnis „Alle passenden Zeilen“ lässt sich in Bausteinen verwenden, die Tabellen lesen: <span class="ui">Wiederholen</span> (für jedes Element), <span class="ui">Berechnen</span> (Summe, Anzahl &hellip;),
+      <span class="ui">Positionen</span>, <span class="ui">Bericht erzeugen</span> und als CSV-Anhang beim <span class="ui">Senden</span>.</li>
+  <li><b>Prüfung im Editor:</b> Fehlt die Liste oder die Spalte oder der gesuchte Wert, zeigt die Karte „Keine Datenliste gewählt.“ bzw. „Spalte oder gesuchter Wert fehlt.“</li>
+</ul>
+
+<h2 id="antworten-aus-einer-datenliste">Antworten aus einer Datenliste</h2>
+<p>Im Baustein <span class="ui">Auswahl</span> ersetzt der Abschnitt <span class="ui">Antworten aus Datenliste</span> die festen Antworten durch die Werte einer Spalte:</p>
+<ol class="steps">
+  <li>Wählen Sie unter <span class="ui">Datenliste</span> die Liste und unter <span class="ui">Spalte der Antworten</span> die Spalte mit den Antworten.</li>
+  <li>Optional filtern: <span class="ui">Filtern nach Spalte</span> und ein <span class="ui">Filterwert</span>, meist ein Platzhalter wie <code>{var:Abteilung}</code>. Es erscheinen nur Zeilen, deren Spalte genau diesen Wert hat
+      (Groß-/Kleinschreibung egal). So zeigt z.&nbsp;B. die zweite Frage nur die Mitarbeiter der gewählten Abteilung.</li>
+</ol>
+<ul>
+  <li>Die Antworten erscheinen in der Reihenfolge der Datei. Leere Werte und Doppelte lässt die App weg.</li>
+  <li>Eine Auswahl aus einer Liste hat keine eigenen Wege je Antwort. Die Einstellung wird beim Wählen einer Liste ausgeschaltet.</li>
+  <li>Ist die Liste nicht vorhanden oder nicht lesbar, zeigt die Auswahl ihre festen Antworten.</li>
+  <li>Ändert sich die Liste (z.&nbsp;B. über den Sync-Ordner), ändern sich die Knöpfe beim nächsten Vorgang auf allen iPads mit.</li>
+</ul>
+
+<h2 id="sharepoint-listen-online-stufe-max">SharePoint-Listen online (Stufe Max)</h2>
+<p>Wählen Sie bei <span class="ui">Quelle</span> die <span class="ui">SharePoint-Liste (online)</span>, liest der Baustein <span class="ui">Nachschlagen</span> die Liste beim Erreichen frisch aus SharePoint, statt eine lokale CSV zu benutzen.
+Damit sehen alle iPads denselben aktuellen Stand, z.&nbsp;B. ob ein Fahrzeug gesperrt ist oder wer ein Gerät ausgeliehen hat. Dafür brauchen Sie die Stufe Max und eine
+<a href="verbindungen.html#sharepoint">SharePoint-Verbindung</a>.</p>
+<ol class="steps">
+  <li>Wählen Sie <span class="ui">Quelle</span> › <span class="ui">SharePoint-Liste (online)</span> und die <span class="ui">SharePoint-Verbindung</span>.</li>
+  <li>Tippen Sie auf <span class="ui">Listen laden</span> und wählen Sie die <span class="ui">Liste</span>. Die App lädt danach die Spalten der Liste.</li>
+  <li>Wählen Sie die Spalte, in der gesucht wird (<span class="ui">Suchen in Spalte</span>), und den <span class="ui">Gesuchter Wert</span>. Die übrigen Einstellungen sind wie bei der CSV.</li>
+</ol>
+<ul>
+  <li>Die Spalten tragen ihre internen SharePoint-Namen. Die Spalte „Title“ steht an erster Stelle. Systemspalten wie „id“, „Created“ oder „Modified“ lässt die App weg.</li>
+  <li>Bei <span class="ui">Erste passende Zeile</span> holt die App höchstens eine Zeile, bei <span class="ui">Alle passenden Zeilen (Tabelle)</span> höchstens 500.</li>
+  <li><b>Ohne Verbindung:</b> Ist SharePoint nicht erreichbar, zeigt der Kiosk „Liste nicht erreichbar“ mit der Fehlermeldung. Die Person kann es erneut versuchen oder mit <span class="ui">Ohne Liste weiter</span>
+      fortfahren. Das zählt wie „Nicht gefunden“.</li>
+  <li>Die Verbindung muss die Liste lesen dürfen. Hat die App-Registrierung nur Zugriff auf andere Websites (<code>Sites.Selected</code>), geben Sie die Website der Liste frei.</li>
+</ul>
+
+<h2 id="grenzen-und-fehler">Grenzen und Fehler</h2>
+<table>
+  <tr><th>Beobachtung</th><th>Ursache und Lösung</th></tr>
+  <tr><td>„Die Datei ist keine lesbare CSV-Datei.“</td><td>Die Datei ist leer, hat keine Kopfzeile oder ist keine reine Textdatei. Speichern Sie sie in Excel als „CSV (Trennzeichen-getrennt)“.</td></tr>
+  <tr><td>Alle Werte stehen in einer Spalte</td><td>Das Trennzeichen kommt in der Kopfzeile nicht vor. Prüfen Sie, ob die Kopfzeile mehrere Spalten hat und ob sie wie die übrigen Zeilen getrennt ist.</td></tr>
+  <tr><td>Umlaute sind falsch</td><td>Speichern Sie die Datei als UTF-8 oder Windows-1252. Andere Zeichensätze erkennt die App nicht.</td></tr>
+  <tr><td>Es wird nichts gefunden</td><td>Prüfen Sie, ob der Suchwert genau der Zelle entspricht (nicht nur ein Teil davon) und ob die richtige Spalte gewählt ist. Prüfen Sie in der Vorschau, ob die Liste auf diesem iPad vorhanden ist.</td></tr>
+  <tr><td>Die Liste fehlt auf einem iPad</td><td>Importieren Sie sie dort oder legen Sie sie in den Sync-Ordner (<a href="flotte.html#sync">Mehrere iPads</a>). Die Zuordnung läuft über den Namen der Liste.</td></tr>
+  <tr><td>Nach einer Änderung sieht ein iPad noch den alten Stand</td><td>Der Abgleich läuft im eingestellten Takt. Alte Vorgänge nutzen die Liste, die zum Zeitpunkt des Nachschlagens auf dem iPad lag.</td></tr>
+  <tr><td>Viele Zeilen</td><td>Die App setzt keine feste Grenze für die Zeilenzahl, die Vorschau zeigt aber nur die ersten 200 Zeilen. Beschränken Sie eine Liste auf die Spalten, die Sie wirklich brauchen.</td></tr>
+</table>
+
+  <nav class="pager"><a href="variablen.html">← Variablen</a><a href="scannen.html">Scannen und Texterkennung →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

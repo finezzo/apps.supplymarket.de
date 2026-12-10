@@ -127,17 +127,17 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/anwesenheit.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=13e8fae43f" data-page="attendance.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="attendance.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Attendance</div>
   <h1>Attendance station at reception</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-the-attendance-station-is-for">What the attendance station is for</a></li><li><a href="#set-up-a-station">Set up a station</a></li><li><a href="#how-it-works-in-the-kiosk">How it works in the kiosk</a></li><li><a href="#the-pdf-receipt">The PDF receipt</a></li><li><a href="#sharepoint-list">Write entries to a SharePoint list</a></li><li><a href="#forgotten-check-outs">Forgotten check-outs</a></li><li><a href="#station-dark-mode">Station dark mode</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-the-attendance-station-is-for">What the attendance station is for</a></li><li><a href="#set-up-a-station">Set up a station</a></li><li><a href="#kiosk-appearance-and-inactivity">Kiosk appearance and inactivity</a></li><li><a href="#privacy-notice">Privacy notice</a></li><li><a href="#extra-fields">Extra fields</a></li><li><a href="#how-it-works-in-the-kiosk">How it works in the kiosk</a></li><li><a href="#times-at-check-out">Times at check-out</a></li><li><a href="#the-pdf-receipt">The PDF receipt</a></li><li><a href="#sharepoint-list">Write entries to a SharePoint list</a></li><li><a href="#rest-webhook">Send to your own backend (REST / Webhook)</a></li><li><a href="#forgotten-check-outs">Forgotten check-outs</a></li><li><a href="#view-entries">View, close and delete entries</a></li><li><a href="#station-dark-mode">Station dark mode</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
 
 <h2 id="what-the-attendance-station-is-for">What the attendance station is for</h2>
 <p>The station replaces the paper visitor list at reception. Visitors, contractors or suppliers sign in when they
 <span class="ui">Check in</span> and sign out with a signature when they <span class="ui">Check out</span>. The station always shows how many people are present.
-Checking out creates a PDF receipt, and each entry can optionally go into a SharePoint list.</p>
+Checking out creates a PDF receipt, and each entry can optionally go into a SharePoint list or to your own backend.</p>
 <p>Attendance is part of the Pro tier. Every entry is first saved on the iPad and then delivered through the queue, even if the network
 drops in between.</p>
 <figure class="device"><img src="images/anwesenheit-station.webp" alt="Attendance station with logo and the Check in and Check out buttons" loading="lazy"><figcaption>The station in the kiosk: logo, welcome text, number of people present and two large buttons.</figcaption></figure>
@@ -150,58 +150,233 @@ drops in between.</p>
       time and the signature are always included.</li>
   <li>Under <span class="ui">Receipt destinations</span> you choose where the PDF receipts go (e.g. SharePoint, a network share or email). A
       <a href="connections.html">connection</a> must exist first.</li>
-  <li>Optional: set the <span class="ui">Privacy notice</span>, SharePoint list, <span class="ui">Auto-close</span> and <span class="ui">Dark mode</span>, then <span class="ui">Save</span>.</li>
+  <li>Optional: set the <span class="ui">Privacy notice</span>, SharePoint list, REST / Webhook, <span class="ui">Auto-close</span> and <span class="ui">Dark mode</span>, then <span class="ui">Save</span>.</li>
 </ol>
+<p>From top to bottom the editor is built like this: <span class="ui">General</span> (name and the <span class="ui">Active</span> switch), <span class="ui">Icon</span>, <span class="ui">Inactivity</span>,
+<span class="ui">Kiosk appearance</span>, <span class="ui">Dark mode</span>, <span class="ui">Privacy notice</span>, <span class="ui">Extra fields</span>, <span class="ui">Receipt destinations</span>, <span class="ui">SharePoint list</span>,
+<span class="ui">REST / Webhook</span>, <span class="ui">Auto-close</span>, <span class="ui">Times at check-out</span> and <span class="ui">Entries</span>. The app saves changes by itself shortly after you type, when
+you leave the editor and when the app goes to the background. <span class="ui">Save</span> at the top right saves and closes the editor. Active workflows appear
+as a tile on the start screen. Turning on <span class="ui">Active</span> requires the Pro tier.</p>
 <figure class="device"><img src="images/anwesenheit-canvas.webp" alt="Attendance list editor" loading="lazy"><figcaption>The editor: name, icon, inactivity, kiosk appearance with logo, and further down extra fields, destinations and auto-close.</figcaption></figure>
 
+<h2 id="kiosk-appearance-and-inactivity">Kiosk appearance and inactivity</h2>
+<h3>Title and logo</h3>
+<p>Under <span class="ui">Kiosk appearance</span> you enter the greeting in <span class="ui">Kiosk title (optional)</span>. It is shown large on the station. Without a custom
+title the station shows the workflow's name. The tile on the start screen always carries the workflow's name.</p>
+<p>You get the logo with <span class="ui">Choose logo from Photos</span> or <span class="ui">Import logo from Files</span>. The app scales it down to at most 1024 pixels and stores it
+with the configuration, so it is exported and distributed with it. <span class="ui">Remove logo</span> deletes it. In dark mode the logo sits on a white plate so that
+dark or transparent logos stay readable.</p>
+<h3>Inactivity</h3>
+<p>In the <span class="ui">Inactivity</span> section you decide when the station returns to the start screen after being idle. Without its own setting the global
+value from <a href="settings.html">Settings</a> applies. With <span class="ui">Custom timeout</span> you choose 1 to 120 minutes. With
+<span class="ui">No timeout (never reset)</span> the station stays open until it is closed by hand. An attendance list's time takes precedence over the global value.</p>
+
+<h2 id="privacy-notice">Privacy notice</h2>
+<p>In the <span class="ui">Privacy notice</span> section you turn on <span class="ui">Show privacy notice</span> and enter your text under <span class="ui">Privacy notice text</span>.
+<span class="ui">Insert template</span> fills the field with a template. If there is text already, the app asks first whether to replace it. The template follows
+Art. 13 GDPR (controller, purpose, legal basis, recipients, retention, rights, right to complain) and contains placeholders in square brackets.
+Replace them with your details, otherwise your visitors would see them in the kiosk. The app warns as long as placeholders remain in the text.
+Without text the station shows no notice, even if the switch is on.</p>
+<p>The notice appears only before check-in, for every new entry, with <span class="ui">Next</span> and <span class="ui">Cancel</span>. There is no consent checkbox.
+<span class="ui">Cancel</span> only closes the notice, nothing is created. At check-out the notice does not appear, because no new data is collected there. The
+text is your own. The app gives no legal advice.</p>
+
+<h2 id="extra-fields">Extra fields</h2>
+<p>Extra fields are asked at check-in under <span class="ui">Additional details</span>, in the order they have in the editor. <span class="ui">Add extra field</span> creates a new
+field. It is first called “New field” (with 2, 3 … if needed). To delete a field, swipe its row to the left.</p>
+<table>
+  <tr><th>Setting</th><th>Meaning</th></tr>
+  <tr><td><span class="ui">Field name</span></td><td>Label in the kiosk, on the receipt and in the column mapping. The field name must not be empty.</td></tr>
+  <tr><td><span class="ui">Required</span></td><td>New fields are required. The kiosk marks them with * and only allows checking in once they are filled in.</td></tr>
+  <tr><td><span class="ui">Type</span>: <span class="ui">Free text</span></td><td>Plain text field.</td></tr>
+  <tr><td><span class="ui">Type</span>: <span class="ui">Number</span></td><td>Text field with a number keyboard.</td></tr>
+  <tr><td><span class="ui">Type</span>: <span class="ui">Date (picker)</span></td><td>Date picker, prefilled with today.</td></tr>
+  <tr><td><span class="ui">Type</span>: <span class="ui">Choice list</span></td><td>The visitor picks from your options (<span class="ui">Add option</span>). The app removes empty and duplicate options.
+      The kiosk does not show a choice list without options. The editor warns about a required field without options, because nothing could be selected there.</td></tr>
+</table>
+<h3>Internal name and reserved names</h3>
+<p>The field name is also the name of the variable you use for the field in receipt destinations and in the list mapping
+(<code>{var:Company}</code>). The app removes curly braces and whitespace at the edges. The names <code>Vorname</code>, <code>Nachname</code>,
+<code>arrivedAt</code>, <code>departedAt</code> and <code>autoClosed</code> are reserved, and no name may appear twice. If a name is taken or reserved, the app
+appends “ 2”, “ 3” … and points this out below the field. If you rename a field, receipt destinations and list columns that use the old name follow automatically.</p>
+<p>If receipt destinations or list columns still refer to a field you delete, the app asks with “Variable still in use”. If you choose
+<span class="ui">Remove anyway</span>, those parts stay empty when sending.</p>
+
 <h2 id="how-it-works-in-the-kiosk">How it works in the kiosk</h2>
+<h3>The station</h3>
+<p>The station shows logo and title, below that “1 person present” or “N people present” as soon as somebody is checked in, and two large buttons:
+<span class="ui">Check in</span> (“I'm arriving”) and <span class="ui">Check out</span> (“I'm leaving”). While nobody is present, <span class="ui">Check out</span> is grey and the station says: “To check out,
+please check in first.” If the list is deactivated and people are still checked in, the tile stays with <span class="ui">Sign-out only</span>. Then only
+<span class="ui">Check out</span> is offered. After checking in and after checking out, a confirmation appears for three seconds (“Welcome, Erika! You are checked in.” or
+“Goodbye, Erika! See you soon.”).</p>
+<p>At the top left the station has <span class="ui">Cancel</span>, which returns to the start screen. If the station is the only active workflow and
+<span class="ui">Automatically open the only active form</span> is on, the button is not shown.</p>
 <h3>Check in</h3>
-<p>The person enters first and last name and the extra fields. The arrival time is prefilled and must not be in the future. If a
-privacy notice is set, it appears before every entry. There is no signature at check-in.</p>
+<p>If a privacy notice is set, it appears first. Then the <span class="ui">Check in</span> window opens. Under <span class="ui">Your details</span> the person enters first and last name.
+<span class="ui">Arrived at</span> is prefilled with the current time. It may be at most 5 minutes in the future, otherwise the station warns and does not allow checking in.
+Your extra fields follow under <span class="ui">Additional details</span>. <span class="ui">Check in</span> becomes active only when first name, last name and all required fields are filled in.
+There is no signature at check-in. Anyone who has already entered something and taps <span class="ui">Cancel</span> is asked whether to discard the entries.</p>
 <h3>Check out</h3>
-<p>Under <span class="ui">Who is leaving?</span> the person picks their entry (with search), checks the departure time, signs and taps
-<span class="ui">Complete</span>. The receipt is then created and delivered.</p>
+<p>In the <span class="ui">Check out</span> window the person picks their entry under <span class="ui">Who is leaving?</span>. Each row shows the name, arrival time and the first filled-in extra
+field. If more than 8 people are checked in, a search field (<span class="ui">Search name</span>) appears at the top that searches name, arrival time and extra field.
+Then the person checks the departure time, taps <span class="ui">Tap to sign</span> under <span class="ui">Signature</span>, signs and taps <span class="ui">Complete</span>. The button becomes active only once an
+entry is chosen, signed and the time is valid. The receipt is then created and delivered. If one of your receipt destinations is an email connection with
+the option <span class="ui">Ask for an additional recipient</span>, the station asks for one more address before completing, which receives a copy.</p>
 <figure class="device"><img src="images/anwesenheit-abmelden.webp" alt="Check out: list of people present" loading="lazy"><figcaption>When checking out, the person picks their entry from the list of people present.</figcaption></figure>
 
+<h2 id="times-at-check-out">Times at check-out</h2>
+<p>In the <span class="ui">Times at check-out</span> section you decide which times the person may change in the <span class="ui">Check out</span> window.</p>
+<table>
+  <tr><th>Switch</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Allow editing arrival time at check-out</span></td><td>off</td><td>If on, the <span class="ui">Check out</span> window shows the section
+      <span class="ui">Arrival time</span> with <span class="ui">Arrived at</span> and the note “Correct the arrival time if needed.” The person can correct an arrival that was entered wrongly.</td></tr>
+  <tr><td><span class="ui">Allow editing departure time at check-out</span></td><td>on</td><td>If on, the person can change <span class="ui">Left at</span>. If off, <span class="ui">Left at</span> is fixed. The time at which
+      <span class="ui">Complete</span> is tapped applies (the display updates every minute).</td></tr>
+</table>
+<p>The station checks the times and otherwise shows a message: “The departure time must be after arrival (…).”, “The departure time must not be in the future.” and
+“The arrival time must not be in the future.” A tolerance of 5 minutes applies to “future”. As a suggestion for the departure time the station uses the current time, at
+least one minute after arrival.</p>
+
 <h2 id="the-pdf-receipt">The PDF receipt</h2>
-<p>The receipt carries the attendance list's name as its title, first and last name, arrival, departure, the filled-in extra fields
-and the signature. Receipts are always light, even when the station runs in dark mode.</p>
+<p>The receipt carries the attendance list's name as its title and “Attendance receipt” below it. It contains first name, last name, arrived, left,
+the filled-in extra fields (empty ones are left out) and the signature. Receipts are always light, even when the station runs in dark mode. For entries
+closed automatically or by hand, the note “Closed automatically — no signature” replaces the signature.</p>
+<h3>Receipt destinations</h3>
+<p>Under <span class="ui">Receipt destinations</span> you list the destinations the receipt is delivered to at check-out. <span class="ui">Add receipt destination</span> creates one. You need at
+least one <a href="connections.html">connection</a> for it, otherwise the app points this out. Tap a destination to edit subfolder and file name. To delete one, swipe its row to
+the left. A new destination starts with the subfolder <code>Anwesenheit/{yyyy-MM}</code> and the file name
+<code>{workflowName}_{var:Nachname}_{yyyy-MM-dd_HHmmss}.pdf</code>. In folder, file name and, for email destinations, subject and text you can use
+<code>{var:Vorname}</code>, <code>{var:Nachname}</code>, <code>{var:arrivedAt}</code>, <code>{var:departedAt}</code> and your extra fields (see
+<a href="connections.html#placeholders">placeholders</a>). Before the extension the app appends a short entry ID to the file name so that receipts with the same last name do not
+overwrite each other. The editor flags an email destination without a recipient. Without a receipt destination no PDF is sent.</p>
 
 <h2 id="sharepoint-list">Write entries to a SharePoint list</h2>
-<p>With <span class="ui">Write to SharePoint list</span>, each check-in creates a row; at check-out the app adds the departure time to the same row.
-You create the list yourself in SharePoint; the app does not create lists.</p>
+<p>With <span class="ui">Write to SharePoint list</span>, each check-in creates a row; at check-out the app adds the departure time to the same row, even offline, as the
+transfer catches up. You create the list yourself in SharePoint; the app does not create lists (that would require the far-reaching permission
+Sites.Manage.All). It only writes entries to the existing list. The switch requires the Pro tier and a SharePoint connection. If there is none, the app points this out.</p>
 <ol class="steps">
   <li>On your SharePoint site: <span class="ui">+ New</span> › <span class="ui">List</span> › <span class="ui">Blank list</span>, e.g. “Attendance”.</li>
-  <li>The “Title” column takes the last name. Add a text column “First name”.</li>
+  <li>Every list has the “Title” column. It takes the last name. Add a text column “First name”.</li>
   <li>Add two “Date and time” columns, “Arrival” and “Departure”, each with <span class="ui">Include time</span> turned on.
       Otherwise the time is lost.</li>
   <li>Optionally add more columns for your extra fields (text, number or date).</li>
+  <li>Optionally add a “Yes/No” column, e.g. “Closed automatically”. It shows which entries were closed without a check-out.</li>
   <li>In the app: <span class="ui">Edit list mapping</span> › choose the connection › <span class="ui">Load lists</span> › pick the list and map the columns.</li>
 </ol>
 <p>This requires a SharePoint connection with its own app registration, see
 <a href="connections.html#sharepoint">Connections</a>.</p>
 
+<h3>The List mapping screen</h3>
+<p><span class="ui">Edit list mapping</span> opens the <span class="ui">List mapping</span> screen with these sections:</p>
+<ul>
+  <li><span class="ui">SharePoint connection</span>: under <span class="ui">Connector</span> you choose the connection. <span class="ui">Load lists</span> fetches the lists of your site.
+      If you switch the connection, the app discards list and mapping of the old one.</li>
+  <li><span class="ui">Target list</span>: under <span class="ui">List</span> you choose the list. If you choose another list, the app discards the previous mapping.
+      If the connection's site has changed, the app warns that the saved list belongs to the old site. Load the lists again and choose the list once more.</li>
+  <li><span class="ui">Core columns</span>: for <span class="ui">First name</span>, <span class="ui">Last name</span>, <span class="ui">Arrival time</span> and <span class="ui">Departure time</span> you choose one column each or
+      <span class="ui">No mapping</span>. The selection shows the display name and, in brackets, the internal column name (umlauts in the display name are harmless). Before the lists have
+      been loaded you type the internal name instead. The app writes the times as date and time (ISO), so the columns should be of type “Date and time”.</li>
+  <li><span class="ui">Closed automatically</span>: see below.</li>
+  <li><span class="ui">Extra fields</span>: this section appears as soon as you have extra fields. You map each field to a column. The app writes it as date, number or text,
+      depending on the field type. Without a mapping the extra field appears only on the receipt.</li>
+  <li><span class="ui">Guide: create the list in SharePoint</span>: a collapsible guide with the steps above.</li>
+</ul>
+<p><span class="ui">Save</span> applies the mapping. If you choose columns without a valid list (site and list) being chosen, the entries would not reach the list. The app then warns,
+and closing by swipe gesture is blocked. You can cancel with <span class="ui">Discard</span>, or <span class="ui">Save</span> asks “No valid list chosen” and offers <span class="ui">Save anyway</span> or
+<span class="ui">Keep editing</span>. A check-in creates a list job only if at least one column is mapped.</p>
+
+<h3 id="auto-closed-column">The “Closed automatically” column</h3>
+<p>In the <span class="ui">Closed automatically</span> section you turn on <span class="ui">Write auto-close to the list</span> (default off) and choose the column under
+<span class="ui">Yes/No column</span>. The selection offers only Yes/No columns. If the list has none, the app points this out: create one in SharePoint and tap
+<span class="ui">Load lists</span>. This is necessary because SharePoint rejects a true/false value in a text column and then discards the whole list job including the departure time.</p>
+<ul>
+  <li>At check-in the app always writes “No”, at check-out “Yes” or “No”.</li>
+  <li>“Yes” means: the entry was closed automatically or closed by hand in <span class="ui">View entries</span>. If the person signed themselves, the column says “No”.</li>
+  <li>The column is optional. Without a mapping the app writes nothing.</li>
+</ul>
+
+<h2 id="rest-webhook">Send to your own backend (REST / Webhook)</h2>
+<p>The <span class="ui">REST / Webhook</span> section sends every entry as a JSON event to a webhook, for example for n8n, Power Automate, Zapier or your own API. This
+happens without a PDF and, if the network is down, is caught up through the queue. The <span class="ui">Send to REST backend</span> switch requires the Pro tier and a webhook connector
+(see <a href="connections.html">Connections</a>). If there is none, the app points this out. Under <span class="ui">Webhook connection</span> you choose the connector.
+<span class="ui">Include signature</span> (default off) adds the signature to the check-out event.</p>
+<p>One event is created at check-in (<code>checkin</code>) and one at check-out (<code>checkout</code>). Both carry the same <code>bookingId</code> so your backend can match them. The app
+fixes the content when queuing and sends it unchanged, even if it is delivered later.</p>
+<pre>{
+  "event": "checkout",
+  "bookingId": "0F8A2C1E-…",
+  "list": "Visitors",
+  "firstName": "Erika",
+  "lastName": "Muster",
+  "arrivedAt": "2026-12-10T07:15:00Z",
+  "autoClosed": false,
+  "fields": { "Company": "Example Ltd" },
+  "departedAt": "2026-12-10T10:40:00Z",
+  "signaturePngBase64": "iVBORw0KGgo…"
+}</pre>
+<table>
+  <tr><th>Field</th><th>Content</th></tr>
+  <tr><td><code>event</code></td><td><code>"checkin"</code> or <code>"checkout"</code></td></tr>
+  <tr><td><code>bookingId</code></td><td>ID of the entry (UUID), the same in both events</td></tr>
+  <tr><td><code>list</code></td><td>Name of the attendance list (the workflow)</td></tr>
+  <tr><td><code>firstName</code>, <code>lastName</code></td><td>First and last name</td></tr>
+  <tr><td><code>arrivedAt</code></td><td>Arrival time in ISO 8601, in UTC (ending Z)</td></tr>
+  <tr><td><code>autoClosed</code></td><td><code>true</code> or <code>false</code> (a boolean, not text). Always <code>false</code> for <code>checkin</code>. For <code>checkout</code>
+      <code>true</code> if the entry was closed automatically or by hand in <span class="ui">View entries</span>.</td></tr>
+  <tr><td><code>fields</code></td><td>Object with your extra fields. The key is the field name (the variable), the value is the text of the entry.
+      First name, last name and the times are not in it.</td></tr>
+  <tr><td><code>departedAt</code></td><td>Departure time, ISO 8601 in UTC. Only for <code>checkout</code>. For <code>checkin</code> the key is absent.</td></tr>
+  <tr><td><code>signaturePngBase64</code></td><td>Signature as PNG, Base64-encoded. Only for <code>checkout</code>, only with <span class="ui">Include signature</span> and only if the person signed.
+      For entries closed automatically or by hand the key is absent.</td></tr>
+</table>
+
 <h2 id="forgotten-check-outs">Forgotten check-outs</h2>
-<p><span class="ui">Close forgotten check-outs automatically</span> is on, by default at 23:59. Open entries then get this time as departure time, and
-the receipt is marked “Closed automatically — no signature”. The app checks at launch and every minute while it runs. If the iPad was
-off at the set time, the closing happens at the next launch.</p>
-<p>Under <span class="ui">View entries</span> you can also close or delete open entries by hand. Data that was already transmitted (e.g. the SharePoint
-row) is kept.</p>
+<p>The <span class="ui">Auto-close</span> section closes entries where somebody did not check out. <span class="ui">Close forgotten check-outs automatically</span> is on by default. An entry closed
+automatically gets a calculated closing time as its departure time, not the time of the check. The receipt carries the note “Closed automatically — no signature”, and a REST event reports
+<code>autoClosed: true</code>. The app checks at launch and every minute while it runs. If the iPad was off at the closing time, it catches up at the next launch and still uses the
+calculated time as the departure time. If the switch is off, open entries stay open until the person checks out or you close them by hand.</p>
+<p>Under <span class="ui">Close mode</span> there are two modes:</p>
+<table>
+  <tr><th>Mode</th><th>Setting</th><th>Behavior</th></tr>
+  <tr><td><span class="ui">At a time of day</span> (default)</td><td><span class="ui">Close at</span>, default 23:59</td><td>Open entries are closed at this time, even for visitors who arrived just before. If the person
+      arrived after that time, the time of the next day applies. If you operate past midnight, <span class="ui">After duration</span> is the better choice.</td></tr>
+  <tr><td><span class="ui">After duration</span></td><td>“Close N h after check-in”, 1 to 72 hours, default 4</td><td>Each entry is closed N hours after its check-in, even past midnight. Someone who
+      arrives at 11 pm is closed at 3 am the next day with 4 hours.</td></tr>
+</table>
+
+<h2 id="view-entries">View, close and delete entries</h2>
+<p>In the <span class="ui">Entries</span> section, <span class="ui">View entries</span> opens the <span class="ui">Entries</span> screen. It has two lists:</p>
+<ul>
+  <li><span class="ui">Open (N)</span>: all people who have not checked out yet, most recent arrivals first. Each row shows the name and “Since …” with the arrival time. If there are none, it says
+      “No open entries.”</li>
+  <li><span class="ui">Completed (last N)</span>: the most recently completed entries, at most 50, most recent departures first. Each row shows arrival and departure time. An orange <span class="ui">Auto</span> marks
+      entries that were closed automatically or by hand.</li>
+</ul>
+<p>Swipe a row to the left or press and hold it (context menu). Open entries offer <span class="ui">Complete</span> and <span class="ui">Delete</span>, completed ones only <span class="ui">Delete</span>.</p>
+<ul>
+  <li><span class="ui">Complete</span> closes an open entry by hand. The app sets the current time as the departure time, at least one minute after arrival. The receipt is created without a signature and with the
+      note “Closed automatically”, and the row gets <span class="ui">Auto</span>. The SharePoint list and the REST event treat the entry like one closed automatically (<code>autoClosed</code> is “Yes” or
+      <code>true</code>).</li>
+  <li><span class="ui">Delete</span> first asks “Delete entry?”. Data already transmitted (SharePoint row, REST and webhook events) remains. Receipts of this entry that have not yet been delivered are discarded, and
+      the entry disappears from the iPad together with its local files. A deleted open entry no longer shows up at check-out either.</li>
+</ul>
 
 <h2 id="station-dark-mode">Station dark mode</h2>
-<p>Under <span class="ui">Dark mode</span> choose <span class="ui">Automatic</span> (follows the iPad setting), <span class="ui">On</span> or <span class="ui">Off</span>. This applies only to the
-attendance screen; the rest of the kiosk always follows the iPad.</p>
+<p>Under <span class="ui">Dark mode</span> choose <span class="ui">Automatic</span> (follows the iPad's light/dark setting under Settings › Display &amp; Brightness), <span class="ui">On</span> or <span class="ui">Off</span>. This applies only to the
+attendance screen; the rest of the kiosk always follows the iPad. Receipts and PDFs are always light.</p>
 
 <h2 id="good-to-know">Good to know</h2>
 <ul>
   <li>If you deactivate an attendance list while people are still checked in, the tile stays with <span class="ui">Sign-out only</span>.</li>
   <li>When distributing to other iPads (export or synchronization), only the setup is transferred, not the entries.</li>
+  <li>A check-in creates a delivery job right away only if a SharePoint list with a column mapping or REST / Webhook is set up. Otherwise nothing is created at check-in. The receipt follows at check-out.</li>
+  <li>The <a href="settings.html">screensaver</a> also appears on the attendance station if it is the only active workflow and opens automatically, as long as nobody has entered anything.</li>
 </ul>
 
   <nav class="pager"><a href="scanning.html">← Scanning and OCR</a><a href="connections.html">Connections →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

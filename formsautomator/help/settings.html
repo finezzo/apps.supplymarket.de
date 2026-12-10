@@ -127,68 +127,110 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/einstellungen.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=13e8fae43f" data-page="settings.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=b407901579" data-page="settings.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Settings</div>
   <h1>Settings</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>On this page</strong><ol><li><a href="#kiosk">Kiosk</a></li><li><a href="#screensaver">Screensaver</a></li><li><a href="#language-and-appearance">Language and appearance</a></li><li><a href="#device-archive-and-drafts">Device, archive and drafts</a></li><li><a href="#back-up-and-transfer-the-configuration">Back up and transfer the configuration</a></li><li><a href="#help-and-security">Help and security</a></li><li><a href="#reset">Reset all data</a></li></ol></nav>
 
-<p>You find the settings in the admin area under <span class="ui">Settings</span>. All changes take effect immediately.</p>
+<p>You find the settings in the admin area under <span class="ui">Settings</span>. All changes take effect immediately. After a change,
+<span class="ui">Save</span> appears at the top right. Tapping it does not save anything extra. It only confirms briefly with <span class="ui">Saved</span>
+(about 2 seconds), then the button disappears again. So nothing is lost if you leave the settings without tapping it.</p>
 <figure class="device"><img src="images/einstellungen.webp" alt="Settings with kiosk and screensaver" loading="lazy"><figcaption>The settings: kiosk, screensaver, language, appearance, device and archive.</figcaption></figure>
 
 <h2 id="kiosk">Kiosk</h2>
 <ul>
   <li><span class="ui">Start screen title</span>: shown above the tiles, “Welcome” if empty.</li>
-  <li><span class="ui">Reset after N minutes of inactivity</span> (default 3 minutes): if nobody touches the iPad, the app asks
+  <li><span class="ui">Reset after N minutes of inactivity</span> (default 3 minutes, adjustable from 1 to 30): if nobody touches the iPad, the app asks
       <span class="ui">Are you still there?</span> and returns to the start screen after 20 seconds. Unfinished input stays on the iPad as a draft.
-      <span class="ui">No timeout (never reset)</span> turns this off. Individual workflows can have their own time.</li>
-  <li><span class="ui">Automatically open the only active form</span>: if there is only one tile, it starts directly.</li>
+      <span class="ui">No timeout (never reset)</span> turns this off. If you turn it off again, the value is set to 3 minutes.</li>
+  <li>Individual workflows can have their own time, which takes precedence over the global setting. For regular workflows you set it in
+      the workflow settings under <span class="ui">Kiosk behavior</span> (0 to 60 minutes; at 0 the global setting applies). An attendance list has the
+      section <span class="ui">Inactivity</span> in its editor: <span class="ui">Custom timeout</span> (1 to 120 minutes) or <span class="ui">No timeout (never reset)</span>, in which case
+      the station stays open until it is closed by hand.</li>
+  <li><span class="ui">Automatically open the only active form</span> (default on): if there is only one tile, it starts directly and the selection
+      screen is skipped. As long as nothing has been entered there, no inactivity timer runs. The admin entry (five taps at the top
+      right) works on all kiosk screens.</li>
 </ul>
 
 <h2 id="screensaver">Screensaver</h2>
 <p>After an adjustable idle time it shows a text, clock, date, your logo or a video, optionally dimmed more at night. The content
-drifts slowly so nothing burns into the display. It appears only on the start screen and on an automatically opened form as long as
-nothing has been entered. The video is not distributed to other iPads.</p>
+drifts slowly so nothing burns into the display. It appears only on the start screen and on the automatically opened single workflow
+as long as nothing has been entered there. That includes the attendance station if it is the only active workflow and opens
+automatically. It never appears in the middle of an entry. It never appears on a management station on the Mac or in the admin area.
+The touch that ends it only wakes the display and does not yet count as input.</p>
+<p>The screensaver is off by default. After <span class="ui">Screensaver enabled</span> you set:</p>
+<ul>
+  <li><span class="ui">After N minutes idle</span>: 1 to 60 minutes, default 10.</li>
+  <li><span class="ui">Custom text</span>: free text, empty by default.</li>
+  <li><span class="ui">Show clock</span> (default on) with <span class="ui">Clock format</span>: <span class="ui">24-hour</span> (default) or <span class="ui">12-hour (AM/PM)</span>.</li>
+  <li><span class="ui">Show date</span> (default on).</li>
+  <li><span class="ui">Show logo</span> (default off): <span class="ui">Choose logo</span> or <span class="ui">Change logo</span> picks an image from Photos, <span class="ui">Remove logo</span> deletes it.
+      The logo is exported and distributed with the configuration.</li>
+  <li><span class="ui">Show video</span> (default off): <span class="ui">Choose video</span> or <span class="ui">Change video</span> picks a video file from Files (.mov or .mp4),
+      <span class="ui">Remove video</span> deletes it. The video stays on this iPad and is not distributed. A short, dark loop is recommended.</li>
+  <li><span class="ui">Dimming</span>: slider from 0 to 100%, default 60%.</li>
+  <li><span class="ui">Dim more at night</span> (default off): dims additionally at night instead of using a fixed value.</li>
+</ul>
 
 <h2 id="language-and-appearance">Language and appearance</h2>
 <ul>
-  <li><span class="ui">Language</span>: <span class="ui">Same as iOS system</span>, German or English. Keyboard and system dialogs follow only after restarting the app.</li>
-  <li><span class="ui">Font size</span>: from Small to Maximum, for the whole app and independent of the iPad setting.</li>
+  <li><span class="ui">Language</span>: <span class="ui">Same as iOS system</span>, German or English. The interface changes immediately. Keyboard and system dialogs
+      follow only after restarting the app.</li>
+  <li><span class="ui">Font size</span>: <span class="ui">Small</span>, <span class="ui">Standard</span>, <span class="ui">Large</span>, <span class="ui">Very large</span> or <span class="ui">Maximum</span>. It takes effect immediately for
+      the whole app and is independent of the iPad setting.</li>
 </ul>
 
 <h2 id="device-archive-and-drafts">Device, archive and drafts</h2>
 <ul>
-  <li><span class="ui">Device name</span> and <span class="ui">Location</span> appear in <a href="fleet.html#devices">device status</a>.</li>
-  <li><span class="ui">Archive</span>: delivered documents stay on the iPad as a receipt for 30 days (1 to 365 days).</li>
-  <li><span class="ui">Drafts</span>: unfinished forms are discarded after the set number of days, never at 0.</li>
+  <li><span class="ui">Device name</span> and <span class="ui">Location</span> appear in <a href="fleet.html#devices">device status</a> so you can tell your iPads
+      apart. Both values can also be preset via <a href="mdm-intune.html#applying">MDM</a>.</li>
+  <li><span class="ui">Keep delivered documents for N days</span> (section <span class="ui">Archive</span>): successfully delivered PDFs stay archived locally for safety
+      and are then deleted automatically. Default 30 days, adjustable from 1 to 365 days.</li>
+  <li><span class="ui">Discard drafts automatically</span> (section <span class="ui">Drafts</span>): saved drafts contain entries, signatures and photos. Without a change
+      for the set number of days they are deleted together with their files. Default 30 days, adjustable from 0 to 365. At 0 it reads
+      <span class="ui">Never discard drafts automatically</span>. This does not apply to open attendance entries or to multi-phase workflows, which have
+      their own retention.</li>
 </ul>
 
 <h2 id="back-up-and-transfer-the-configuration">Back up and transfer the configuration</h2>
 <ul>
-  <li><span class="ui">Export configuration</span> / <span class="ui">Import configuration</span>: forms with PDFs, connections and settings as a file. Passwords and
-      Microsoft credentials are not included. Good as a backup.</li>
+  <li><span class="ui">Export configuration</span> / <span class="ui">Import configuration</span>: forms with PDFs, connections and kiosk settings as a file (JSON).
+      Passwords and Microsoft credentials are not included for security reasons and must be entered again on each iPad. Good as a
+      backup. After the import the app shows a summary and adopts the imported settings in the view.</li>
   <li><span class="ui">Additional iPad</span>: <span class="ui">Set up new iPad (QR)</span> and <span class="ui">Export provisioningProfile for MDM</span>, see
       <a href="fleet.html#qr">Multiple iPads</a> and <a href="mdm-intune.html#profile">MDM and Intune</a>.</li>
 </ul>
 
 <h2 id="help-and-security">Help and security</h2>
 <ul>
-  <li><span class="ui">Show setup hints</span>, <span class="ui">Start setup guide</span> and <span class="ui">Reset hints</span> apply to this iPad only.</li>
-  <li><span class="ui">Change admin PIN</span>: current PIN, then the new PIN twice (digits only, at least 4).</li>
-  <li><span class="ui">About</span> shows the version and the Guided Access hint, <span class="ui">Legal</span> the legal notice, privacy policy and terms of use.</li>
+  <li><span class="ui">Show setup hints</span>, <span class="ui">Start setup guide</span> and <span class="ui">Reset hints</span> apply to this iPad only. The hints show the setup guide
+      and short notes on the next step. <span class="ui">Reset hints</span> shows hidden hints and the confirmation before kiosk start again.</li>
+  <li><span class="ui">Change admin PIN</span>: in the <span class="ui">Change PIN</span> window you enter the current PIN and the new PIN twice (digits only, at least 4),
+      using a dedicated number pad. <span class="ui">Save PIN</span> completes the change, the app reports <span class="ui">PIN changed.</span> and closes the window. If the
+      current PIN is wrong, or the new PIN is too short or does not match, the app shows a message. After too many failed attempts it
+      locks the input temporarily.</li>
+  <li><span class="ui">About</span> shows the version with build number and the Guided Access hint (enable it under iOS Settings › Accessibility › Guided
+      Access, start it with a triple click on the side button). The Guided Access code should not be identical to the admin PIN.
+      Under <span class="ui">Legal</span>, <span class="ui">Legal notice</span>, <span class="ui">Privacy Policy</span> and <span class="ui">Terms of Use (EULA)</span> each open their page in the browser.</li>
 </ul>
+<div class="box warn"><b>The PIN cannot be recovered.</b> If it is lost, the admin area is locked. Only deleting and reinstalling the
+app resets the PIN, and all forms, connections and pending documents on this iPad are lost. So back up the configuration beforehand
+with the export.</div>
 
 <h2 id="reset">Reset all data</h2>
 <p><span class="ui">Reset all data</span> deletes forms, connections, credentials, the admin PIN and undelivered documents. The iPad then starts with
-first-run setup. Beforehand the app lists what would be lost (pending documents, people checked in, drafts). So empty the
-<a href="connections.html#queue">queue</a> first. If a delivery is running, the app aborts and deletes nothing.</p>
+first-run setup. Before resetting, the app asks <span class="ui">Really reset everything?</span> and lists what would be lost (undelivered documents,
+people still checked in, drafts or open runs). Only <span class="ui">Reset permanently</span> deletes. So empty the
+<a href="connections.html#queue">queue</a> first. If a delivery is running, the app waits up to 20 seconds (<span class="ui">Resetting …</span>). If the
+delivery does not come to rest, it reports <span class="ui">Reset not possible</span> and deletes nothing.</p>
 <p>On MDM-managed iPads, the configuration set via MDM, including the PIN, is applied again automatically afterwards.</p>
 
   <nav class="pager"><a href="mdm-intune.html">← MDM and Intune</a><a href="license.html">License →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
