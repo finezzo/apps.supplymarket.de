@@ -30,7 +30,8 @@ Die Verbindungen samt Passwörtern kommen dann mit, die Formulare folgen über d
 leeren Workflow-Liste oder über <kbd>+</kbd> › {ui("Assistent: PDF-Formular einrichten …")}.</p>
 <ol class="steps">
   <li><strong>PDF-Formular auswählen.</strong> {ui("PDF auswählen")} öffnet die Dateiauswahl. Zum Ausprobieren genügt
-      {ui("Stattdessen Demo-Formular verwenden")}. Hat das PDF keine Formularfelder, kann es nur unterschrieben werden.</li>
+      {ui("Stattdessen Demo-Formular verwenden")}. Hat das PDF keine Formularfelder, kann es nur unterschrieben werden
+      (siehe <a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>).</li>
   <li><strong>Wohin soll das fertige PDF?</strong> Vergeben Sie unter {ui("Name der Kachel")} den Namen, der im Kiosk erscheint.
       Für den Anfang ist {ui("Ordner auf diesem iPad")} am einfachsten: Die fertigen PDFs liegen dann in der Dateien-App unter
       {ui("Auf meinem iPad › FormsAutomator › Delivered")}. Mit {ui("E-Mail, Server oder Cloud")} geht es nach dem Assistenten
@@ -115,7 +116,8 @@ Connections including passwords are transferred; the forms follow via synchroniz
 <kbd>+</kbd> › {ui("Assistant: Set up a PDF form …")}.</p>
 <ol class="steps">
   <li><strong>Choose a PDF form.</strong> {ui("Choose PDF")} opens the file picker. To try things out,
-      {ui("Use the demo form instead")} is enough. A PDF without form fields can only be signed.</li>
+      {ui("Use the demo form instead")} is enough. A PDF without form fields can only be signed
+      (see <a href="fillable-pdf.html">Make a PDF fillable</a>).</li>
   <li><strong>Where should the finished PDF go?</strong> Under {ui("Tile name")} enter the name shown in the kiosk.
       {ui("Folder on this iPad")} is the easiest start: finished PDFs then appear in the Files app under
       {ui("On My iPad › FormsAutomator › Delivered")}. With {ui("Email, server or cloud")} you continue to

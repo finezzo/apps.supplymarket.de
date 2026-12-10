@@ -25,7 +25,7 @@
   "description": "Answers about cost, privacy, offline use, admin PIN, SharePoint, Paperless-ngx, serial number via MDM and text recognition.",
   "url": "https://apps.supplymarket.de/formsautomator/help/faq.html",
   "inLanguage": "en",
-  "dateModified": "2026-12-09",
+  "dateModified": "2026-12-10",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -110,9 +110,9 @@
   </nav>
   <div class="crumb"><a href="./">Help</a> › FAQ</div>
   <h1>Frequently asked questions</h1>
-  <p class="meta">Updated: December 9, 2026 · FormsAutomator 1.1</p>
+  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#general">General</a></li><li><a href="#kiosk-and-security">Kiosk and security</a></li><li><a href="#connections">Connections</a></li><li><a href="#multiple-ipads-and-mdm">Multiple iPads and MDM</a></li><li><a href="#scanning">Scanning</a></li><li><a href="#another-question">Another question?</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#general">General</a></li><li><a href="#kiosk-and-security">Kiosk and security</a></li><li><a href="#connections">Connections</a></li><li><a href="#multiple-ipads-and-mdm">Multiple iPads and MDM</a></li><li><a href="#forms">Forms</a></li><li><a href="#scanning">Scanning</a></li><li><a href="#another-question">Another question?</a></li></ol></nav>
 
 <h2 id="general">General</h2>
 <details><summary>What does FormsAutomator cost?</summary><p>During the launch phase all features are free. Everyone who downloads the app now keeps it free permanently afterwards too (per Apple ID or device). More under <a href="license.html">License</a>.</p></details>
@@ -137,6 +137,9 @@
 <details id="serial-number"><summary>Why should I pass the serial number via MDM?</summary><p>You don't have to; the app works the same without it. The serial number (key <code>deviceSerial</code>) only helps match an entry in device status to a specific iPad: the same number is on the iPad, in your MDM and in Apple Business Manager.</p><p>iOS does not let apps read the serial number themselves. Your MDM inserts it with a variable: in Intune <code>{{{{serialnumber}}}}</code> (lowercase), in Jamf Pro <code>$SERIALNUMBER</code>.</p></details>
 <details><summary>Are passwords distributed through the shared folder?</summary><p>Not in clear text. Passwords reach new iPads via the encrypted QR code or the MDM profile. If a password changes later, you can distribute it encrypted to the fleet (see <a href="fleet.html#secrets">Renew passwords centrally</a>).</p></details>
 
+<h2 id="forms">Forms</h2>
+<details><summary>Can I add my own text fields to a PDF in the app?</summary><p>No. FormsAutomator fills in the fields the PDF brings along. Ask for values that should not be in the PDF through inputs at run start or in a flow. If your PDF has no fields, see <a href="fillable-pdf.html">Make a PDF fillable</a>; we can also do it for you.</p></details>
+
 <h2 id="scanning">Scanning</h2>
 <details><summary>Does the app recognize handwriting?</summary><p>Not reliably. Text recognition is meant for printed details. So place zones on printed numbers and headings.</p></details>
 <details><summary>Can I test a scan without a camera?</summary><p>Yes. In the scan step, under “Test”, choose a PDF or image file (see <a href="scanning.html#testing">Scanning</a>).</p></details>
@@ -148,7 +151,7 @@
   <nav class="pager"><a href="license.html">← License</a><span></span></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

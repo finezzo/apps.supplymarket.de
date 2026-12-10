@@ -69,6 +69,12 @@ DE = f"""
     "<p>Nicht im Klartext. Passwörter kommen über den verschlüsselten QR-Code oder das MDM-Profil auf neue iPads. Ändert sich später "
     'ein Passwort, können Sie es verschlüsselt an die Flotte verteilen (siehe <a href="flotte.html#secrets">Passwörter zentral erneuern</a>).</p>')}
 
+<h2>Formulare</h2>
+{qa("Kann ich in der App eigene Textfelder auf ein PDF setzen?",
+    '<p>Nein. FormsAutomator füllt die Felder aus, die das PDF mitbringt. Werte, die nicht im PDF stehen sollen, fragen Sie über '
+    'Eingaben beim Laufstart oder in einem Ablauf ab. Hat Ihr PDF keine Felder, lesen Sie '
+    '<a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>; auf Wunsch übernehmen wir das für Sie.</p>')}
+
 <h2>Scannen</h2>
 {qa("Erkennt die App Handschrift?",
     "<p>Nicht zuverlässig. Die Texterkennung ist für gedruckte Angaben gedacht. Legen Sie Zonen deshalb auf gedruckte Nummern und "
@@ -141,6 +147,12 @@ EN = f"""
 {qa("Are passwords distributed through the shared folder?",
     "<p>Not in clear text. Passwords reach new iPads via the encrypted QR code or the MDM profile. If a password changes later, you can "
     'distribute it encrypted to the fleet (see <a href="fleet.html#secrets">Renew passwords centrally</a>).</p>')}
+
+<h2>Forms</h2>
+{qa("Can I add my own text fields to a PDF in the app?",
+    '<p>No. FormsAutomator fills in the fields the PDF brings along. Ask for values that should not be in the PDF through '
+    'inputs at run start or in a flow. If your PDF has no fields, see '
+    '<a href="fillable-pdf.html">Make a PDF fillable</a>; we can also do it for you.</p>')}
 
 <h2>Scanning</h2>
 {qa("Does the app recognize handwriting?",

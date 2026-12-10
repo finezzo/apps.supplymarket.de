@@ -25,7 +25,7 @@
   "description": "Antworten zu Kosten, Datenschutz, Offline-Betrieb, Admin-PIN, SharePoint, Paperless-ngx, Seriennummer per MDM und Texterkennung.",
   "url": "https://apps.supplymarket.de/formsautomator/hilfe/faq.html",
   "inLanguage": "de",
-  "dateModified": "2026-12-09",
+  "dateModified": "2026-12-10",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -110,9 +110,9 @@
   </nav>
   <div class="crumb"><a href="./">Hilfe</a> › Häufige Fragen</div>
   <h1>Häufige Fragen</h1>
-  <p class="meta">Stand: 09.12.2026 · FormsAutomator 1.1</p>
+  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#allgemein">Allgemein</a></li><li><a href="#kiosk-und-sicherheit">Kiosk und Sicherheit</a></li><li><a href="#verbindungen">Verbindungen</a></li><li><a href="#mehrere-ipads-und-mdm">Mehrere iPads und MDM</a></li><li><a href="#scannen">Scannen</a></li><li><a href="#noch-eine-frage">Noch eine Frage?</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#allgemein">Allgemein</a></li><li><a href="#kiosk-und-sicherheit">Kiosk und Sicherheit</a></li><li><a href="#verbindungen">Verbindungen</a></li><li><a href="#mehrere-ipads-und-mdm">Mehrere iPads und MDM</a></li><li><a href="#formulare">Formulare</a></li><li><a href="#scannen">Scannen</a></li><li><a href="#noch-eine-frage">Noch eine Frage?</a></li></ol></nav>
 
 <h2 id="allgemein">Allgemein</h2>
 <details><summary>Was kostet FormsAutomator?</summary><p>In der Startphase sind alle Funktionen kostenlos. Wer die App jetzt lädt, behält sie auch danach dauerhaft kostenlos (je Apple-ID bzw. Gerät). Mehr unter <a href="lizenz.html">Lizenz</a>.</p></details>
@@ -137,6 +137,9 @@
 <details id="seriennummer"><summary>Warum soll ich die Seriennummer per MDM mitgeben?</summary><p>Sie müssen nicht, die App funktioniert ohne sie genauso. Die Seriennummer (Schlüssel <code>deviceSerial</code>) hilft nur, einen Eintrag im Geräte-Status einem bestimmten iPad zuzuordnen: Dieselbe Nummer steht auf dem iPad, in Ihrem MDM und in Apple Business Manager.</p><p>iOS erlaubt Apps nicht, die Seriennummer selbst zu lesen. Ihr MDM setzt sie über eine Variable ein: in Intune <code>{{{{serialnumber}}}}</code> (klein geschrieben), in Jamf Pro <code>$SERIALNUMBER</code>.</p></details>
 <details><summary>Werden Passwörter über den gemeinsamen Ordner verteilt?</summary><p>Nicht im Klartext. Passwörter kommen über den verschlüsselten QR-Code oder das MDM-Profil auf neue iPads. Ändert sich später ein Passwort, können Sie es verschlüsselt an die Flotte verteilen (siehe <a href="flotte.html#secrets">Passwörter zentral erneuern</a>).</p></details>
 
+<h2 id="formulare">Formulare</h2>
+<details><summary>Kann ich in der App eigene Textfelder auf ein PDF setzen?</summary><p>Nein. FormsAutomator füllt die Felder aus, die das PDF mitbringt. Werte, die nicht im PDF stehen sollen, fragen Sie über Eingaben beim Laufstart oder in einem Ablauf ab. Hat Ihr PDF keine Felder, lesen Sie <a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>; auf Wunsch übernehmen wir das für Sie.</p></details>
+
 <h2 id="scannen">Scannen</h2>
 <details><summary>Erkennt die App Handschrift?</summary><p>Nicht zuverlässig. Die Texterkennung ist für gedruckte Angaben gedacht. Legen Sie Zonen deshalb auf gedruckte Nummern und Überschriften.</p></details>
 <details><summary>Kann ich einen Scan ohne Kamera testen?</summary><p>Ja. Im Scan-Schritt unter „Test“ wählen Sie eine PDF- oder Bilddatei aus (siehe <a href="scannen.html#testen">Scannen</a>).</p></details>
@@ -148,7 +151,7 @@
   <nav class="pager"><a href="lizenz.html">← Lizenz</a><span></span></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

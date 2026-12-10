@@ -2,6 +2,7 @@ CARDS = {
     "de": [
         ("erste-schritte.html", "Erste Schritte", "Admin-PIN, Einrichtungsassistent, Kiosk starten und verlassen."),
         ("formulare.html", "PDF-Formulare", "Ausfüllbare PDFs, Felder, Unterschriften, Dateinamen, Datenschutzhinweis."),
+        ("pdf-ausfuellbar.html", "PDF ausfüllbar machen", "PDF ohne Felder? Kostenlose Werkzeuge, Tipps für Feldnamen, Einrichtungsservice."),
         ("ablaeufe.html", "Abläufe", "Mehrere Bildschirme mit Fragen, Wegen nach Antwort, Fotos und Testlauf."),
         ("scannen.html", "Scannen und Texterkennung", "Papierdokumente scannen, Werte auslesen, falsche Dokumente abweisen."),
         ("anwesenheit.html", "Anwesenheit", "Besucher am Empfang an- und abmelden, mit Beleg und SharePoint-Liste."),
@@ -15,6 +16,7 @@ CARDS = {
     "en": [
         ("getting-started.html", "Getting started", "Admin PIN, setup guide, start and leave the kiosk."),
         ("forms.html", "PDF forms", "Fillable PDFs, fields, signatures, file names, privacy notice."),
+        ("fillable-pdf.html", "Make a PDF fillable", "PDF without fields? Free tools, tips for field names, setup service."),
         ("flows.html", "Flows", "Several screens with questions, paths by answer, photos and a test run."),
         ("scanning.html", "Scanning and OCR", "Scan paper documents, read values, reject wrong documents."),
         ("attendance.html", "Attendance", "Check visitors in and out at reception, with receipt and SharePoint list."),

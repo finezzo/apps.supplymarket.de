@@ -3,8 +3,9 @@ from common import fig, ui
 DE = f"""
 <h2>Welche PDFs funktionieren</h2>
 <ul>
-  <li><strong>Ausfüllbare PDFs (AcroForm)</strong>, etwa aus Word, Acrobat oder LibreOffice. Testen Sie aufwendig gestaltete Formulare früh einmal im Kiosk.</li>
-  <li>Ein PDF <strong>ohne Formularfelder</strong> lässt sich importieren, kann dann aber nur unterschrieben, nicht ausgefüllt werden.</li>
+  <li><strong>Ausfüllbare PDFs (AcroForm)</strong>, etwa aus Adobe Acrobat oder LibreOffice. Testen Sie aufwendig gestaltete Formulare früh einmal im Kiosk.</li>
+  <li>Ein PDF <strong>ohne Formularfelder</strong> lässt sich importieren, kann dann aber nur unterschrieben, nicht ausgefüllt werden.
+      Wie Sie Felder ergänzen, steht unter <a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>.</li>
   <li>Abgelehnt werden passwortgeschützte PDFs und PDFs ohne Seiten.</li>
   <li>PDFs, die mit der Vorschau-App auf dem Mac gespeichert wurden, verlieren dabei oft ihre Formularfelder. Nehmen Sie das Original.</li>
 </ul>
@@ -85,8 +86,9 @@ prüfen Sie das Ergebnis im Ziel, beim lokalen Ordner in der Dateien-App. Scan-S
 EN = f"""
 <h2>Which PDFs work</h2>
 <ul>
-  <li><strong>Fillable PDFs (AcroForm)</strong>, for example from Word, Acrobat or LibreOffice. Test elaborately designed forms in the kiosk early on.</li>
-  <li>A PDF <strong>without form fields</strong> can be imported, but it can only be signed, not filled in.</li>
+  <li><strong>Fillable PDFs (AcroForm)</strong>, for example from Adobe Acrobat or LibreOffice. Test elaborately designed forms in the kiosk early on.</li>
+  <li>A PDF <strong>without form fields</strong> can be imported, but it can only be signed, not filled in.
+      See <a href="fillable-pdf.html">Make a PDF fillable</a> for how to add fields.</li>
   <li>Password-protected PDFs and PDFs without pages are rejected.</li>
   <li>PDFs saved with the Preview app on a Mac often lose their form fields. Use the original.</li>
 </ul>

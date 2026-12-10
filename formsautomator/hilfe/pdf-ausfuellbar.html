@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF ausfüllbar machen — FormsAutomator</title>
+<meta name="description" content="Aus einem PDF ohne Formularfelder ein ausfüllbares Formular machen: LibreOffice, Online-Editoren, Adobe Acrobat, Tipps für Feldnamen und Einrichtungsservice.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/pdf-ausfuellbar.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/pdf-ausfuellbar.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/fillable-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/fillable-pdf.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/pdf-ausfuellbar.html">
+<meta property="og:title" content="PDF ausfüllbar machen — FormsAutomator">
+<meta property="og:description" content="Aus einem PDF ohne Formularfelder ein ausfüllbares Formular machen: LibreOffice, Online-Editoren, Adobe Acrobat, Tipps für Feldnamen und Einrichtungsservice.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "PDF ausfüllbar machen",
+  "description": "Aus einem PDF ohne Formularfelder ein ausfüllbares Formular machen: LibreOffice, Online-Editoren, Adobe Acrobat, Tipps für Feldnamen und Einrichtungsservice.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/pdf-ausfuellbar.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/fillable-pdf.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="crumb"><a href="./">Hilfe</a> › PDF ausfüllbar machen</div>
+  <h1>PDF ausfüllbar machen</h1>
+  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  <p class="lead">Hat Ihr PDF keine Formularfelder, kann FormsAutomator es nur unterschreiben lassen. So machen Sie daraus ein ausfüllbares Formular: mit kostenlosen Werkzeugen oder mit unserer Hilfe.</p>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#woran-sie-ein-pdf-ohne-felder-erkennen">Woran Sie ein PDF ohne Felder erkennen</a></li><li><a href="#weg-1-libreoffice-kostenlos-ohne-upload">Weg 1: LibreOffice (kostenlos, ohne Upload)</a></li><li><a href="#weg-2-vorhandenes-pdf-online-mit-feldern-versehen">Weg 2: Vorhandenes PDF online mit Feldern versehen</a></li><li><a href="#weg-3-adobe-acrobat-pro">Weg 3: Adobe Acrobat Pro</a></li><li><a href="#tipps-fuer-felder-die-formsautomator-gut-nutzt">Tipps für Felder, die FormsAutomator gut nutzt</a></li><li><a href="#pruefen">Prüfen</a></li><li><a href="#wir-machen-das-fuer-sie">Wir machen das für Sie</a></li></ol></nav>
+
+<h2 id="woran-sie-ein-pdf-ohne-felder-erkennen">Woran Sie ein PDF ohne Felder erkennen</h2>
+<p>FormsAutomator füllt die Formularfelder aus, die im PDF stecken (AcroForm). Fehlen sie, meldet die App beim Import
+<span class="ui">Keine Felder erkannt</span> bzw. <span class="ui">Das PDF enthält keine ausfüllbaren Formularfelder</span>. Ein solches PDF lässt sich im Kiosk
+nur unterschreiben, nicht ausfüllen.</p>
+<p>Typische Ursachen:</p>
+<ul>
+  <li>Das Formular ist eingescannt oder als Bild gespeichert.</li>
+  <li>Das PDF wurde aus Word erzeugt („Speichern unter“ bzw. „Exportieren“ als PDF). Dabei entstehen keine ausfüllbaren Felder.</li>
+  <li>Das PDF wurde mit der Vorschau-App auf dem Mac gespeichert. Dabei gehen vorhandene Felder oft verloren.</li>
+</ul>
+<p>Fragen Sie zuerst beim Herausgeber nach: Viele Formulare gibt es auch als ausfüllbares PDF.</p>
+
+<h2 id="weg-1-libreoffice-kostenlos-ohne-upload">Weg 1: LibreOffice (kostenlos, ohne Upload)</h2>
+<p>Geeignet, wenn Sie das Formular als Word-Datei haben oder neu aufbauen. LibreOffice ist kostenlos und läuft auf Windows, Mac und Linux.
+Die Datei verlässt Ihren Rechner nicht.</p>
+<ol class="steps">
+  <li>Die Word-Datei in LibreOffice Writer öffnen (oder das Formular dort neu anlegen).</li>
+  <li>Unter <span class="ui">Ansicht</span> › <span class="ui">Symbolleisten</span> die Leiste <span class="ui">Formular-Steuerelemente</span> einblenden und darin
+      <span class="ui">Entwurfsmodus ein/aus</span> einschalten.</li>
+  <li>An jeder Eingabestelle ein Steuerelement aufziehen: <span class="ui">Textfeld</span>, <span class="ui">Markierfeld</span> (Kontrollkästchen),
+      <span class="ui">Optionsfeld</span> oder <span class="ui">Listenfeld</span>.</li>
+  <li>Rechtsklick auf das Steuerelement › <span class="ui">Steuerelement-Eigenschaften…</span>: Auf der Registerkarte <span class="ui">Allgemein</span> geben Sie
+      dem Feld einen <strong>Namen</strong> (siehe Tipps unten). Optionsfelder, die zusammengehören, bekommen denselben Namen.</li>
+  <li><span class="ui">Datei</span> › <span class="ui">Exportieren als</span> › <span class="ui">Als PDF exportieren…</span>, auf der Registerkarte <span class="ui">Allgemein</span> die Option
+      <span class="ui">PDF-Formular erzeugen</span> anhaken und exportieren. Ohne diese Option enthält das PDF keine Felder.</li>
+</ol>
+<p>Planen Sie die Felder groß genug für die längste Eingabe. Ein fertiges PDF lässt sich in LibreOffice nur
+eingeschränkt bearbeiten (Schriften und Layout können sich verschieben). Für vorhandene PDFs ist Weg 2 oder 3 besser.</p>
+
+<h2 id="weg-2-vorhandenes-pdf-online-mit-feldern-versehen">Weg 2: Vorhandenes PDF online mit Feldern versehen</h2>
+<p>Wenn Sie nur das PDF haben, setzen Sie die Felder mit einem Online-Editor direkt darauf, zum Beispiel:</p>
+<ul>
+  <li><strong>PDFgear</strong> (pdfgear.com): kostenlos, ohne Anmeldung und ohne Wasserzeichen. Textfelder, Kontrollkästchen,
+      Optionsfelder und Auswahllisten setzen Sie von Hand.</li>
+  <li><strong>Sejda</strong> (sejda.com): erkennt Felder auf Wunsch automatisch (<span class="ui">Detect fields</span>). Kostenlos mit Tageslimit;
+      laut Anbieter werden Dateien nach zwei Stunden gelöscht.</li>
+</ul>
+<div class="box warn"><p>Online-Werkzeuge laden die Datei auf fremde Server. Laden Sie nur die <strong>leere Vorlage</strong> hoch,
+nie ausgefüllte Formulare mit personenbezogenen Daten.</p></div>
+
+<h2 id="weg-3-adobe-acrobat-pro">Weg 3: Adobe Acrobat Pro</h2>
+<p>Haben Sie Acrobat Pro (oder nutzen Sie die Testversion), erkennt <span class="ui">Formular vorbereiten</span> die Eingabestellen eines PDFs automatisch
+und legt die Felder an. Danach prüfen Sie Namen und Größen und speichern. Bei vielen oder langen Formularen ist das der schnellste Weg.</p>
+<p>Der kostenlose Acrobat Reader legt keine Felder an: <span class="ui">Ausfüllen und unterschreiben</span> schreibt Text auf das Blatt, es entstehen keine
+Formularfelder.</p>
+
+<h2 id="tipps-fuer-felder-die-formsautomator-gut-nutzt">Tipps für Felder, die FormsAutomator gut nutzt</h2>
+<ul>
+  <li><strong>Feldtypen:</strong> Erkannt werden Textfelder, Kontrollkästchen, Optionsfelder und Auswahllisten.</li>
+  <li><strong>Sprechende, eindeutige Namen</strong> wie <code>Nachname</code> oder <code>Kennzeichen</code> statt <code>Text1</code>.
+      Die Namen sehen Sie in der App bei Pflichtfeldern und Feldtypen, und Sie können sie in Dateinamen, Ordnern und
+      SharePoint-Spalten verwenden, z.&nbsp;B. <code>{field:Kennzeichen}</code>.</li>
+  <li><strong>Unterschrift:</strong> Legen Sie ein Textfeld als Platzhalter an und nennen Sie es z.&nbsp;B. <code>Unterschrift</code>
+      oder <code>Signature</code>. Die App schlägt es dann automatisch als Unterschriftsfeld vor und setzt die Unterschrift in dieses Rechteck.</li>
+  <li><strong>Datum, Zahl, Auswahl:</strong> Ein normales Textfeld reicht. Den Typ (Datum mit Kalender, Zahl, Auswahlliste) stellen Sie
+      in FormsAutomator unter <span class="ui">Feldtypen</span> ein.</li>
+  <li><strong>Neue Fassung:</strong> Behalten Sie die Feldnamen bei. Dann übernimmt <span class="ui">PDF ersetzen …</span> Pflichtfelder, Feldtypen und
+      Unterschrift.</li>
+</ul>
+
+<h2 id="pruefen">Prüfen</h2>
+<p>Importieren Sie das neue PDF in FormsAutomator. Der Einrichtungsassistent zeigt <span class="ui">… Felder erkannt</span>; im Schritt-Editor stehen unter
+<span class="ui">Felder im PDF</span> alle Felder mit Typ und Seite. Füllen Sie das Formular danach einmal im Kiosk aus und sehen Sie sich das Ergebnis an.</p>
+
+<h2 id="wir-machen-das-fuer-sie">Wir machen das für Sie</h2>
+<p>Sie möchten sich nicht selbst darum kümmern? Schicken Sie uns Ihr leeres Formular als PDF oder Word-Datei. Wir legen die Felder an,
+benennen sie sinnvoll, richten das Unterschriftsfeld ein und schicken Ihnen das ausfüllbare PDF zurück. Preis auf Anfrage:
+<a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>.</p>
+
+  <nav class="pager"><a href="formulare.html">← Formulare</a><a href="ablaeufe.html">Abläufe →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>
