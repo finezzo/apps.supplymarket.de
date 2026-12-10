@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example flows — FormsAutomator</title>
+<meta name="description" content="Six flows from start to finish to rebuild: goods receipt, vehicle handover, visitor registration, safety instruction with quiz, damage report and device loan.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/help/examples.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/beispiele.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/examples.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/examples.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/help/examples.html">
+<meta property="og:title" content="Example flows — FormsAutomator">
+<meta property="og:description" content="Six flows from start to finish to rebuild: goods receipt, vehicle handover, visitor registration, safety instruction with quiz, damage report and device loan.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Example flows",
+  "description": "Six flows from start to finish to rebuild: goods receipt, vehicle handover, visitor registration, safety instruction with quiz, damage report and device loan.",
+  "url": "https://apps.supplymarket.de/formsautomator/help/examples.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+<script src="search.js?v=c830340dfa" defer></script>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../hilfe/beispiele.html" hreflang="de" lang="de">Deutsche Version</a>
+  </nav>
+  <div class="search" role="search" hidden data-index="search-index.js?v=9061c2eb6f" data-page="examples.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="crumb"><a href="./">Help</a> › Example flows</div>
+  <h1>Example flows</h1>
+  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#which-example-fits-which-task">Which example fits which task?</a></li><li><a href="#goods-receipt">1 Goods receipt with delivery note check</a></li><li><a href="#handover">2 Vehicle handover and return in two phases</a></li><li><a href="#visitors">3 Multilingual visitor registration</a></li><li><a href="#instruction">4 Safety instruction with quiz</a></li><li><a href="#damage">5 Damage and accident report with a path per answer</a></li><li><a href="#loan">6 Device loan with a lookup in a data list</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
+
+<p class="lead">This page walks through six flows from start to finish: which blocks in which order, which settings matter, what the person sees on the iPad, and what arrives where. All six can be rebuilt with the app's blocks. Four of them exist as templates.</p>
+
+<p>Flows are a Pro feature. Create a flow from a template in the workflow list via <strong><span class="ui">Add</span> → <span class="ui">Flow from template …</span></strong>. The new flow carries the template's name, starts <strong>inactive</strong>, and its texts, variable and document names are in the app language. <strong>Delivery destinations are left out on purpose</strong>: add them yourself in the Send block. Without one the editor reports <span class="ui">No delivery destination created.</span> Use <span class="ui">Test run</span> in the editor toolbar to try everything. Nothing is sent and no process is saved in a test run.</p>
+
+<h2 id="which-example-fits-which-task">Which example fits which task?</h2>
+<table>
+<tr><th>Task</th><th>Example</th><th>Template?</th></tr>
+<tr><td>Receive a delivery, scan and check the delivery note</td><td>1 Goods receipt</td><td>Yes: <span class="ui">Goods receipt with inspection</span> (no OCR zones, you add them)</td></tr>
+<tr><td>Two people or two points in time, e.g. hand over a vehicle and take it back later</td><td>2 Vehicle handover in two phases</td><td>Pattern in the <span class="ui">Handover with two signatures</span> template</td></tr>
+<tr><td>Register visitors, multilingual, with signature</td><td>3 Visitor registration</td><td>Yes: <span class="ui">Visitor registration (multilingual)</span></td></tr>
+<tr><td>Instruction with a knowledge check and pass mark</td><td>4 Safety instruction with quiz</td><td>Yes: <span class="ui">Safety instruction with quiz</span></td></tr>
+<tr><td>Report damage or an accident, different path per answer</td><td>5 Damage and accident report</td><td>Yes: <span class="ui">Damage and accident report</span></td></tr>
+<tr><td>Lend a device or vehicle, fetch data from a list</td><td>6 Device loan with lookup</td><td>No, built from blocks</td></tr>
+</table>
+
+<h2 id="goods-receipt">1 Goods receipt with delivery note check</h2>
+<p><strong>Purpose.</strong> A driver delivers goods. The iPad scans the delivery note, the goods are ticked off in a visual inspection, defects are photographed, and the driver signs. One PDF “Goods receipt” goes to your destination.</p>
+<p><strong>Template.</strong> Corresponds to the template <span class="ui">Goods receipt with inspection</span>. The template has <em>no</em> OCR zones and no document verification. We add both here.</p>
+
+<h3>Structure</h3>
+<table>
+<tr><th>No.</th><th>Block</th><th>Key settings</th><th>Variable / document</th></tr>
+<tr><td>1</td><td>Scan document “Scan delivery note”</td><td>Document name “Delivery note”; at most 3 scan attempts; variable <span class="ui">attempts used up</span> = <code>NotRecognized</code>; document verification and OCR zone “No” (mask <code>####</code>)</td><td>Document <code>Delivery note</code>, variable <code>No</code></td></tr>
+<tr><td>2</td><td>Checklist “Visual inspection”</td><td>3 items (packaging undamaged, quantity correct, labels legible); <span class="ui">Require a comment on “No”</span>; <span class="ui">Require a photo on “No”</span>; <span class="ui">Document name of the photos</span> “Defect photos”; <span class="ui">Variable for the number of “No”</span> = <code>Defects</code></td><td>Document <code>Defect photos</code>, variable <code>Defects</code></td></tr>
+<tr><td>3</td><td>Signature “Acceptance”</td><td>Statement “Goods accepted.”; role “Driver”; <span class="ui">Variable for the time — optional</span> = <code>Signed</code></td><td>Document <code>Signature</code>, variable <code>Signed</code></td></tr>
+<tr><td>4</td><td>Merge</td><td>Sources: delivery note, defect photos, signature; result “Goods receipt”</td><td>Document <code>Goods receipt</code></td></tr>
+<tr><td>5</td><td>Send</td><td>Document “Goods receipt”; add a destination</td><td></td></tr>
+<tr><td>6</td><td>End</td><td>Text “Goods receipt saved.”</td><td></td></tr>
+</table>
+
+<h3>Scan settings in detail</h3>
+<details id="q-document-verification-ocr-zone-and-attempts"><summary>Document verification, OCR zone and attempts</summary>
+<table>
+<tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+<tr><td>Check under <span class="ui">Document verification</span> (text or mask, e.g. “Delivery note”)</td><td>none</td><td>If the text is not in the scan, <span class="ui">This does not look like the expected document</span> appears with <span class="ui">Scan again</span> and <span class="ui">Cancel</span>. The pages are <em>not</em> saved and the counter for rejected scans goes up. More on the page <a href="scanning.html">Scanning and text recognition</a>.</td></tr>
+<tr><td>Value zone “No” with mask <code>####</code></td><td>none</td><td>The number is read by OCR and stored in the variable <code>No</code>. If a value is uncertain or unreadable, or the scan step has input fields, a confirmation sheet appears. The field is labelled like the variable (<code>No</code>); <span class="ui">Discard scan</span> rejects the scan. Otherwise the value that was read is taken over without asking.</td></tr>
+<tr><td>At most n scan attempts (0 to 10)</td><td>unlimited (<span class="ui">Rescan as often as needed when rejected</span>)</td><td>On the nth rejected scan, <span class="ui">The document was not recognized</span> appears instead of the rejection → <span class="ui">Next</span>. The flow continues <em>without</em> the document.</td></tr>
+<tr><td><span class="ui">Variable “attempts used up” (becomes “Ja”)</span></td><td>empty</td><td>The field appears as soon as a maximum is set. When the attempts run out, the variable is set to “Ja” (the stored value is the German “Ja”), but only if a name is entered.</td></tr>
+</table>
+</details>
+<p>Tip: afterwards branch with If/Else on <code>NotRecognized</code> = Ja, show the driver an About block (“Please call staff”) and finish with an End block that has <span class="ui">Cancel (send nothing)</span> switched on.</p>
+
+<h3>Send: file name and folder</h3>
+<p>Add a destination, e.g. subfolder <code>Wareneingang/{yyyy-MM}</code>, file name <code>Lieferschein_{var:No}_{yyyy-MM-dd}.pdf</code>. This gives <code>Wareneingang/2026-12/Lieferschein_4711_2026-12-10.pdf</code>. If <code>No</code> is empty (e.g. not recognized), the app appends <code>_HHmmss_&lt;6 characters&gt;</code> so nothing is overwritten. Without your own name, <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code> applies; in a flow <code>{stepName}</code> is the document name.</p>
+
+<h3>What the person sees</h3>
+<ol>
+<li><span class="ui">Start scanning</span>, camera, scan the delivery note. If it does not match: notice, scan again. On the third rejected scan the flow continues without the document.</li>
+<li>Confirmation sheet with the number that was read.</li>
+<li>Three Yes/No/N/A questions. On “No” a required comment field and the camera for a photo.</li>
+<li>Signature, then <span class="ui">Thank you!</span> with your end text, then back to the start.</li>
+</ol>
+
+<h3>What arrives where</h3>
+<p>At the end the PDF is queued and sent to the destinations. If the iPad is offline it stays queued, and the end screen says the documents will be transferred once the server is reachable again. The run folder on the iPad is deleted.</p>
+
+<h3>Variants</h3>
+<ul>
+<li><strong>Mail on defects:</strong> If/Else with <code>Defects</code> greater than 0 → an additional Send block without a document (e-mail without attachment; subject and text from the destination or connection, with <code>{var:…}</code>) and <span class="ui">Send immediately</span>.</li>
+<li><strong>Positions against an order:</strong> data list “Orders”, Look up (all matching rows) → Positions with a variable for the number of rows with a deviation → If/Else with that variable greater than 0.</li>
+</ul>
+
+<h2 id="handover">2 Vehicle handover and return in two phases</h2>
+<p><strong>Purpose.</strong> A vehicle is handed over (phase 1) and taken back days later (phase 2), possibly by someone else on another iPad. In between the process rests at a pause point.</p>
+<p><strong>Template.</strong> There is no “vehicle return” template. The pattern is shown by the template <span class="ui">Handover with two signatures</span> (input, signature A, pause point with admin PIN, signature B, merge, send, end). This example extends it for vehicles.</p>
+
+<table>
+<tr><th>No.</th><th>Block</th><th>Key settings</th><th>Variable / document</th></tr>
+<tr><td>1</td><td>Input “Vehicle”</td><td>Fields licence plate (text), mileage (number)</td><td><code>Plate</code>, <code>Mileage</code></td></tr>
+<tr><td>2</td><td>PDF form “Handover record”</td><td>The handover form; the document carries the name of the step. It is sent later through <span class="ui">Send</span>.</td><td>Document <code>Handover record</code></td></tr>
+<tr><td>3</td><td>Selection “New damage?”</td><td>Yes/No, <span class="ui">Separate path per answer</span>; on Yes: a “Photos” block with <span class="ui">Fixed positions</span>: “Front left, Front right, Rear left, Rear right”</td><td>Variable <code>NewDamage</code>, document <code>Damage photos</code></td></tr>
+<tr><td>4</td><td>Pause point “Return at workshop”</td><td><span class="ui">Can also be continued on other iPads</span>; optional <span class="ui">Resume only with admin PIN</span>; optional <span class="ui">Send previous shipments now as an interim result</span></td><td></td></tr>
+<tr><td>5</td><td>Signature “Workshop confirmation”</td><td>Statement “Vehicle {var:Plate} taken back.”; role “Workshop”</td><td>Document <code>Return confirmation</code></td></tr>
+<tr><td>6</td><td>Merge</td><td>Handover record, damage photos, return confirmation → “Return record”</td><td></td></tr>
+<tr><td>7</td><td>Send</td><td>Folder <code>Handovers/{yyyy}</code>, file <code>{var:Plate}_Return_{yyyy-MM-dd}.pdf</code></td><td></td></tr>
+<tr><td>8</td><td>End</td><td>Text “The record is filed.”, <span class="ui">Back to start after 10 s</span></td><td></td></tr>
+</table>
+
+<h3>The pause point</h3>
+<ul>
+<li>When reached, the iPad shows <span class="ui">Saved</span> and <span class="ui">The process can be continued later from the start screen.</span> and returns to the start after 8 seconds (tapping leaves at once).</li>
+<li>The open process appears on the start screen under <span class="ui">Continue document</span> with the title <em>first variable that has a value + “ – ” + pause title</em>, e.g. <code>XY-AB 123 – Return at workshop</code>. The pause title is entered in the field <span class="ui">Title in “Open processes”</span>.</li>
+<li>With <span class="ui">Can also be continued on other iPads</span> (Max, sync source and fleet key required) other iPads can pick the process up. The pause screen says which applies: <span class="ui">Also available on the other iPads under “Continue document”.</span>, <span class="ui">Will be made available to the other iPads as soon as the sync folder is reachable.</span> or <span class="ui">Only on this iPad — the sync folder or fleet key is missing for other iPads.</span></li>
+<li>After the pause point there is no <span class="ui">Back</span> into the first phase.</li>
+<li>Whoever opens the process takes it over; the other iPads give up their copy. The sync runs roughly once a minute, there is no real-time lock.</li>
+</ul>
+
+<h3>Sending an interim result</h3>
+<p>If head office should already have a PDF after phase 1, place a Merge and a Send block <em>before</em> the pause point and enable <span class="ui">Send previous shipments now as an interim result</span> on the pause point. If phase 2 sends the same document (same document name, same destination, same extension) again, it replaces the interim result, provided the destination is set to <span class="ui">Overwrite</span>, which is the default. The file name then applies to the whole run, also after the pause point.</p>
+
+<h3>Add continuation with pause point</h3>
+<p>In the PDF form block, the <span class="ui">Building block actions</span> menu has <span class="ui">Add continuation with pause point</span>. It creates a pause point (titled <span class="ui">Waiting to resume</span>) followed by a copy of the form. When first opened, the copy takes over entries, signatures and photos of the first form, so the workshop keeps filling in the same record.</p>
+
+<h3>What the person sees</h3>
+<p>Phase 1: enter plate and mileage, fill in the record, damage question; on “Yes” four photos in fixed order (with fixed positions all are mandatory; only the last photo can be deleted). Then <span class="ui">Saved</span>. Phase 2: open the process under <span class="ui">Continue document</span> (enter the admin PIN if that option is set), workshop signature, end.</p>
+<h3>What arrives where</h3>
+<p><code>Handovers/2026/XY-AB 123_Return_2026-12-10.pdf</code>. If an inserted value contains characters such as <code>/</code>, the app replaces them with “-”.</p>
+<h3>Variants</h3>
+<ul><li>Two checks: a “Condition” checklist at handover and the same at return; detect deviations with If/Else.</li><li>If someone leaves the resumed process with <span class="ui">Back</span> on the first screen, nothing is sent and the process stays open. It is deleted by long-pressing the tile under <span class="ui">Continue document</span> and choosing <span class="ui">Delete run</span>.</li></ul>
+
+<h2 id="visitors">3 Multilingual visitor registration</h2>
+<p><strong>Purpose.</strong> Visitors register on the reception iPad in their own language, confirm the safety notes and sign. Reception receives a PDF.</p>
+<p><strong>Template.</strong> Corresponds to the template <span class="ui">Visitor registration (multilingual)</span>. Delivery destinations are left out, as in every template.</p>
+<table>
+<tr><th>No.</th><th>Block</th><th>Key settings</th><th>Variable / document</th></tr>
+<tr><td>1</td><td>Selection “Language”</td><td>Options Deutsch, English, Türkçe with flags; <span class="ui">Use as language of the process</span></td><td><code>Language</code></td></tr>
+<tr><td>2</td><td>Input</td><td>Name (required), Company, Host (required)</td><td><code>Name</code>, <code>Company</code>, <code>Host</code></td></tr>
+<tr><td>3</td><td>About “Safety notes”</td><td>Appearance <span class="ui">Warning</span>, <span class="ui">Require confirmation</span></td><td></td></tr>
+<tr><td>4</td><td>Signature</td><td>Document “Signature”</td><td><code>Signed</code></td></tr>
+<tr><td>5</td><td>Create report “Visitor badge”</td><td>Heading “Visitor: {var:Name}”; introduction “{var:Company} · Host: {var:Host}”; values Name, Company, Host, Signed</td><td>Document <code>Visitor badge</code></td></tr>
+<tr><td>6</td><td>Merge</td><td>Visitor badge + signature → “Visitor registration”</td><td></td></tr>
+<tr><td>7</td><td>Send</td><td>e.g. folder <code>Visitors/{yyyy-MM}</code>, file <code>{var:Name}_{yyyy-MM-dd_HHmmss}.pdf</code></td><td></td></tr>
+<tr><td>8</td><td>End</td><td>Reset after 10 s</td><td></td></tr>
+</table>
+
+<h3>How multilingual works</h3>
+<ul>
+<li>In the editor choose the base language under <span class="ui">Texts written in</span> and add translations. Each answer of the language selection has a language code (field <span class="ui">Language code, e.g. en</span>). The template uses de, en and tr. <span class="ui">All texts translated</span> shows when nothing is missing.</li>
+<li>The language screen itself is shown in the base language, because the choice has not been made yet. Write its title in several languages (“Sprache / Language / Dil”).</li>
+<li>Variable and document names are not translated, only visible texts (titles, labels, choice texts, notes).</li>
+<li>The app's own texts (<span class="ui">Next</span>, <span class="ui">I have read and understood the information.</span>) switch only for German and English, the languages of the app. If someone picks Turkish, these stay in the kiosk language. Under <span class="ui">Require confirmation</span> write your own confirmation text (<span class="ui">Confirmation text — empty = default text</span>).</li>
+<li>Arabic, Hebrew, Persian, Urdu and others are laid out right to left.</li>
+</ul>
+<h3>What arrives where</h3>
+<p><code>Visitors/2026-12/Erika Muster_2026-12-10_093015.pdf</code>: a badge page with a date line and the values, then the signature page (statement, signature, “role · date”). If “Company” is empty, the introduction starts with “ · ”. Use your own introduction without the company if needed.</p>
+<p>A time in the file name prevents collisions: two visitors with the same name on one day would otherwise overwrite each other (default <span class="ui">Overwrite</span>).</p>
+<h3>Variants</h3>
+<ul>
+<li><strong>Privacy notice:</strong> in the <span class="ui">Workflow settings</span> under <span class="ui">Show privacy notice</span>. The kiosk shows it at the start of each new process.</li>
+<li><strong>Copy to the host:</strong> an input field “Host e-mail” and, in the Send block under <span class="ui">Additional recipients as blind copy (BCC) — optional</span>, <code>{var:HostMail}</code>. The addresses go to e-mail destinations. The app splits at commas, semicolons and spaces and keeps only entries containing “@” and “.”.</li>
+<li><strong>Waiting time:</strong> set <span class="ui">Next</span> after n s on the About block (0 to 300 s in steps of 5) so notes are not tapped away.</li>
+<li>Arrival and departure with times: see the page <a href="attendance.html">Attendance</a>.</li>
+</ul>
+
+<h2 id="instruction">4 Safety instruction with quiz</h2>
+<p><strong>Purpose.</strong> Staff read an instruction, answer a quiz and sign. Anyone who fails reads it again. After three unsuccessful passes the flow aborts.</p>
+<p><strong>Template.</strong> Corresponds to the template <span class="ui">Safety instruction with quiz</span>.</p>
+<table>
+<tr><th>No.</th><th>Block</th><th>Key settings</th><th>Variable / document</th></tr>
+<tr><td>1</td><td>Input “Participant”</td><td>Field “Name” (required)</td><td><code>Name</code></td></tr>
+<tr><td>2</td><td>About “Briefing”</td><td>Require confirmation</td><td></td></tr>
+<tr><td>3</td><td>Checklist “Short quiz”</td><td>3 questions with correct answers No/Yes/Yes; <span class="ui">Offer “N/A”</span> off; <span class="ui">Quiz (correct answers, pass mark)</span> on; <span class="ui">Passed from 3 correct answers</span></td><td><code>Score</code>, <code>Passed</code></td></tr>
+<tr><td>4</td><td>If/Else: <code>Passed</code> = Nein</td><td>In the case: About “Unfortunately not passed” → <span class="ui">Back to</span> Briefing (<span class="ui">At most 2×</span>) → in the path <span class="ui">When no attempts are left</span>: End with <span class="ui">Cancel (send nothing)</span> and the text “Please contact a member of staff.”</td><td></td></tr>
+<tr><td>5</td><td>Signature</td><td>Document “Signature”</td><td><code>Signed</code></td></tr>
+<tr><td>6</td><td>Create report “Instruction record”</td><td>Heading “Instruction record {var:Name}”; values Name, Score, Signed; image document Signature</td><td>Document <code>Instruction record</code></td></tr>
+<tr><td>7</td><td>Send / End</td><td>Document “Instruction record”</td><td></td></tr>
+</table>
+<h3>How the quiz scores</h3>
+<ul>
+<li>The answers are stored as “Ja” / “Nein” / “entfällt”, independent of language. Each question can store its answer in a variable of its own. <code>Score</code> counts the questions whose answer equals the stored correct one.</li>
+<li>Passed = score ≥ <span class="ui">Passed from n correct answers</span>. “Ja” or “Nein” is stored.</li>
+<li>The person is not shown which answer was right or wrong.</li>
+<li>Without quiz mode a checklist counts as passed when there is no “No” (defects = 0).</li>
+<li>On “No” a comment field appears, required (<span class="ui">Comment (required)</span>) or optional (<span class="ui">Comment (optional)</span>), depending on <span class="ui">Require a comment on “No”</span>.</li>
+</ul>
+<h3>Retries count</h3>
+<p><span class="ui">Back to</span> with <span class="ui">At most 2×</span> gives <strong>three passes in total</strong>. <span class="ui">Any number of times</span> (0) removes the limit. After that the path <span class="ui">When no attempts are left</span> runs. Here it is an End block with <span class="ui">Cancel (send nothing)</span>: nothing is sent, the end screen shows <span class="ui">Process ended</span> and the text of the End block.</p>
+<h3>What arrives where</h3>
+<p>On success one “Instruction record” PDF with heading, date, name, score and the signature as an image. On abort, nothing.</p>
+<h3>Variants</h3>
+<ul>
+<li><strong>Record failures:</strong> in the path <span class="ui">When no attempts are left</span>, before the End block, insert a report plus Send with <span class="ui">Send immediately</span>. Immediate shipments are still delivered on abort.</li>
+<li><strong>Pass mark 2 of 3</strong> or no retry: adjust <span class="ui">Passed from n correct answers</span> or the <span class="ui">Back to</span> block.</li>
+<li><strong>Minimum reading time:</strong> set <span class="ui">Next</span> after n s on the About block.</li>
+<li><strong>Group instruction:</strong> a Repeat block (name per participant, signature per pass), a table in the report, signatures as images.</li>
+</ul>
+
+<h2 id="damage">5 Damage and accident report with a path per answer</h2>
+<p><strong>Purpose.</strong> Someone reports property damage, personal injury or a near miss. For personal injury, first-aid notes appear first.</p>
+<p><strong>Template.</strong> Corresponds to the template <span class="ui">Damage and accident report</span>. Delivery destinations are left out, as in every template.</p>
+<table>
+<tr><th>No.</th><th>Block</th><th>Key settings</th><th>Variable / document</th></tr>
+<tr><td>1</td><td>Selection “What happened?”</td><td>Property damage, Personal injury, Near miss; <span class="ui">Separate path per answer</span></td><td><code>Type</code></td></tr>
+<tr><td>2</td><td>Personal injury path: About “First aid”</td><td>Appearance <span class="ui">Emergency</span> (red tint), confirmation; text with emergency number “Tel. 112 / internal 222”</td><td></td></tr>
+<tr><td>3</td><td>Input</td><td>Location, Description (required), “Your name” (optional)</td><td><code>Location</code>, <code>Description</code></td></tr>
+<tr><td>4</td><td>Photos</td><td>Document “Photos”, required, at least 1, at most 10</td><td>Document <code>Photos</code></td></tr>
+<tr><td>5</td><td>Create report “Report”</td><td>Heading “Report: {var:Type}”; nothing selected under <span class="ui">Values</span> = all captured values; image document Photos</td><td>Document <code>Report</code></td></tr>
+<tr><td>6</td><td>Send / End</td><td>End “Thank you for your report.”</td><td></td></tr>
+</table>
+<h3>How paths work</h3>
+<p>Each answer can have its own path. Paths rejoin automatically afterwards; you draw no return connection. Answers with no blocks in their path simply continue (property damage, near miss).</p>
+<h3>Notes</h3>
+<ul>
+<li><span class="ui">Stored value (empty = answer text)</span> is empty in the template. The app then stores the answer text in the app language at the time of creation. If you later want to branch with “If Type = Personal injury”, enter fixed stored values.</li>
+<li>In the report the row for <code>Type</code> is labelled like the title of the selection (“What happened?”). Empty values are omitted. Images are laid out in two columns and captioned with the document name (“Photos”); they are numbered only when there are several documents of the same name (e.g. from <span class="ui">Repeat</span>).</li>
+<li>Photos are required in the template. For optional photos, turn <span class="ui">Required</span> off on the block (the minimum cannot be set below 1). <span class="ui">Next</span> without a photo then creates no document and the report has no images.</li>
+</ul>
+<h3>What arrives where</h3>
+<p>One “Report” PDF (A4: date line, values, photos). Default name <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>, With the template name that gives <code>Damage and accident report_Report_2026-12-10_101502.pdf</code>.</p>
+<h3>Variants</h3>
+<ul>
+<li><strong>Alarm mail on personal injury:</strong> in the personal-injury path add a Send block without a document (e-mail only; subject and text from the destination or connection, e.g. “Personal injury: {var:Location}”) and switch on <span class="ui">Send immediately</span>. <span class="ui">Back</span> and <span class="ui">Cancel</span> do not undo immediate shipments.</li>
+<li><strong>Answers from a data list:</strong> the selection can take its answers from a data list (<span class="ui">Choice list</span>, <span class="ui">Data list</span>, <span class="ui">Column of the answers</span>).</li>
+</ul>
+
+<h2 id="loan">6 Device loan with a lookup in a data list</h2>
+<p><strong>Purpose.</strong> A device is scanned by barcode; the list supplies description, location and inspection date. Blocked or overdue devices are turned away. Otherwise the person enters their name and loan period, the return date is calculated, and a signed receipt is created.</p>
+<p><strong>Template.</strong> None. You build this flow from blocks. (Instead of the report, a PDF can also be filled with <span class="ui">Fill template</span>.)</p>
+
+<h3>Preparation: the list</h3>
+<p>In the flow editor tap <span class="ui">Data lists</span> in the bar at the top and create a list with <span class="ui">Import CSV</span>. The list is named after the file, here <code>Geraete.csv</code> → <code>Geraete</code>. Content, for example:</p>
+<pre>Geraetenummer;Bezeichnung;Standort;Pruefdatum;Gesperrt
+GER-0427;Notebook Muster 14;Medienzentrum;31.03.2027;Nein
+GER-0428;Beamer Muster;Medienzentrum;15.11.2026;Nein
+GER-0429;Kamera Muster;Büro;30.06.2027;Ja</pre>
+<p>The app detects the separator (“;”, “,” or tab) and the encoding (UTF-8 or Windows-1252) itself. The first row holds the column names. Flows never <em>write</em> CSV lists; only import and sync do.</p>
+
+<table>
+<tr><th>No.</th><th>Block</th><th>Key settings</th><th>Variable / document</th></tr>
+<tr><td>1</td><td>Scan code</td><td>Variable for the code; manual entry (<span class="ui">Or enter the code manually</span>) possible</td><td><code>Geraetecode</code></td></tr>
+<tr><td>2</td><td>Look up</td><td>Source <span class="ui">Data list (CSV)</span>, <span class="ui">Data list</span> <code>Geraete</code>; <span class="ui">Search in column</span> <code>Geraetenummer</code>; <span class="ui">Value to look up</span> <code>{var:Geraetecode}</code>; <span class="ui">Result</span> <span class="ui">First matching row</span>; <span class="ui">Variable prefix</span> <code>Geraet</code></td><td><code>Geraet.Bezeichnung</code>, <code>Geraet.Standort</code>, <code>Geraet.Pruefdatum</code>, <code>Geraet.Gesperrt</code></td></tr>
+<tr><td>3a</td><td>Path <span class="ui">Not found</span></td><td>About “Unknown device” → <span class="ui">Back to</span> step 1 (<span class="ui">At most 3×</span>, so four attempts in total), in the path <span class="ui">When no attempts are left</span> an End block with <span class="ui">Cancel (send nothing)</span></td><td></td></tr>
+<tr><td>3b</td><td>Path <span class="ui">Found</span>: Calculate <span class="ui">Days between two dates</span></td><td><span class="ui">Date</span> = <code>{dd.MM.yyyy}</code> (today), <span class="ui">End date</span> = <code>{var:Geraet.Pruefdatum}</code></td><td><code>DaysToInspection</code></td></tr>
+<tr><td>4</td><td>If/Else (combination <span class="ui">Any one is enough</span>)</td><td>Conditions: <code>Geraet.Gesperrt</code> equals “Ja”; <code>DaysToInspection</code> less than 0; <code>DaysToInspection</code> is empty → About “Not available” and End block with <span class="ui">Cancel (send nothing)</span></td><td></td></tr>
+<tr><td>5</td><td>Input “Borrower”</td><td>Last name, first name, class/department, loan period in days (number)</td><td><code>LastName</code>, <code>LoanDays</code> …</td></tr>
+<tr><td>6</td><td>Calculate <span class="ui">Date plus days</span></td><td><span class="ui">Date</span> <code>{dd.MM.yyyy}</code>, <span class="ui">Days</span> <code>{var:LoanDays}</code></td><td><code>ReturnDate</code></td></tr>
+<tr><td>7</td><td>Signature</td><td>Statement e.g. “I borrow {var:Geraet.Bezeichnung} until {var:ReturnDate}.”</td><td>Document <code>Signature</code></td></tr>
+<tr><td>8</td><td>Create report “Loan receipt”</td><td>Values device, borrower, return date; image document Signature</td><td>Document <code>Loan receipt</code></td></tr>
+<tr><td>9</td><td>Send</td><td>Folder <code>Ausleihe/{yyyy-MM}</code>, file <code>{var:Geraetecode}_{yyyy-MM-dd_HHmmss}.pdf</code></td><td></td></tr>
+<tr><td>10</td><td>End</td><td>Text “Please return by {var:ReturnDate}.”</td><td></td></tr>
+</table>
+
+<h3>Look up in detail</h3>
+<details id="q-rules-for-hits-and-misses"><summary>Rules for hits and misses</summary>
+<ul>
+<li>The comparison ignores case and surrounding spaces.</li>
+<li>An <strong>empty search value</strong> never finds anything; a <strong>missing list</strong> counts as “not found”.</li>
+<li>On “not found” the flow clears the result variables of the columns that were known when the block was set up, so nothing is left over from the previous device.</li>
+<li>Result variables are named <code>Prefix.Column</code>. Without your own prefix the list name is used.</li>
+<li><span class="ui">All matching rows (table)</span> yields a table for Positions, Report or Repeat.</li>
+<li>Source <span class="ui">SharePoint list (online)</span> (Max) is read fresh when reached. If it is unreachable, <span class="ui">List not reachable</span> appears with <span class="ui">Continue without list</span> (treated like not found).</li>
+</ul>
+</details>
+<h3>Calculate in detail</h3>
+<ul>
+<li><span class="ui">Days between two dates</span>: <span class="ui">End date</span> <em>minus</em> <span class="ui">Date</span>. If the end date is before the date, the result is negative.</li>
+<li>Date formats: <code>yyyy-MM-dd</code> and <code>dd.MM.yyyy</code> (also <code>d.M.yyyy</code>). <span class="ui">Date plus days</span> returns the result as <code>yyyy-MM-dd</code> if the start date was written that way, otherwise as <code>dd.MM.yyyy</code>. If a value cannot be calculated (e.g. no valid date), the result variable stays empty.</li>
+<li>“Greater/less than” comparisons are false when the values are not comparable. An <em>empty</em> inspection date would therefore not be “less than 0”, which is why the third condition “is empty” is included.</li>
+</ul>
+<h3>What the person sees</h3>
+<p>Scan the barcode or type it in. For an unknown device: notice and a new entry (after the third repetition the flow cancels). Otherwise enter name and loan period, sign, and the end screen shows the return date.</p>
+<h3>What arrives where</h3>
+<p><code>Ausleihe/2026-12/GER-0427_2026-12-10_143015.pdf</code> with device, borrower, return date and signature.</p>
+<h3>Limits and variants</h3>
+<ul>
+<li>A CSV list is read-only and has no “who has the device” state. If a device should count as lent afterwards, use a SharePoint list: in the Send block <span class="ui">Write SharePoint list row</span>, <span class="ui">Update existing row</span> (key column), <span class="ui">Send immediately</span>. The column mapping applies to the whole workflow (<span class="ui">Set list and columns</span>). Exporting to a SharePoint list requires Pro, looking up an online list requires Max.</li>
+<li><strong>Return:</strong> in the same or a second flow: a Selection “Loan / Return” with <span class="ui">Separate path per answer</span>; on return a “Condition” checklist and a report.</li>
+</ul>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Documents before <span class="ui">Send</span>:</strong> when the flow reaches <span class="ui">Send</span>, names and paths are frozen. A document that does not exist yet is not sent. The editor warns about documents created too late and about variables that only get a value further down.</li>
+<li><strong>Merge</strong> skips missing sources. A skipped photo document therefore causes no error.</li>
+<li><strong>Cancelling:</strong> with an End block set to <span class="ui">Cancel (send nothing)</span> nothing is sent (except what <span class="ui">Send immediately</span> already queued). If someone leaves a fresh process with <span class="ui">Back</span>, the app asks <span class="ui">Discard entries?</span> and the process is deleted afterwards.</li>
+<li><strong>File names:</strong> in inserted variable values the characters <code>/ \ : * ? &quot; &lt; &gt; | # % &amp; { }</code> and line breaks are replaced by “-”. Identical names overwrite each other (default <span class="ui">Overwrite</span>).</li>
+<li><strong>End screen:</strong> <span class="ui">Thank you!</span> (or <span class="ui">Process ended</span> on abort), then reset after the set time (0 = 5 s). <span class="ui">Your documents are being submitted.</span> appears only if something was sent and the iPad is online. Otherwise it says <span class="ui">Your documents have been saved and will be transferred once the server is reachable again.</span></li>
+</ul>
+
+  <nav class="pager"><a href="flows.html">← Flows</a><a href="variables.html">Variables →</a></nav>
+  <footer>
+    <strong>All help pages</strong>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="examples.html">Example flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
+    No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
+    <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiel-Abläufe — FormsAutomator</title>
+<meta name="description" content="Sechs Abläufe von A bis Z zum Nachbauen: Wareneingang, Fahrzeugübergabe, Besucheranmeldung, Unterweisung mit Quiz, Schadensmeldung und Geräteausleihe.">
+<link rel="canonical" href="https://apps.supplymarket.de/formsautomator/hilfe/beispiele.html">
+<link rel="alternate" hreflang="de" href="https://apps.supplymarket.de/formsautomator/hilfe/beispiele.html">
+<link rel="alternate" hreflang="en" href="https://apps.supplymarket.de/formsautomator/help/examples.html">
+<link rel="alternate" hreflang="x-default" href="https://apps.supplymarket.de/formsautomator/help/examples.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://apps.supplymarket.de/formsautomator/hilfe/beispiele.html">
+<meta property="og:title" content="Beispiel-Abläufe — FormsAutomator">
+<meta property="og:description" content="Sechs Abläufe von A bis Z zum Nachbauen: Wareneingang, Fahrzeugübergabe, Besucheranmeldung, Unterweisung mit Quiz, Schadensmeldung und Geräteausleihe.">
+<meta name="apple-itunes-app" content="app-id=6787531859">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Beispiel-Abläufe",
+  "description": "Sechs Abläufe von A bis Z zum Nachbauen: Wareneingang, Fahrzeugübergabe, Besucheranmeldung, Unterweisung mit Quiz, Schadensmeldung und Geräteausleihe.",
+  "url": "https://apps.supplymarket.de/formsautomator/hilfe/beispiele.html",
+  "inLanguage": "de",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nils Goldkuhle"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "FormsAutomator",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://apps.apple.com/app/id6787531859"
+  }
+}
+</script>
+<style>
+  :root { --accent: #14a06e; --ink: #1c2b26; --muted: #5b6b65; --line: #e3eae7; --soft: #eef6f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: #fafcfb; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li > ul, li > ol { margin-top: 8px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .top a { text-decoration: none; font-weight: 600; }
+  .top .lang { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .lead { font-size: 1.08rem; color: #33443e; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+  .toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0 8px; font-size: .95rem; }
+  .toc strong { display: block; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; } .toc li { margin: 2px 0; }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 18px 0; }
+  .box.warn { background: #fff6e8; border-left-color: #e08a00; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef3f1; }
+  code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; word-break: break-word; }
+  pre { background: #1f2a26; color: #e8f1ed; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  .ui { font-weight: 600; }
+  kbd { border: 1px solid #c9d3cf; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: .85em; background: #fff; }
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figure.device img { width: 420px; background: #0b0b0d; padding: 12px; border-radius: 26px;
+                      box-shadow: 0 10px 28px rgba(20,160,110,.16), 0 2px 8px rgba(0,0,0,.12); }
+  figure.device.wide img { width: 560px; }
+  figure.crop img, figure.web img { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  figure.sheet img { width: 440px; border-radius: 22px; }
+  td:first-child code { white-space: nowrap; }
+  figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; }
+  .card span { font-size: .9rem; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 13px;
+                        background: var(--accent); color: #fff; font-size: .85rem; font-weight: 700; text-align: center; line-height: 26px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; font-weight: 600; }
+  .pager a { text-decoration: none; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+  footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
+</style>
+<script src="search.js?v=c830340dfa" defer></script>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="../">← FormsAutomator</a>
+    <a class="lang" href="../help/examples.html" hreflang="en" lang="en">English version</a>
+  </nav>
+  <div class="search" role="search" hidden data-index="search-index.js?v=3d8a069618" data-page="beispiele.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="crumb"><a href="./">Hilfe</a> › Beispiel-Abläufe</div>
+  <h1>Beispiel-Abläufe</h1>
+  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#welches-beispiel-passt-wozu">Welches Beispiel passt wozu?</a></li><li><a href="#wareneingang">1 Wareneingang mit Lieferscheinprüfung</a></li><li><a href="#uebergabe">2 Fahrzeugübergabe und -rücknahme in zwei Phasen</a></li><li><a href="#besucher">3 Mehrsprachige Besucheranmeldung</a></li><li><a href="#unterweisung">4 Sicherheitsunterweisung mit Quiz</a></li><li><a href="#schaden">5 Schadens- und Unfallmeldung mit Wegen je Antwort</a></li><li><a href="#ausleihe">6 Geräteausleihe mit Nachschlagen in einer Datenliste</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+
+<p class="lead">Diese Seite zeigt sechs Abläufe von A bis Z: welche Bausteine in welcher Reihenfolge, welche Einstellungen wichtig sind, was die Person am iPad erlebt und was am Ende wo ankommt. Alle sechs lassen sich mit den Bausteinen der App nachbauen. Vier davon gibt es als Vorlage.</p>
+
+<p>Abläufe sind eine Pro-Funktion. Jede Vorlage legen Sie in der Workflow-Liste über <strong><span class="ui">Hinzufügen</span> → <span class="ui">Ablauf aus Vorlage …</span></strong> an. Der neue Ablauf trägt den Namen der Vorlage, ist zunächst <strong>inaktiv</strong>, und Texte, Variablen- und Dokumentnamen stehen in der Sprache der App. <strong>Zustellziele fehlen absichtlich</strong>: Sie legen sie im Baustein <span class="ui">Senden</span> selbst an. Ohne Ziel meldet der Editor <span class="ui">Kein Zustellziel angelegt.</span> Mit <span class="ui">Testlauf</span> (Werkzeugleiste des Editors) probieren Sie alles aus. Im Testlauf wird nichts gesendet und kein Vorgang gespeichert.</p>
+
+<h2 id="welches-beispiel-passt-wozu">Welches Beispiel passt wozu?</h2>
+<table>
+<tr><th>Aufgabe</th><th>Beispiel</th><th>Vorlage?</th></tr>
+<tr><td>Lieferung annehmen, Lieferschein scannen und prüfen</td><td>1 Wareneingang</td><td>Ja: <span class="ui">Wareneingang mit Prüfung</span> (ohne OCR-Zonen, diese ergänzen Sie)</td></tr>
+<tr><td>Zwei Personen oder zwei Zeitpunkte, z. B. Fahrzeug übergeben und später zurücknehmen</td><td>2 Fahrzeugübergabe in zwei Phasen</td><td>Muster in der Vorlage <span class="ui">Übergabe mit zwei Unterschriften</span></td></tr>
+<tr><td>Besucher anmelden, mehrsprachig, mit Unterschrift</td><td>3 Besucheranmeldung</td><td>Ja: <span class="ui">Besucheranmeldung (mehrsprachig)</span></td></tr>
+<tr><td>Unterweisung mit Lernkontrolle und Bestehensgrenze</td><td>4 Sicherheitsunterweisung mit Quiz</td><td>Ja: <span class="ui">Unterweisung mit Quiz</span></td></tr>
+<tr><td>Unfall oder Schaden melden, je Antwort anderer Weg</td><td>5 Schadens- und Unfallmeldung</td><td>Ja: <span class="ui">Schadens- und Unfallmeldung</span></td></tr>
+<tr><td>Gerät oder Fahrzeug ausleihen, Daten aus einer Liste holen</td><td>6 Geräteausleihe mit Nachschlagen</td><td>Nein, aus Bausteinen gebaut</td></tr>
+</table>
+
+<h2 id="wareneingang">1 Wareneingang mit Lieferscheinprüfung</h2>
+<p><strong>Zweck.</strong> Ein Fahrer liefert Ware. Am iPad wird der Lieferschein gescannt, die Ware in einer Sichtprüfung abgehakt, bei Mängeln fotografiert, und der Fahrer unterschreibt. Ein einziges PDF „Wareneingang“ geht an Ihr Ziel.</p>
+<p><strong>Vorlage.</strong> Entspricht der Vorlage <span class="ui">Wareneingang mit Prüfung</span>. Die Vorlage hat <em>keine</em> OCR-Zonen und keine Dokumentprüfung. Beides ergänzen wir hier.</p>
+
+<h3>Aufbau</h3>
+<table>
+<tr><th>Nr.</th><th>Baustein</th><th>Wichtige Einstellungen</th><th>Variable / Dokument</th></tr>
+<tr><td>1</td><td>Dokument scannen „Lieferschein scannen“</td><td>Dokumentname „Lieferschein“; höchstens 3 Scan-Versuche; Variable <span class="ui">Versuche aufgebraucht</span> = <code>NichtErkannt</code>; Dokumenten-Verifikation und OCR-Zone „Nr“ (Maske <code>####</code>)</td><td>Dokument <code>Lieferschein</code>, Variable <code>Nr</code></td></tr>
+<tr><td>2</td><td>Checkliste „Sichtprüfung“</td><td>3 Punkte (Verpackung unbeschädigt, Menge stimmt, Etiketten lesbar); <span class="ui">Bei „Nein“ Kommentar verlangen</span>; <span class="ui">Bei „Nein“ Foto verlangen</span>; <span class="ui">Dokumentname der Fotos</span> „Mängelfotos“; <span class="ui">Variable für die Anzahl „Nein“</span> = <code>Mängel</code></td><td>Dokument <code>Mängelfotos</code>, Variable <code>Mängel</code></td></tr>
+<tr><td>3</td><td>Unterschrift „Annahme“</td><td>Erklärung „Ware angenommen.“; Rolle „Fahrer“; <span class="ui">Variable für den Zeitpunkt — optional</span> = <code>Unterschrieben</code></td><td>Dokument <code>Unterschrift</code>, Variable <code>Unterschrieben</code></td></tr>
+<tr><td>4</td><td>Dokumente zusammenführen</td><td>Quellen: Lieferschein, Mängelfotos, Unterschrift; Ergebnis „Wareneingang“</td><td>Dokument <code>Wareneingang</code></td></tr>
+<tr><td>5</td><td>Senden</td><td>Dokument „Wareneingang“; Ziel anlegen</td><td></td></tr>
+<tr><td>6</td><td>Ende</td><td>Text „Wareneingang gespeichert.“</td><td></td></tr>
+</table>
+
+<h3>Die Scan-Einstellungen im Detail</h3>
+<details id="q-dokumentpruefung-ocr-zone-und-versuche"><summary>Dokumentprüfung, OCR-Zone und Versuche</summary>
+<table>
+<tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+<tr><td>Prüfung unter <span class="ui">Dokumenten-Verifikation</span> (Text oder Maske, z. B. „Lieferschein“)</td><td>keine</td><td>Steht der Text nicht im Scan, erscheint <span class="ui">Das sieht nicht wie das erwartete Dokument aus</span> mit <span class="ui">Erneut scannen</span> und <span class="ui">Abbrechen</span>. Die Seiten werden <em>nicht</em> gespeichert und der Zähler für abgewiesene Scans steigt. Mehr dazu unter <a href="scannen.html">Scannen und Texterkennung</a>.</td></tr>
+<tr><td>Wertzone „Nr“ mit Maske <code>####</code></td><td>keine</td><td>Die Zahl wird per OCR gelesen und in der Variable <code>Nr</code> gespeichert. Ist ein Wert unsicher oder nicht lesbar, oder hat der Scan-Schritt Eingabefelder, erscheint ein Bestätigungsblatt. Das Feld heißt dort wie die Variable (<code>Nr</code>), mit <span class="ui">Scan verwerfen</span> nehmen Sie den Scan nicht an. Sonst wird der gelesene Wert ohne Rückfrage übernommen.</td></tr>
+<tr><td>Höchstens n Scan-Versuche (0 bis 10)</td><td>unbegrenzt (<span class="ui">Bei Ablehnung beliebig oft neu scannen</span>)</td><td>Beim n-ten abgewiesenen Scan erscheint statt der Abweisung <span class="ui">Das Dokument wurde nicht erkannt</span> → <span class="ui">Weiter</span>. Der Ablauf geht <em>ohne</em> Dokument weiter.</td></tr>
+<tr><td><span class="ui">Variable „Versuche aufgebraucht“ (wird „Ja“)</span></td><td>leer</td><td>Das Feld erscheint, sobald eine Höchstzahl eingestellt ist. Sind die Versuche aufgebraucht, wird die Variable auf „Ja“ gesetzt, aber nur wenn ein Name eingetragen ist.</td></tr>
+</table>
+</details>
+<p>Tipp: Verzweigen Sie danach mit <span class="ui">Wenn/Sonst</span> auf <code>NichtErkannt</code> = Ja, zeigen Sie dem Fahrer einen Info-Block („Bitte Personal rufen“) und beenden Sie mit einem Ende-Baustein, bei dem <span class="ui">Abbrechen (nichts senden)</span> eingeschaltet ist.</p>
+
+<h3>Senden: Dateiname und Ordner</h3>
+<p>Ziel anlegen, z. B. Unterordner <code>Wareneingang/{yyyy-MM}</code>, Dateiname <code>Lieferschein_{var:Nr}_{yyyy-MM-dd}.pdf</code>. Ergibt etwa <code>Wareneingang/2026-12/Lieferschein_4711_2026-12-10.pdf</code>. Ist <code>Nr</code> leer (z. B. weil nicht erkannt), hängt die App <code>_HHmmss_&lt;6 Zeichen&gt;</code> an, damit nichts überschrieben wird. Ohne eigenen Namen gilt <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>; bei Ablauf ist <code>{stepName}</code> der Dokumentname.</p>
+
+<h3>Was die Person erlebt</h3>
+<ol>
+<li><span class="ui">Scannen starten</span>, Kamera, Lieferschein scannen. Passt es nicht: Hinweis, erneut scannen. Beim dritten abgewiesenen Scan geht es ohne Dokument weiter.</li>
+<li>Bestätigungsblatt mit der gelesenen Nummer.</li>
+<li>Drei Ja/Nein/entfällt-Fragen. Bei „Nein“ ein Kommentarfeld (Pflicht) und die Kamera für ein Foto.</li>
+<li>Unterschrift, danach <span class="ui">Vielen Dank!</span> mit Ihrem Endtext, dann zurück zum Start.</li>
+</ol>
+
+<h3>Was kommt wo an</h3>
+<p>Beim Ende wird das PDF in die Warteschlange gestellt und an die Ziele gesendet. Ist das iPad offline, bleibt es in der Warteschlange und der Endbildschirm sagt, dass die Dokumente übertragen werden, sobald der Server wieder erreichbar ist. Der Laufordner auf dem iPad wird gelöscht.</p>
+
+<h3>Varianten</h3>
+<ul>
+<li><strong>Mail bei Mängeln:</strong> <span class="ui">Wenn/Sonst</span> mit <code>Mängel</code> größer als 0 → zusätzlicher <span class="ui">Senden</span>-Block ohne Dokument (E-Mail ohne Anhang; Betreff und Text aus dem Ziel bzw. der Verbindung, mit <code>{var:…}</code>) und <span class="ui">Sofort senden</span>.</li>
+<li><strong>Positionen gegen Bestellung:</strong> Datenliste „Bestellungen“, <span class="ui">Nachschlagen</span> (alle passenden Zeilen) → <span class="ui">Positionen</span> mit einer Variable für die Anzahl der Zeilen mit Abweichung → <span class="ui">Wenn/Sonst</span> mit dieser Variable größer als 0.</li>
+</ul>
+
+<h2 id="uebergabe">2 Fahrzeugübergabe und -rücknahme in zwei Phasen</h2>
+<p><strong>Zweck.</strong> Ein Fahrzeug wird übergeben (Phase 1) und Tage später zurückgenommen (Phase 2), möglicherweise von einer anderen Person an einem anderen iPad. Dazwischen ruht der Vorgang an einem Haltepunkt.</p>
+<p><strong>Vorlage.</strong> Es gibt keine Vorlage „Fahrzeugrücknahme“. Das Muster zeigt die Vorlage <span class="ui">Übergabe mit zwei Unterschriften</span> (Eingabe, Unterschrift A, Haltepunkt mit Admin-PIN, Unterschrift B, Zusammenführen, Senden, Ende). Das Beispiel hier baut es für Fahrzeuge aus.</p>
+
+<table>
+<tr><th>Nr.</th><th>Baustein</th><th>Wichtige Einstellungen</th><th>Variable / Dokument</th></tr>
+<tr><td>1</td><td>Eingabe „Fahrzeug“</td><td>Felder Kennzeichen (Text), Kilometerstand (Zahl)</td><td><code>Kennzeichen</code>, <code>Kilometerstand</code></td></tr>
+<tr><td>2</td><td>PDF-Formular „Übergabeprotokoll“</td><td>Formular der Übergabe; das Dokument trägt den Namen des Schritts. Gesendet wird es später über <span class="ui">Senden</span>.</td><td>Dokument <code>Übergabeprotokoll</code></td></tr>
+<tr><td>3</td><td>Auswahl „Neue Schäden?“</td><td>Ja/Nein, <span class="ui">Eigener Weg je Antwort</span>; bei Ja: Block „Fotos“ mit <span class="ui">Feste Positionen</span>: „Vorne links, Vorne rechts, Hinten links, Hinten rechts“</td><td>Variable <code>NeueSchaeden</code>, Dokument <code>Schadensfotos</code></td></tr>
+<tr><td>4</td><td>Haltepunkt „Rücknahme Werkstatt“</td><td><span class="ui">Auch auf anderen iPads fortsetzbar</span>; optional <span class="ui">Fortsetzen nur mit Admin-PIN</span>; optional <span class="ui">Bisherige Sendungen jetzt als Zwischenstand senden</span></td><td></td></tr>
+<tr><td>5</td><td>Unterschrift „Bestätigung Werkstatt“</td><td>Erklärung „Fahrzeug {var:Kennzeichen} zurückgenommen.“; Rolle „Werkstatt“</td><td>Dokument <code>Rücknahme-Bestätigung</code></td></tr>
+<tr><td>6</td><td>Dokumente zusammenführen</td><td>Übergabeprotokoll, Schadensfotos, Rücknahme-Bestätigung → „Rücknahmeprotokoll“</td><td></td></tr>
+<tr><td>7</td><td>Senden</td><td>Ordner <code>Übergaben/{yyyy}</code>, Datei <code>{var:Kennzeichen}_Rücknahme_{yyyy-MM-dd}.pdf</code></td><td></td></tr>
+<tr><td>8</td><td>Ende</td><td>Text „Das Protokoll ist abgelegt.“, <span class="ui">Zurück zum Start nach 10 s</span></td><td></td></tr>
+</table>
+
+<h3>Der Haltepunkt</h3>
+<ul>
+<li>Beim Erreichen zeigt das iPad <span class="ui">Gespeichert</span>, den Text des Haltepunkts und <span class="ui">Der Vorgang kann später auf dem Startbildschirm fortgesetzt werden.</span> Es kehrt nach 8 Sekunden zum Start zurück (Tippen verlässt sofort).</li>
+<li>Der offene Vorgang erscheint im Start unter <span class="ui">Dokument fortsetzen</span> mit dem Titel <em>erste befüllte Variable + „ – “ + Titel des Haltepunkts</em>, z. B. <code>XY-AB 123 – Rücknahme Werkstatt</code>. Den Titel des Haltepunkts tragen Sie im Feld <span class="ui">Titel in „Offene Vorgänge“</span> ein.</li>
+<li>Mit <span class="ui">Auch auf anderen iPads fortsetzbar</span> (Max, Sync-Quelle und Flottenschlüssel nötig) steht der Vorgang auch anderen iPads zur Verfügung. Der Bildschirm am Haltepunkt sagt, was gilt: <span class="ui">Auch auf den anderen iPads unter „Dokument fortsetzen“ verfügbar.</span>, <span class="ui">Wird für die anderen iPads bereitgestellt, sobald der Sync-Ordner erreichbar ist.</span> oder <span class="ui">Nur auf diesem iPad — für andere iPads fehlen Sync-Ordner oder Flotten-Schlüssel.</span></li>
+<li>Nach dem Haltepunkt gibt es kein <span class="ui">Zurück</span> in die erste Phase.</li>
+<li>Wer den Vorgang öffnet, übernimmt ihn; die anderen iPads geben ihre Kopie ab. Der Abgleich läuft etwa im Minutentakt, es gibt keine Echtzeit-Sperre.</li>
+</ul>
+
+<h3>Zwischenstand senden</h3>
+<p>Soll die Zentrale schon nach Phase 1 ein PDF haben: Legen Sie <em>vor</em> dem Haltepunkt ein Zusammenführen und einen <span class="ui">Senden</span>-Block an und schalten Sie am Haltepunkt <span class="ui">Bisherige Sendungen jetzt als Zwischenstand senden</span> ein. Wird in Phase 2 dasselbe Dokument (gleicher Dokumentname, gleiches Ziel, gleiche Endung) erneut gesendet, ersetzt es den Zwischenstand, sofern am Ziel <span class="ui">Überschreiben</span> eingestellt ist. Das ist die Standardeinstellung. Der Dateiname gilt dann für den ganzen Lauf, auch nach dem Haltepunkt.</p>
+
+<h3>Fortsetzung mit Haltepunkt anlegen</h3>
+<p>Im PDF-Formular-Block steht im Menü <span class="ui">Baustein-Aktionen</span> der Eintrag <span class="ui">Fortsetzung mit Haltepunkt anlegen</span>. Er legt einen Haltepunkt (Titel <span class="ui">Wartet auf Fortsetzung</span>) und dahinter eine Kopie des Formulars an. Die Kopie übernimmt beim ersten Öffnen Eingaben, Unterschriften und Fotos des ersten Formulars. So füllt die Werkstatt dasselbe Protokoll weiter aus.</p>
+
+<h3>Was die Person erlebt</h3>
+<p>Phase 1: Kennzeichen und Kilometerstand eintragen, Protokoll ausfüllen, Schadenfrage; bei „Ja“ vier Fotos in fester Reihenfolge (bei festen Positionen sind alle Pflicht; nur das letzte Foto lässt sich löschen). Dann <span class="ui">Gespeichert</span>. Phase 2: Vorgang unter <span class="ui">Dokument fortsetzen</span> öffnen (bei gesetzter Option Admin-PIN eingeben), Unterschrift der Werkstatt, Ende.</p>
+<h3>Was kommt wo an</h3>
+<p><code>Übergaben/2026/XY-AB 123_Rücknahme_2026-12-10.pdf</code>. Enthält ein eingesetzter Wert Zeichen wie <code>/</code>, ersetzt die App sie durch „-“.</p>
+<h3>Varianten</h3>
+<ul><li>Zwei Prüflisten: Übergabe mit Checkliste „Zustand“, Rücknahme mit derselben Liste; Abweichung per <span class="ui">Wenn/Sonst</span> erkennen.</li><li>Verlässt jemand den fortgesetzten Vorgang mit <span class="ui">Zurück</span> auf dem ersten Bildschirm, wird nichts gesendet und der Vorgang bleibt offen. Gelöscht wird er per langem Druck auf die Kachel unter <span class="ui">Dokument fortsetzen</span> mit <span class="ui">Lauf löschen</span>.</li></ul>
+
+<h2 id="besucher">3 Mehrsprachige Besucheranmeldung</h2>
+<p><strong>Zweck.</strong> Besucher melden sich am Empfangs-iPad an, in ihrer Sprache, bestätigen die Sicherheitshinweise und unterschreiben. Der Empfang erhält ein PDF.</p>
+<p><strong>Vorlage.</strong> Entspricht der Vorlage <span class="ui">Besucheranmeldung (mehrsprachig)</span>. Zustellziele fehlen, wie bei jeder Vorlage.</p>
+<table>
+<tr><th>Nr.</th><th>Baustein</th><th>Wichtige Einstellungen</th><th>Variable / Dokument</th></tr>
+<tr><td>1</td><td>Auswahl „Sprache“</td><td>Optionen Deutsch, English, Türkçe mit Flaggen; <span class="ui">Als Sprache des Vorgangs verwenden</span></td><td><code>Sprache</code></td></tr>
+<tr><td>2</td><td>Eingabe</td><td>Name (Pflicht), Firma, Gastgeber (Pflicht)</td><td><code>Name</code>, <code>Firma</code>, <code>Gastgeber</code></td></tr>
+<tr><td>3</td><td>Info „Sicherheitshinweise“</td><td>Darstellung <span class="ui">Warnung</span>, <span class="ui">Bestätigung verlangen</span></td><td></td></tr>
+<tr><td>4</td><td>Unterschrift</td><td>Dokument „Unterschrift“</td><td><code>Unterschrieben</code></td></tr>
+<tr><td>5</td><td>Bericht „Besucherausweis“</td><td>Überschrift „Besucher: {var:Name}“; Einleitung „{var:Firma} · Gastgeber: {var:Gastgeber}“; Werte Name, Firma, Gastgeber, Unterschrieben</td><td>Dokument <code>Besucherausweis</code></td></tr>
+<tr><td>6</td><td>Zusammenführen</td><td>Besucherausweis + Unterschrift → „Besucheranmeldung“</td><td></td></tr>
+<tr><td>7</td><td>Senden</td><td>z. B. Ordner <code>Besucher/{yyyy-MM}</code>, Datei <code>{var:Name}_{yyyy-MM-dd_HHmmss}.pdf</code></td><td></td></tr>
+<tr><td>8</td><td>Ende</td><td>Rücksetzen nach 10 s</td><td></td></tr>
+</table>
+
+<h3>So funktioniert die Mehrsprachigkeit</h3>
+<ul>
+<li>Im Editor wählen Sie unter <span class="ui">Texte geschrieben auf</span> die Ausgangssprache und fügen Übersetzungen hinzu. Jede Antwort der Sprachwahl hat einen Sprachcode (Feld <span class="ui">Sprachcode, z.B. en</span>). Die Vorlage nutzt de, en und tr. <span class="ui">Alle Texte übersetzt</span> zeigt, wenn nichts fehlt.</li>
+<li>Der Sprachbildschirm selbst erscheint in der Ausgangssprache, denn die Wahl ist noch nicht getroffen. Schreiben Sie den Titel deshalb mehrsprachig („Sprache / Language / Dil“).</li>
+<li>Variablen- und Dokumentnamen werden nicht übersetzt. Nur sichtbare Texte (Titel, Beschriftungen, Auswahltexte, Hinweise).</li>
+<li>Die App-eigenen Texte (<span class="ui">Weiter</span>, <span class="ui">Ich habe die Hinweise gelesen und verstanden.</span>) wechseln nur bei Deutsch und Englisch, den Sprachen der App. Wählt jemand Türkisch, bleiben diese Texte in der Sprache des Kiosks. Schreiben Sie deshalb unter <span class="ui">Bestätigung verlangen</span> einen eigenen Bestätigungstext (<span class="ui">Text der Bestätigung — leer = Standardtext</span>).</li>
+<li>Arabisch, Hebräisch, Persisch, Urdu u. a. werden von rechts nach links dargestellt.</li>
+</ul>
+<h3>Was kommt wo an</h3>
+<p><code>Besucher/2026-12/Erika Muster_2026-12-10_093015.pdf</code>: Ausweis-Seite mit Datumszeile und den Werten, dann die Unterschriftsseite (Erklärung, Unterschrift, „Rolle · Datum“). Ist „Firma“ leer, beginnt die Einleitung mit „ · “. Setzen Sie ggf. eine eigene Einleitung ohne Firma.</p>
+<p>Zeit im Dateinamen verhindert Kollisionen: Zwei Besucher gleichen Namens am selben Tag würden sonst einander überschreiben (Standard <span class="ui">Überschreiben</span>).</p>
+<h3>Varianten</h3>
+<ul>
+<li><strong>Datenschutzhinweis:</strong> in den <span class="ui">Workflow-Einstellungen</span> unter <span class="ui">Datenschutzhinweis anzeigen</span>. Der Kiosk zeigt ihn zu Beginn jedes neuen Vorgangs.</li>
+<li><strong>Kopie an den Gastgeber:</strong> Eingabefeld „E-Mail Gastgeber“ und im Baustein <span class="ui">Senden</span> unter <span class="ui">Zusätzliche Empfänger als Blindkopie (BCC) — optional</span> <code>{var:GastgeberMail}</code>. Die Adressen gehen an E-Mail-Ziele. Die App trennt bei Komma, Semikolon und Leerzeichen und behält nur Einträge mit „@“ und „.“.</li>
+<li><strong>Wartezeit:</strong> Am Info-Block <span class="ui">„Weiter“ nach n s</span> einstellen (0 bis 300 s in Schritten von 5), damit Hinweise nicht weggetippt werden.</li>
+<li>Kommen und Gehen mit Zeiten: siehe Seite <a href="anwesenheit.html">Anwesenheit</a>.</li>
+</ul>
+
+<h2 id="unterweisung">4 Sicherheitsunterweisung mit Quiz</h2>
+<p><strong>Zweck.</strong> Mitarbeitende lesen eine Unterweisung, beantworten ein Quiz und unterschreiben. Wer nicht besteht, liest erneut. Nach drei erfolglosen Durchgängen bricht der Ablauf ab.</p>
+<p><strong>Vorlage.</strong> Entspricht der Vorlage <span class="ui">Unterweisung mit Quiz</span>.</p>
+<table>
+<tr><th>Nr.</th><th>Baustein</th><th>Wichtige Einstellungen</th><th>Variable / Dokument</th></tr>
+<tr><td>1</td><td>Eingabe „Teilnehmer“</td><td>Feld „Name“ (Pflicht)</td><td><code>Name</code></td></tr>
+<tr><td>2</td><td>Info „Unterweisung“</td><td>Bestätigung verlangen</td><td></td></tr>
+<tr><td>3</td><td>Checkliste „Kurzes Quiz“</td><td>3 Fragen mit richtiger Antwort Nein/Ja/Ja; <span class="ui">„Entfällt“ anbieten</span> aus; <span class="ui">Quiz (richtige Antworten, Bestehensgrenze)</span> an; <span class="ui">Bestanden ab 3 richtigen Antworten</span></td><td><code>Punkte</code>, <code>Bestanden</code></td></tr>
+<tr><td>4</td><td>Wenn/Sonst: <code>Bestanden</code> = Nein</td><td>Im Fall: Info „Leider nicht bestanden“ → <span class="ui">Zurück zu</span> Unterweisung (<span class="ui">Höchstens 2×</span>) → im Weg <span class="ui">Wenn keine Versuche mehr übrig sind</span>: Ende mit <span class="ui">Abbrechen (nichts senden)</span> und dem Text „Bitte wenden Sie sich an das Personal.“</td><td></td></tr>
+<tr><td>5</td><td>Unterschrift</td><td>Dokument „Unterschrift“</td><td><code>Unterschrieben</code></td></tr>
+<tr><td>6</td><td>Bericht „Nachweis“</td><td>Überschrift „Unterweisungsnachweis {var:Name}“; Werte Name, Punkte, Unterschrieben; Bilddokument Unterschrift</td><td>Dokument <code>Nachweis</code></td></tr>
+<tr><td>7</td><td>Senden / Ende</td><td>Dokument „Nachweis“</td><td></td></tr>
+</table>
+<h3>Wie das Quiz wertet</h3>
+<ul>
+<li>Die Antworten heißen sprachunabhängig „Ja“ / „Nein“ / „entfällt“. Jede Frage kann ihre Antwort in einer eigenen Variable speichern. <code>Punkte</code> zählt die Fragen, deren Antwort der hinterlegten richtigen entspricht.</li>
+<li>Bestanden = Punkte ≥ <span class="ui">Bestanden ab n richtigen Antworten</span>. Gespeichert wird „Ja“ oder „Nein“.</li>
+<li>Die Person sieht nicht, welche Antwort richtig oder falsch war.</li>
+<li>Ohne Quiz-Modus gilt eine Checkliste als bestanden, wenn kein „Nein“ vorkommt (Mängel = 0).</li>
+<li>Bei „Nein“ erscheint ein Kommentarfeld, Pflicht (<span class="ui">Kommentar (Pflicht)</span>) oder optional (<span class="ui">Kommentar (optional)</span>), je nach <span class="ui">Bei „Nein“ Kommentar verlangen</span>.</li>
+</ul>
+<h3>Wiederholung zählt mit</h3>
+<p><span class="ui">Zurück zu</span> mit <span class="ui">Höchstens 2×</span> ergibt <strong>drei Durchgänge insgesamt</strong>. <span class="ui">Beliebig oft</span> (0) hebt die Grenze auf. Danach läuft der Weg <span class="ui">Wenn keine Versuche mehr übrig sind</span> ab. Das ist hier ein Ende mit <span class="ui">Abbrechen (nichts senden)</span>: Nichts wird gesendet, der Endbildschirm zeigt <span class="ui">Vorgang beendet</span> und den Text des Endes.</p>
+<h3>Was kommt wo an</h3>
+<p>Im Erfolgsfall ein PDF „Nachweis“ mit Überschrift, Datum, Name, Punkten und der Unterschrift als Bild. Bei Abbruch nichts.</p>
+<h3>Varianten</h3>
+<ul>
+<li><strong>Fehlversuche dokumentieren:</strong> Im Weg <span class="ui">Wenn keine Versuche mehr übrig sind</span> vor dem Ende einen Bericht plus <span class="ui">Senden</span> mit <span class="ui">Sofort senden</span> einfügen. Sofort-Sendungen werden beim Abbrechen noch ausgeliefert.</li>
+<li><strong>Bestehensgrenze 2 von 3</strong> oder ohne Wiederholung: <span class="ui">Bestanden ab n richtigen Antworten</span> bzw. den <span class="ui">Zurück zu</span>-Baustein anpassen.</li>
+<li><strong>Mindestlesezeit:</strong> Am Info-Block <span class="ui">„Weiter“ nach n s</span> einstellen.</li>
+<li><strong>Gruppenunterweisung:</strong> Block <span class="ui">Wiederholen</span> (Name je Teilnehmer, Unterschrift je Durchgang), Tabelle im Bericht, Unterschriften als Bilder.</li>
+</ul>
+
+<h2 id="schaden">5 Schadens- und Unfallmeldung mit Wegen je Antwort</h2>
+<p><strong>Zweck.</strong> Jemand meldet Sachschaden, Personenschaden oder Beinaheunfall. Bei Personenschaden erscheinen zuerst Erste-Hilfe-Hinweise.</p>
+<p><strong>Vorlage.</strong> Entspricht der Vorlage <span class="ui">Schadens- und Unfallmeldung</span>. Zustellziele fehlen, wie bei jeder Vorlage.</p>
+<table>
+<tr><th>Nr.</th><th>Baustein</th><th>Wichtige Einstellungen</th><th>Variable / Dokument</th></tr>
+<tr><td>1</td><td>Auswahl „Was ist passiert?“</td><td>Sachschaden, Personenschaden, Beinaheunfall; <span class="ui">Eigener Weg je Antwort</span></td><td><code>Art</code></td></tr>
+<tr><td>2</td><td>Zweig Personenschaden: Info „Erste Hilfe“</td><td>Darstellung <span class="ui">Notfall</span> (rot hinterlegt), Bestätigung; Text mit Notruf „Tel. 112 bzw. intern 222“</td><td></td></tr>
+<tr><td>3</td><td>Eingabe</td><td>Ort, Beschreibung (Pflicht), „Ihr Name“ (optional)</td><td><code>Ort</code>, <code>Beschreibung</code></td></tr>
+<tr><td>4</td><td>Fotos</td><td>Dokument „Fotos“, Pflicht, mindestens 1, höchstens 10</td><td>Dokument <code>Fotos</code></td></tr>
+<tr><td>5</td><td>Bericht „Meldung“</td><td>Überschrift „Meldung: {var:Art}“; nichts bei <span class="ui">Werte</span> gewählt = alle erfassten Werte; Bilddokument Fotos</td><td>Dokument <code>Meldung</code></td></tr>
+<tr><td>6</td><td>Senden / Ende</td><td>Ende „Danke für Ihre Meldung.“</td><td></td></tr>
+</table>
+<h3>Wie Wege funktionieren</h3>
+<p>Jede Antwort hat optional einen eigenen Weg. Die Wege treffen danach automatisch wieder zusammen; Sie zeichnen keine Rückverbindung. Antworten ohne Bausteine im Weg laufen direkt weiter (Sachschaden, Beinaheunfall).</p>
+<h3>Hinweise</h3>
+<ul>
+<li><span class="ui">Gespeicherter Wert (leer = Antworttext)</span> ist bei der Vorlage leer. Dann speichert die App den Antworttext in der App-Sprache des Anlegens. Wollen Sie später mit „Wenn Art = Personenschaden“ verzweigen, tragen Sie feste Werte ein.</li>
+<li>Im Bericht heißt die Zeile für <code>Art</code> wie der Titel der Auswahl („Was ist passiert?“). Leere Werte werden ausgelassen. Bilder stehen zweispaltig und tragen den Dokumentnamen („Fotos“) als Beschriftung; nur bei mehreren Dokumenten gleichen Namens (z. B. aus <span class="ui">Wiederholen</span>) wird nummeriert.</li>
+<li>Fotos sind in der Vorlage Pflicht. Für optionale Fotos schalten Sie am Baustein <span class="ui">Erforderlich</span> aus (die Mindestanzahl lässt sich nicht unter 1 stellen). Dann erzeugt <span class="ui">Weiter</span> ohne Foto kein Dokument; der Bericht kommt ohne Bilder.</li>
+</ul>
+<h3>Was kommt wo an</h3>
+<p>Ein PDF „Meldung“ (A4: Datumszeile, Werte, Fotos). Standardname <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>. Mit dem Namen der Vorlage also <code>Schadens- und Unfallmeldung_Meldung_2026-12-10_101502.pdf</code>.</p>
+<h3>Varianten</h3>
+<ul>
+<li><strong>Alarm-Mail bei Personenschaden:</strong> Im Personenschaden-Weg einen <span class="ui">Senden</span>-Block ohne Dokument anlegen (nur E-Mail, Betreff und Text aus dem Ziel bzw. der Verbindung, z. B. „Personenschaden: {var:Ort}“) und <span class="ui">Sofort senden</span> einschalten. <span class="ui">Zurück</span> und <span class="ui">Abbrechen</span> machen Sofort-Sendungen nicht rückgängig.</li>
+<li><strong>Antworten aus einer Datenliste:</strong> Die Auswahl kann ihre Antworten aus einer Datenliste beziehen (<span class="ui">Auswahlliste</span>, <span class="ui">Datenliste</span>, <span class="ui">Spalte der Antworten</span>).</li>
+</ul>
+
+<h2 id="ausleihe">6 Geräteausleihe mit Nachschlagen in einer Datenliste</h2>
+<p><strong>Zweck.</strong> Ein Gerät wird per Barcode gescannt, aus einer Liste kommen Bezeichnung, Standort und Prüfdatum. Gesperrte oder überfällige Geräte werden abgewiesen. Sonst erfasst die Person Namen und Leihdauer, die Rückgabe wird berechnet, es gibt eine unterschriebene Quittung.</p>
+<p><strong>Vorlage.</strong> Keine. Sie bauen den Ablauf aus Bausteinen. (Statt des Berichts lässt sich auch ein PDF mit <span class="ui">Vorlage befüllen</span> ausfüllen.)</p>
+
+<h3>Vorbereitung: die Liste</h3>
+<p>Im Ablauf-Editor tippen Sie oben in der Leiste auf <span class="ui">Datenlisten</span> und legen mit <span class="ui">CSV importieren</span> eine Liste an. Die Liste heißt wie die Datei, hier <code>Geraete.csv</code> → <code>Geraete</code>. Inhalt, z. B.:</p>
+<pre>Geraetenummer;Bezeichnung;Standort;Pruefdatum;Gesperrt
+GER-0427;Notebook Muster 14;Medienzentrum;31.03.2027;Nein
+GER-0428;Beamer Muster;Medienzentrum;15.11.2026;Nein
+GER-0429;Kamera Muster;Büro;30.06.2027;Ja</pre>
+<p>Trennzeichen („;“, „,“ oder Tabulator) und Zeichensatz (UTF-8 oder Windows-1252) erkennt die App selbst. Die erste Zeile enthält die Spaltennamen. Flows <em>schreiben</em> keine CSV-Listen, nur Import und Sync tun das.</p>
+
+<table>
+<tr><th>Nr.</th><th>Baustein</th><th>Wichtige Einstellungen</th><th>Variable / Dokument</th></tr>
+<tr><td>1</td><td>Code scannen</td><td>Variable für den Code; Eingabe von Hand möglich (<span class="ui">Oder Code von Hand eingeben</span>)</td><td><code>Geraetecode</code></td></tr>
+<tr><td>2</td><td>Nachschlagen</td><td>Quelle <span class="ui">Datenliste (CSV)</span>, <span class="ui">Datenliste</span> <code>Geraete</code>; <span class="ui">Suchen in Spalte</span> <code>Geraetenummer</code>; <span class="ui">Gesuchter Wert</span> <code>{var:Geraetecode}</code>; <span class="ui">Ergebnis</span> <span class="ui">Erste passende Zeile</span>; <span class="ui">Präfix der Variablen</span> <code>Geraet</code></td><td><code>Geraet.Bezeichnung</code>, <code>Geraet.Standort</code>, <code>Geraet.Pruefdatum</code>, <code>Geraet.Gesperrt</code></td></tr>
+<tr><td>3a</td><td>Weg <span class="ui">Nicht gefunden</span></td><td>Info „Gerät unbekannt“ → <span class="ui">Zurück zu</span> Schritt 1 (<span class="ui">Höchstens 3×</span>, also vier Versuche insgesamt), im Weg <span class="ui">Wenn keine Versuche mehr übrig sind</span> ein Ende mit <span class="ui">Abbrechen (nichts senden)</span></td><td></td></tr>
+<tr><td>3b</td><td>Weg <span class="ui">Gefunden</span>: Berechnen <span class="ui">Tage zwischen zwei Daten</span></td><td><span class="ui">Datum</span> = <code>{dd.MM.yyyy}</code> (heute), <span class="ui">Bis-Datum</span> = <code>{var:Geraet.Pruefdatum}</code></td><td><code>TageBisPruefung</code></td></tr>
+<tr><td>4</td><td>Wenn/Sonst (Verknüpfung <span class="ui">Eine genügt</span>)</td><td>Bedingungen: <code>Geraet.Gesperrt</code> ist gleich „Ja“; <code>TageBisPruefung</code> kleiner als 0; <code>TageBisPruefung</code> ist leer → Info „Nicht ausleihbar“ und Ende mit <span class="ui">Abbrechen (nichts senden)</span></td><td></td></tr>
+<tr><td>5</td><td>Eingabe „Entleiher“</td><td>Nachname, Vorname, Klasse/Abteilung, Leihdauer in Tagen (Zahl)</td><td><code>Nachname</code>, <code>Leihdauer</code> …</td></tr>
+<tr><td>6</td><td>Berechnen <span class="ui">Datum plus Tage</span></td><td><span class="ui">Datum</span> <code>{dd.MM.yyyy}</code>, <span class="ui">Tage</span> <code>{var:Leihdauer}</code></td><td><code>Rueckgabe</code></td></tr>
+<tr><td>7</td><td>Unterschrift</td><td>Erklärung z. B. „Ich leihe {var:Geraet.Bezeichnung} bis {var:Rueckgabe}.“</td><td>Dokument <code>Unterschrift</code></td></tr>
+<tr><td>8</td><td>Bericht „Ausleihquittung“</td><td>Werte Gerät, Entleiher, Rückgabe; Bilddokument Unterschrift</td><td>Dokument <code>Ausleihquittung</code></td></tr>
+<tr><td>9</td><td>Senden</td><td>Ordner <code>Ausleihe/{yyyy-MM}</code>, Datei <code>{var:Geraetecode}_{yyyy-MM-dd_HHmmss}.pdf</code></td><td></td></tr>
+<tr><td>10</td><td>Ende</td><td>Text „Bitte bis {var:Rueckgabe} zurückbringen.“ (Variablen werden eingesetzt)</td><td></td></tr>
+</table>
+
+<h3>Nachschlagen im Detail</h3>
+<details id="q-regeln-fuer-treffer-und-fehlschlaege"><summary>Regeln für Treffer und Fehlschläge</summary>
+<ul>
+<li>Der Vergleich ignoriert Groß-/Kleinschreibung und umgebende Leerzeichen.</li>
+<li>Ein <strong>leerer Suchwert</strong> findet nie etwas; eine <strong>fehlende Liste</strong> gilt als „nicht gefunden“.</li>
+<li>Bei „nicht gefunden“ leert der Ablauf die Ergebnisvariablen der Spalten, die beim Einrichten des Bausteins bekannt waren, damit keine Reste vom letzten Gerät stehen bleiben.</li>
+<li>Ergebnisvariablen heißen <code>Präfix.Spalte</code>. Ohne eigenes Präfix gilt der Listenname.</li>
+<li><span class="ui">Alle passenden Zeilen (Tabelle)</span> liefert eine Tabelle für <span class="ui">Positionen</span>, „Bericht“ oder <span class="ui">Wiederholen</span>.</li>
+<li>Quelle <span class="ui">SharePoint-Liste (online)</span> (Max) wird beim Erreichen frisch gelesen. Ist sie nicht erreichbar, erscheint <span class="ui">Liste nicht erreichbar</span> mit <span class="ui">Ohne Liste weiter</span> (wie nicht gefunden).</li>
+</ul>
+</details>
+<h3>Berechnen im Detail</h3>
+<ul>
+<li><span class="ui">Tage zwischen zwei Daten</span>: <span class="ui">Bis-Datum</span> <em>minus</em> <span class="ui">Datum</span>. Liegt das Bis-Datum vor dem Datum, ist das Ergebnis negativ.</li>
+<li>Datumsformate: <code>yyyy-MM-dd</code> und <code>dd.MM.yyyy</code> (auch <code>d.M.yyyy</code>). <span class="ui">Datum plus Tage</span> gibt das Ergebnis im Format <code>yyyy-MM-dd</code> aus, wenn das Ausgangsdatum so geschrieben war, sonst als <code>dd.MM.yyyy</code>. Lässt sich ein Wert nicht berechnen (z. B. kein gültiges Datum), bleibt die Ergebnisvariable leer.</li>
+<li>Vergleiche „größer/kleiner als“ sind bei nicht vergleichbaren Werten falsch. Ein <em>leeres</em> Prüfdatum wäre also nicht „kleiner als 0“. Darum steht die dritte Bedingung „ist leer“ dabei.</li>
+</ul>
+<h3>Was die Person erlebt</h3>
+<p>Barcode scannen oder von Hand eintippen. Bei unbekanntem Gerät: Hinweis und neue Eingabe (nach dem dritten Wiederholen bricht der Ablauf ab). Sonst Name und Leihdauer eintragen, unterschreiben, und auf dem Endschirm steht das Rückgabedatum.</p>
+<h3>Was kommt wo an</h3>
+<p><code>Ausleihe/2026-12/GER-0427_2026-12-10_143015.pdf</code> mit Gerät, Entleiher, Rückgabedatum und Unterschrift.</p>
+<h3>Grenzen und Varianten</h3>
+<ul>
+<li>Eine CSV-Liste wird nur gelesen und kennt keinen Zustand „wer hat das Gerät“. Soll das Gerät nach der Ausleihe als verliehen gelten, nutzen Sie eine SharePoint-Liste: Im Senden-Block <span class="ui">SharePoint-Listenzeile schreiben</span>, <span class="ui">Vorhandene Zeile aktualisieren</span> (Schlüsselspalte), <span class="ui">Sofort senden</span>. Die Spaltenzuordnung gilt für den ganzen Workflow (<span class="ui">Liste und Spalten festlegen</span>). Der Export in eine SharePoint-Liste ist ab Pro, das Nachschlagen in einer Online-Liste ab Max.</li>
+<li><strong>Rückgabe:</strong> im selben oder in einem zweiten Ablauf: Auswahl „Ausleihe/Rückgabe“ mit <span class="ui">Eigener Weg je Antwort</span>, bei Rückgabe Checkliste „Zustand“ und Bericht.</li>
+</ul>
+
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul>
+<li><strong>Dokumente vor <span class="ui">Senden</span>:</strong> Erreicht der Ablauf <span class="ui">Senden</span>, werden Namen und Pfade eingefroren. Ein Dokument, das noch nicht existiert, wird nicht gesendet. Der Editor warnt bei zu spät erzeugten Dokumenten und bei Variablen, die erst weiter unten einen Wert bekommen.</li>
+<li><strong>Zusammenführen</strong> überspringt fehlende Quellen. Ein ausgelassenes Foto-Dokument macht also keinen Fehler.</li>
+<li><strong>Abbrechen:</strong> Bei einem Ende mit <span class="ui">Abbrechen (nichts senden)</span> wird nichts gesendet (außer was mit <span class="ui">Sofort senden</span> schon eingereiht ist). Verlässt jemand einen frischen Vorgang mit <span class="ui">Zurück</span>, fragt die App <span class="ui">Eingaben verwerfen?</span>, danach ist der Vorgang gelöscht.</li>
+<li><strong>Dateinamen:</strong> In eingesetzten Variablenwerten werden die Zeichen <code>/ \ : * ? &quot; &lt; &gt; | # % &amp; { }</code> und Zeilenumbrüche durch „-“ ersetzt. Gleiche Namen überschreiben einander (Standard <span class="ui">Überschreiben</span>).</li>
+<li><strong>Endbildschirm:</strong> <span class="ui">Vielen Dank!</span> (bzw. <span class="ui">Vorgang beendet</span> beim Abbruch), danach Rücksetzen nach der eingestellten Zeit (0 = 5 s). Der Hinweis <span class="ui">Ihre Dokumente werden übermittelt.</span> erscheint nur, wenn etwas gesendet wurde und das iPad online ist. Sonst steht dort <span class="ui">Ihre Dokumente wurden gespeichert und werden übertragen, sobald der Server wieder erreichbar ist.</span></li>
+</ul>
+
+  <nav class="pager"><a href="ablaeufe.html">← Abläufe</a><a href="variablen.html">Variablen →</a></nav>
+  <footer>
+    <strong>Alle Hilfeseiten</strong>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="beispiele.html">Beispiel-Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
+    Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
+    <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·
+    <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/fillable-pdf.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=d23cc6b3dc" data-page="pdf-ausfuellbar.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=3d8a069618" data-page="pdf-ausfuellbar.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › PDF ausfüllbar machen</div>
   <h1>PDF ausfüllbar machen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
@@ -189,7 +189,12 @@ Formularfelder.</p>
   <li><strong>Unterschrift:</strong> Legen Sie ein Textfeld als Platzhalter an und nennen Sie es z.&nbsp;B. <code>Unterschrift</code>
       oder <code>Signature</code>. Die App schlägt es dann automatisch als Unterschriftsfeld vor und setzt die Unterschrift in dieses Rechteck.</li>
   <li><strong>Datum, Zahl, Auswahl:</strong> Ein normales Textfeld reicht. Den Typ (Datum mit Kalender, Zahl, Auswahlliste) stellen Sie
-      in FormsAutomator unter <span class="ui">Feldtypen</span> ein.</li>
+      in FormsAutomator unter <span class="ui">Feldtypen</span> ein. Haben Sie im PDF-Werkzeug ein Datums- oder Zahlformat am Feld eingestellt, übernimmt die App es beim Import (ab 1.1.3), und Sie müssen nichts einstellen.</li>
+  <li><strong>Einstellungen im PDF (ab 1.1.3):</strong> FormsAutomator liest beim Import, was Sie am Feld einstellen: <em>Pflichtfeld</em>, <em>Schreibgeschützt</em>, ein <em>Datumsformat</em> oder
+    Zahlformat und bei PDF24 <em>Mit heutigem Datum füllen</em>. Eine Auswahlliste bringt ihre Optionen mit. Eine Übersicht, was die App daraus macht, steht auf
+    <a href="formulare.html#aus-dem-pdf-uebernommen">PDF-Formulare ausfüllen und unterschreiben</a>.</li>
+  <li><strong>Kurzinfo:</strong> Tragen Sie bei Pflichtfeldern eine Kurzinfo (Tooltip) ein, etwa „Vorname des Besuchers“. Der Kiosk nennt sie, wenn ein Pflichtfeld fehlt. Ohne Kurzinfo bereitet die App den Feldnamen auf.</li>
+  <li><strong>Unterschrift:</strong> Ein echtes Unterschriftsfeld aus PDF24 oder Acrobat erkennt die App ebenfalls und schlägt es vor. Im Kiosk und im fertigen PDF blendet sie es aus.</li>
   <li><strong>Neue Fassung:</strong> Behalten Sie die Feldnamen bei. Dann übernimmt <span class="ui">PDF ersetzen …</span> Pflichtfelder, Feldtypen und
       Unterschrift.</li>
 </ul>
@@ -206,7 +211,7 @@ benennen sie sinnvoll, richten das Unterschriftsfeld ein und schicken Ihnen das 
   <nav class="pager"><a href="formulare.html">← Formulare</a><a href="ablaeufe.html">Abläufe →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="beispiele.html">Beispiel-Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

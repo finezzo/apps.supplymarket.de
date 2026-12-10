@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/pdf-ausfuellbar.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=4eb1b40319" data-page="fillable-pdf.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=9061c2eb6f" data-page="fillable-pdf.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Make a PDF fillable</div>
   <h1>Make a PDF fillable</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
@@ -186,7 +186,12 @@ fields. Then check names and sizes and save. For many or long forms this is the 
   <li><strong>Signature:</strong> add a text field as a placeholder and name it e.g. <code>Signature</code> or <code>Unterschrift</code>.
       The app then suggests it as the signature field automatically and places the signature in that rectangle.</li>
   <li><strong>Date, number, choice:</strong> a plain text field is enough. Set the type (date with calendar, number, choice list)
-      in FormsAutomator under <span class="ui">Field types</span>.</li>
+      in FormsAutomator under <span class="ui">Field types</span>. If you set a date or number format on the field in the PDF tool, the app takes it over on import (from 1.1.3) and you do not need to set anything.</li>
+  <li><strong>Settings in the PDF (from 1.1.3):</strong> on import, FormsAutomator reads what you set on the field: <em>Required</em>, <em>Read-only</em>, a <em>date format</em> or
+    number format and, in PDF24, <em>Fill with today’s date</em>. A choice list brings its options along. An overview of what the app does with them is on
+    <a href="forms.html#adopted-from-pdf">Fill in and sign PDF forms</a>.</li>
+  <li><strong>Tooltip:</strong> enter a tooltip for required fields, for example “Visitor’s first name”. The kiosk names it when a required field is missing. Without a tooltip, the app tidies up the field name.</li>
+  <li><strong>Signature:</strong> the app also recognizes a genuine signature field from PDF24 or Acrobat and suggests it. In the kiosk and in the finished PDF it hides the field.</li>
   <li><strong>New version:</strong> keep the field names. Then <span class="ui">Replace PDF…</span> keeps required fields, field types and signature.</li>
 </ul>
 
@@ -202,7 +207,7 @@ signature field and send you the fillable PDF. Price on request:
   <nav class="pager"><a href="forms.html">← Forms</a><a href="flows.html">Flows →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="examples.html">Example flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

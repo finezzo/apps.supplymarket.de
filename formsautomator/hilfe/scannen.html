@@ -127,16 +127,16 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/scanning.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=d23cc6b3dc" data-page="scannen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=3d8a069618" data-page="scannen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Scannen und Texterkennung</div>
   <h1>Dokumente scannen und Werte auslesen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-der-scan-kann">Was der Scan kann</a></li><li><a href="#einen-scan-workflow-anlegen">Einen Scan-Workflow anlegen</a></li><li><a href="#einen-scan-schritt-anlegen">Einen Scan-Schritt anlegen</a></li><li><a href="#referenzscan-und-ocr-zonen">Referenzscan und OCR-Zonen</a></li><li><a href="#suchtoleranz-der-zonen">Suchtoleranz der Zonen</a></li><li><a href="#formatmasken">Formatmasken</a></li><li><a href="#falsche-dokumente-abweisen">Falsche Dokumente abweisen</a></li><li><a href="#testen">Mit einem Beispieldokument testen</a></li><li><a href="#so-sieht-es-im-kiosk-aus">So sieht es im Kiosk aus</a></li><li><a href="#texterkennung-und-sprachen">Texterkennung und Sprachen</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#was-der-scan-kann">Was der Scan kann</a></li><li><a href="#einen-scan-workflow-anlegen">Einen Scan-Workflow anlegen</a></li><li><a href="#einen-scan-schritt-anlegen">Einen Scan-Schritt anlegen</a></li><li><a href="#schritt-einstellungen">Alle Einstellungen im Scan-Schritt</a></li><li><a href="#referenzscan-und-ocr-zonen">Referenzscan und OCR-Zonen</a></li><li><a href="#zonen-editor">Der Zonen-Editor im Detail</a></li><li><a href="#zonen-lesen">Wie die App einen Zonenwert liest</a></li><li><a href="#suchtoleranz-der-zonen">Suchtoleranz der Zonen</a></li><li><a href="#formatmasken">Formatmasken</a></li><li><a href="#falsche-dokumente-abweisen">Falsche Dokumente abweisen</a></li><li><a href="#pruefregeln">Prüfregeln im Detail</a></li><li><a href="#testen">Mit einem Beispieldokument testen</a></li><li><a href="#kiosk-ablauf">So sieht es im Kiosk aus</a></li><li><a href="#mehrere-seiten">Mehrere Seiten und mehrere Dokumente</a></li><li><a href="#bildaufbereitung">Texterkennung und Bildaufbereitung</a></li><li><a href="#dateinamen">Dateinamen mit Zonenwerten</a></li><li><a href="#ablauf-baustein">Unterschiede zum Ablauf-Baustein „Dokument scannen“</a></li><li><a href="#beispiele">Beispiel-Workflows</a></li><li><a href="#problemloesung">Wenn etwas nicht wie erwartet läuft</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
 
 <h2 id="was-der-scan-kann">Was der Scan kann</h2>
-<p>Ein Scan-Schritt fotografiert Papierdokumente wie Lieferscheine, Rechnungen oder Ausweiskopien mit der Kamera des iPads. Die App
-erkennt die Ränder, richtet die Seite gerade aus, liest den Text und prüft, ob es das richtige Dokument ist. Werte wie eine
+<p>Ein Scan-Schritt fotografiert Papierdokumente wie Lieferscheine, Rechnungen oder Ausweiskopien mit der Kamera des iPads. Die Dokumentenkamera
+von iOS nimmt die Seiten auf, die App stellt quer liegende Seiten gerade, liest den Text und prüft, ob es das richtige Dokument ist. Werte wie eine
 Lieferscheinnummer landen automatisch in Variablen, die Sie im Dateinamen oder in Vorlagen verwenden.</p>
 <p>Texterkennung und Prüfung laufen vollständig auf dem iPad (Apple Vision). Kein Bild und kein Text geht dafür an einen fremden Dienst.
 Scan-Schritte gehören zur Stufe Pro.</p>
@@ -158,15 +158,61 @@ Scan-Schritte gehören zur Stufe Pro.</p>
 <ol class="steps">
   <li>Öffnen Sie den Workflow und tippen Sie auf das <kbd>+</kbd> auf der Verbindungslinie, dann <span class="ui">Scan-Schritt</span>.</li>
   <li>Tippen Sie auf den neuen Schritt. Geben Sie <span class="ui">Schrittname</span> und <span class="ui">Anleitung</span> ein, z.&nbsp;B. „Legen Sie den Lieferschein flach auf den Tisch“.
-      Der Name erscheint auf der Kiosk-Checkliste, die Anleitung vor dem Scannen.</li>
+      Der Name erscheint auf der Kiosk-Checkliste, die Anleitung (falls Sie eine eintragen) vor dem Scannen.</li>
   <li>Legen Sie fest, ob der Schritt <span class="ui">Erforderlich</span> ist. Mit <span class="ui">Mindestanzahl Seiten</span> (1 bis 50) und <span class="ui">Höchstanzahl Seiten</span>
       (bis 100, voreingestellt <span class="ui">unbegrenzt</span>) begrenzen Sie die Seitenzahl.</li>
-  <li><span class="ui">Seiten automatisch drehen</span> ist eingeschaltet: Quer oder kopfüber gescannte Seiten werden vor der Texterkennung gerade gestellt.</li>
+  <li><span class="ui">Seiten automatisch drehen</span> ist eingeschaltet: Quer liegende Seiten werden vor der Texterkennung gerade gestellt.</li>
   <li>Bei einem mehrphasigen Workflow gibt es zusätzlich <span class="ui">In der Abschlussphase erneut scannen</span> (voreingestellt an).</li>
   <li>Unter <span class="ui">Eingaben nach diesem Scan</span> fügen Sie mit <span class="ui">Eingabefeld hinzufügen</span> Felder hinzu, die zusammen mit den erkannten Werten nach dem Scan abgefragt werden.
       Ihre Werte werden zu Variablen.</li>
 </ol>
 <figure class="crop"><img src="bilder/scan-canvas.webp" alt="Workflow Wareneingang mit zwei Scan-Schritten" loading="lazy"><figcaption>Ein Workflow mit zwei Scan-Schritten: Lieferschein (mit Texterkennung) und optionale Schadensmeldung.</figcaption></figure>
+
+<h2 id="schritt-einstellungen">Alle Einstellungen im Scan-Schritt</h2>
+<p>Tippen Sie auf einen Scan-Schritt, um seine Einstellungen zu öffnen. Die Tabelle nennt jede Einstellung mit ihrem Standardwert für einen neuen Schritt.</p>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Schrittname</span></td><td>„Neuer Scan-Schritt“</td>
+      <td>Erscheint auf der Kiosk-Checkliste und im Platzhalter <code>{stepName}</code> für Dateinamen. Ist der Name leer, zeigt die Checkliste „Scan“.</td></tr>
+  <tr><td><span class="ui">Anleitung</span></td><td>leer</td>
+      <td>Steht auf der Schritt-Karte (höchstens drei Zeilen). Ist sie gesetzt, öffnet ein Tipp auf die Karte zuerst einen Vollbild-Hinweis. Ist sie leer, öffnet sich die Kamera sofort.</td></tr>
+  <tr><td><span class="ui">Erforderlich</span></td><td>an</td>
+      <td>Aus: Die Karte trägt das Zeichen <span class="ui">Optional</span>, und der Schritt darf unerledigt bleiben. Ein Workflow lässt sich nur abschließen, wenn alle erforderlichen Schritte erledigt sind und mindestens ein Schritt erledigt ist.</td></tr>
+  <tr><td><span class="ui">Mindestanzahl Seiten</span></td><td>1 (einstellbar 1 bis 50)</td>
+      <td>Liefert ein Scan weniger Seiten, verwirft die App ihn sofort mit der Meldung „Dieses Dokument benötigt mindestens n Seiten.“ Texterkennung und Prüfung laufen dann nicht.</td></tr>
+  <tr><td><span class="ui">Höchstanzahl Seiten</span></td><td><span class="ui">unbegrenzt</span> (einstellbar bis 100)</td>
+      <td>Liefert ein Scan mehr Seiten, verwirft die App ihn mit „Dieses Dokument darf höchstens n Seiten haben.“ Beim Einstellen hebt die App die Höchstzahl auf die Mindestzahl an, wenn Sie sie darunter setzen würden.</td></tr>
+  <tr><td><span class="ui">In der Abschlussphase erneut scannen</span></td><td>an</td>
+      <td>Erscheint nur, wenn der Workflow <span class="ui">Mehrphasiges Dokument</span> eingeschaltet hat. Ein erforderlicher Schritt mit dieser Option wird nach dem Zwischen-Upload wieder offen; erst nach dem erneuten Scan lässt sich abschließen. Optionale Schritte behalten ihren Stand. Mehr unter <a href="formulare.html#mehrphasige-dokumente">Mehrphasige Dokumente</a>.</td></tr>
+  <tr><td><span class="ui">Seiten automatisch drehen</span></td><td>an</td>
+      <td>Quer liegende Seiten werden vor Prüfung, Zonen und PDF-Erzeugung gerade gestellt (siehe <a href="#bildaufbereitung">Texterkennung und Bildaufbereitung</a>).</td></tr>
+  <tr><td><span class="ui">Dokumenten-Verifikation</span></td><td>keine Prüfregeln</td>
+      <td>Legt fest, woran die App das richtige Dokument erkennt (siehe <a href="#pruefregeln">Prüfregeln im Detail</a>).</td></tr>
+  <tr><td><span class="ui">Eingaben nach diesem Scan</span></td><td>keine</td>
+      <td>Felder, die die Person nach jedem Scan zusammen mit den erkannten Werten ausfüllt. Jedes Feld füllt eine Variable (siehe <a href="variablen.html">Variablen</a>). Ist mindestens ein Feld da, erscheint nach jedem angenommenen Scan das Bestätigungsblatt.</td></tr>
+  <tr><td><span class="ui">OCR-Zonen</span></td><td>kein Referenzscan, keine Zonen</td>
+      <td>Referenzscan aufnehmen, ersetzen, entfernen; Zonen bearbeiten (siehe <a href="#zonen-editor">Zonen-Editor</a>). <span class="ui">Referenzscan aufnehmen</span> gehört zur Stufe Pro.</td></tr>
+  <tr><td><span class="ui">Test</span></td><td>–</td>
+      <td>Prüft den Schritt gegen eine Beispieldatei (siehe <a href="#testen-detail">Test im Detail</a>).</td></tr>
+  <tr><td><span class="ui">Zustellziele</span></td><td>keine</td>
+      <td>Wohin das Schritt-PDF geht. Jedes Ziel hat eigenen Unterordner und Dateinamen (siehe <a href="#dateinamen">Dateinamen mit Zonenwerten</a>). Im Ablauf-Baustein <span class="ui">Dokument scannen</span> fehlt dieser Bereich; dort sendet der Baustein <span class="ui">Senden</span>.</td></tr>
+</table>
+<details id="q-mindest-und-hoechstzahl-der-seiten-was-passiert-bei-widerspr"><summary>Mindest- und Höchstzahl der Seiten: Was passiert bei Widersprüchen?</summary>
+<ul>
+  <li>Die Seitenzahl wird geprüft, bevor irgendetwas anderes passiert. Ein Scan mit falscher Seitenzahl wird nicht gespeichert. Die Person muss alles neu scannen.</li>
+  <li>Die rote Meldung steht unten auf der Checkliste, bis der nächste Scan die Seitenzahl besteht.</li>
+  <li>Der Regler <span class="ui">Höchstanzahl Seiten</span> lässt sich nicht unter die Mindestzahl stellen. Stellen Sie dagegen die Mindestzahl über eine bereits gesetzte Höchstzahl, passt die App die Höchstzahl nicht an. Dann schlägt jeder Scan fehl: Mindestens 5, höchstens 3 Seiten lässt keine Seitenzahl zu. Prüfen Sie beide Werte, wenn eine Meldung „benötigt mindestens …“ oder „darf höchstens …“ nicht verschwindet.</li>
+  <li>Steht die Mindestzahl über 1, lässt sich die Höchstzahl nicht mehr auf <span class="ui">unbegrenzt</span> zurückstellen. Setzen Sie dafür zuerst die Mindestzahl auf 1.</li>
+  <li>Ist die Mindestzahl größer als 1, steht auf dem Anleitungsbildschirm „Mindestens n Seiten erwartet.“</li>
+</ul>
+</details>
+<details id="q-eingaben-nach-diesem-scan"><summary>Eingaben nach diesem Scan</summary>
+<ul>
+  <li>Die Felder erscheinen im selben Blatt wie die erkannten Zonenwerte, unter dem Schrittnamen als Titel. Zuerst kommen die Zonen, dann Ihre Eingabefelder.</li>
+  <li>Mit <span class="ui">Eingabefeld hinzufügen</span> legen Sie ein Feld an. Wischen Sie eine Zeile nach links zum Löschen. Verweisen Dateinamen oder Vorlagen noch auf die Variable, fragt die App vorher mit <span class="ui">Variable wird noch verwendet</span> nach.</li>
+  <li>Auch wenn alle Zonen sicher gelesen sind, erscheint das Blatt, sobald der Schritt ein Eingabefeld hat.</li>
+</ul>
+</details>
 
 <h2 id="referenzscan-und-ocr-zonen">Referenzscan und OCR-Zonen</h2>
 <p>Damit die App weiß, wo was steht, scannen Sie einmal ein Beispiel des Dokuments und zeichnen darauf Zonen.</p>
@@ -181,8 +227,72 @@ Scan-Schritte gehören zur Stufe Pro.</p>
       optional eine <span class="ui">Formatmaske</span> und ob der Wert Pflicht ist.</li>
   <li>Mit <span class="ui">OCR testen</span> sehen Sie sofort, was die App auf dem Beispiel erkennt.</li>
 </ol>
-<p>Im Schritt gibt es außerdem <span class="ui">Referenzscan ersetzen</span> und <span class="ui">Referenzscan entfernen</span>. Beim Entfernen verschwinden auch alle Zonen darauf; Variablen,
+<p>Im Schritt gibt es außerdem <span class="ui">Referenzscan ersetzen</span> und <span class="ui">Referenzscan entfernen</span>. Beim Entfernen verschwinden die Wert-Zonen darauf (Prüf-Zonen bleiben bestehen); Variablen,
 auf die Dateinamen oder Vorlagen verweisen, bleiben danach leer. Eine einzelne Zone entfernen Sie im Inspektor mit <span class="ui">Zone löschen</span> bzw. <span class="ui">Prüf-Zone löschen</span>.</p>
+
+<h2 id="zonen-editor">Der Zonen-Editor im Detail</h2>
+<p><span class="ui">OCR-Zonen bearbeiten</span> öffnet den Referenzscan mit allen Zonen. Der Editor erscheint im Querformat mit dem Inspektor rechts, im Hochformat mit dem Inspektor unten. Bei 100&nbsp;% ist das ganze Dokument sichtbar.</p>
+<table>
+  <tr><th>Was Sie tun möchten</th><th>So geht es</th></tr>
+  <tr><td>Wert-Zone zeichnen</td><td>Oben <span class="ui">Wert-Zone</span> wählen, dann mit dem Finger ein Rechteck aufziehen. Die Zone ist orange. Ein Rechteck, das kleiner als 2&nbsp;% der Seitenbreite oder 1&nbsp;% der Seitenhöhe ist, legt die App nicht an.</td></tr>
+  <tr><td>Prüf-Zone zeichnen</td><td>Oben <span class="ui">Prüf-Zone</span> wählen, dann aufziehen. Die Zone ist grün. Wenn Sie den Editor über <span class="ui">Dokumenten-Check hinzufügen — Bereich auf dem Referenzscan zeichnen</span> öffnen, ist <span class="ui">Prüf-Zone</span> schon gewählt.</td></tr>
+  <tr><td>Zone auswählen</td><td>Auf die Zone tippen. Die ausgewählte Zone ist in der Akzentfarbe umrandet; der Inspektor zeigt ihre Einstellungen und blendet sich dabei wieder ein.</td></tr>
+  <tr><td>Zone verschieben oder vergrößern</td><td>Zone mit dem Finger ziehen (verschieben) oder den runden Griff unten rechts ziehen (Größe). Beginnt ein Zug auf einer vorhandenen Zone, verschiebt er sie, statt eine neue zu zeichnen.</td></tr>
+  <tr><td>Zoomen</td><td>Mit zwei Fingern zusammenziehen oder unten <span class="ui">Vergrößern</span> und <span class="ui">Verkleinern</span> tippen. Zoom von 100 bis 600&nbsp;%; <span class="ui">Einpassen</span> stellt 100&nbsp;% wieder her.</td></tr>
+  <tr><td>Im gezoomten Dokument scrollen</td><td><span class="ui">Verschieben</span> einschalten. Solange der Schalter aus ist, zeichnet ein Zug mit einem Finger, statt zu scrollen.</td></tr>
+  <tr><td>Referenzscan drehen</td><td><span class="ui">Nach links drehen</span> oder <span class="ui">Nach rechts drehen</span>: Das gespeicherte Bild und alle Zonen drehen mit. Die App speichert das sofort und verwirft das Testergebnis.</td></tr>
+  <tr><td>Mehr Platz</td><td><span class="ui">Inspektor ausblenden</span> oben rechts. Er erscheint wieder, wenn Sie eine Zone antippen.</td></tr>
+  <tr><td>Ergebnis prüfen</td><td><span class="ui">OCR testen</span>. Der Knopf ist grau, solange es weder Zonen noch Prüf-Zonen gibt. Details im Abschnitt <a href="#testen-detail">Test im Detail</a>.</td></tr>
+</table>
+<h3 id="zonen-einstellungen">Einstellungen einer Wert-Zone</h3>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Variablenname</span></td><td>leer (die Zone trägt im Editor das Etikett „?“)</td>
+      <td>Name der Variablen, in der der Wert landet. Sie verwenden ihn als <code>{var:Name}</code> in Dateinamen und Vorlagen. Groß- und Kleinschreibung zählen. Geben Sie jeder Zone einen Namen; mit leerem Namen kann kein Dateiname den Wert verwenden. Verweisen Vorlagen auf eine Variable, die es nicht mehr gibt (etwa nach dem Umbenennen einer Zone), warnt der Inspektor in Orange.</td></tr>
+  <tr><td><span class="ui">Formatmaske</span></td><td>leer</td>
+      <td>Beschreibt, wie der Wert aussieht (siehe <a href="#formatmasken">Formatmasken</a>). <strong>Ohne Maske liest die App nie automatisch:</strong> Sie zeigt den erkannten Text nur als Vorschlag im Bestätigungsblatt.</td></tr>
+  <tr><td><span class="ui">Pflicht</span></td><td>an</td>
+      <td>Im Bestätigungsblatt darf ein Pflichtfeld nicht leer bleiben; <span class="ui">Weiter</span> ist dann grau. Aus: Das Feld darf leer bleiben. Eine nicht erkannte Pflicht-Zone weist den Scan <em>nicht</em> ab. Die Person tippt den Wert ein.</td></tr>
+  <tr><td><span class="ui">Suchtoleranz</span></td><td>4&nbsp;% der Seite (Regler 0 bis 15&nbsp;%)</td>
+      <td>Erweitert die Zone an jeder Kante, falls die Seite verrutscht ist (siehe unten).</td></tr>
+  <tr><td><span class="ui">Zone löschen</span></td><td>–</td>
+      <td>Entfernt die Zone sofort. Verweisen Dateiname, Unterordner oder Listen-Spalte noch auf ihre Variable, fragt <span class="ui">Variable wird noch verwendet</span> mit <span class="ui">Trotzdem entfernen</span> und <span class="ui">Abbrechen</span> nach. Entfernen Sie trotzdem, bleiben diese Teile beim Senden leer.</td></tr>
+</table>
+<p>Eine Prüf-Zone hat <span class="ui">Beschreibung</span>, <span class="ui">Erwarteter Text (Groß-/Kleinschreibung egal)</span> bzw. <span class="ui">Erwartete Maske</span>, <span class="ui">Format-Maske verwenden</span>, <span class="ui">Suchtoleranz</span> (Standard 6&nbsp;%) und <span class="ui">Prüf-Zone löschen</span>. Mehr dazu unter <a href="#pruefregeln">Prüfregeln im Detail</a>.</p>
+
+<h2 id="zonen-lesen">Wie die App einen Zonenwert liest</h2>
+<p>Die Texterkennung liest jede Seite einmal und liefert Textzeilen mit ihrer Lage. Für jede Wert-Zone sucht die App dann so. Die Schritte 2 und 3 gelten zuerst für das Rechteck, wie Sie es gezeichnet haben, und werden danach für das um die Suchtoleranz erweiterte Rechteck wiederholt. Erst wenn beide nichts liefern, folgt Schritt 4.</p>
+<ol class="steps">
+  <li><strong>Passende Zeilen sammeln.</strong> Eine Zeile gehört zur Zone, wenn sie sich mit ihr überschneidet. Liegt nur ein kleiner Teil der Zeile in der Zone und ihr Mittelpunkt weit vom Zonenmittelpunkt entfernt, zählt sie nicht. Die Zeilen, die am besten in der Zone liegen, kommen zuerst. Die App sammelt die Zeilen getrennt für das gezeichnete und für das erweiterte Rechteck.</li>
+  <li><strong>Direkter Treffer.</strong> Passt der Text einer Zeile zur Maske, nimmt die App den ersten passenden Teil dieser Zeile. Die App übernimmt ihn genau so, wie er im Dokument steht. Ist die Konfidenz der Texterkennung unter 60&nbsp;%, verlangt die App eine Bestätigung.</li>
+  <li><strong>Zeilen zusammenfügen.</strong> Liegen mindestens zwei Zeilen in der Zone, fügt die App sie mit Leerzeichen zusammen und sucht die Maske darin. Dieser Treffer braucht keine Bestätigung.</li>
+  <li><strong>Lesefehler reparieren.</strong> Findet die App nichts, versucht sie es (zuerst im gezeichneten, dann im erweiterten Rechteck) mit Fragmenten, die durch Leerzeichen getrennt sind. Sie ersetzt dabei typische Verwechslungen. Wo die Maske eine Ziffer verlangt, werden O/o zu 0, I/l/| zu 1, S/s zu 5, B zu 8, Z/z zu 2 und G zu 6. Wo sie einen Buchstaben verlangt, werden 0 zu O, 1 zu I, 5 zu S und 8 zu B. Ein reparierter Wert braucht immer eine Bestätigung.</li>
+  <li><strong>Nichts gefunden.</strong> Das Bestätigungsblatt zeigt das Feld leer oder mit dem erkannten Rohtext als Vorschlag. Die Person tippt den Wert ein.</li>
+</ol>
+<table>
+  <tr><th>Ergebnis</th><th>Im Kiosk</th><th>Im Test (Anzeige)</th></tr>
+  <tr><td>Direkter Treffer, sichere Erkennung</td><td>Wert wird still übernommen, wenn kein anderes Feld das Blatt nötig macht</td><td>Grüner Haken</td></tr>
+  <tr><td>Direkter Treffer, Konfidenz unter 60&nbsp;%</td><td>Bestätigungsblatt</td><td>Oranges Fragezeichen</td></tr>
+  <tr><td>Zusammengefügte Zeilen</td><td>Wert wird still übernommen</td><td>Grüner Haken</td></tr>
+  <tr><td>Reparierter Wert</td><td>Bestätigungsblatt</td><td>Oranges Fragezeichen</td></tr>
+  <tr><td>Kein Treffer, Text erkannt</td><td>Bestätigungsblatt, Feld mit dem Rohtext vorbelegt (die ganze erkannte Textzeile)</td><td>Rot: „Kein Treffer, Rohtext: …“ (Beispieltest) bzw. „Kein Treffer: …“ (<span class="ui">OCR testen</span>)</td></tr>
+  <tr><td>Nichts erkannt</td><td>Bestätigungsblatt, Feld leer (oder mit dem früheren Wert der Variablen, falls es einen gibt)</td><td>Rot: „Nichts erkannt — manuelle Eingabe im Kiosk“ (Beispieltest) bzw. „Nichts erkannt“ (<span class="ui">OCR testen</span>)</td></tr>
+  <tr><td>Maske leer oder ungültig</td><td>Bestätigungsblatt, Feld mit dem Rohtext der besten Zeile im gezeichneten Rechteck vorbelegt; Eingaben werden nicht geprüft, wenn die Maske ungültig ist</td><td>Rot, wie bei „Kein Treffer“ bzw. „Nichts erkannt“</td></tr>
+</table>
+<p>Das Bestätigungsblatt zeigt immer <em>alle</em> Zonen des Schritts, auch sicher gelesene, und danach Ihre Eingabefelder. Es lässt sich nicht wegwischen: Die Person tippt <span class="ui">Weiter</span> oder <span class="ui">Scan verwerfen</span>. Pflichtfelder tragen einen roten Stern. Passt ein Wert nicht zur Maske, steht darunter in Rot „Der Wert entspricht nicht dem erwarteten Format (Maske).“, und <span class="ui">Weiter</span> bleibt grau. Eine rein numerische Maske öffnet die Zifferntastatur.</p>
+<h3>Beispiele</h3>
+<table>
+  <tr><th>Maske</th><th>Text im Dokument</th><th>Ergebnis</th></tr>
+  <tr><td><code>####</code></td><td>Lieferschein-Nr. 4711</td><td><code>4711</code>, still übernommen</td></tr>
+  <tr><td><code>####</code></td><td>Datum 12.03.2026 Nr. 4711 (alles eine Zeile)</td><td><code>2026</code>: Die App nimmt den ersten Treffer von links. Ziehen Sie die Zone enger um die Nummer oder verwenden Sie eine genauere Maske, etwa <code>PO-####</code>.</td></tr>
+  <tr><td><code>####</code></td><td>123456</td><td><code>1234</code>: Die Maske muss nicht an Wortgrenzen enden.</td></tr>
+  <tr><td><code>####</code></td><td>4l71 (kleines L gelesen)</td><td><code>4171</code>, mit Bestätigung</td></tr>
+  <tr><td><code>PO-####</code></td><td>PO-47O1</td><td><code>PO-4701</code>, mit Bestätigung</td></tr>
+  <tr><td><code>PO-####</code></td><td>P0-4711 (Null statt O)</td><td>kein Treffer: Buchstaben der Maske selbst repariert die App nicht. Das Blatt erscheint mit dem Rohtext.</td></tr>
+  <tr><td><code>INV-####/##</code></td><td>inv-2026/07</td><td><code>inv-2026/07</code>: Groß-/Kleinschreibung wird beim Suchen ignoriert, der Wert bleibt so, wie er im Dokument steht.</td></tr>
+  <tr><td><code>AA-AA ###</code></td><td>XY-AB 123</td><td><code>XY-AB 123</code>, wenn direkt gelesen. Enthält eine Maske ein Leerzeichen, repariert die App nichts, weil sie nur Fragmente ohne Leerzeichen repariert.</td></tr>
+  <tr><td>(leer)</td><td>Muster GmbH</td><td>Rohtext „Muster GmbH“ als Vorschlag im Blatt; die Person bestätigt</td></tr>
+</table>
 
 <h2 id="suchtoleranz-der-zonen">Suchtoleranz der Zonen</h2>
 <p>Gescannte Seiten sitzen nie exakt gleich wie der Referenzscan. Damit eine Zone trotzdem trifft, sucht die App etwas über ihren Rand hinaus.
@@ -212,6 +322,19 @@ Angaben auf späteren Seiten, nehmen Sie einen zweiten Scan-Schritt oder eine Pr
 </table>
 <p>Beispiele: <code>####</code> für eine vierstellige Nummer, <code>PO-####</code> für Bestellnummern, <code>INV-####/##</code> für
 Rechnungsnummern. Alle anderen Zeichen müssen genau so im Dokument stehen (Groß-/Kleinschreibung egal).</p>
+<h3 id="masken-verhalten">Wie sich Masken verhalten</h3>
+<table>
+  <tr><th>Frage</th><th>Antwort</th></tr>
+  <tr><td>Groß-/Kleinschreibung</td><td>Buchstaben, die Sie ohne Sonderbedeutung schreiben (etwa <code>INV-</code>), werden ohne Beachtung der Schreibweise verglichen. Das Zeichen <code>A</code> verlangt dagegen einen Großbuchstaben. <code>a</code> nimmt beide.</td></tr>
+  <tr><td>Umlaute</td><td><code>A</code> und <code>a</code> kennen nur die Buchstaben A bis Z. Ä, Ö, Ü und ß zählen nicht als Buchstabe. Verwenden Sie dafür <code>?</code>.</td></tr>
+  <tr><td>Ziffern</td><td><code>#</code> nimmt nur die Ziffern 0 bis 9.</td></tr>
+  <tr><td>Leerzeichen</td><td>Ein Leerzeichen in der Maske steht für ein Leerzeichen im Text. <code>?</code> nimmt kein Leerzeichen.</td></tr>
+  <tr><td>Beliebige Folge <code>*</code></td><td>Die Folge ist „so kurz wie möglich“. In der Mitte einer Maske ist sie nützlich (<code>A*-##</code>); am Ende nimmt sie beim Auslesen eines Werts nichts mit. Mit <code>*</code> in der Maske repariert die App keine Lesefehler, und die Prüfung auf Großbuchstaben bei <code>A</code> entfällt.</td></tr>
+  <tr><td>Feste Texte mit den Buchstaben A oder a</td><td>In einer Maske sind <code>A</code> und <code>a</code> Platzhalter. Soll ein festes Wort wie „Abnahme“ vorkommen, schreiben Sie <code>\Abn\ahme</code>: ein <code>\</code> vor jedem A und a. Für reine Texte schalten Sie <span class="ui">Format-Maske verwenden</span> aus.</td></tr>
+  <tr><td>Eigenes Zeichen für <code>#</code>, <code>A</code>, <code>a</code>, <code>?</code>, <code>*</code></td><td>Setzen Sie <code>\</code> davor. <code>\#</code> sucht ein echtes „#“. Das Zeichen nach <code>\</code> ist immer wörtlich gemeint.</td></tr>
+  <tr><td>Ungültige Maske</td><td>Endet die Maske auf <code>\</code>, ist sie ungültig. Eine Wert-Zone liest dann nicht automatisch und lässt jede Eingabe zu. Eine Prüfregel mit ungültiger Maske überspringt die App ohne Meldung; der Test zeigt sie als „Ignoriert (Muster leer oder ungültig)“.</td></tr>
+  <tr><td>Wo wirken Masken?</td><td>In Wert-Zonen, in Prüfregeln (Schalter <span class="ui">Format-Maske verwenden</span>) und in den Eingabefeldern der Schritte und des Laufstarts.</td></tr>
+</table>
 
 <h2 id="falsche-dokumente-abweisen">Falsche Dokumente abweisen</h2>
 <p>Unter <span class="ui">Dokumenten-Verifikation</span> legen Sie fest, woran die App das richtige Dokument erkennt. Jede Prüfung hat eine
@@ -226,38 +349,219 @@ der Text in diesem Bereich stehen, sonst irgendwo im Dokument. Der Text wird ohn
 geht der Vorgang ohne das Dokument weiter, und eine Variable wird auf „Ja“ gesetzt. Ihren Namen tragen Sie unter <span class="ui">Variable „Versuche aufgebraucht“ (wird „Ja“)</span> ein;
 ein späterer Baustein kann sie auswerten. Mehr dazu unter <a href="ablaeufe.html">Abläufe</a>.</p>
 
+<h2 id="pruefregeln">Prüfregeln im Detail</h2>
+<p>Eine Prüfregel verlangt, dass ein Text oder Muster im Scan vorkommt. Es gibt zwei Arten:</p>
+<ul>
+  <li><strong>Für das ganze Dokument.</strong> Der Text darf irgendwo auf irgendeiner Seite des Scans stehen.</li>
+  <li><strong>Für einen Bereich (Prüf-Zone).</strong> Der Text muss in einem Rechteck stehen, das Sie auf dem Referenzscan gezeichnet haben. Die App prüft dazu die erste Seite des Scans.</li>
+</ul>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Beschreibung</span></td><td>leer</td>
+      <td>Erscheint in der Abweisung („Im Scan nicht gefunden: …“). Ist sie leer, nennt die Meldung stattdessen den gesuchten Text. Schreiben Sie eine Beschreibung, die die Person versteht, etwa „Lieferschein-Kopfzeile“.</td></tr>
+  <tr><td><span class="ui">Erforderlicher Text (Groß-/Kleinschreibung egal)</span></td><td>leer</td>
+      <td>Der Text muss als Teil einer erkannten Zeile vorkommen. Mehrere Leerzeichen hintereinander zählen wie eins.</td></tr>
+  <tr><td><span class="ui">Format-Maske verwenden</span></td><td>aus</td>
+      <td>An: Aus dem Textfeld wird <span class="ui">Erforderliche Maske</span>. Das Muster muss dann der Maske entsprechen und darf in einer Zeile mitten im Text stehen. Die Regeln für Masken stehen oben unter <a href="#formatmasken">Formatmasken</a>.</td></tr>
+  <tr><td><span class="ui">An einen Bereich auf dem Referenzscan gebunden</span> / <span class="ui">Bereich lösen</span></td><td>ohne Bereich</td>
+      <td><span class="ui">Bereich lösen</span> macht aus einer Prüf-Zone eine Prüfregel für das ganze Dokument. Das Rechteck geht dabei verloren.</td></tr>
+  <tr><td><span class="ui">Suchtoleranz</span> (nur Prüf-Zone)</td><td>6&nbsp;% der Seite (0 bis 15&nbsp;%)</td>
+      <td>Erweitert den Bereich an jeder Kante, damit eine leicht verrutschte Seite trotzdem trifft.</td></tr>
+</table>
+<h3>Wie die App prüft</h3>
+<ol class="steps">
+  <li>Die App prüft erst die Seitenzahl, dann dreht sie (wenn eingeschaltet) die Seiten, dann prüft sie die Regeln.</li>
+  <li>Jede Regel prüft jede erkannte <strong>Textzeile einzeln</strong>. Steht Ihr Text im Dokument über zwei Zeilen verteilt, findet ihn die App nicht. Was als eine Zeile gilt, bestimmt die Texterkennung. Schreiben Sie deshalb nur Texte in Prüfregeln, die in einer Zeile stehen, etwa „LIEFERSCHEIN“ oder „Rechnungsnummer“.</li>
+  <li>Eine Regel für das ganze Dokument gilt als erfüllt, sobald eine Zeile auf irgendeiner Seite trifft. Eine Prüf-Zone gilt als erfüllt, wenn eine Zeile im Bereich (plus Toleranz) auf der ersten Seite trifft.</li>
+  <li>Der Scan wird nur angenommen, wenn <strong>alle</strong> Regeln erfüllt sind. Die Reihenfolge spielt keine Rolle.</li>
+  <li>Regeln mit leerem Muster oder ungültiger Maske werden übersprungen. Ein Tippfehler in der Maske blockiert den Kiosk also nicht, schützt aber auch nicht vor falschen Dokumenten. Der Test mit Beispieldokument zeigt solche Regeln orange.</li>
+  <li>Sobald eine Regel fehlschlägt, liest die App keine Zonen mehr, erzeugt kein PDF und speichert nichts.</li>
+</ol>
+<table>
+  <tr><th>Regel</th><th>Art</th><th>Trifft bei</th><th>Trifft nicht bei</th></tr>
+  <tr><td><code>Lieferschein</code></td><td>Text, ganzes Dokument</td><td>„LIEFERSCHEIN Nr. 4711“, „Mein Lieferschein“</td><td>„Liefer-schein“, „Lieferung“</td></tr>
+  <tr><td><code>Lieferschein Nr</code></td><td>Text, ganzes Dokument</td><td>„LIEFERSCHEIN&nbsp;&nbsp;NR. 4711“ (zwei Leerzeichen)</td><td>„Lieferschein“ in der einen und „Nr“ in der nächsten Zeile</td></tr>
+  <tr><td><code>PO-####</code></td><td>Maske, ganzes Dokument</td><td>„Ihre Bestellung PO-4711 vom 12.03.“</td><td>„PO-47“</td></tr>
+  <tr><td><code>LIEFERSCHEIN</code></td><td>Prüf-Zone oben rechts</td><td>Das Wort steht im gezeichneten Bereich</td><td>Das Wort steht unten auf der Seite</td></tr>
+</table>
+<h3>Prüfregeln anlegen und entfernen</h3>
+<ul>
+  <li><strong>Mit Referenzscan:</strong> <span class="ui">Dokumenten-Check hinzufügen — Bereich auf dem Referenzscan zeichnen</span> öffnet den Zonen-Editor im Modus <span class="ui">Prüf-Zone</span>. Eine Regel ohne Bereich entsteht in diesem Fall nur über <span class="ui">Bereich lösen</span>.</li>
+  <li><strong>Ohne Referenzscan:</strong> <span class="ui">Dokumenten-Check hinzufügen (trifft überall zu — Referenzscan aufnehmen, um einen Bereich zu zeichnen)</span> legt eine Regel für das ganze Dokument an.</li>
+  <li>Entfernen: Zeile nach links wischen, oder im Zonen-Editor <span class="ui">Prüf-Zone löschen</span>.</li>
+  <li>Prüfregeln aus älteren Konfigurationen ohne den Schalter <span class="ui">Format-Maske verwenden</span> gelten als Maske, wenn das Muster eines der Zeichen <code>#</code>, <code>?</code>, <code>*</code> oder <code>\</code> enthält. Sonst gelten sie als Text.</li>
+</ul>
+<h3>Was die Person bei einer Abweisung sieht</h3>
+<p>Die Meldung <span class="ui">Das sieht nicht wie das erwartete Dokument aus</span> nennt die Beschreibungen der fehlgeschlagenen Regeln („Im Scan nicht gefunden: …“) und sagt, dass die Seiten nicht gespeichert wurden. <span class="ui">Erneut scannen</span> startet den Schritt neu (mit dem Anleitungsbildschirm, falls es eine Anleitung gibt). <span class="ui">Abbrechen</span> schließt die Meldung; der Schritt bleibt, wie er war. Hatte die Person den Schritt schon erledigt, bleibt der frühere gute Scan erhalten. Im klassischen Scan-Schritt gibt es keine Obergrenze für Versuche. Im Ablauf-Baustein können Sie sie begrenzen (siehe <a href="#ablauf-baustein">Unterschiede zum Ablauf-Baustein</a>).</p>
+
 <h2 id="testen">Mit einem Beispieldokument testen</h2>
 <p>Im Scan-Schritt unter <span class="ui">Test</span> wählen Sie <span class="ui">Mit Beispieldokument testen …</span> und eine PDF-, JPEG- oder PNG-Datei.
 Die App führt die echte Verarbeitung aus (Drehen, Prüfen, Zonen lesen) und zeigt, ob das Dokument angenommen oder abgelehnt würde,
 welche Werte sie erkannt hat und wie der Dateiname aussähe. Es wird dabei nichts hochgeladen.</p>
 
-<h2 id="so-sieht-es-im-kiosk-aus">So sieht es im Kiosk aus</h2>
-<ol class="steps">
-  <li>Die Person tippt auf <span class="ui">Scannen</span> und sieht Ihre Anleitung, dann <span class="ui">Scannen starten</span>.</li>
-  <li>Die Kamera erkennt das Dokument automatisch; mehrere Seiten werden nacheinander aufgenommen.</li>
-  <li>Nach <span class="ui">Dokument wird gelesen…</span> erscheinen die erkannten Werte zum Bestätigen oder Korrigieren. Unsichere Werte muss die
-      Person ausdrücklich bestätigen.</li>
-  <li><span class="ui">Weiter</span> übernimmt den Scan, <span class="ui">Scan verwerfen</span> setzt den Schritt zurück.</li>
-</ol>
+<h3 id="testen-detail">Test im Detail</h3>
+<p>Es gibt zwei Tests. Beide führen die echte Verarbeitung aus, hochgeladen wird nichts.</p>
+<table>
+  <tr><th></th><th><span class="ui">OCR testen</span> im Zonen-Editor</th><th><span class="ui">Mit Beispieldokument testen …</span> im Schritt</th></tr>
+  <tr><td>Prüft gegen</td><td>den Referenzscan</td><td>eine PDF-, JPEG- oder PNG-Datei, die Sie wählen</td></tr>
+  <tr><td>Seiten drehen</td><td>aus</td><td>so, wie am Schritt eingestellt</td></tr>
+  <tr><td>Seitenzahl prüfen</td><td>nein</td><td>ja, gegen Mindest- und Höchstzahl</td></tr>
+  <tr><td>Prüfregeln und Zonen</td><td>ja</td><td>ja</td></tr>
+  <tr><td>Eingaben nach diesem Scan, Bestätigungsblatt</td><td>nein</td><td>nein</td></tr>
+  <tr><td>Ablage-Vorschau</td><td>nein</td><td>ja, mit den Zustellzielen des Schritts</td></tr>
+  <tr><td>Wo steht das Ergebnis?</td><td>im Inspektor unter <span class="ui">Testergebnis</span></td><td>in einem Blatt <span class="ui">Testergebnis</span> mit <span class="ui">Fertig</span></td></tr>
+</table>
+<p>Das Ergebnisblatt des Beispieldokument-Tests enthält:</p>
+<ul>
+  <li><span class="ui">Dokument angenommen</span> oder <span class="ui">Dokument ABGELEHNT — der Kiosk würde einen erneuten Scan verlangen</span>. Darunter stehen die Seitenzahl-Meldung und jede Prüfregel, die nicht gefunden wurde („Nicht gefunden: …“, bei einer Prüf-Zone mit dem Zusatz „(im markierten Bereich)“) sowie „n Seite(n) verarbeitet (nach Auto-Rotation)“.</li>
+  <li>Prüfregeln mit leerem Muster oder ungültiger Maske in Orange („Ignoriert (Muster leer oder ungültig)“). Im Kiosk überspringt die App sie ohne Hinweis.</li>
+  <li><span class="ui">Extrahierte Werte</span>: je Zone <code>{var:Name}</code> und der Wert. Grün ist ein sicherer Treffer. Orange („… — der Kiosk-Nutzer würde dies bestätigen“) verlangt im Kiosk eine Bestätigung. Rot zeigt „Kein Treffer, Rohtext: …“ oder „Nichts erkannt — manuelle Eingabe im Kiosk“. Die Zonenwerte erscheinen auch dann, wenn das Dokument abgelehnt wurde.</li>
+  <li><span class="ui">Ablage-Vorschau</span>: der Pfad und der Dateiname, wie sie mit den gelesenen Zonenwerten ausfielen. Variablen aus anderen Schritten, aus Start-Eingaben und aus <span class="ui">Eingaben nach diesem Scan</span> bleiben dort leer; sie lösen sich erst im echten Vorgang auf.</li>
+</ul>
+<p><span class="ui">OCR testen</span> zeigt im Inspektor unter <span class="ui">Testergebnis</span> zuerst „Dokument angenommen — alle Prüfungen bestanden“ oder je fehlgeschlagener Regel „Ungültiges Dokument: … nicht gefunden“. Darunter steht je Zone der Variablenname mit dem Wert (grün: sicher, orange mit Fragezeichen: würde im Kiosk bestätigt) oder in Rot „Kein Treffer: …“ bzw. „Nichts erkannt“. Auch hier erscheinen die Zonenwerte bei einer Ablehnung.</p>
+<p>Testen Sie mit einer echten Aufnahme (Foto oder gescanntes PDF), nicht nur mit dem Referenzscan: Der Referenzscan trifft die Zonen per Definition, ein echter Scan zeigt, ob die Suchtoleranz reicht. PDF-Dateien rendert die App seitenweise; helle Ränder schneidet sie vorher ab (siehe <a href="#bildaufbereitung">Bildaufbereitung</a>).</p>
 
-<h2 id="texterkennung-und-sprachen">Texterkennung und Sprachen</h2>
-<p>Die Texterkennung nutzt die Apple-Funktion auf dem iPad und ist auf <strong>Englisch und Deutsch</strong> eingestellt. Die Sprachkorrektur ist ausgeschaltet: Seriennummern, Bestell- und
-Lieferscheinnummern sollen nicht zu Wörtern „verbessert“ werden. Für andere Schriften oder Sprachen gibt es keine Einstellung.
-Sichere Ergebnisse bekommen Sie bei gedrucktem Text und einer Formatmaske, die den erwarteten Aufbau beschreibt.</p>
+<h2 id="kiosk-ablauf">So sieht es im Kiosk aus</h2>
+<ol class="steps">
+  <li>Die Checkliste zeigt jeden Schritt als Karte mit Nummer, Namen, Anleitung und dem Zeichen <span class="ui">Optional</span>, falls er nicht erforderlich ist. Oben stehen ein Fortschrittsbalken und ein Zähler „erledigt/Schritte“. Die Person tippt auf die Karte (<span class="ui">Scannen</span>).</li>
+  <li>Hat der Schritt eine <span class="ui">Anleitung</span>, erscheint ein Vollbild mit Schrittname, Anleitung und (wenn die Mindestanzahl über 1 liegt) „Mindestens n Seiten erwartet.“. <span class="ui">Scannen starten</span> öffnet die Kamera, <span class="ui">Zurück</span> bringt die Person zur Checkliste. Ohne Anleitung öffnet sich die Kamera sofort.</li>
+  <li>Die Kamera ist die Dokumentenkamera von iOS (VisionKit): Sie erkennt die Ränder, korrigiert die Perspektive und nimmt mehrere Seiten auf. Wo es keine Dokumentenkamera gibt, bietet die App stattdessen <span class="ui">Datei auswählen</span> (PDF, JPEG oder PNG).</li>
+  <li>Nach dem Scan prüft die App die Seitenzahl. Dann zeigt sie, falls Drehen, Prüfregeln oder Zonen eingeschaltet sind, <span class="ui">Dokument wird gelesen…</span>.</li>
+  <li>Je nach Ergebnis geht es weiter (siehe Tabelle). Ein angenommener Scan erscheint auf der Karte als „n Seite(n) gescannt — zum erneuten Scannen tippen“ mit grünem Haken.</li>
+  <li><span class="ui">Abschließen</span> ist grau, bis alle erforderlichen Schritte erledigt sind und mindestens ein Schritt erledigt ist. Erst <span class="ui">Abschließen</span> reiht die PDFs zur Zustellung ein. Der Hinweis darunter nennt, was noch fehlt.</li>
+</ol>
+<table>
+  <tr><th>Situation</th><th>Was passiert</th></tr>
+  <tr><td>Die Person bricht die Kamera ab</td><td>Zurück zur Checkliste. Nichts hat sich geändert.</td></tr>
+  <tr><td>Die Kamera meldet einen Fehler</td><td>Die Kamera schließt, unten steht rot „Der Scan ist fehlgeschlagen. Bitte versuchen Sie es erneut.“</td></tr>
+  <tr><td>Zu wenige oder zu viele Seiten</td><td>Der Scan wird verworfen. Rot: „Dieses Dokument benötigt mindestens n Seiten.“ bzw. „… darf höchstens n Seiten haben.“</td></tr>
+  <tr><td>Eine Prüfregel schlägt fehl</td><td>Meldung <span class="ui">Das sieht nicht wie das erwartete Dokument aus</span> mit <span class="ui">Erneut scannen</span> und <span class="ui">Abbrechen</span>. Nichts wird gespeichert, Zonen werden nicht gelesen.</td></tr>
+  <tr><td>Scan angenommen, alle Zonen sicher gelesen, keine Eingabefelder</td><td>Die App speichert das Schritt-PDF und übernimmt die Werte ohne weitere Frage.</td></tr>
+  <tr><td>Scan angenommen, mindestens eine Zone unsicher oder ohne Treffer, oder der Schritt hat Eingabefelder</td><td>Die App speichert das Schritt-PDF und zeigt das Bestätigungsblatt mit dem Schrittnamen als Titel. Die Werte werden erst mit <span class="ui">Weiter</span> übernommen.</td></tr>
+  <tr><td>Die Person tippt im Blatt <span class="ui">Scan verwerfen</span></td><td>Bei einem ersten Scan: Das Schritt-PDF wird gelöscht, der Schritt ist wieder offen, es werden keine Werte übernommen. Bei einem erneuten Scan eines schon erledigten Schritts: Der neue Scan wird nicht übernommen, der frühere bleibt.</td></tr>
+  <tr><td>Erneuter Scan eines erledigten Schritts, kein Blatt nötig</td><td>Der neue Scan ersetzt den alten sofort, auch die Werte.</td></tr>
+  <tr><td>Erneuter Scan eines erledigten Schritts, Blatt nötig</td><td>Der alte Scan bleibt, bis die Person <span class="ui">Weiter</span> tippt.</td></tr>
+  <tr><td>Die Person tippt oben <span class="ui">Zurück</span>, nachdem etwas gescannt wurde</td><td>Rückfrage <span class="ui">Erfasste Dokumente verwerfen?</span>. <span class="ui">Verwerfen</span> löscht den Vorgang samt Scans. Ein Vorgang, der schon auf die Abschlussphase wartet (mehrphasig), bleibt erhalten. Ohne Scans geht es ohne Rückfrage zum Start.</td></tr>
+  <tr><td>Kein Internet</td><td>Texterkennung und Prüfung laufen auf dem iPad. Die Zustellung hängt vom Ziel ab und läuft über die Warteschlange (siehe <a href="verbindungen.html">Verbindungen</a>).</td></tr>
+</table>
+
+<h2 id="mehrere-seiten">Mehrere Seiten und mehrere Dokumente</h2>
+<ul>
+  <li><strong>Ein Scan-Schritt ergibt ein PDF.</strong> Alle Seiten eines Scans landen in dieser einen Datei, in der Reihenfolge, in der die Kamera sie liefert. Ein erneuter Scan ersetzt alle Seiten des Schritts.</li>
+  <li><strong>Prüfregeln für das ganze Dokument</strong> suchen auf allen Seiten. <strong>Zonen und Prüf-Zonen</strong> gelten für die erste Seite des Scans. Den Referenzscan nimmt die App ebenfalls nur von der ersten Seite (liefert die Kamera mehrere Seiten, bleibt Seite 1).</li>
+  <li><strong>Mehrere Dokumente</strong> ergeben mehrere Schritte. Jeder Schritt hat eigenes PDF, eigene Zustellziele und eigene Prüfregeln. Alle Schritte teilen sich die Variablen des Vorgangs: Verwenden zwei Schritte denselben Variablennamen, überschreibt der später bestätigte Wert den früheren.</li>
+  <li><strong>Ein gemeinsames PDF</strong> aus mehreren Schritten bekommen Sie mit dem Export <span class="ui">Kombi-PDF</span> (siehe <a href="formulare.html">Formulare</a>). Er hängt die PDFs der erledigten Schritte in der gewählten Reihenfolge aneinander. Ein nicht erledigter optionaler Schritt fehlt darin.</li>
+  <li><strong>Optionale Dokumente:</strong> <span class="ui">Erforderlich</span> aus. Der Vorgang ist dann auch ohne diesen Schritt abschließbar, solange mindestens ein Schritt erledigt ist.</li>
+  <li><strong>Verschiedene Dokumenttypen in einem Vorgang</strong> (je nach Antwort ein anderes Dokument) lösen Sie mit einem Ablauf. Dort steuern <span class="ui">Wenn/Sonst</span> und <span class="ui">Auswahl</span> den Weg; <span class="ui">Seiten trennen</span> und <span class="ui">Zusammenführen</span> bearbeiten Seiten (siehe <a href="ablaeufe.html">Abläufe</a>).</li>
+</ul>
+
+<h2 id="bildaufbereitung">Texterkennung und Bildaufbereitung</h2>
+<table>
+  <tr><th>Thema</th><th>Verhalten</th></tr>
+  <tr><td>Engine</td><td>Apple Vision auf dem iPad, Erkennungsstufe „genau“. Prüfregeln und Zonen nutzen je Seite dasselbe Ergebnis. Nur die Auto-Drehung braucht bei Seiten, die nicht eindeutig aufrecht lesbar sind, zusätzliche Durchgänge (siehe unten).</td></tr>
+  <tr><td>Sprachen</td><td>Englisch und Deutsch. Eine Einstellung dafür gibt es nicht.</td></tr>
+  <tr><td>Sprachkorrektur</td><td>Aus. Seriennummern, Bestell- und Lieferscheinnummern werden nicht zu Wörtern „verbessert“.</td></tr>
+  <tr><td>Auto-Drehung</td><td>Die App liest die Seite aufrecht. Ist das Ergebnis klar lesbar (Textwert ab 40; ein normales Dokument erreicht mehrere Hundert), bleibt die Seite. Sonst liest sie die Seite um 90°, 180° und 270° gedreht und nimmt die Ausrichtung mit dem besten Ergebnis. Die Seite wird nur gedreht, wenn eine Drehung das Ergebnis verbessert. Seiten ohne erkannten Text (zum Beispiel leere Seiten) bleiben deshalb unverändert. Die Drehung steckt im PDF. Ist <span class="ui">Seiten automatisch drehen</span> aus, liest die App die Seiten, wie sie kommen.</td></tr>
+  <tr><td>Zuschnitt bei Dateien</td><td>Beim Import einer Datei (Kamera-lose Geräte, Test) schneidet die App gleichmäßige helle Ränder ab, etwa die weiße Fläche um ein in eine Hochformat-PDF-Seite eingebettetes Foto. Kamera-Scans schneidet die Dokumentenkamera selbst zu; die App schneidet sie nicht nach. Füllt der Inhalt fast die ganze Seite, bleibt das Bild unverändert.</td></tr>
+  <tr><td>Import-Auflösung</td><td>PDF-Seiten werden mit bis zu 2200 Pixeln an der langen Seite gerendert.</td></tr>
+  <tr><td>PDF-Erzeugung</td><td>Jede Seite wird auf bis zu 2200 Pixel an der langen Seite verkleinert (etwa 200 dpi bei A4) und als JPEG mit Qualität 0,7 eingebettet. Die Seite im PDF hat A4-Größe, bei Querformat A4 quer; das Bild wird mittig und im Seitenverhältnis eingepasst. Die Texterkennung läuft vorher auf dem Original in voller Auflösung. Das PDF besteht aus den Seitenbildern.</td></tr>
+  <tr><td>Wo läuft das?</td><td>Alles auf dem iPad. Kein Bild und kein Text geht dafür an einen fremden Dienst.</td></tr>
+</table>
+<p>Sichere Ergebnisse bekommen Sie bei gedrucktem Text, aufrecht liegender Seite und einer Formatmaske, die den erwarteten Aufbau beschreibt. Handschrift und sehr kleine oder ungewöhnliche Schriften erkennt die Texterkennung nicht zuverlässig. Für andere Schriften oder Sprachen gibt es keine Einstellung.</p>
+
+<h2 id="dateinamen">Dateinamen mit Zonenwerten</h2>
+<p>Zonenwerte stehen als Variablen im Vorgang. Sie setzen sie im Zustellziel des Schritts in <span class="ui">Dateiname</span> oder <span class="ui">Unterordner</span> ein, etwa
+<code>{workflowName}_{var:Lieferscheinnummer}.pdf</code> oder <code>Wareneingang/{var:Lieferscheinnummer}</code>. Voreingestellt ist <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>.</p>
+<table>
+  <tr><th>Frage</th><th>Antwort</th></tr>
+  <tr><td>Wann setzt die App den Namen ein?</td><td>Beim Abschließen, mit den dann gültigen Werten. Was die Person im Bestätigungsblatt korrigiert hat, steht im Dateinamen.</td></tr>
+  <tr><td>Wie muss der Name geschrieben sein?</td><td>Genau wie der Variablenname der Zone, mit Groß- und Kleinschreibung. <code>{field:Name}</code> ist eine andere Schreibweise für <code>{var:Name}</code>.</td></tr>
+  <tr><td>Welche Zeichen ersetzt die App im Wert?</td><td>Die Zeichen <code>/ \ : * ? &quot; &lt; &gt; | # % &amp; { }</code> sowie Zeilenumbrüche und Steuerzeichen werden zu „-“. Leerzeichen am Rand fallen weg. Das gilt für Werte in Dateinamen und Unterordnern.</td></tr>
+  <tr><td>Was passiert bei einem leeren Wert?</td><td>War die Zone leer (zum Beispiel ein optionales Feld), hängt die App an den Dateinamen eine Zeit und die ersten sechs Zeichen der Vorgangs-ID an, etwa <code>_142305_1A2B3C</code>. So überschreiben sich verschiedene Vorgänge nicht. Das gilt auch, wenn die leere Variable im Unterordner steht; die Ergänzung kommt dann trotzdem an den Dateinamen.</td></tr>
+  <tr><td>Und die Endung?</td><td>Fehlt <code>.pdf</code>, hängt die App sie an. Ist der Name insgesamt leer, heißt die Datei wie der Workflow.</td></tr>
+  <tr><td>Wie verhält sich <span class="ui">Original überschreiben</span>?</td><td>Bei diesem Ziel friert die App Pfad und Dateiname beim ersten Upload ein. Bei mehrphasigen Dokumenten ersetzt der Abschluss-Upload dieselbe Datei. Mit <span class="ui">Versionen behalten</span> löst die App bei jeder Phase neue Namen auf.</td></tr>
+  <tr><td>Und wenn zwei Schritte denselben Variablennamen haben?</td><td>Die Variablen gelten für den ganzen Vorgang. Der zuletzt bestätigte Wert gewinnt.</td></tr>
+</table>
+
+<h2 id="ablauf-baustein">Unterschiede zum Ablauf-Baustein „Dokument scannen“</h2>
+<p>Der Baustein <span class="ui">Dokument scannen</span> eines Ablaufs öffnet über <span class="ui">Seiten, Prüfungen und OCR-Zonen</span> dieselben Einstellungen wie ein Scan-Schritt (Titel <span class="ui">Scan-Einstellungen</span>). Die Verarbeitung ist dieselbe: Seitenzahl, Drehen, Prüfregeln, Zonen, Bestätigungsblatt. Es unterscheidet sich, wo die Einstellungen stehen und wie der Kiosk sich verhält.</p>
+<table>
+  <tr><th></th><th>Scan-Schritt (klassischer Workflow)</th><th>Baustein „Dokument scannen“</th></tr>
+  <tr><td>Name, Anleitung, Erforderlich</td><td>Im Schritt</td><td>Am Baustein (<span class="ui">Titel</span>, <span class="ui">Anleitung</span>, <span class="ui">Erforderlich</span>). Im Schritt-Editor des Bausteins fehlen diese drei Felder. Ist der Titel leer, steht der Dokumentname im Kopf; ist auch der leer, „Dokument“.</td></tr>
+  <tr><td>Name des Dokuments</td><td>Schrittname; steht als <code>{stepName}</code> bereit</td><td><span class="ui">Dokumentname</span>; unter diesem Namen steht das Dokument für <span class="ui">Zusammenführen</span> und <span class="ui">Senden</span> bereit</td></tr>
+  <tr><td>Zustellziele</td><td>Am Schritt</td><td>Am Baustein <span class="ui">Senden</span>. Ziele in den Scan-Einstellungen eines Bausteins verwendet der Ablauf nicht.</td></tr>
+  <tr><td>Anleitung</td><td>Vollbild-Hinweis vor der Kamera, nur wenn eine Anleitung gesetzt ist</td><td>Steht, falls gesetzt, auf dem Bildschirm des Bausteins, darunter <span class="ui">Scannen starten</span></td></tr>
+  <tr><td>Hinweis auf die Mindestseitenzahl</td><td>Nur im Anleitungsbildschirm</td><td>Immer, wenn die Mindestzahl über 1 liegt</td></tr>
+  <tr><td>Nicht erforderlich</td><td>Karte mit <span class="ui">Optional</span>; die Person lässt den Schritt unerledigt</td><td>Zusätzlicher Knopf <span class="ui">Überspringen</span></td></tr>
+  <tr><td>Abgewiesene Scans</td><td>Beliebig oft neu scannen</td><td>Einstellbar: <span class="ui">Bei Ablehnung beliebig oft neu scannen</span> oder <span class="ui">Höchstens n Scan-Versuche</span> (1 bis 10)</td></tr>
+  <tr><td>Wenn die Versuche aufgebraucht sind</td><td>entfällt</td><td>Meldung „Das Dokument wurde nicht erkannt. Die Höchstzahl an Versuchen ist erreicht. Der Vorgang geht ohne dieses Dokument weiter.“ mit <span class="ui">Weiter</span>. Die Variable aus <span class="ui">Variable „Versuche aufgebraucht“ (wird „Ja“)</span> steht dann auf „Ja“ (immer „Ja“, in jeder Sprache). Ist keine Variable eingetragen, passiert das nicht.</td></tr>
+  <tr><td>Was zählt als Versuch</td><td>entfällt</td><td>Nur ein Scan, den eine Prüfregel abweist. Falsche Seitenzahlen und Kamera-Fehler zählen nicht. Beim letzten erlaubten Versuch erscheint sofort die Meldung „nicht erkannt“ ohne vorherige Abweisung. Die Zählung gilt für diese Anzeige des Bausteins.</td></tr>
+  <tr><td>„Scan verwerfen“ im Bestätigungsblatt</td><td>Der Schritt wird offen; die Person tippt erneut auf die Karte</td><td>Der Bildschirm bleibt stehen; die Person tippt <span class="ui">Scannen starten</span> erneut</td></tr>
+  <tr><td>Erneut scannen nach Abschluss des Bausteins</td><td>Karte antippen</td><td>Mit einem Baustein <span class="ui">Zurück zu</span> zu diesem Bildschirm springen</td></tr>
+  <tr><td>Werte aus Zonen</td><td>Variablen des Vorgangs</td><td>Variablen des Ablaufs (als Text)</td></tr>
+  <tr><td>Checkliste und Fortschritt</td><td>Ja: Karten, Zähler, <span class="ui">Abschließen</span></td><td>Nein: Der Ablauf führt Bildschirm für Bildschirm</td></tr>
+  <tr><td>Test mit Beispieldokument</td><td>Ja, mit <span class="ui">Ablage-Vorschau</span></td><td>Ja; ohne Ablage-Vorschau, weil die Ziele am Baustein <span class="ui">Senden</span> hängen</td></tr>
+</table>
+<p>Mehr zum Baustein steht unter <a href="ablaeufe.html#b-scan">Abläufe</a>. Einen klassischen Workflow wandeln Sie mit <span class="ui">Als Ablauf</span> in einen Ablauf um (siehe <a href="ablaeufe.html#umwandeln">Abläufe</a>).</p>
+
+<h2 id="beispiele">Beispiel-Workflows</h2>
+<h3>Wareneingang mit Lieferschein</h3>
+<p>Ein Scan-Schritt „Lieferschein“. Der Kiosk soll nur Lieferscheine annehmen und die Nummer in den Dateinamen übernehmen.</p>
+<table>
+  <tr><th>Einstellung</th><th>Wert</th></tr>
+  <tr><td><span class="ui">Schrittname</span></td><td>Lieferschein</td></tr>
+  <tr><td><span class="ui">Anleitung</span></td><td>Legen Sie den Lieferschein flach auf den Tisch und scannen Sie alle Seiten.</td></tr>
+  <tr><td><span class="ui">Mindestanzahl Seiten</span> / <span class="ui">Höchstanzahl Seiten</span></td><td>1 / <span class="ui">unbegrenzt</span></td></tr>
+  <tr><td>Prüf-Zone (grün) oben</td><td>Erwarteter Text <code>LIEFERSCHEIN</code>, Beschreibung „Lieferschein-Kopfzeile“</td></tr>
+  <tr><td>Wert-Zone (orange)</td><td>Variablenname <code>Lieferscheinnummer</code>, Maske <code>####</code>, <span class="ui">Pflicht</span> an, Suchtoleranz 4&nbsp;%</td></tr>
+  <tr><td>Zustellziel, <span class="ui">Dateiname</span></td><td><code>Lieferschein_{var:Lieferscheinnummer}.pdf</code></td></tr>
+</table>
+<p>Ergebnis: Ein Foto der Speisekarte der Kantine wird abgewiesen, weil „LIEFERSCHEIN“ im Kopfbereich fehlt. Ein Lieferschein mit lesbarer Nummer wird ohne Rückfrage übernommen. Ist die Nummer verschmiert, erscheint das Bestätigungsblatt, und die Person tippt sie ein.</p>
+<h3>Rechnung mit Bestellnummer</h3>
+<p>Ein Schritt „Rechnung“ mit zwei Seiten. Er soll nur Rechnungen annehmen, die eine Bestellnummer nennen.</p>
+<table>
+  <tr><th>Einstellung</th><th>Wert</th></tr>
+  <tr><td><span class="ui">Mindestanzahl Seiten</span></td><td>2</td></tr>
+  <tr><td>Prüfregel für das ganze Dokument, <span class="ui">Format-Maske verwenden</span> an</td><td>Maske <code>PO-####</code>, Beschreibung „Bestellnummer“</td></tr>
+  <tr><td>Wert-Zone</td><td>Variablenname <code>Rechnungsnummer</code>, Maske <code>INV-####/##</code></td></tr>
+</table>
+<p>Die Bestellnummer darf auf jeder Seite stehen; die Rechnungsnummer liest die App nur von Seite 1. Ein Scan mit einer Seite wird sofort verworfen („benötigt mindestens 2 Seiten“).</p>
+<h3>Fahrzeugschein-Kopie</h3>
+<p>Wert-Zone <code>Kennzeichen</code> mit der Maske <code>AA-AA ###</code> liest Kennzeichen wie „XY-AB 123“, aber nur dieser Form (zwei Buchstaben, Bindestrich, zwei Buchstaben, Leerzeichen, drei Ziffern). Kennzeichen anderer Länge lesen Sie besser ohne Maske, dann steht der erkannte Text als Vorschlag im Bestätigungsblatt, und die Person korrigiert ihn. Oder Sie fragen den Wert als <span class="ui">Eingabefeld hinzufügen</span> ab.</p>
+<h3>Optionaler Nachweis im Ablauf</h3>
+<p>Im Ablauf legen Sie einen Baustein <span class="ui">Dokument scannen</span> an und stellen <span class="ui">Höchstens n Scan-Versuche</span> auf 2. Als <span class="ui">Variable „Versuche aufgebraucht“ (wird „Ja“)</span> tragen Sie <code>NichtErkannt</code> ein. Ein späterer Baustein <span class="ui">Wenn/Sonst</span> prüft, ob <code>NichtErkannt</code> gleich „Ja“ ist, und leitet auf einen anderen Weg (zum Beispiel einen Hinweis, dass der Nachweis nachgereicht wird).</p>
+
+<h2 id="problemloesung">Wenn etwas nicht wie erwartet läuft</h2>
+<table>
+  <tr><th>Beobachtung</th><th>Mögliche Ursache</th><th>Was Sie tun können</th></tr>
+  <tr><td>Das Bestätigungsblatt erscheint bei jedem Scan</td><td>Eine Zone hat keine oder eine ungültige Maske; die Erkennungssicherheit lag unter 60&nbsp;%; der Wert wurde repariert; der Schritt hat <span class="ui">Eingaben nach diesem Scan</span></td><td>Maske eintragen oder korrigieren. Mit <span class="ui">OCR testen</span> sehen Sie, ob der Treffer grün oder orange ist.</td></tr>
+  <tr><td>Der Wert ist falsch (zum Beispiel ein Jahr statt der Nummer)</td><td>Die Maske trifft in der Zeile früher als bei der gewünschten Nummer</td><td>Zone enger ziehen oder genauere Maske verwenden (Präfix, Länge).</td></tr>
+  <tr><td>Der Wert fehlt</td><td>Die Zone liegt neben dem Text; die Suchtoleranz ist zu klein; die Seite liegt anders als der Referenzscan; Handschrift</td><td>Zone prüfen, Suchtoleranz erhöhen, Referenzscan mit gleichem Zuschnitt neu aufnehmen. Mit <span class="ui">Mit Beispieldokument testen …</span> gegen einen echten Scan prüfen.</td></tr>
+  <tr><td>Ein richtiges Dokument wird abgewiesen</td><td>Der Text steht in der Vorlage über zwei Zeilen; Schreibweise oder Tippfehler im Muster; Umlaute in einer Maske mit <code>A</code>/<code>a</code>; die Prüf-Zone ist zu eng oder die Seite verrutscht</td><td>Kürzeren Text wählen, der in einer Zeile steht, <code>?</code> statt <code>a</code> für Umlaute verwenden, Prüf-Zone größer ziehen oder <span class="ui">Suchtoleranz</span> erhöhen. Der Test nennt die Regel, die fehlschlägt.</td></tr>
+  <tr><td>Ein falsches Dokument wird angenommen</td><td>Es gibt keine Prüfregel, oder sie ist zu allgemein; eine Regel mit leerem Muster oder ungültiger Maske wird übersprungen; <span class="ui">Bereich lösen</span> hat die Regel auf das ganze Dokument ausgeweitet</td><td>Prüfregel mit einem Text, der nur auf Ihrem Dokument steht; Test mit einem falschen Dokument. Der Test mit Beispieldokument zeigt übersprungene Regeln orange.</td></tr>
+  <tr><td>Jeder Scan meldet „benötigt mindestens …“ oder „darf höchstens …“</td><td>Mindestzahl größer als Höchstzahl</td><td>Beide Werte unter dem Schritt prüfen.</td></tr>
+  <tr><td><span class="ui">Weiter</span> im Bestätigungsblatt bleibt grau</td><td>Ein Pflichtfeld ist leer, oder ein Wert passt nicht zur Maske (rote Zeile unter dem Feld)</td><td>Wert eintragen oder korrigieren; wenn der Wert wirklich fehlen darf, <span class="ui">Pflicht</span> ausschalten.</td></tr>
+  <tr><td>Die Datei heißt <code>…_142305_1A2B3C.pdf</code></td><td>Eine Variable im Dateinamen oder im Unterordner war leer</td><td>Zone prüfen oder <span class="ui">Pflicht</span> einschalten.</td></tr>
+  <tr><td>Nach dem Entfernen des Referenzscans stehen unter <span class="ui">Dokumenten-Verifikation</span> noch Regeln mit „An einen Bereich auf dem Referenzscan gebunden“</td><td>Das Entfernen löscht Wert-Zonen, Prüf-Zonen bleiben</td><td>Unter <span class="ui">Dokumenten-Verifikation</span> die Regel löschen oder mit <span class="ui">Bereich lösen</span> zu einer Regel für das ganze Dokument machen.</td></tr>
+  <tr><td>Nach <span class="ui">Referenzscan ersetzen</span> sitzen Zonen falsch</td><td>Zonen bleiben an ihrer Stelle, das neue Bild hat einen anderen Zuschnitt</td><td>Zonen im Editor neu setzen; den Referenzscan wie einen echten Scan aufnehmen.</td></tr>
+  <tr><td>Auf dem Mac oder im Simulator öffnet sich keine Kamera</td><td>Dort gibt es keine Dokumentenkamera</td><td><span class="ui">Datei auswählen</span> und ein PDF oder Bild importieren.</td></tr>
+</table>
 
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
 <ul>
-  <li>Ein neuer Scan ersetzt alle Seiten des Schritts. Einzelne Seiten lassen sich nicht nachträglich umsortieren.</li>
+  <li>Ein neuer Scan ersetzt alle Seiten des Schritts.</li>
   <li>Handschrift und sehr kleine oder ungewöhnliche Schriften erkennt die Texterkennung nicht zuverlässig. Legen Sie Zonen deshalb
       auf gedruckte Angaben.</li>
   <li>Auf einem Mac oder im Simulator gibt es keine Dokumentenkamera. Dort importieren Sie stattdessen ein PDF oder Bild; es wird
       genauso verarbeitet.</li>
+<li><span class="ui">Referenzscan ersetzen</span> lässt alle Zonen an ihrem Platz; <span class="ui">Referenzscan entfernen</span> löscht die Wert-Zonen, aber nicht die Prüf-Zonen. Das Referenzbild ist immer die erste Seite des gewählten Scans; die App speichert es als JPEG.</li>
+<li>Zonen sind als Anteile der Seite gespeichert, nicht in Millimetern oder Pixeln. Sie gelten damit unabhängig von der Auflösung des Scans. Ändert sich das Layout Ihres Dokuments, brauchen Sie einen neuen Referenzscan.</li>
 </ul>
 
   <nav class="pager"><a href="datenlisten.html">← Datenlisten</a><a href="anwesenheit.html">Anwesenheit →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="beispiele.html">Beispiel-Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

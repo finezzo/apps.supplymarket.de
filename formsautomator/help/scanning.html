@@ -127,16 +127,15 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/scannen.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=4eb1b40319" data-page="scanning.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=9061c2eb6f" data-page="scanning.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Scanning and OCR</div>
   <h1>Scan documents and read values</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-scanning-does">What scanning does</a></li><li><a href="#create-a-scan-workflow">Create a scan workflow</a></li><li><a href="#add-a-scan-step">Add a scan step</a></li><li><a href="#reference-scan-and-ocr-zones">Reference scan and OCR zones</a></li><li><a href="#search-tolerance-of-zones">Search tolerance of zones</a></li><li><a href="#format-masks">Format masks</a></li><li><a href="#reject-wrong-documents">Reject wrong documents</a></li><li><a href="#testing">Test with a sample document</a></li><li><a href="#what-it-looks-like-in-the-kiosk">What it looks like in the kiosk</a></li><li><a href="#text-recognition-and-languages">Text recognition and languages</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-scanning-does">What scanning does</a></li><li><a href="#create-a-scan-workflow">Create a scan workflow</a></li><li><a href="#add-a-scan-step">Add a scan step</a></li><li><a href="#step-settings">All settings in the scan step</a></li><li><a href="#reference-scan-and-ocr-zones">Reference scan and OCR zones</a></li><li><a href="#zone-editor">The zone editor in detail</a></li><li><a href="#zone-reading">How the app reads a zone value</a></li><li><a href="#search-tolerance-of-zones">Search tolerance of zones</a></li><li><a href="#format-masks">Format masks</a></li><li><a href="#reject-wrong-documents">Reject wrong documents</a></li><li><a href="#checks">Checks in detail</a></li><li><a href="#testing">Test with a sample document</a></li><li><a href="#kiosk-process">What it looks like in the kiosk</a></li><li><a href="#several-pages">Several pages and several documents</a></li><li><a href="#image-processing">Text recognition and image processing</a></li><li><a href="#file-names">File names with zone values</a></li><li><a href="#flow-block">Differences from the flow block “Scan document”</a></li><li><a href="#examples">Example workflows</a></li><li><a href="#troubleshooting">When something does not work as expected</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
 
 <h2 id="what-scanning-does">What scanning does</h2>
-<p>A scan step captures paper documents such as delivery notes, invoices or ID copies with the iPad camera. The app detects the edges,
-straightens the page, reads the text and checks whether it is the right document. Values such as a delivery note number go straight
+<p>A scan step captures paper documents such as delivery notes, invoices or ID copies with the iPad camera. The iOS document camera captures the pages, the app straightens pages lying sideways, reads the text and checks whether it is the right document. Values such as a delivery note number go straight
 into variables that you can use in file names or templates.</p>
 <p>Text recognition and checks run entirely on the iPad (Apple Vision). No image or text is sent to an outside service for this.
 Scan steps are part of the Pro tier.</p>
@@ -158,15 +157,61 @@ Scan steps are part of the Pro tier.</p>
 <ol class="steps">
   <li>Open the workflow, tap the <kbd>+</kbd> on the connecting line, then <span class="ui">Scan step</span>.</li>
   <li>Tap the new step. Enter the step name and the instructions, e.g. “Place the delivery note flat on the table”.
-      The name appears on the kiosk checklist, the instructions before scanning.</li>
+      The name appears on the kiosk checklist, the instructions (if you enter any) before scanning.</li>
   <li>Decide whether the step is <span class="ui">Required</span>. With <span class="ui">Minimum pages</span> (1 to 50) and <span class="ui">Maximum pages</span>
       (up to 100, default <span class="ui">unlimited</span>) you limit the number of pages.</li>
-  <li><span class="ui">Auto-rotate pages</span> is on: pages scanned sideways or upside down are straightened before text recognition.</li>
+  <li><span class="ui">Auto-rotate pages</span> is on: pages lying sideways are straightened before text recognition.</li>
   <li>In a multi-phase workflow there is also <span class="ui">Re-scan in completion phase</span> (on by default).</li>
   <li>Under <span class="ui">Inputs after this scan</span>, use <span class="ui">Add input field</span> to add fields that are asked together with the recognized values after the scan.
       Their values become variables.</li>
 </ol>
 <figure class="crop"><img src="images/scan-canvas.webp" alt="Goods receipt workflow with two scan steps" loading="lazy"><figcaption>A workflow with two scan steps: delivery note (with text recognition) and an optional damage report.</figcaption></figure>
+
+<h2 id="step-settings">All settings in the scan step</h2>
+<p>Tap a scan step to open its settings. The table lists every setting with its default for a new step.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Step name</span></td><td>“New scan step”</td>
+      <td>Appears on the kiosk checklist and in the placeholder <code>{stepName}</code> for file names. If the name is empty, the checklist shows “Scan”.</td></tr>
+  <tr><td><span class="ui">Instructions</span></td><td>empty</td>
+      <td>Shown on the step card (three lines at most). If set, tapping the card first opens a full-screen note. If empty, the camera opens at once.</td></tr>
+  <tr><td><span class="ui">Required</span></td><td>on</td>
+      <td>Off: the card carries the tag <span class="ui">Optional</span>, and the step may stay undone. A workflow can only be completed when all required steps are done and at least one step is done.</td></tr>
+  <tr><td><span class="ui">Minimum pages</span></td><td>1 (adjustable 1 to 50)</td>
+      <td>If a scan has fewer pages, the app discards it at once with “This document needs at least n pages.” Text recognition and checks do not run.</td></tr>
+  <tr><td><span class="ui">Maximum pages</span></td><td><span class="ui">unlimited</span> (adjustable up to 100)</td>
+      <td>If a scan has more pages, the app discards it with “This document must not exceed n pages.” When you set it, the app raises the maximum to the minimum if you would go below it.</td></tr>
+  <tr><td><span class="ui">Re-scan in completion phase</span></td><td>on</td>
+      <td>Only appears if the workflow has <span class="ui">Multi-phase document</span> turned on. A required step with this option reopens after the interim upload; you can only complete after scanning again. Optional steps keep their state. More under <a href="forms.html#multi-phase-documents">Multi-phase documents</a>.</td></tr>
+  <tr><td><span class="ui">Auto-rotate pages</span></td><td>on</td>
+      <td>Pages lying sideways are straightened before checks, zones and PDF creation (see <a href="#image-processing">Text recognition and image processing</a>).</td></tr>
+  <tr><td><span class="ui">Document verification</span></td><td>no checks</td>
+      <td>Defines how the app recognizes the right document (see <a href="#checks">Checks in detail</a>).</td></tr>
+  <tr><td><span class="ui">Inputs after this scan</span></td><td>none</td>
+      <td>Fields the person fills in after every scan, together with the recognized values. Each field fills a variable (see <a href="variables.html">Variables</a>). If there is at least one field, the confirmation sheet appears after every accepted scan.</td></tr>
+  <tr><td><span class="ui">OCR zones</span></td><td>no reference scan, no zones</td>
+      <td>Capture, replace, remove the reference scan; edit zones (see <a href="#zone-editor">Zone editor</a>). <span class="ui">Capture reference scan</span> is part of the Pro tier.</td></tr>
+  <tr><td><span class="ui">Test</span></td><td>–</td>
+      <td>Tests the step against a sample file (see <a href="#testing-detail">Test in detail</a>).</td></tr>
+  <tr><td><span class="ui">Delivery destinations</span></td><td>none</td>
+      <td>Where the step PDF goes. Each destination has its own subfolder and file name (see <a href="#file-names">File names with zone values</a>). The flow block <span class="ui">Scan document</span> has no such section; there the block <span class="ui">Send</span> sends.</td></tr>
+</table>
+<details id="q-minimum-and-maximum-pages-what-happens-with-contradictions"><summary>Minimum and maximum pages: what happens with contradictions?</summary>
+<ul>
+  <li>The page count is checked before anything else happens. A scan with the wrong page count is not saved. The person has to scan everything again.</li>
+  <li>The red message stays at the bottom of the checklist until the next scan passes the page count.</li>
+  <li>The <span class="ui">Maximum pages</span> control cannot be set below the minimum. If you raise the minimum above an already set maximum, however, the app does not adjust the maximum. Then every scan fails: at least 5 and at most 3 pages allows no page count. Check both values if a message “needs at least …” or “must not exceed …” does not go away.</li>
+  <li>While the minimum is above 1, the maximum cannot be set back to <span class="ui">unlimited</span>. Set the minimum to 1 first.</li>
+  <li>If the minimum is above 1, the instruction screen says “At least n pages expected.”</li>
+</ul>
+</details>
+<details id="q-inputs-after-this-scan"><summary>Inputs after this scan</summary>
+<ul>
+  <li>The fields appear in the same sheet as the recognized zone values, with the step name as title. Zones come first, then your input fields.</li>
+  <li><span class="ui">Add input field</span> creates a field. Swipe a row to the left to delete it. If file names or templates still refer to the variable, the app first asks with <span class="ui">Variable still in use</span>.</li>
+  <li>Even if all zones are read with confidence, the sheet appears as soon as the step has an input field.</li>
+</ul>
+</details>
 
 <h2 id="reference-scan-and-ocr-zones">Reference scan and OCR zones</h2>
 <p>So the app knows where to look, you scan one example of the document and draw zones on it.</p>
@@ -181,8 +226,72 @@ Scan steps are part of the Pro tier.</p>
       format mask and whether the value is required.</li>
   <li><span class="ui">Test OCR</span> shows right away what the app recognizes on the example.</li>
 </ol>
-<p>The step also has <span class="ui">Replace reference scan</span> and <span class="ui">Remove reference scan</span>. Removing it also removes all zones on it; variables that file names or templates
+<p>The step also has <span class="ui">Replace reference scan</span> and <span class="ui">Remove reference scan</span>. Removing it also removes the value zones on it (check zones stay); variables that file names or templates
 refer to stay empty afterwards. Remove a single zone in the inspector with <span class="ui">Delete zone</span> or <span class="ui">Delete check zone</span>.</p>
+
+<h2 id="zone-editor">The zone editor in detail</h2>
+<p><span class="ui">Edit OCR zones</span> opens the reference scan with all zones. In landscape the inspector sits on the right, in portrait at the bottom. At 100% the whole document is visible.</p>
+<table>
+  <tr><th>What you want to do</th><th>How</th></tr>
+  <tr><td>Draw a value zone</td><td>Choose <span class="ui">Value zone</span> at the top, then drag a rectangle with your finger. The zone is orange. The app does not create a rectangle smaller than 2% of the page width or 1% of the page height.</td></tr>
+  <tr><td>Draw a check zone</td><td>Choose <span class="ui">Check zone</span> at the top, then drag. The zone is green. If you open the editor with <span class="ui">Add document check — draw the area on the reference scan</span>, <span class="ui">Check zone</span> is already selected.</td></tr>
+  <tr><td>Select a zone</td><td>Tap the zone. The selected zone gets an outline in the accent color; the inspector shows its settings and reappears if it was hidden.</td></tr>
+  <tr><td>Move or resize a zone</td><td>Drag the zone (move) or drag the round handle at the bottom right (size). If a drag starts on an existing zone, it moves that zone instead of drawing a new one.</td></tr>
+  <tr><td>Zoom</td><td>Pinch with two fingers or tap <span class="ui">Zoom in</span> and <span class="ui">Zoom out</span> at the bottom. Zoom from 100 to 600%; <span class="ui">Fit</span> restores 100%.</td></tr>
+  <tr><td>Scroll in the zoomed document</td><td>Turn on <span class="ui">Pan</span>. While it is off, a one-finger drag draws instead of scrolling.</td></tr>
+  <tr><td>Rotate the reference scan</td><td><span class="ui">Rotate left</span> or <span class="ui">Rotate right</span>: the stored image and all zones rotate with it. The app saves this at once and discards the test result.</td></tr>
+  <tr><td>More room</td><td><span class="ui">Hide inspector</span> at the top right. It comes back when you tap a zone.</td></tr>
+  <tr><td>Check the result</td><td><span class="ui">Test OCR</span>. The button is gray while there are neither zones nor check zones. Details under <a href="#testing-detail">Test in detail</a>.</td></tr>
+</table>
+<h3 id="zone-settings">Settings of a value zone</h3>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Variable name</span></td><td>empty (the zone carries the label “?” in the editor)</td>
+      <td>Name of the variable the value goes into. You use it as <code>{var:Name}</code> in file names and templates. Upper and lower case matter. Give every zone a name; with an empty name no file name can use the value. If templates refer to a variable that no longer exists (for example after renaming a zone), the inspector warns in orange.</td></tr>
+  <tr><td><span class="ui">Format mask</span></td><td>empty</td>
+      <td>Describes what the value looks like (see <a href="#format-masks">Format masks</a>). <strong>Without a mask the app never reads automatically:</strong> it only shows the recognized text as a suggestion in the confirmation sheet.</td></tr>
+  <tr><td><span class="ui">Required</span></td><td>on</td>
+      <td>In the confirmation sheet a required field must not stay empty; <span class="ui">Next</span> is gray then. Off: the field may stay empty. An unrecognized required zone does <em>not</em> reject the scan. The person types the value.</td></tr>
+  <tr><td><span class="ui">Search tolerance</span></td><td>4% of the page (slider 0 to 15%)</td>
+      <td>Enlarges the zone on every edge in case the page has shifted (see above).</td></tr>
+  <tr><td><span class="ui">Delete zone</span></td><td>–</td>
+      <td>Removes the zone at once. If a file name, subfolder or list column still refers to its variable, <span class="ui">Variable still in use</span> asks with <span class="ui">Remove anyway</span> and <span class="ui">Cancel</span>. If you remove it anyway, these parts stay empty when sending.</td></tr>
+</table>
+<p>A check zone has <span class="ui">Description</span>, <span class="ui">Expected text (case-insensitive)</span> or <span class="ui">Expected mask</span>, <span class="ui">Use format mask</span>, <span class="ui">Search tolerance</span> (default 6%) and <span class="ui">Delete check zone</span>. More under <a href="#checks">Checks in detail</a>.</p>
+
+<h2 id="zone-reading">How the app reads a zone value</h2>
+<p>Text recognition reads each page once and returns text lines with their position. For each value zone the app then searches like this. Steps 2 and 3 apply first to the rectangle as you drew it and are then repeated for the rectangle enlarged by the search tolerance. Only if both yield nothing does step 4 follow.</p>
+<ol class="steps">
+  <li><strong>Collect matching lines.</strong> A line belongs to the zone if it overlaps it. If only a small part of the line lies in the zone and its center is far from the center of the zone, it does not count. The lines that lie best inside the zone come first. The app collects the lines separately for the drawn rectangle and for the enlarged rectangle.</li>
+  <li><strong>Direct hit.</strong> If the text of a line fits the mask, the app takes the first matching part of that line. It keeps it exactly as it stands in the document. If the recognition confidence is below 60%, the app asks for confirmation.</li>
+  <li><strong>Join lines.</strong> If at least two lines are in the zone, the app joins them with spaces and searches the mask in the result. This hit needs no confirmation.</li>
+  <li><strong>Repair reading errors.</strong> If nothing is found, the app tries (first in the drawn, then in the enlarged rectangle) fragments separated by spaces and replaces typical mix-ups. Where the mask asks for a digit, O/o become 0, I/l/| become 1, S/s become 5, B becomes 8, Z/z become 2 and G becomes 6. Where it asks for a letter, 0 becomes O, 1 becomes I, 5 becomes S and 8 becomes B. A repaired value always needs confirmation.</li>
+  <li><strong>Nothing found.</strong> The confirmation sheet shows the field empty or with the recognized raw text as a suggestion. The person types the value.</li>
+</ol>
+<table>
+  <tr><th>Result</th><th>In the kiosk</th><th>In the test (display)</th></tr>
+  <tr><td>Direct hit, confident recognition</td><td>Value is accepted silently if no other field needs the sheet</td><td>Green check mark</td></tr>
+  <tr><td>Direct hit, confidence below 60%</td><td>Confirmation sheet</td><td>Orange question mark</td></tr>
+  <tr><td>Joined lines</td><td>Value is accepted silently</td><td>Green check mark</td></tr>
+  <tr><td>Repaired value</td><td>Confirmation sheet</td><td>Orange question mark</td></tr>
+  <tr><td>No match, text recognized</td><td>Confirmation sheet, field prefilled with the raw text (the whole recognized text line)</td><td>Red: “No match, raw text: …” (sample test) or “No match: …” (<span class="ui">Test OCR</span>)</td></tr>
+  <tr><td>Nothing recognized</td><td>Confirmation sheet, field empty (or the earlier value of the variable, if there is one)</td><td>Red: “Nothing recognized — manual entry in the kiosk” (sample test) or “Nothing recognized” (<span class="ui">Test OCR</span>)</td></tr>
+  <tr><td>Mask empty or invalid</td><td>Confirmation sheet, field prefilled with the raw text of the best line in the drawn rectangle; input is not checked if the mask is invalid</td><td>Red, as for “No match” or “Nothing recognized”</td></tr>
+</table>
+<p>The confirmation sheet always shows <em>all</em> zones of the step, including confidently read ones, followed by your input fields. It cannot be swiped away: the person taps <span class="ui">Next</span> or <span class="ui">Discard scan</span>. Required fields carry a red asterisk. If a value does not fit the mask, a red line appears below it, “The value does not match the expected format (mask).”, and <span class="ui">Next</span> stays gray. A purely numeric mask opens the numeric keypad.</p>
+<h3>Examples</h3>
+<table>
+  <tr><th>Mask</th><th>Text in the document</th><th>Result</th></tr>
+  <tr><td><code>####</code></td><td>Delivery note no. 4711</td><td><code>4711</code>, accepted silently</td></tr>
+  <tr><td><code>####</code></td><td>Date 12.03.2026 No. 4711 (all one line)</td><td><code>2026</code>: the app takes the first hit from the left. Draw the zone tighter around the number or use a more specific mask such as <code>PO-####</code>.</td></tr>
+  <tr><td><code>####</code></td><td>123456</td><td><code>1234</code>: the mask does not have to end at a word boundary.</td></tr>
+  <tr><td><code>####</code></td><td>4l71 (small L read)</td><td><code>4171</code>, with confirmation</td></tr>
+  <tr><td><code>PO-####</code></td><td>PO-47O1</td><td><code>PO-4701</code>, with confirmation</td></tr>
+  <tr><td><code>PO-####</code></td><td>P0-4711 (zero instead of O)</td><td>no match: the app does not repair the letters of the mask itself. The sheet appears with the raw text.</td></tr>
+  <tr><td><code>INV-####/##</code></td><td>inv-2026/07</td><td><code>inv-2026/07</code>: case is ignored when searching, the value stays as it is in the document.</td></tr>
+  <tr><td><code>AA-AA ###</code></td><td>XY-AB 123</td><td><code>XY-AB 123</code> when read directly. If a mask contains a space, the app repairs nothing, because it only repairs fragments without spaces.</td></tr>
+  <tr><td>(empty)</td><td>Muster GmbH</td><td>Raw text “Muster GmbH” as a suggestion in the sheet; the person confirms</td></tr>
+</table>
 
 <h2 id="search-tolerance-of-zones">Search tolerance of zones</h2>
 <p>Scanned pages never sit exactly like the reference scan. So that a zone still hits, the app searches slightly beyond its edge.
@@ -212,6 +321,19 @@ of 0) on its own.</p>
 </table>
 <p>Examples: <code>####</code> for a four-digit number, <code>PO-####</code> for order numbers, <code>INV-####/##</code> for invoice
 numbers. All other characters must appear in the document exactly as written (case does not matter).</p>
+<h3 id="mask-behavior">How masks behave</h3>
+<table>
+  <tr><th>Question</th><th>Answer</th></tr>
+  <tr><td>Upper and lower case</td><td>Letters you write without special meaning (such as <code>INV-</code>) are compared regardless of case. The character <code>A</code>, however, requires an uppercase letter. <code>a</code> accepts both.</td></tr>
+  <tr><td>Umlauts</td><td><code>A</code> and <code>a</code> only know the letters A to Z. Ä, Ö, Ü and ß do not count as letters. Use <code>?</code> for them.</td></tr>
+  <tr><td>Digits</td><td><code>#</code> only takes the digits 0 to 9.</td></tr>
+  <tr><td>Spaces</td><td>A space in the mask stands for a space in the text. <code>?</code> does not take a space.</td></tr>
+  <tr><td>Any run <code>*</code></td><td>The run is “as short as possible”. In the middle of a mask it is useful (<code>A*-##</code>); at the end it takes nothing extra when reading a value. With <code>*</code> in the mask the app does not repair reading errors, and the uppercase check for <code>A</code> does not apply.</td></tr>
+  <tr><td>Fixed text with the letters A or a</td><td>In a mask <code>A</code> and <code>a</code> are placeholders. If a fixed word such as “Acceptance” has to appear, write <code>\Accept\ance</code>: a <code>\</code> before every A and a. For plain text, turn <span class="ui">Use format mask</span> off.</td></tr>
+  <tr><td>A literal <code>#</code>, <code>A</code>, <code>a</code>, <code>?</code> or <code>*</code></td><td>Put <code>\</code> in front. <code>\#</code> looks for a real “#”. The character after <code>\</code> is always meant literally.</td></tr>
+  <tr><td>Invalid mask</td><td>A mask ending in <code>\</code> is invalid. A value zone then does not read automatically and accepts any input. A check with an invalid mask is skipped by the app without notice; the test shows it as “Ignored (pattern empty or invalid)”.</td></tr>
+  <tr><td>Where do masks apply?</td><td>In value zones, in checks (switch <span class="ui">Use format mask</span>) and in the input fields of steps and of the run start.</td></tr>
+</table>
 
 <h2 id="reject-wrong-documents">Reject wrong documents</h2>
 <p>Under <span class="ui">Document verification</span> you define how the app recognizes the right document. Each check has a description (shown when
@@ -226,36 +348,217 @@ in the document. The text is searched without regard to upper or lower case. Wit
 the process continues without the document, and a variable is set to “Ja” (the app uses this value in every language). You enter its name under <span class="ui">Variable “attempts used up” (becomes “Ja”)</span>;
 a later block can evaluate it. More under <a href="flows.html">Flows</a>.</p>
 
+<h2 id="checks">Checks in detail</h2>
+<p>A check requires that a text or pattern appears in the scan. There are two kinds:</p>
+<ul>
+  <li><strong>For the whole document.</strong> The text may be anywhere on any page of the scan.</li>
+  <li><strong>For an area (check zone).</strong> The text must be inside a rectangle you drew on the reference scan. The app checks the first page of the scan for this.</li>
+</ul>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Description</span></td><td>empty</td>
+      <td>Appears in the rejection (“Not found in the scan: …”). If empty, the message names the searched text instead. Write a description the person understands, such as “Delivery note header”.</td></tr>
+  <tr><td><span class="ui">Required text (case-insensitive)</span></td><td>empty</td>
+      <td>The text must appear as part of a recognized line. Several spaces in a row count as one.</td></tr>
+  <tr><td><span class="ui">Use format mask</span></td><td>off</td>
+      <td>On: the text field becomes <span class="ui">Required mask</span>. The pattern then has to fit the mask and may stand in the middle of a line. The rules for masks are above under <a href="#format-masks">Format masks</a>.</td></tr>
+  <tr><td><span class="ui">Bound to an area on the reference scan</span> / <span class="ui">Detach area</span></td><td>no area</td>
+      <td><span class="ui">Detach area</span> turns a check zone into a check for the whole document. The rectangle is lost.</td></tr>
+  <tr><td><span class="ui">Search tolerance</span> (check zone only)</td><td>6% of the page (0 to 15%)</td>
+      <td>Enlarges the area on every edge so that a slightly shifted page still matches.</td></tr>
+</table>
+<h3>How the app checks</h3>
+<ol class="steps">
+  <li>The app first checks the page count, then (if on) rotates the pages, then checks the rules.</li>
+  <li>Each rule checks every recognized <strong>text line on its own</strong>. If your text is spread over two lines in the document, the app does not find it. What counts as one line is decided by text recognition. So only put text into checks that stands on one line, such as “DELIVERY NOTE” or “Invoice number”.</li>
+  <li>A rule for the whole document is met as soon as one line on any page matches. A check zone is met if a line inside the area (plus tolerance) on the first page matches.</li>
+  <li>The scan is accepted only if <strong>all</strong> rules are met. The order does not matter.</li>
+  <li>Rules with an empty pattern or an invalid mask are skipped. So a typo in the mask does not block the kiosk, but it does not protect against wrong documents either. The sample document test shows such rules in orange.</li>
+  <li>As soon as one rule fails, the app reads no zones, creates no PDF and saves nothing.</li>
+</ol>
+<table>
+  <tr><th>Rule</th><th>Kind</th><th>Matches</th><th>Does not match</th></tr>
+  <tr><td><code>Delivery note</code></td><td>Text, whole document</td><td>“DELIVERY NOTE No. 4711”, “My delivery note”</td><td>“Delivery-note”, “Delivery”</td></tr>
+  <tr><td><code>Delivery note No</code></td><td>Text, whole document</td><td>“DELIVERY&nbsp;&nbsp;NOTE NO. 4711” (two spaces)</td><td>“Delivery note” on one line and “No” on the next</td></tr>
+  <tr><td><code>PO-####</code></td><td>Mask, whole document</td><td>“Your order PO-4711 of 12.03.”</td><td>“PO-47”</td></tr>
+  <tr><td><code>DELIVERY NOTE</code></td><td>Check zone, top right</td><td>The words are inside the drawn area</td><td>The words are at the bottom of the page</td></tr>
+</table>
+<h3>Add and remove checks</h3>
+<ul>
+  <li><strong>With a reference scan:</strong> <span class="ui">Add document check — draw the area on the reference scan</span> opens the zone editor in <span class="ui">Check zone</span> mode. In this case a rule without an area only arises through <span class="ui">Detach area</span>.</li>
+  <li><strong>Without a reference scan:</strong> <span class="ui">Add document check (matches anywhere — capture a reference scan to draw an area)</span> creates a rule for the whole document.</li>
+  <li>Remove: swipe the row to the left, or in the zone editor use <span class="ui">Delete check zone</span>.</li>
+  <li>Checks from older configurations without the switch <span class="ui">Use format mask</span> count as a mask if the pattern contains one of the characters <code>#</code>, <code>?</code>, <code>*</code> or <code>\</code>. Otherwise they count as text.</li>
+</ul>
+<h3>What the person sees on a rejection</h3>
+<p>The message <span class="ui">This does not look like the expected document</span> names the descriptions of the failed rules (“Not found in the scan: …”) and says the pages were not saved. <span class="ui">Scan again</span> restarts the step (with the instruction screen if there are instructions). <span class="ui">Cancel</span> closes the message; the step stays as it was. If the person had already completed the step, the earlier good scan stays. In the classic scan step there is no upper limit on attempts. In the flow block you can limit them (see <a href="#flow-block">Differences from the flow block</a>).</p>
+
 <h2 id="testing">Test with a sample document</h2>
 <p>In the scan step, under <span class="ui">Test</span>, choose <span class="ui">Test with a sample document…</span> and a PDF, JPEG or PNG file. The app runs the
 real processing (rotate, check, read zones) and shows whether the document would be accepted or rejected, which values it recognized
 and what the file name would look like. Nothing is uploaded.</p>
 
-<h2 id="what-it-looks-like-in-the-kiosk">What it looks like in the kiosk</h2>
-<ol class="steps">
-  <li>The person taps <span class="ui">Scan</span>, sees your instructions, then <span class="ui">Start scanning</span>.</li>
-  <li>The camera detects the document automatically; several pages are captured one after another.</li>
-  <li>After <span class="ui">Reading document…</span> the recognized values appear for confirmation or correction. Uncertain values must be
-      confirmed explicitly.</li>
-  <li><span class="ui">Next</span> accepts the scan, <span class="ui">Discard scan</span> resets the step.</li>
-</ol>
+<h3 id="testing-detail">Test in detail</h3>
+<p>There are two tests. Both run the real processing; nothing is uploaded.</p>
+<table>
+  <tr><th></th><th><span class="ui">Test OCR</span> in the zone editor</th><th><span class="ui">Test with a sample document…</span> in the step</th></tr>
+  <tr><td>Tests against</td><td>the reference scan</td><td>a PDF, JPEG or PNG file you choose</td></tr>
+  <tr><td>Rotate pages</td><td>off</td><td>as set on the step</td></tr>
+  <tr><td>Check page count</td><td>no</td><td>yes, against minimum and maximum</td></tr>
+  <tr><td>Checks and zones</td><td>yes</td><td>yes</td></tr>
+  <tr><td>Inputs after this scan, confirmation sheet</td><td>no</td><td>no</td></tr>
+  <tr><td>Storage preview</td><td>no</td><td>yes, with the step's destinations</td></tr>
+  <tr><td>Where is the result?</td><td>in the inspector under <span class="ui">Test result</span></td><td>in a sheet <span class="ui">Test result</span> with <span class="ui">Done</span></td></tr>
+</table>
+<p>The result sheet of the sample document test contains:</p>
+<ul>
+  <li><span class="ui">Document accepted</span> or <span class="ui">Document REJECTED — the kiosk would ask for a re-scan</span>. Below are the page count message and every check that was not found (“Not found: …”, for a check zone with the addition “(in the marked area)”) as well as “n page(s) processed (after auto-rotate)”.</li>
+  <li>Checks with an empty pattern or invalid mask in orange (“Ignored (pattern empty or invalid)”). In the kiosk the app skips them without notice.</li>
+  <li><span class="ui">Extracted values</span>: per zone <code>{var:Name}</code> and the value. Green is a confident hit. Orange (“… — the kiosk user would confirm this”) needs confirmation in the kiosk. Red shows “No match, raw text: …” or “Nothing recognized — manual entry in the kiosk”. Zone values also appear if the document was rejected.</li>
+  <li><span class="ui">Storage preview</span>: the path and file name as they would turn out with the zone values read. Variables from other steps, from start inputs and from <span class="ui">Inputs after this scan</span> stay empty there; they only resolve in a real process.</li>
+</ul>
+<p><span class="ui">Test OCR</span> shows in the inspector under <span class="ui">Test result</span> first “Document accepted — all checks passed” or, for each failed rule, “Invalid document: … not found”. Below that, each zone shows its variable name with the value (green: confident, orange with a question mark: the kiosk would ask for confirmation) or in red “No match: …” or “Nothing recognized”. Here too the zone values appear when the document is rejected.</p>
+<p>Test with a real capture (photo or scanned PDF), not only with the reference scan: the reference scan hits the zones by definition, a real scan shows whether the search tolerance is enough. The app renders PDF files page by page; it cuts off light margins first (see <a href="#image-processing">Image processing</a>).</p>
 
-<h2 id="text-recognition-and-languages">Text recognition and languages</h2>
-<p>Text recognition uses the Apple feature on the iPad and is set to <strong>English and German</strong>. Language correction is off: serial numbers, order numbers and
-delivery note numbers should not be “improved” into words. There is no setting for other scripts or languages.
-You get reliable results with printed text and a format mask that describes the expected structure.</p>
+<h2 id="kiosk-process">What it looks like in the kiosk</h2>
+<ol class="steps">
+  <li>The checklist shows each step as a card with number, name, instructions and the tag <span class="ui">Optional</span> if it is not required. At the top are a progress bar and a counter “done/steps”. The person taps the card (<span class="ui">Scan</span>).</li>
+  <li>If the step has <span class="ui">Instructions</span>, a full-screen note appears with step name, instructions and (if the minimum is above 1) “At least n pages expected.”. <span class="ui">Start scanning</span> opens the camera, <span class="ui">Back</span> returns to the checklist. Without instructions the camera opens at once.</li>
+  <li>The camera is the iOS document camera (VisionKit): it detects the edges, corrects the perspective and captures several pages. Where there is no document camera, the app offers <span class="ui">Choose file</span> (PDF, JPEG or PNG) instead.</li>
+  <li>After the scan the app checks the page count. Then, if rotating, checks or zones are on, it shows <span class="ui">Reading document…</span>.</li>
+  <li>Depending on the result it continues (see table). An accepted scan shows on the card as “n page(s) scanned — tap to scan again” with a green check mark.</li>
+  <li><span class="ui">Complete</span> is gray until all required steps are done and at least one step is done. Only <span class="ui">Complete</span> queues the PDFs for delivery. The note below says what is still missing.</li>
+</ol>
+<table>
+  <tr><th>Situation</th><th>What happens</th></tr>
+  <tr><td>The person cancels the camera</td><td>Back to the checklist. Nothing has changed.</td></tr>
+  <tr><td>The camera reports an error</td><td>The camera closes, a red message at the bottom says “The scan failed. Please try again.”</td></tr>
+  <tr><td>Too few or too many pages</td><td>The scan is discarded. Red: “This document needs at least n pages.” or “… must not exceed n pages.”</td></tr>
+  <tr><td>A check fails</td><td>Message <span class="ui">This does not look like the expected document</span> with <span class="ui">Scan again</span> and <span class="ui">Cancel</span>. Nothing is saved, zones are not read.</td></tr>
+  <tr><td>Scan accepted, all zones read with confidence, no input fields</td><td>The app saves the step PDF and takes over the values without asking anything.</td></tr>
+  <tr><td>Scan accepted, at least one zone uncertain or without a match, or the step has input fields</td><td>The app saves the step PDF and shows the confirmation sheet with the step name as title. The values are only taken over with <span class="ui">Next</span>.</td></tr>
+  <tr><td>The person taps <span class="ui">Discard scan</span> in the sheet</td><td>For a first scan: the step PDF is deleted, the step is open again, no values are taken over. For a re-scan of an already completed step: the new scan is not taken over, the earlier one stays.</td></tr>
+  <tr><td>Re-scan of a completed step, no sheet needed</td><td>The new scan replaces the old one at once, values included.</td></tr>
+  <tr><td>Re-scan of a completed step, sheet needed</td><td>The old scan stays until the person taps <span class="ui">Next</span>.</td></tr>
+  <tr><td>The person taps <span class="ui">Back</span> at the top after scanning something</td><td>Question <span class="ui">Discard captured documents?</span>. <span class="ui">Discard</span> deletes the process with its scans. A process already waiting for the completion phase (multi-phase) is kept. Without scans it goes to the start without a question.</td></tr>
+  <tr><td>No internet</td><td>Text recognition and checks run on the iPad. Delivery depends on the destination and goes through the queue (see <a href="connections.html">Connections</a>).</td></tr>
+</table>
+
+<h2 id="several-pages">Several pages and several documents</h2>
+<ul>
+  <li><strong>One scan step produces one PDF.</strong> All pages of a scan end up in that one file, in the order the camera delivers them. A re-scan replaces all pages of the step.</li>
+  <li><strong>Checks for the whole document</strong> search all pages. <strong>Zones and check zones</strong> apply to the first page of the scan. The app also takes the reference scan only from the first page (if the camera delivers several pages, page 1 stays).</li>
+  <li><strong>Several documents</strong> mean several steps. Each step has its own PDF, its own destinations and its own checks. All steps share the variables of the process: if two steps use the same variable name, the value confirmed later overwrites the earlier one.</li>
+  <li><strong>One shared PDF</strong> from several steps comes from the export <span class="ui">Combined PDF</span> (see <a href="forms.html">Forms</a>). It joins the PDFs of the completed steps in the chosen order. An optional step that was not done is missing from it.</li>
+  <li><strong>Optional documents:</strong> <span class="ui">Required</span> off. The process can then be completed without this step as long as at least one step is done.</li>
+  <li><strong>Different document types in one process</strong> (a different document depending on an answer) are solved with a flow. There <span class="ui">If/Else</span> and <span class="ui">Selection</span> steer the path; <span class="ui">Split pages</span> and <span class="ui">Merge</span> handle pages (see <a href="flows.html">Flows</a>).</li>
+</ul>
+
+<h2 id="image-processing">Text recognition and image processing</h2>
+<table>
+  <tr><th>Topic</th><th>Behavior</th></tr>
+  <tr><td>Engine</td><td>Apple Vision on the iPad, recognition level “accurate”. Checks and zones use the same result for each page. Only auto-rotate needs extra passes for pages that are not clearly readable upright (see below).</td></tr>
+  <tr><td>Languages</td><td>English and German. There is no setting for this.</td></tr>
+  <tr><td>Language correction</td><td>Off. Serial numbers, order numbers and delivery note numbers are not “improved” into words.</td></tr>
+  <tr><td>Auto-rotate</td><td>The app reads the page upright. If the result is clearly readable (text score of 40 or more; a normal document reaches several hundred), the page stays. Otherwise it reads the page rotated by 90°, 180° and 270° and takes the orientation with the best result. A page is only rotated if a rotation improves the result. Pages without recognized text (for example blank pages) therefore stay unchanged. The rotation is in the PDF. If <span class="ui">Auto-rotate pages</span> is off, the app reads pages as they come.</td></tr>
+  <tr><td>Trimming files</td><td>When you import a file (devices without a camera, the test), the app cuts off uniform light margins, such as the white area around a photo embedded in a portrait PDF page. The document camera crops camera scans itself; the app does not trim them again. If the content fills almost the whole page, the image stays unchanged.</td></tr>
+  <tr><td>Import resolution</td><td>PDF pages are rendered with up to 2200 pixels on the long side.</td></tr>
+  <tr><td>PDF creation</td><td>Each page is scaled down to at most 2200 pixels on the long side (about 200 dpi on A4) and embedded as a JPEG with quality 0.7. The page in the PDF is A4, or A4 landscape for landscape scans; the image is centered and fitted keeping its proportions. Text recognition runs before that, on the original at full resolution. The PDF consists of the page images.</td></tr>
+  <tr><td>Where does this run?</td><td>Everything on the iPad. No image and no text goes to an outside service for this.</td></tr>
+</table>
+<p>You get reliable results with printed text, an upright page and a format mask that describes the expected structure. Handwriting and very small or unusual fonts are not recognized reliably. There is no setting for other scripts or languages.</p>
+
+<h2 id="file-names">File names with zone values</h2>
+<p>Zone values are variables of the process. You insert them in the step's destination under <span class="ui">File name</span> or <span class="ui">Subfolder</span>, for example
+<code>{workflowName}_{var:DeliveryNoteNumber}.pdf</code> or <code>GoodsReceipt/{var:DeliveryNoteNumber}</code>. The default is <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>.</p>
+<table>
+  <tr><th>Question</th><th>Answer</th></tr>
+  <tr><td>When does the app insert the name?</td><td>On completing, with the values valid then. What the person corrected in the confirmation sheet is in the file name.</td></tr>
+  <tr><td>How must the name be written?</td><td>Exactly like the variable name of the zone, with upper and lower case. <code>{field:Name}</code> is another spelling of <code>{var:Name}</code>.</td></tr>
+  <tr><td>Which characters does the app replace in the value?</td><td>The characters <code>/ \ : * ? &quot; &lt; &gt; | # % &amp; { }</code> as well as line breaks and control characters become “-”. Spaces at the edges are dropped. This applies to values in file names and subfolders.</td></tr>
+  <tr><td>What happens with an empty value?</td><td>If the zone was empty (for example an optional field), the app appends a time and the first six characters of the process ID to the file name, such as <code>_142305_1A2B3C</code>. So different processes do not overwrite each other. This also applies if the empty variable is in the subfolder; the addition still goes to the file name.</td></tr>
+  <tr><td>And the extension?</td><td>If <code>.pdf</code> is missing, the app appends it. If the whole name is empty, the file is named like the workflow.</td></tr>
+  <tr><td>How does <span class="ui">Overwrite original</span> behave?</td><td>With this destination the app freezes path and file name at the first upload. For multi-phase documents the final upload replaces the same file. With <span class="ui">Keep versions</span> the app resolves new names in every phase.</td></tr>
+  <tr><td>And if two steps have the same variable name?</td><td>Variables apply to the whole process. The value confirmed last wins.</td></tr>
+</table>
+
+<h2 id="flow-block">Differences from the flow block “Scan document”</h2>
+<p>The block <span class="ui">Scan document</span> of a flow opens the same settings as a scan step through <span class="ui">Pages, checks and OCR zones</span> (title <span class="ui">Scan settings</span>). The processing is the same: page count, rotating, checks, zones, confirmation sheet. What differs is where the settings are and how the kiosk behaves.</p>
+<table>
+  <tr><th></th><th>Scan step (classic workflow)</th><th>Block “Scan document”</th></tr>
+  <tr><td>Name, instructions, required</td><td>In the step</td><td>On the block (<span class="ui">Title</span>, <span class="ui">Instructions</span>, <span class="ui">Required</span>). The block's step editor does not have these three fields. If the title is empty, the document name is in the header; if that is empty too, “Document”.</td></tr>
+  <tr><td>Name of the document</td><td>Step name; available as <code>{stepName}</code></td><td><span class="ui">Document name</span>; the document is available under this name for <span class="ui">Merge</span> and <span class="ui">Send</span></td></tr>
+  <tr><td>Delivery destinations</td><td>On the step</td><td>On the block <span class="ui">Send</span>. The flow does not use destinations in a block's scan settings.</td></tr>
+  <tr><td>Instructions</td><td>Full-screen note before the camera, only if instructions are set</td><td>Shown, if set, on the block's screen, with <span class="ui">Start scanning</span> below</td></tr>
+  <tr><td>Note on minimum pages</td><td>Only in the instruction screen</td><td>Always when the minimum is above 1</td></tr>
+  <tr><td>Not required</td><td>Card with <span class="ui">Optional</span>; the person leaves the step undone</td><td>Extra button <span class="ui">Skip</span></td></tr>
+  <tr><td>Rejected scans</td><td>Rescan as often as needed</td><td>Adjustable: <span class="ui">Rescan as often as needed when rejected</span> or <span class="ui">At most n scan attempts</span> (1 to 10)</td></tr>
+  <tr><td>When attempts are used up</td><td>n/a</td><td>Message “The document was not recognized. The maximum number of attempts has been reached. The process continues without this document.” with <span class="ui">Next</span>. The variable from <span class="ui">Variable “attempts used up” (becomes “Ja”)</span> is then “Ja” (always “Ja”, in every language). If no variable is entered, this does not happen.</td></tr>
+  <tr><td>What counts as an attempt</td><td>n/a</td><td>Only a scan rejected by a check. Wrong page counts and camera errors do not count. At the last allowed attempt the “not recognized” message appears right away, without the rejection before it. The count applies to this display of the block.</td></tr>
+  <tr><td>“Discard scan” in the confirmation sheet</td><td>The step becomes open; the person taps the card again</td><td>The screen stays; the person taps <span class="ui">Start scanning</span> again</td></tr>
+  <tr><td>Scan again after the block is finished</td><td>Tap the card</td><td>Jump back to this screen with a block <span class="ui">Back to</span></td></tr>
+  <tr><td>Values from zones</td><td>Variables of the process</td><td>Variables of the flow (as text)</td></tr>
+  <tr><td>Checklist and progress</td><td>Yes: cards, counter, <span class="ui">Complete</span></td><td>No: the flow leads screen by screen</td></tr>
+  <tr><td>Test with a sample document</td><td>Yes, with <span class="ui">Storage preview</span></td><td>Yes; without storage preview, because the destinations hang on the block <span class="ui">Send</span></td></tr>
+</table>
+<p>More on the block is under <a href="flows.html#b-scan">Flows</a>. You convert a classic workflow into a flow with <span class="ui">As flow</span> (see <a href="flows.html#convert">Flows</a>).</p>
+
+<h2 id="examples">Example workflows</h2>
+<h3>Goods receipt with a delivery note</h3>
+<p>One scan step “Delivery note”. The kiosk should accept only delivery notes and put the number into the file name.</p>
+<table>
+  <tr><th>Setting</th><th>Value</th></tr>
+  <tr><td><span class="ui">Step name</span></td><td>Delivery note</td></tr>
+  <tr><td><span class="ui">Instructions</span></td><td>Place the delivery note flat on the table and scan all pages.</td></tr>
+  <tr><td><span class="ui">Minimum pages</span> / <span class="ui">Maximum pages</span></td><td>1 / <span class="ui">unlimited</span></td></tr>
+  <tr><td>Check zone (green) at the top</td><td>Expected text <code>DELIVERY NOTE</code>, description “Delivery note header”</td></tr>
+  <tr><td>Value zone (orange)</td><td>Variable name <code>DeliveryNoteNumber</code>, mask <code>####</code>, <span class="ui">Required</span> on, search tolerance 4%</td></tr>
+  <tr><td>Destination, <span class="ui">File name</span></td><td><code>DeliveryNote_{var:DeliveryNoteNumber}.pdf</code></td></tr>
+</table>
+<p>Result: a photo of the canteen menu is rejected because “DELIVERY NOTE” is missing in the header area. A delivery note with a readable number is accepted without a question. If the number is smudged, the confirmation sheet appears and the person types it.</p>
+<h3>Invoice with an order number</h3>
+<p>A step “Invoice” with two pages. It should accept only invoices that name an order number.</p>
+<table>
+  <tr><th>Setting</th><th>Value</th></tr>
+  <tr><td><span class="ui">Minimum pages</span></td><td>2</td></tr>
+  <tr><td>Check for the whole document, <span class="ui">Use format mask</span> on</td><td>Mask <code>PO-####</code>, description “Order number”</td></tr>
+  <tr><td>Value zone</td><td>Variable name <code>InvoiceNumber</code>, mask <code>INV-####/##</code></td></tr>
+</table>
+<p>The order number may be on any page; the app reads the invoice number only from page 1. A scan with one page is discarded at once (“needs at least 2 pages”).</p>
+<h3>Vehicle registration copy</h3>
+<p>A value zone <code>PlateNumber</code> with the mask <code>AA-AA ###</code> reads plates such as “XY-AB 123”, but only this shape (two letters, hyphen, two letters, space, three digits). Plates of other lengths are better read without a mask, so the recognized text appears as a suggestion in the confirmation sheet and the person corrects it. Or you ask for the value with <span class="ui">Add input field</span>.</p>
+<h3>Optional proof in a flow</h3>
+<p>In a flow you create a block <span class="ui">Scan document</span> and set <span class="ui">At most n scan attempts</span> to 2. As <span class="ui">Variable “attempts used up” (becomes “Ja”)</span> you enter <code>NotRecognized</code>. A later block <span class="ui">If/Else</span> checks whether <code>NotRecognized</code> equals “Ja” and leads to another path (for example a note that the proof will be handed in later).</p>
+
+<h2 id="troubleshooting">When something does not work as expected</h2>
+<table>
+  <tr><th>Observation</th><th>Possible cause</th><th>What you can do</th></tr>
+  <tr><td>The confirmation sheet appears on every scan</td><td>A zone has no mask or an invalid mask; recognition confidence was below 60%; the value was repaired; the step has <span class="ui">Inputs after this scan</span></td><td>Enter or fix the mask. With <span class="ui">Test OCR</span> you see whether the hit is green or orange.</td></tr>
+  <tr><td>The value is wrong (for example a year instead of the number)</td><td>The mask hits earlier in the line than the wanted number</td><td>Draw the zone tighter or use a more specific mask (prefix, length).</td></tr>
+  <tr><td>The value is missing</td><td>The zone sits next to the text; the search tolerance is too small; the page lies differently than the reference scan; handwriting</td><td>Check the zone, raise the search tolerance, capture the reference scan again with the same crop. Check against a real scan with <span class="ui">Test with a sample document…</span>.</td></tr>
+  <tr><td>A correct document is rejected</td><td>The text stands on two lines in the template; spelling or typo in the pattern; umlauts in a mask with <code>A</code>/<code>a</code>; the check zone is too tight or the page has shifted</td><td>Choose a shorter text that stands on one line, use <code>?</code> instead of <code>a</code> for umlauts, draw the check zone larger or raise <span class="ui">Search tolerance</span>. The test names the rule that fails.</td></tr>
+  <tr><td>A wrong document is accepted</td><td>There is no check, or it is too general; a rule with an empty pattern or invalid mask is skipped; <span class="ui">Detach area</span> widened the rule to the whole document</td><td>Use a check with a text that only appears on your document; test with a wrong document. The sample document test shows skipped rules in orange.</td></tr>
+  <tr><td>Every scan reports “needs at least …” or “must not exceed …”</td><td>Minimum larger than maximum</td><td>Check both values in the step.</td></tr>
+  <tr><td><span class="ui">Next</span> in the confirmation sheet stays gray</td><td>A required field is empty, or a value does not fit the mask (red line below the field)</td><td>Enter or correct the value; if the value may really be missing, turn <span class="ui">Required</span> off.</td></tr>
+  <tr><td>The file is named <code>…_142305_1A2B3C.pdf</code></td><td>A variable in the file name or the subfolder was empty</td><td>Check the zone or turn <span class="ui">Required</span> on.</td></tr>
+  <tr><td>After removing the reference scan, rules “Bound to an area on the reference scan” remain under <span class="ui">Document verification</span></td><td>Removing deletes value zones, check zones stay</td><td>Delete the rule under <span class="ui">Document verification</span> or turn it into a rule for the whole document with <span class="ui">Detach area</span>.</td></tr>
+  <tr><td>After <span class="ui">Replace reference scan</span> zones sit wrongly</td><td>Zones stay in place, the new image has a different crop</td><td>Set the zones again in the editor; capture the reference scan like a real scan.</td></tr>
+  <tr><td>On the Mac or in the Simulator no camera opens</td><td>There is no document camera there</td><td><span class="ui">Choose file</span> and import a PDF or image.</td></tr>
+</table>
 
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-  <li>A new scan replaces all pages of the step. Individual pages cannot be reordered afterwards.</li>
+  <li>A new scan replaces all pages of the step.</li>
   <li>Handwriting and very small or unusual fonts are not reliably recognized. Place zones on printed details.</li>
   <li>A Mac or the Simulator has no document camera. There you import a PDF or image instead; it is processed the same way.</li>
+<li><span class="ui">Replace reference scan</span> leaves all zones in place; <span class="ui">Remove reference scan</span> deletes the value zones, but not the check zones. The reference image is always the first page of the chosen scan; the app stores it as a JPEG.</li>
+<li>Zones are stored as shares of the page, not in millimeters or pixels. They therefore apply regardless of the resolution of the scan. If the layout of your document changes, you need a new reference scan.</li>
 </ul>
 
   <nav class="pager"><a href="data-lists.html">← Data lists</a><a href="attendance.html">Attendance →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="examples.html">Example flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

@@ -56,7 +56,12 @@ Formularfelder.</p>
   <li><strong>Unterschrift:</strong> Legen Sie ein Textfeld als Platzhalter an und nennen Sie es z.&nbsp;B. <code>Unterschrift</code>
       oder <code>Signature</code>. Die App schlägt es dann automatisch als Unterschriftsfeld vor und setzt die Unterschrift in dieses Rechteck.</li>
   <li><strong>Datum, Zahl, Auswahl:</strong> Ein normales Textfeld reicht. Den Typ (Datum mit Kalender, Zahl, Auswahlliste) stellen Sie
-      in FormsAutomator unter {ui("Feldtypen")} ein.</li>
+      in FormsAutomator unter {ui("Feldtypen")} ein. Haben Sie im PDF-Werkzeug ein Datums- oder Zahlformat am Feld eingestellt, übernimmt die App es beim Import (ab 1.1.3), und Sie müssen nichts einstellen.</li>
+  <li><strong>Einstellungen im PDF (ab 1.1.3):</strong> FormsAutomator liest beim Import, was Sie am Feld einstellen: <em>Pflichtfeld</em>, <em>Schreibgeschützt</em>, ein <em>Datumsformat</em> oder
+    Zahlformat und bei PDF24 <em>Mit heutigem Datum füllen</em>. Eine Auswahlliste bringt ihre Optionen mit. Eine Übersicht, was die App daraus macht, steht auf
+    <a href="formulare.html#aus-dem-pdf-uebernommen">PDF-Formulare ausfüllen und unterschreiben</a>.</li>
+  <li><strong>Kurzinfo:</strong> Tragen Sie bei Pflichtfeldern eine Kurzinfo (Tooltip) ein, etwa „Vorname des Besuchers“. Der Kiosk nennt sie, wenn ein Pflichtfeld fehlt. Ohne Kurzinfo bereitet die App den Feldnamen auf.</li>
+  <li><strong>Unterschrift:</strong> Ein echtes Unterschriftsfeld aus PDF24 oder Acrobat erkennt die App ebenfalls und schlägt es vor. Im Kiosk und im fertigen PDF blendet sie es aus.</li>
   <li><strong>Neue Fassung:</strong> Behalten Sie die Feldnamen bei. Dann übernimmt {ui("PDF ersetzen …")} Pflichtfelder, Feldtypen und
       Unterschrift.</li>
 </ul>
@@ -124,7 +129,12 @@ fields. Then check names and sizes and save. For many or long forms this is the 
   <li><strong>Signature:</strong> add a text field as a placeholder and name it e.g. <code>Signature</code> or <code>Unterschrift</code>.
       The app then suggests it as the signature field automatically and places the signature in that rectangle.</li>
   <li><strong>Date, number, choice:</strong> a plain text field is enough. Set the type (date with calendar, number, choice list)
-      in FormsAutomator under {ui("Field types")}.</li>
+      in FormsAutomator under {ui("Field types")}. If you set a date or number format on the field in the PDF tool, the app takes it over on import (from 1.1.3) and you do not need to set anything.</li>
+  <li><strong>Settings in the PDF (from 1.1.3):</strong> on import, FormsAutomator reads what you set on the field: <em>Required</em>, <em>Read-only</em>, a <em>date format</em> or
+    number format and, in PDF24, <em>Fill with today’s date</em>. A choice list brings its options along. An overview of what the app does with them is on
+    <a href="forms.html#adopted-from-pdf">Fill in and sign PDF forms</a>.</li>
+  <li><strong>Tooltip:</strong> enter a tooltip for required fields, for example “Visitor’s first name”. The kiosk names it when a required field is missing. Without a tooltip, the app tidies up the field name.</li>
+  <li><strong>Signature:</strong> the app also recognizes a genuine signature field from PDF24 or Acrobat and suggests it. In the kiosk and in the finished PDF it hides the field.</li>
   <li><strong>New version:</strong> keep the field names. Then {ui("Replace PDF…")} keeps required fields, field types and signature.</li>
 </ul>
 

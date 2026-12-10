@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/forms.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=d23cc6b3dc" data-page="formulare.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=3d8a069618" data-page="formulare.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Formulare</div>
   <h1>PDF-Formulare ausfüllen und unterschreiben</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#welche-pdfs-funktionieren">Welche PDFs funktionieren</a></li><li><a href="#meldungen-beim-import">Meldungen beim Import</a></li><li><a href="#pdf-ohne-formularfelder">PDF ohne Formularfelder</a></li><li><a href="#ein-formular-anlegen">Ein Formular anlegen</a></li><li><a href="#die-workflow-liste">Die Workflow-Liste</a></li><li><a href="#die-leinwand">Die Leinwand</a></li><li><a href="#aktivieren">Aktivieren: was die App prüft</a></li><li><a href="#exporte-kombi-pdf-und-sharepoint-liste">Exporte: Kombi-PDF und SharePoint-Liste</a></li><li><a href="#felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</a></li><li><a href="#foto-anhaenge">Foto-Anhänge</a></li><li><a href="#unterschriften">Unterschriften</a></li><li><a href="#eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#workflow-einstellungen">Workflow-Einstellungen</a></li><li><a href="#entwuerfe">Entwürfe</a></li><li><a href="#mehrphasige-dokumente">Mehrphasige Dokumente</a></li><li><a href="#testen">Testen</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#welche-pdfs-funktionieren">Welche PDFs funktionieren</a></li><li><a href="#meldungen-beim-import">Meldungen beim Import</a></li><li><a href="#pdf-ohne-formularfelder">PDF ohne Formularfelder</a></li><li><a href="#ein-formular-anlegen">Ein Formular anlegen</a></li><li><a href="#die-workflow-liste">Die Workflow-Liste</a></li><li><a href="#die-leinwand">Die Leinwand</a></li><li><a href="#aktivieren">Aktivieren: was die App prüft</a></li><li><a href="#exporte-kombi-pdf-und-sharepoint-liste">Exporte: Kombi-PDF und SharePoint-Liste</a></li><li><a href="#felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</a></li><li><a href="#foto-anhaenge">Foto-Anhänge</a></li><li><a href="#unterschriften">Unterschriften</a></li><li><a href="#schritt-editor">Der Schritt-Editor im Einzelnen</a></li><li><a href="#aus-dem-pdf-uebernommen">Was die App aus dem PDF übernimmt (ab 1.1.3)</a></li><li><a href="#eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</a></li><li><a href="#zustellziele-im-detail">Zustellziele im Detail</a></li><li><a href="#eingaben-laufstart-detail">Eingaben beim Laufstart im Detail</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#workflow-einstellungen">Workflow-Einstellungen</a></li><li><a href="#entwuerfe">Entwürfe</a></li><li><a href="#mehrphasige-dokumente">Mehrphasige Dokumente</a></li><li><a href="#kiosk-verhalten">Im Kiosk: so verhält sich ein Formular</a></li><li><a href="#nach-dem-absenden">Nach dem Absenden</a></li><li><a href="#beispiel-workflows">Beispiel-Workflows</a></li><li><a href="#testen">Testen</a></li></ol></nav>
 
 <h2 id="welche-pdfs-funktionieren">Welche PDFs funktionieren</h2>
 <ul>
@@ -251,15 +251,23 @@ und welche Variablen danach ins Leere zeigen: Dateinamen, Ordner und Vorlagen, d
 
 <h2 id="aktivieren">Aktivieren: was die App prüft</h2>
 <p>Den Schalter <span class="ui">Aktiv</span> (in der Liste und in den Workflow-Einstellungen) schaltet die App nur ein, wenn der Workflow vollständig ist.
-Andernfalls zeigt sie einen Hinweis mit dem nächsten Schritt:</p>
+Andernfalls zeigt sie einen Hinweis mit dem nächsten Schritt. Die Prüfungen laufen in dieser Reihenfolge, die erste Meldung gewinnt:</p>
+<ol>
+  <li><strong>PDF-Vorlage:</strong> Ein PDF-Formular-Schritt ohne Vorlage. „Mindestens ein PDF-Formular-Schritt hat noch keine PDF-Vorlage. Bitte zuerst auf der Leinwand eine PDF wählen.“</li>
+  <li><strong>Schritte:</strong> Kein Schritt. „Dieser Workflow hat noch keine Schritte. Bitte zuerst mindestens einen Scan- oder PDF-Formular-Schritt anlegen.“</li>
+  <li><strong>Zustellweg:</strong> Weder <span class="ui">Lokale Kopie behalten</span> noch ein Ziel an einem Schritt, am Kombi-PDF oder ein Listen-Export mit Spalten-Zuordnung. Gibt es noch keine Verbindung, steht der Hinweis auf
+      <span class="ui">Verbindungen</span> davor.</li>
+  <li><strong>E-Mail-Ziele:</strong> Jedes E-Mail-Ziel braucht einen Empfänger im Ziel oder einen Standard-Empfänger in der Verbindung. Der Empfänger im Ziel muss aus gültigen, festen Adressen bestehen,
+      getrennt durch Komma, Semikolon oder Leerraum. Platzhalter sind nicht möglich. Ein E-Mail-Ersatzziel braucht einen Standard-Empfänger in seiner Verbindung, außer es übernimmt die Empfänger eines E-Mail-Hauptziels.</li>
+  <li><strong>Free-Stufe:</strong> Ein Workflow mit Server-Zielen oder Listen-Export, Scan-Schritten, Foto-Anhängen, mehrphasigem Dokument, Ablauf, Anwesenheit oder mit mehr als drei Schritten lässt sich nicht aktivieren.
+      Außerdem ist nur ein aktiver Workflow möglich. Die Meldung nennt den auslösenden Grund.</li>
+</ol>
 <ul>
-  <li>Kein Schritt: „Dieser Workflow hat noch keine Schritte. Bitte zuerst mindestens einen Scan- oder PDF-Formular-Schritt anlegen.“</li>
-  <li>Ein PDF-Formular-Schritt ohne Vorlage: „… hat noch keine PDF-Vorlage. Bitte zuerst auf der Leinwand eine PDF wählen.“</li>
-  <li>Kein Ziel: Tippen Sie unter einem Schritt auf <span class="ui">+ Ziel</span> oder schalten Sie <span class="ui">Lokale Kopie behalten</span> ein. Gibt es noch keine Verbindung,
-      weist der Hinweis zuerst auf <span class="ui">Verbindungen</span> hin.</li>
-  <li>E-Mail-Ziel ohne Empfänger (weder im Ziel noch als Standard-Empfänger der Verbindung) oder mit ungültiger Adresse: Tragen Sie feste Adressen ein,
-      getrennt durch Komma. Platzhalter sind für Empfänger nicht möglich.</li>
-  <li>Free-Stufe: nur ein Workflow gleichzeitig aktiv, und keine Pro-Funktionen (siehe <a href="lizenz.html">Lizenz</a>).</li>
+  <li><strong>Schon aktiv, aber unvollständig:</strong> Entfernen Sie später das letzte Ziel, bleibt der Workflow aktiv. In den Workflow-Einstellungen steht dann eine orange Warnung mit dem fehlenden Schritt. Der Kiosk lehnt das Absenden dann ab und zeigt
+      „Das Formular konnte nicht gespeichert werden: Für diesen Workflow ist kein Zustellziel eingerichtet — das Dokument wurde nicht übermittelt. Bitte wenden Sie sich an das Personal.“ Die Eingaben bleiben dabei im Formular erhalten.</li>
+  <li><strong>Import und Sync:</strong> Ein aktiver Workflow, der beim Import oder Sync ohne Schritte, ohne Zustellweg oder mit einem E-Mail-Ziel ohne gültigen Empfänger ankommt, wird inaktiv gesetzt.</li>
+  <li><strong>Was die App nicht prüft:</strong> ob der Server erreichbar ist, ob die Anmeldedaten stimmen, ob der Ordner existiert und ob Platzhalter auf vorhandene Variablen zeigen. Das zeigen erst der erste Versand, die Warteschlange
+      und die Warnungen am Feld. Füllen Sie das Formular nach der Einrichtung einmal im Kiosk aus.</li>
 </ul>
 
 <h2 id="exporte-kombi-pdf-und-sharepoint-liste">Exporte: Kombi-PDF und SharePoint-Liste</h2>
@@ -278,13 +286,29 @@ Andernfalls zeigt sie einen Hinweis mit dem nächsten Schritt:</p>
 </ul>
 <p>Entfernen: Halten Sie den Knoten gedrückt und wählen Sie <span class="ui">Kombi-PDF entfernen</span> bzw. <span class="ui">Listen-Export entfernen</span>.</p>
 
+<h3 id="export-details">Kombi-PDF und SharePoint-Liste: Details</h3>
+<ul>
+  <li><strong>Kombi-PDF:</strong> Die App fügt die fertigen PDFs aller Schritte zusammen, in der Reihenfolge des Workflows. Schritte, die übersprungen wurden, fehlen im Ergebnis. Als <code>{stepName}</code> gilt „Kombiniert“ (in der englischen App „Combined“).
+      Ohne Ziele im Kombi-Knoten entsteht kein Kombi-PDF. Bei <span class="ui">Lokale Kopie behalten</span> legt die App zusätzlich eine Datei <code>&lt;Workflow&gt;_Combined_&lt;Zeitstempel&gt;.pdf</code> ab.</li>
+  <li><strong>SharePoint-Liste, Spalten:</strong> Jede zugeordnete Spalte bekommt den aufgelösten Wert ihres Templates. Pro Spalte stellen Sie den Typ ein: <span class="ui">Text</span>, <span class="ui">Zahl</span>, <span class="ui">Datum</span> oder <span class="ui">Ja/Nein</span>.
+      Spalten, deren Wert leer aufgelöst wird, schreibt die App nicht.</li>
+  <li><strong>Ohne Spalten-Zuordnung</strong> passiert nichts: Der Export zählt dann weder als Zustellweg noch legt er eine Zeile an. Die App warnt, wenn keine Liste gewählt ist oder die gespeicherte Liste nicht zur
+      Site der Verbindung passt. <span class="ui">Zuordnung verwerfen</span> setzt sie zurück.</li>
+  <li><strong>Zeile pro Lauf:</strong> Beim normalen Absenden entsteht eine Zeile. Bei Entwürfen und mehrphasigen Workflows legt der erste Upload (Zwischenstand) die Zeile an, der Abschluss ändert sie mit
+      <span class="ui">Eintrag beim Abschluss aktualisieren</span> (Standard an). Ist der Schalter aus, bleibt die Zeile nach dem Abschluss unverändert.</li>
+  <li><strong>Offline:</strong> Das Update des Abschlusses wartet, bis die Zeile des Zwischenstands angelegt ist, und wird dann nachgeholt.</li>
+  <li><strong>Free-Stufe:</strong> Ein Listen-Export zählt als Server-Ziel und gehört nicht zu Free.</li>
+</ul>
+
 <h2 id="felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</h2>
 <p>Tippen Sie auf der Leinwand auf einen PDF-Schritt. Im Schritt-Editor legen Sie fest:</p>
 <figure class="crop"><img src="bilder/formulare-feldtypen.webp" alt="Schritt-Editor mit „Markierung im Kiosk“ und „Feldtypen“" loading="lazy"><figcaption>Im Schritt-Editor: die Markierung leerer Felder im Kiosk und je Feld der Typ (z. B. Datum mit Picker oder Zahl) sowie „Automatisch ausfüllen“.</figcaption></figure>
 <figure class="device"><img src="bilder/formulare-markierung.webp" alt="Formular im Kiosk mit orange markierten Pflichtfeldern" loading="lazy"><figcaption>Im Kiosk sind leere Pflichtfelder orange hinterlegt. Unten zeigt die App, wie viele noch fehlen.</figcaption></figure>
 <ul>
   <li><span class="ui">Pflichtfelder</span>: ein Schalter je Feld. Fehlt eines, zeigt der Kiosk z.&nbsp;B. <span class="ui">1 Pflichtfeld fehlt noch</span> und springt beim Tippen dorthin.</li>
-  <li><span class="ui">Feldtypen</span>: Textfelder können Datum (mit Kalender), Zahl oder Auswahlliste sein. Der Kiosk zeigt dann die passende Eingabe statt der Tastatur.</li>
+  <li><span class="ui">Feldtypen</span>: Textfelder können Datum (mit Kalender), Zahl oder Auswahlliste sein. Der Kiosk zeigt dann die passende Eingabe statt der Tastatur.
+      Mit <span class="ui">Automatisch ausfüllen</span> (ab 1.1.3) setzt der Kiosk beim ersten Öffnen Datum, Uhrzeit, Gerätename, Standort, Workflow-Name oder einen festen Text ein.
+      Einzelheiten unter <a href="#feldtypen-und-vorbelegung">Feldtypen und Automatisch ausfüllen</a>.</li>
   <li><span class="ui">Foto-Anhänge</span>: Besucher fügen Fotos hinzu (Pro); sie werden als zusätzliche Seiten an das PDF gehängt. Die Höchstzahl legen Sie fest (siehe <a href="#foto-anhaenge">Foto-Anhänge</a>).</li>
   <li><span class="ui">PDF ersetzen …</span>: neue Fassung des Formulars hochladen. Pflichtfelder, Feldtypen und Unterschriften bleiben erhalten, solange die Feldnamen gleich bleiben.</li>
 </ul>
@@ -300,9 +324,209 @@ und nehmen ein Foto mit der Kamera auf oder wählen eines aus der Fotomediathek.
       in dem die Unterschrift erscheinen soll. Am besten legen Sie dafür im PDF ein (schreibgeschütztes) Textfeld als Platzhalter an.</li>
   <li><strong>Mehrere Unterschriften</strong> (z.&nbsp;B. Übergeber und Übernehmer): <span class="ui">Bereiche im PDF antippen …</span>. Jeder Bereich bekommt
       eine Rolle und kann Pflicht oder freiwillig sein. Bereiche verschieben Sie per Ziehen, die Größe ändern Sie an der Ecke unten rechts.</li>
-  <li>Unterschrieben wird mit Finger oder Apple Pencil. Die Unterschrift wird fest ins PDF eingebettet.</li>
+  <li>Unterschrieben wird mit Finger oder Apple Pencil. Die Unterschrift wird fest ins PDF eingebettet (<a href="#unterschrift-ins-pdf">Wie die Unterschrift ins PDF kommt</a>).</li>
 </ul>
 <figure class="device"><img src="bilder/formulare-kiosk.webp" alt="Ausgefülltes Formular im Kiosk mit Unterschriften" loading="lazy"><figcaption>Im Kiosk: Felder ausfüllen, im Dokument unterschreiben, senden.</figcaption></figure>
+
+<h2 id="schritt-editor">Der Schritt-Editor im Einzelnen</h2>
+<p>Tippen Sie auf der Leinwand auf einen PDF-Formular-Schritt, um seinen Editor zu öffnen. Hier steht, was jede Einstellung bewirkt
+und was Besucher davon im Kiosk sehen. Was erst ab Version 1.1.3 gilt, ist gekennzeichnet.</p>
+
+<h3 id="schritt-und-vorlage">Schritt und PDF-Vorlage</h3>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Schrittname — auf der Kiosk-Checkliste angezeigt</span></td><td>leer</td>
+      <td>Name des Schritts. Er steht auf der Checkliste, steht als <code>{stepName}</code> in Dateinamen und Ordnern zur Verfügung und ist der Titel des
+          Formulars, wenn es in einer Checkliste geöffnet wird. Bei einem Workflow mit nur einem Formular zeigt der Kiosk stattdessen den Workflow-Namen
+          bzw. die <span class="ui">Kiosk-Überschrift</span>.</td></tr>
+  <tr><td><span class="ui">Anleitung — optionaler Hinweis vor dem Ausfüllen</span></td><td>leer</td>
+      <td>Kurzer Text in der Zeile des Schritts auf der Checkliste (höchstens drei Zeilen sichtbar). Das Feld erscheint nur, wenn der Workflow mehrere
+          Schritte hat. Bei einem einzelnen Formular öffnet der Kiosk das PDF direkt, eine Anleitung hätte keinen Ort.</td></tr>
+  <tr><td><span class="ui">Erforderlich</span></td><td>an</td>
+      <td>Nur bei mehreren Schritten. Ein erforderlicher Schritt muss erledigt sein, bevor <span class="ui">Abschließen</span> auf der Checkliste freigeschaltet wird.
+          Optionale Schritte tragen die Marke <span class="ui">Optional</span>. Mindestens ein Schritt muss erledigt sein, sonst bleibt <span class="ui">Abschließen</span> gesperrt.</td></tr>
+  <tr><td><span class="ui">Zoomen im Formular erlauben</span></td><td>an</td>
+      <td>An: Besucher können das PDF bis zu vierfach vergrößern. Aus: Das PDF bleibt in der Seitenbreite, Zoomen ist gesperrt. Mehrseitige PDFs scrollen
+          fortlaufend, einseitige stehen fest.</td></tr>
+  <tr><td><span class="ui">PDF wählen …</span> / <span class="ui">PDF ersetzen …</span></td><td>—</td>
+      <td>Siehe unten. Die Zeile darüber zeigt, wie viele Felder die App im PDF gefunden hat.</td></tr>
+</table>
+<details id="q-pdf-ersetzen-was-bleibt-was-faellt-weg"><summary>PDF ersetzen: was bleibt, was fällt weg</summary>
+<p><span class="ui">PDF ersetzen …</span> prüft die neue Datei zuerst. Ein passwortgeschütztes PDF oder eines ohne Seiten wird abgelehnt, die bisherige Vorlage bleibt dann unverändert.
+Erst danach speichert die App die neue Vorlage und löscht die alte.</p>
+<ul>
+  <li><strong>Bleibt erhalten</strong>, wenn der Feldname im neuen PDF noch vorkommt: Pflichtfeld-Schalter, Feldtyp und <span class="ui">Automatisch ausfüllen</span>.
+      Einträge zu Feldern, die es nicht mehr gibt, entfallen.</li>
+  <li><strong>Unterschriftsfeld:</strong> Gibt es das gewählte Feld im neuen PDF nicht mehr, steht es danach auf <span class="ui">Keines</span>.</li>
+  <li><strong>Unterschriften-Bereiche:</strong> Bereiche auf Seiten, die es im neuen PDF nicht mehr gibt, entfallen. Die Position auf der Seite ändert die App nicht.
+      Hat sich das Seitenlayout verschoben, setzen Sie die Bereiche neu.</li>
+  <li><strong>Neue Felder</strong> übernehmen ihre Einstellungen aus dem PDF (siehe <a href="#aus-dem-pdf-uebernommen">Was die App aus dem PDF übernimmt</a>).
+      Felder, die schon im alten PDF standen, behalten Ihre Einstellung aus der App.</li>
+  <li><strong>Warnung:</strong> Verweisen Dateiname, Unterordner oder Listen-Spalten auf Felder, die im neuen PDF fehlen, nennt die App sie in einem Hinweis.
+      Diese Teile bleiben beim Senden leer.</li>
+  <li>Beim allerersten Wählen einer Vorlage schlägt die App ein Unterschriftsfeld vor und setzt <span class="ui">Unterschrift erforderlich</span> auf an, wenn sie eines erkennt, sonst auf aus.
+      Beim späteren Ersetzen ändert sie diesen Schalter nicht.</li>
+</ul>
+</details>
+
+<h3 id="unterschrift-einstellungen">Unterschrift</h3>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Unterschrift erforderlich</span></td><td>an</td>
+      <td>An: Der Kiosk zeigt einen Unterschriftsbereich, und das Formular lässt sich erst absenden, wenn unterschrieben ist. Aus: kein Unterschriftsbereich,
+          sofern Sie nicht eigene Bereiche setzen.</td></tr>
+  <tr><td><span class="ui">Unterschriftsfeld</span>, <span class="ui">Im Formular antippen …</span>, <span class="ui">Aus Liste wählen</span></td><td><span class="ui">Keines</span></td>
+      <td>Das Rechteck dieses PDF-Feldes wird zum Unterschriftsbereich. In der Liste stehen alle Felder des PDFs mit Typ und Seite. Das Feld erscheint nicht unter
+          <span class="ui">Pflichtfelder</span>, weil die Unterschrift es füllt.</td></tr>
+  <tr><td><span class="ui">Bereiche im PDF antippen …</span></td><td>keine Bereiche</td>
+      <td>Eigene Unterschriftsbereiche, auch in PDFs ohne Formularfelder. Sobald mindestens ein Bereich existiert, gelten nur diese Bereiche. <span class="ui">Unterschrift erforderlich</span>
+          und <span class="ui">Unterschriftsfeld</span> werden dann ignoriert, die App zeigt dazu einen Hinweis.</td></tr>
+</table>
+<details id="q-wie-die-app-den-ort-der-unterschrift-bestimmt"><summary>Wie die App den Ort der Unterschrift bestimmt</summary>
+<ol>
+  <li>Gibt es eigene Bereiche, gelten sie, jeder mit seiner eigenen <span class="ui">Pflicht</span>-Einstellung.</li>
+  <li>Sonst, wenn <span class="ui">Unterschrift erforderlich</span> an ist: das Rechteck des gewählten Feldes, nach innen um 2 Punkt verkleinert.</li>
+  <li>Ist kein Feld gewählt oder gefunden: ein Bereich unten rechts auf der letzten Seite, 210 × 80 Punkt groß.</li>
+  <li>Ist <span class="ui">Unterschrift erforderlich</span> aus und gibt es keine Bereiche: keine Unterschrift.</li>
+</ol>
+<p>Echte PDF-Unterschriftsfelder (aus PDF24 oder Acrobat) blendet die App im Kiosk und im fertigen PDF aus (ab 1.1.3). Ein Kreuz oder eine eigene Darstellung des Feldes
+erscheint also weder unter der Unterschrift noch im Ergebnis. Lage und Name des Feldes bleiben nutzbar.</p>
+</details>
+<details id="q-eigene-unterschriften-bereiche-setzen"><summary>Eigene Unterschriften-Bereiche setzen</summary>
+<ul>
+  <li>Tippen Sie im PDF auf die Stelle. Dort entsteht ein Bereich von höchstens 240 Punkt Breite (höchstens 42 Prozent der Seitenbreite) und 64 Punkt Höhe,
+      mit dem Namen „Unterschrift 1“, „Unterschrift 2“ usw. Mehrseitige PDFs blättern Sie über die Seitenleiste.</li>
+  <li>Tippen Sie einen Bereich an, um ihn auszuwählen. Dann verschieben Sie ihn durch Ziehen und ändern die Größe an der Ecke unten rechts.
+      Die Mindestgröße ist 30 × 18 Punkt, der Bereich bleibt innerhalb der Seite. Tippen auf eine freie Stelle wählt ab.</li>
+  <li>In der Liste unter dem PDF tragen Sie die <span class="ui">Rolle (z.B. Übergeber)</span> ein. Sie steht im Kiosk vor dem Hinweis „Zum Unterschreiben tippen“. Neue Bereiche tragen zunächst die Rolle „Unterschrift 1“ usw.; leeren Sie das Feld, steht nur der Hinweis.</li>
+  <li><span class="ui">Pflicht</span> aus: Der Bereich darf leer bleiben. Wischen Sie in der Liste nach links, um einen Bereich zu löschen.</li>
+</ul>
+</details>
+<details id="unterschrift-ins-pdf"><summary>Was Besucher beim Unterschreiben erleben</summary>
+<ul>
+  <li>Im PDF steht eine Box „Zum Unterschreiben tippen“, mit Rolle davor, falls vergeben. Ein Tipp öffnet das Unterschriftsfenster.</li>
+  <li>Die Zeichenfläche hat das Seitenverhältnis des Unterschriftsbereichs, begrenzt auf 1,5:1 bis 4:1 (ab 1.1.3). So fallen Unterschriften nicht zu hoch aus
+      und füllen den Bereich später besser.</li>
+  <li><span class="ui">Fertig</span> ist erst aktiv, wenn die Zeichnung als Unterschrift gilt. Ein Tippen oder kurzes Wackeln genügt nicht (Mindestausdehnung 24 Punkt).
+      Bei zu kleiner Zeichnung erscheint „Das ist zu wenig — bitte unterschreiben Sie im Feld.“ <span class="ui">Löschen</span> leert die Fläche, <span class="ui">Abbrechen</span> schließt das Fenster.</li>
+  <li>Die fertige Unterschrift erscheint als Stempel im Bereich. Ein Tipp darauf öffnet das Fenster erneut, eine neue Unterschrift ersetzt die alte.</li>
+  <li>Im fertigen PDF liegt die Unterschrift als Bild im Bereich, im Seitenverhältnis eingepasst und mittig.</li>
+  <li>Fehlen Pflicht-Unterschriften, steht links neben dem Knopf unten <span class="ui">Bitte im Formular unterschreiben</span>, bei mehreren Pflichtbereichen <span class="ui">Bitte unterschreiben (2 offen)</span>.
+      Ein Tipp auf <span class="ui">Senden</span> scrollt zum ersten offenen Bereich.</li>
+</ul>
+</details>
+
+<h3 id="pflichtfelder-verhalten">Pflichtfelder</h3>
+<p>Unter <span class="ui">Pflichtfelder</span> steht ein Schalter je Feld. Nicht aufgeführt sind das Unterschriftsfeld und Schaltflächen (Push-Buttons).
+Schalten Sie nichts ein, ist alles optional. Ist das PDF schon in einem PDF-Werkzeug mit Pflichtfeldern angelegt, übernimmt die App diese beim ersten Wählen (ab 1.1.3).</p>
+<table>
+  <tr><th>Feldart im PDF</th><th>Gilt als ausgefüllt, wenn …</th></tr>
+  <tr><td>Textfeld, Auswahlliste</td><td>nach Entfernen von Leerzeichen etwas darin steht</td></tr>
+  <tr><td>Kontrollkästchen</td><td>es angehakt ist</td></tr>
+  <tr><td>Optionsfeld (Gruppe)</td><td>eine Option gewählt ist</td></tr>
+</table>
+<details id="q-wie-der-kiosk-fehlende-pflichtfelder-meldet"><summary>Wie der Kiosk fehlende Pflichtfelder meldet</summary>
+<ul>
+  <li><strong>Fußleiste:</strong> Fehlt etwas, steht unten links <span class="ui">1 Pflichtfeld fehlt noch</span> bzw. <span class="ui">3 Pflichtfelder fehlen noch</span> in Orange, darunter die Namen der ersten vier. Ein Tipp darauf scrollt
+      zum ersten fehlenden Feld und umrandet es für etwa zweieinhalb Sekunden.</li>
+  <li><strong>Namen für Besucher:</strong> Die App nimmt zuerst die Kurzinfo (Tooltip) des Feldes aus dem PDF. Fehlt sie, bereitet sie den Feldnamen auf:
+      „txtVorname“ wird „Vorname“, „Adresse_Zeile2“ wird „Adresse Zeile 2“. Namen mit Leerzeichen bleiben, wie sie sind. Tragen Sie in Acrobat oder PDF24 eine Kurzinfo ein,
+      sind die Meldungen am verständlichsten.</li>
+  <li><strong>Senden-Knopf:</strong> Er ist nie gesperrt, sondern grau, solange etwas fehlt. Ein Tipp zeigt <span class="ui">Noch nicht vollständig</span> mit „Pflichtfelder: …“ (bis zu acht Namen, dann „…“)
+      und „Offene Unterschriften: n“. Nach <span class="ui">OK</span> springt der Kiosk zum ersten fehlenden Feld. Fehlt nur eine Unterschrift, gibt es keine Meldung, die Ansicht scrollt direkt zum Bereich.</li>
+  <li>Die Prüfung läuft etwa einmal pro Sekunde und zusätzlich nach jedem Tipp auf ein Kontrollkästchen oder Optionsfeld und nach jeder Eingabe in einem Datums-, Zahl- oder Auswahlfenster.</li>
+</ul>
+</details>
+
+<h3 id="markierung-im-kiosk">Markierung im Kiosk (ab 1.1.3)</h3>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Pflichtfelder markieren</span></td><td>an</td><td>Leere Pflichtfelder sind orange hinterlegt.</td></tr>
+  <tr><td><span class="ui">Optionale Felder markieren</span></td><td>aus</td><td>Leere optionale Felder sind blau hinterlegt.</td></tr>
+</table>
+<ul>
+  <li>Die Markierung verschwindet, sobald das Feld ausgefüllt ist. Sie ist nur eine Anzeige und kommt nie ins fertige PDF.</li>
+  <li>Nicht markiert werden: Schaltflächen, Unterschriftsfelder, ausgeblendete Felder, im PDF schreibgeschützte Felder, gesperrte Vorbelegungen und das gewählte Unterschriftsfeld.</li>
+  <li>Die Einstellung gilt je Schritt. In einem Workflow mit mehreren Formularen stellen Sie sie in jedem Schritt einzeln ein.</li>
+  <li>Sind beide Schalter aus, erscheint keine Markierung. Die Fußleiste mit den fehlenden Pflichtfeldern bleibt davon unberührt.</li>
+</ul>
+
+<h3 id="feldtypen-und-vorbelegung">Feldtypen und Automatisch ausfüllen</h3>
+<p>Unter <span class="ui">Feldtypen</span> stehen alle Textfelder des PDFs (ohne das Unterschriftsfeld). Kontrollkästchen, Optionsfelder und Auswahllisten des PDFs haben hier keine Einstellung.</p>
+<table>
+  <tr><th>Feldtyp</th><th>Standard</th><th>Wirkung im Kiosk</th></tr>
+  <tr><td><span class="ui">Freitext (Standard)</span></td><td>ja</td><td>Gewöhnliche Tastatureingabe.</td></tr>
+  <tr><td><span class="ui">Datum (Picker)</span></td><td></td><td>Ein Tipp auf das Feld öffnet einen Kalender. Das gewählte Datum wird im Format des Feldes eingetragen, ohne Angabe <code>dd.MM.yyyy</code>
+      (z.&nbsp;B. 24.12.2026). Ein anderes Format übernimmt die App nur aus dem PDF (siehe unten). Im Editor lässt es sich nicht einstellen.</td></tr>
+  <tr><td><span class="ui">Zahl</span></td><td></td><td>Ein Tipp öffnet einen Ziffernblock. <span class="ui">Übernehmen</span> ist erst aktiv, wenn die Eingabe eine Zahl ist. Ein Komma als Dezimalzeichen
+      ist erlaubt und bleibt im Feld so stehen.</td></tr>
+  <tr><td><span class="ui">Auswahlliste</span></td><td></td><td>Ein Tipp öffnet eine Liste mit Ihren Optionen. Sie legen sie darunter fest, eine pro Zeile, die Reihenfolge gilt auch im Kiosk.
+      Ohne Optionen zeigt der Kiosk „Keine Optionen konfiguriert …“ und lässt nichts wählen.</td></tr>
+</table>
+<p>Das <strong>Auswahllisten-Feld eines PDFs</strong> (Dropdown) öffnet ohne Einstellung dieselbe große Auswahl mit den Optionen aus dem PDF (ab 1.1.3).
+Haben Sie für ein Feld einen eigenen Typ gewählt, gilt Ihre Einstellung.</p>
+
+<p><strong>Automatisch ausfüllen (ab 1.1.3)</strong> setzt beim ersten Öffnen eines neuen Formulars einen Wert in ein <em>leeres</em> Textfeld. Bei einer Auswahlliste gibt es die Option nicht.</p>
+<table>
+  <tr><th>Option</th><th>Eingesetzter Wert</th></tr>
+  <tr><td><span class="ui">Aus</span></td><td>nichts (Standard)</td></tr>
+  <tr><td><span class="ui">Datum heute</span></td><td>das heutige Datum, bei einem Feld vom Typ Datum im Format des Feldes, sonst <code>dd.MM.yyyy</code></td></tr>
+  <tr><td><span class="ui">Uhrzeit jetzt</span></td><td>die Uhrzeit im Format <code>HH:mm</code> (24 Stunden)</td></tr>
+  <tr><td><span class="ui">Gerätename</span></td><td>der Gerätename aus den Kiosk-Einstellungen</td></tr>
+  <tr><td><span class="ui">Standort des Geräts</span></td><td>der Standort aus den Kiosk-Einstellungen</td></tr>
+  <tr><td><span class="ui">Workflow-Name</span></td><td>der Name des Workflows</td></tr>
+  <tr><td><span class="ui">Fester Text</span></td><td>Ihr Text aus <span class="ui">Text für das Feld</span></td></tr>
+</table>
+<details id="q-regeln-zum-automatischen-ausfuellen"><summary>Regeln zum automatischen Ausfüllen</summary>
+<ul>
+  <li><strong>Nur beim ersten Öffnen.</strong> Ein gespeicherter Entwurf behält seine Eingaben, die Vorbelegung überschreibt nichts. Auch ein Feld, das schon einen Wert hat, bleibt unberührt.</li>
+  <li><strong>Leerer Wert:</strong> Ist der Wert leer, etwa weil für <span class="ui">Standort des Geräts</span> kein Standort gepflegt ist, bleibt das Feld leer und ausfüllbar.</li>
+  <li><span class="ui">Im Kiosk änderbar</span> (Standard an, erscheint, sobald eine Vorbelegung gewählt ist): Aus sperrt das Feld, wenn ein Wert eingesetzt wurde. Bei leerem Wert
+      bleibt es ausfüllbar, damit ein leeres Pflichtfeld nie unausfüllbar wird.</li>
+  <li>Ein Feld, das im PDF schreibgeschützt ist, lässt sich im Kiosk nicht ändern, auch wenn <span class="ui">Im Kiosk änderbar</span> an ist.</li>
+  <li>Ein gesperrtes Feld ist nicht markiert, auch nicht als Pflichtfeld.</li>
+  <li>Wechseln Sie den Feldtyp auf <span class="ui">Auswahlliste</span>, entfällt die Vorbelegung des Feldes.</li>
+  <li>Ein Feld ohne besonderen Typ und ohne Vorbelegung braucht keinen Eintrag. Die App legt ihn nur an, wenn etwas eingestellt ist.</li>
+</ul>
+</details>
+
+<h3 id="foto-anhaenge-details">Foto-Anhänge im Einzelnen</h3>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Foto-Anhänge erlauben</span></td><td>aus</td><td>Blendet über der Fußleiste eine Leiste mit <span class="ui">Foto hinzufügen</span> ein. Sobald ein Foto da ist, zeigt ein Zähler den Stand (z.&nbsp;B. 1/3). Das Einschalten gehört zu Pro.
+      Ein Workflow mit Foto-Anhängen gehört nicht zur Free-Stufe.</td></tr>
+  <tr><td><span class="ui">Maximal 3 Fotos</span></td><td>3</td><td>Von 1 bis 10. Ist die Höchstzahl erreicht, verschwindet der Knopf.</td></tr>
+</table>
+<ul>
+  <li>Auf einem iPad mit Kamera öffnet der Knopf die Kamera. Ohne Kamera, etwa in der Verwaltungsstation am Mac, wählt der Besucher aus der Fotomediathek.</li>
+  <li>Die App verkleinert jedes Foto auf höchstens 1600 Pixel Kantenlänge und richtet es nach der Aufnahme-Ausrichtung aus. Vorschaubilder lassen sich einzeln löschen.</li>
+  <li>Beim Absenden hängt die App jedes Foto als eigene A4-Seite an das PDF, nach den Formularseiten, mit der Zeile „Anhang 1 von 3“. Das Foto ist darauf eingepasst.</li>
+  <li>Fotos sind kein Pflichtfeld: Es gibt keine Mindestzahl.</li>
+  <li>Bei einem Entwurf werden die Fotos mit gesichert.</li>
+</ul>
+<div class="box"><p>Die Auswahl der Feldtypen und der Vorbelegung gilt nur für Textfelder. Kontrollkästchen und Optionsfelder bedient der Kiosk durch Antippen.</p></div>
+
+<h2 id="aus-dem-pdf-uebernommen">Was die App aus dem PDF übernimmt (ab 1.1.3)</h2>
+<p>PDF-Werkzeuge wie PDF24, Acrobat oder LibreOffice speichern Einstellungen am Feld. Die App liest sie direkt aus der PDF-Datei, führt aber kein JavaScript aus.
+Sie erkennt nur die bekannten Standardaufrufe.</p>
+<table>
+  <tr><th>Im PDF eingestellt</th><th>Was die App daraus macht</th></tr>
+  <tr><td>Feld ist als Pflicht markiert</td><td><span class="ui">Pflichtfelder</span>-Schalter an. Ausnahme: Ist das Feld zugleich schreibgeschützt und ohne „heute“-Vorbelegung, bleibt der Schalter aus, weil niemand es füllen könnte.</td></tr>
+  <tr><td>Feld ist schreibgeschützt</td><td>Der Kiosk lässt es nicht ändern und markiert es nicht.</td></tr>
+  <tr><td>Datumsformat (Acrobat-Formatskript für ein reines Datum)</td><td>Feldtyp <span class="ui">Datum (Picker)</span> mit diesem Format. Formate mit Uhrzeit übernimmt die App nicht, weil der Kalender nur den Tag wählt.</td></tr>
+  <tr><td>Zahlformat (Acrobat-Skript für Zahl oder Prozent)</td><td>Feldtyp <span class="ui">Zahl</span>.</td></tr>
+  <tr><td>Beim Öffnen mit heutigem Datum füllen (PDF24 „Mit heutigem Datum füllen“ oder ein einfaches Dokument-Skript mit <code>util.printd</code>)</td><td><span class="ui">Automatisch ausfüllen</span> auf <span class="ui">Datum heute</span>, Feldtyp Datum.</td></tr>
+  <tr><td>Auswahlliste mit Optionen</td><td>Der Kiosk öffnet die große Auswahl mit diesen Optionen. Es gibt dafür keinen Eintrag unter <span class="ui">Feldtypen</span>.</td></tr>
+</table>
+<details id="q-wann-die-app-das-uebernimmt-und-wann-nicht"><summary>Wann die App das übernimmt und wann nicht</summary>
+<ul>
+  <li>Sie liest die Einstellungen beim <strong>ersten Wählen</strong> des PDFs und beim <strong>Ersetzen</strong>, dort nur für <strong>neue</strong> Feldnamen.</li>
+  <li>Felder, die Sie schon in der App eingestellt haben, überschreibt die App nie, auch nicht beim Ersetzen.</li>
+  <li>Das Unterschriftsfeld bleibt außen vor.</li>
+  <li>Schreibschutz und Auswahllisten liest der Kiosk bei jedem Öffnen frisch aus dem PDF. Ändern Sie sie im PDF und ersetzen die Vorlage, wirken sie sofort.</li>
+  <li>Skripte mit anderer Logik, etwa berechnete Felder oder Prüfungen, führt die App nicht aus.</li>
+</ul>
+</details>
 
 <h2 id="eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</h2>
 <p>Tippen Sie auf <span class="ui">Laufstart</span>, um <span class="ui">Eingaben bei Laufstart</span> festzulegen, z.&nbsp;B. ein Kennzeichen oder eine Auftragsnummer.
@@ -312,6 +536,91 @@ Nummernformat. Die Werte stehen danach als Variable <code>{var:Name}</code> zur 
 <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>. Verwenden Sie immer ein Zeit-Token oder eine Variable, sonst ersetzt jedes
 neue Dokument das vorherige; die App warnt in diesem Fall. Variablen eignen sich gut für Ordner, z.&nbsp;B.
 <code>Fahrzeuge/{var:Kennzeichen}</code>.</p>
+
+<h2 id="zustellziele-im-detail">Zustellziele im Detail</h2>
+<p>Unter jedem Schritt hängen seine Ziele (<span class="ui">+ Ziel</span>, im Editor unter <span class="ui">Zustellziele</span>). Jedes Ziel hat eine Verbindung, einen Unterordner, einen Dateinamen
+und optional ein Ersatzziel. Mehrere Ziele liefern parallel, jedes mit eigenem Pfad und Namen.</p>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Konnektor</span> (Verbindung)</td><td>die erste Verbindung; in Free der lokale Ordner</td><td>Wohin die Datei geht. Wechseln Sie bei einem aktiven Workflow in Free auf ein Server-Ziel, blockiert die App das mit einem Hinweis.
+      Wechseln Sie auf eine Nicht-E-Mail-Verbindung, entfallen die E-Mail-Angaben des Ziels.</td></tr>
+  <tr><td><span class="ui">Unterordner</span></td><td>leer</td><td>Ordner unterhalb der Basis der Verbindung. Leer = direkt in die Basis. Entfällt bei E-Mail und Webhook.</td></tr>
+  <tr><td><span class="ui">Ordner durchsuchen</span> (ab 1.1.3)</td><td>—</td><td>Nur bei SharePoint, SMB, FTP und SFTP. Zeigt die Ordner des Servers. Die Auswahl ersetzt den festen Anfang des Unterordners;
+      Segmente ab dem ersten Platzhalter bleiben stehen. Aus <code>Fahrzeuge/{var:Kennzeichen}</code> wird mit dem gewählten Ordner <code>Archiv/Fahrzeuge</code> also
+      <code>Archiv/Fahrzeuge/{var:Kennzeichen}</code>.</td></tr>
+  <tr><td><span class="ui">Dateiname</span></td><td><code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code></td><td>Name der Datei. Bei E-Mail-Zielen trägt der Abschnitt die Überschrift <span class="ui">Name des Anhangs</span> statt <span class="ui">Pfad und Dateiname</span>, einen Unterordner gibt es dort nicht.</td></tr>
+  <tr><td><span class="ui">Ersatzziel</span></td><td><span class="ui">Keines</span></td><td>Verbindung, an die dieselbe Datei geht, wenn das Hauptziel nicht klappt (siehe unten).</td></tr>
+  <tr><td><span class="ui">Upload-Phase</span></td><td><span class="ui">Beide</span></td><td>Nur sichtbar bei Entwürfen oder mehrphasigen Workflows. <span class="ui">Zwischenstand</span>: das Ziel bekommt nur Zwischenstände. <span class="ui">Abschluss</span>: nur die endgültige Fassung.</td></tr>
+  <tr><td><span class="ui">Bei erneutem Upload</span></td><td><span class="ui">Original überschreiben</span></td><td>Nur bei Entwürfen oder mehrphasigen Workflows. <span class="ui">Original überschreiben</span> friert Ordner und Dateiname beim ersten Upload ein, der Abschluss ersetzt dieselbe Datei.
+      <span class="ui">Versionen behalten</span> löst bei jedem Upload einen neuen Namen auf.</td></tr>
+  <tr><td><span class="ui">Ziel entfernen</span> (ab 1.1.3)</td><td>—</td><td>Entfernt das Ziel samt Verbindung, Ordner, Dateiname und E-Mail-Angaben nach einer Rückfrage.</td></tr>
+</table>
+<h3 id="platzhalter-in-namen">Platzhalter in Ordner und Dateiname</h3>
+<p>Das <kbd>+</kbd>-Menü neben dem Feld fügt Platzhalter ein. Die Vorschau unter dem Feld zeigt das Ergebnis mit dem Beispielwert 4711 für alle Variablen.</p>
+<table>
+  <tr><th>Platzhalter</th><th>Ergebnis</th></tr>
+  <tr><td><code>{workflowName}</code>, <code>{formName}</code></td><td>Name des Workflows. Beide sind gleichwertig.</td></tr>
+  <tr><td><code>{stepName}</code></td><td>Name des Schritts. Beim Kombi-PDF ist es der feste Name „Kombiniert“ (in der englischen App „Combined“).</td></tr>
+  <tr><td><code>{var:Name}</code>, <code>{field:Name}</code></td><td>Wert einer Variablen: Start-Eingabe oder PDF-Feld mit diesem Namen. Beide Schreibweisen sind gleichwertig.</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code>, <code>{yyyy-MM}</code>, <code>{HHmmss}</code></td><td>Datum und Uhrzeit des Absendens. Jedes andere Datumsmuster in Klammern geht ebenfalls.</td></tr>
+</table>
+<details id="q-was-die-app-mit-werten-und-leeren-variablen-macht"><summary>Was die App mit Werten und leeren Variablen macht</summary>
+<ul>
+  <li><strong>Unzulässige Zeichen</strong> in Werten ersetzt die App durch „-“: <code>/ \ : * ? &quot; &lt; &gt; | # % &amp; { }</code> sowie Zeilenumbrüche. Der Wert „Müller &amp; Söhne“
+      wird im Dateinamen zu „Müller - Söhne“. In Mail-Betreff, Mail-Text und Listen-Werten bleiben Werte unverändert.</li>
+  <li><strong>Pfade:</strong> Doppelte und führende Schrägstriche entfallen. Ein Segment aus nur Punkten („..“) wird zu „-“. Ein Feldwert kann den Ordner also nicht aus der Basis herausschieben.</li>
+  <li><strong>Leerer Name:</strong> Ist der aufgelöste Dateiname leer, nimmt die App den Workflow-Namen. Fehlt die Endung <code>.pdf</code>, hängt sie sie an.</li>
+  <li><strong>Leere Variable:</strong> Bleibt eine Variable in Ordner oder Dateiname leer, etwa weil ein optionales Feld nicht ausgefüllt wurde, hängt die App <code>_HHmmss_</code> und die
+      ersten sechs Zeichen der Lauf-Kennung an den Namen, zum Beispiel <code>_142305_1A2B3C</code>. So überschreiben sich zwei Läufe nicht.</li>
+  <li><strong>Unbekannte Variable:</strong> Verweist ein Platzhalter auf einen Namen, den es nicht gibt, wird er leer ersetzt. Das Feld zeigt dazu eine orange Warnung.</li>
+  <li><strong>Eingefroren:</strong> Beim Einreihen werden Datum, Ordner und Name aufgelöst. Ein späterer Zwischenstand desselben Laufs mit <span class="ui">Original überschreiben</span> verwendet denselben Namen.</li>
+</ul>
+</details>
+<details id="q-warnungen-am-ziel"><summary>Warnungen am Ziel</summary>
+<ul>
+  <li><strong>Dateiname und Unterordner enthalten weder ein Zeit-Token noch eine Variable:</strong> Jedes neue Dokument ersetzt das vorherige am Ziel. Als eindeutig gelten Variablen und Muster mit Stunde, Minute
+      oder Sekunde. Ein reines Datum (<code>{yyyy-MM-dd}</code>) unterscheidet zwei Dokumente desselben Tages nicht.</li>
+  <li><strong><span class="ui">Versionen behalten</span> ohne eindeutiges Token:</strong> Die erneuten Uploads überschreiben sich trotzdem.</li>
+  <li>Für Mail- und Webhook-Ziele gibt es die Überschreib-Warnung nicht, sie überschreiben nichts.</li>
+</ul>
+</details>
+<h3 id="ersatzziel">Ersatzziel</h3>
+<ul>
+  <li><strong>Wann:</strong> Die Zustellung scheitert dauerhaft (zum Beispiel falsche Anmeldedaten, Ordner nicht vorhanden), oder sie scheitert zum dritten Mal. Bei dauerhaftem Fehler wird das Ziel sofort
+      umgestellt, bei vorübergehenden Fehlern nach dem dritten Versuch. Zugestellt wird dann beim nächsten Versuch der Warteschlange.</li>
+  <li><strong>Was:</strong> Dieselbe Datei geht mit demselben Ordner und Dateinamen an die Ersatz-Verbindung. Das Ersatzziel hat selbst kein Ersatzziel.</li>
+  <li><strong>E-Mail:</strong> Wechselt das Ziel von Nicht-Mail auf Mail (zum Beispiel NAS auf Mail), gelten Empfänger, Betreff und Text der Ersatz-Verbindung. Bei Mail auf Mail bleiben Ihre Angaben am Ziel.
+      Hat die Ersatz-Verbindung keinen Standard-Empfänger, lässt sich der Workflow nicht aktivieren, außer das Hauptziel ist eine E-Mail mit eigenem Empfänger.</li>
+  <li>In der Warteschlange steht dann „… nicht erreichbar, weiter an Ersatzziel: …“.</li>
+</ul>
+
+<h2 id="eingaben-laufstart-detail">Eingaben beim Laufstart im Detail</h2>
+<p>Auf der Leinwand fügen Sie am Knoten <span class="ui">Laufstart</span> mit <span class="ui">Eingabefeld hinzufügen</span> Eingaben hinzu. Der Kiosk fragt sie in einem Fenster <span class="ui">Bevor Sie beginnen</span> ab, <em>vor</em> dem Formular.
+Die Werte stehen als Variablen zur Verfügung. Die App trägt sie <strong>nicht</strong> in PDF-Felder ein.</p>
+<table>
+  <tr><th>Einstellung</th><th>Standard</th><th>Wirkung</th></tr>
+  <tr><td><span class="ui">Bezeichnung — dem Kiosk-Nutzer über dem Feld angezeigt</span></td><td>leer</td><td>Beschriftung im Kiosk. Bei Pflichtfeldern steht ein roter Stern dahinter.</td></tr>
+  <tr><td><span class="ui">Variablenname — in Templates als {var:…} nutzbar</span></td><td>leer</td><td>Name der Variablen. Er muss im ganzen Workflow eindeutig sein, auch gegenüber den PDF-Feldnamen. Die Leinwand warnt bei Doppelten.</td></tr>
+  <tr><td><span class="ui">Typ</span></td><td><span class="ui">Freitext</span></td><td><span class="ui">Freitext</span>, <span class="ui">Zahl</span>, <span class="ui">Datum (Picker)</span> oder <span class="ui">Auswahlliste</span>.</td></tr>
+  <tr><td><span class="ui">Erforderlich</span></td><td>an</td><td>Pflichtfeld: <span class="ui">Weiter</span> bleibt gesperrt, bis ein Wert da ist.</td></tr>
+  <tr><td><span class="ui">Auswahlmöglichkeiten</span></td><td>—</td><td>Nur bei Auswahllisten, eine Option pro Zeile. Eine Auswahlliste ohne nutzbare Option zeigt der Kiosk nicht an, sie gilt dann als optional.</td></tr>
+  <tr><td><span class="ui">Format-Maske — optional, prüft die Eingabe</span></td><td>leer</td><td>Nur bei Freitext und Zahl. <code>#</code> Ziffer, <code>A</code> Großbuchstabe, <code>a</code> beliebiger Buchstabe, <code>?</code> beliebiges Zeichen,
+      <code>*</code> beliebige Folge, <code>\</code> maskiert. Beispiel <code>####</code> oder <code>PO-####</code>. Reine Ziffernmasken öffnen den Ziffernblock.
+      Passt die Eingabe nicht, steht „Der Wert entspricht nicht dem erwarteten Format (####).“</td></tr>
+  <tr><td><span class="ui">Standardwert — optional, im Kiosk vorausgefüllt</span></td><td>leer</td><td>Vorbelegung des Feldes im Kiosk.</td></tr>
+  <tr><td><span class="ui">Hilfetext — im Kiosk unter dem Feld angezeigt</span></td><td>leer</td><td>Erklärung unter dem Feld.</td></tr>
+</table>
+<ul>
+  <li><strong>Datum:</strong> Ein Datumsfeld ist mit dem heutigen Datum vorbelegt. Es wird als <code>yyyy-MM-dd</code> gespeichert, zum Beispiel 2026-12-24. Dieses Format stellt der Editor nicht ein.</li>
+  <li><strong>Wann das Fenster erscheint:</strong> Bei jedem frischen Lauf, auch wenn alle Eingaben optional sind. Bei einem fortgesetzten Lauf mit Fortschritt nur, wenn eine Pflichteingabe noch keinen Wert hat und der Lauf noch in Bearbeitung ist. Ein gespeicherter Entwurf fragt nicht erneut.</li>
+  <li><strong>Reihenfolge:</strong> Zuerst der Datenschutzhinweis (falls aktiv, nur bei frischem Lauf), dann <span class="ui">Bevor Sie beginnen</span>, dann das Formular.</li>
+  <li><strong><span class="ui">Abbrechen</span></strong> im Fenster verwirft den unberührten Lauf und geht zum Start. Ist das Formular das automatisch geöffnete einzige aktive Formular, entfällt der Knopf,
+      weil er nur im Kreis führen würde. Das gilt auch für <span class="ui">Abbrechen</span> im Datenschutzhinweis.</li>
+  <li><strong>Anzeigename:</strong> Der Name des Laufs in Listen wie <span class="ui">Dokument fortsetzen</span> setzt sich aus Workflow-Name und dem Wert der Schlüssel-Variablen zusammen. Standard ist die erste definierte Variable.</li>
+</ul>
+<p>Wie PDF-Felder zu Variablen werden: Beim Absenden übernimmt die App alle <em>nicht leeren</em> Feldwerte in die Variablen des Laufs.
+Ein nicht angehaktes einzelnes Kontrollkästchen liefert „Nein“ und gilt als nicht leer, ein angehaktes „Ja“ (hat das Kästchen im PDF einen eigenen Exportwert, etwa „Akzeptiert“, liefert es diesen). Eine Optionsfeld-Gruppe liefert den Exportwert der gewählten Option.
+Eine Gruppe ohne Auswahl liefert nichts. Die Werte stehen sofort in Dateiname, Ordner, Mail-Betreff und Listen-Spalten zur Verfügung.</p>
 
 <h2 id="datenschutzhinweis">Datenschutzhinweis</h2>
 <p>Unter <span class="ui">Workflow-Einstellungen</span> › <span class="ui">Datenschutzhinweis</span> schalten Sie <span class="ui">Datenschutzhinweis anzeigen</span> ein.
@@ -394,6 +703,169 @@ Die Einstellung heißt <span class="ui">Mehrphasiges Dokument</span> und gehört
   <li>Ziele mit <span class="ui">Original überschreiben</span> ersetzen den ersten Upload durch die abgeschlossene Version.</li>
 </ul>
 
+<h2 id="kiosk-verhalten">Im Kiosk: so verhält sich ein Formular</h2>
+<p>Dieser Abschnitt beschreibt ein einzelnes Formular ohne Entwurf-Funktion. Was sich mit <span class="ui">Entwürfe erlauben</span> ändert, steht unter <a href="#entwuerfe">Entwürfe</a>.</p>
+
+<h3 id="kiosk-oeffnen">Öffnen</h3>
+<ul>
+  <li><strong>Kachel oder Auto-Home:</strong> Sind mehrere Workflows aktiv, wählen Besucher eine Kachel. Ist genau ein Workflow aktiv und die Einstellung <span class="ui">Einziges aktives Formular automatisch öffnen</span> an (Standard),
+      öffnet der Kiosk das Formular ohne Auswahl. Dieser Zustand heißt Auto-Home.</li>
+  <li><strong>Auto-Home ohne „Zurück“:</strong> Solange niemand etwas berührt hat, fehlt der Knopf <span class="ui">Zurück</span>. Der Inaktivitäts-Timer läuft erst nach der ersten Eingabe, ein unberührtes Formular fragt nie „Sind Sie noch da?“.
+      Aktivieren Sie in der Verwaltung einen zweiten Workflow oder schalten die Einstellung aus, während jemand das Formular bedient, bleibt es offen und bekommt <span class="ui">Zurück</span> (ab 1.1.3). Ein unberührtes Auto-Home folgt der Änderung sofort.</li>
+  <li><strong>Auto-Home und Entwürfe:</strong> Gibt es bei einem Workflow mit Entwürfen offene Entwürfe, bleibt der Startbildschirm stehen, damit sie erreichbar sind.</li>
+  <li><strong>Reihenfolge beim Öffnen:</strong> 1. Datenschutzhinweis (falls aktiv), 2. <span class="ui">Bevor Sie beginnen</span> (falls Start-Eingaben), 3. das Formular.
+      Lässt sich das PDF nicht laden (Vorlage fehlt oder ist unlesbar), steht „Formular konnte nicht geladen werden. Bitte wenden Sie sich an das Personal.“</li>
+  <li><strong>Vorbelegung:</strong> Beim ersten Öffnen setzt die App die Werte aus <span class="ui">Automatisch ausfüllen</span> ein (ab 1.1.3).</li>
+</ul>
+
+<h3 id="kiosk-ausfuellen">Ausfüllen</h3>
+<ul>
+  <li><strong>Textfelder</strong> tippen Besucher direkt ins PDF. Felder mit Typ Datum, Zahl oder Auswahlliste öffnen stattdessen ihr Eingabefenster mit <span class="ui">Übernehmen</span> und <span class="ui">Abbrechen</span>.</li>
+  <li><strong>Kontrollkästchen und Optionsfelder</strong> schaltet ein Tipp um.</li>
+  <li><strong>Gesperrte Felder</strong> (schreibgeschützt im PDF oder gesperrte Vorbelegung) lassen sich nicht ändern.</li>
+  <li>Über dem Formular steht der Titel; bei mehr als einer Seite „Seite 1 von 3“.</li>
+  <li><strong>Fotos</strong> fügt die Leiste über der Fußleiste hinzu (siehe Foto-Anhänge).</li>
+</ul>
+
+<h3 id="kiosk-absenden">Absenden und Prüfung</h3>
+<table>
+  <tr><th>Zustand</th><th>Knopf unten rechts</th><th>Ein Tipp bewirkt</th></tr>
+  <tr><td>Alles vollständig</td><td><span class="ui">Senden</span>, bei vorhandenen Unterschriftsbereichen <span class="ui">Jetzt absenden</span>, farbig</td><td>Absenden (siehe unten)</td></tr>
+  <tr><td>Pflichtfelder fehlen</td><td>derselbe Knopf, grau</td><td>Meldung <span class="ui">Noch nicht vollständig</span>, nach <span class="ui">OK</span> Sprung zum ersten fehlenden Feld</td></tr>
+  <tr><td>Nur Pflicht-Unterschrift fehlt</td><td>grau, daneben „Bitte im Formular unterschreiben“</td><td>Scrollt zum ersten offenen Bereich</td></tr>
+  <tr><td>Während des Sendens</td><td>Fortschrittsanzeige</td><td>nichts, auch <span class="ui">Zurück</span> ist gesperrt</td></tr>
+</table>
+<ul>
+  <li><strong>Zusätzlicher Empfänger:</strong> Hat ein Ziel eine E-Mail-Verbindung mit der Option <span class="ui">Nach zusätzlichem Empfänger fragen</span>, fragt ein Fenster vor dem Absenden nach einer Adresse. Es bleibt leer, wenn niemand eine Kopie braucht.
+      Zwischenstände fragen nie.</li>
+  <li><strong>Fehler:</strong> Scheitert das Absenden, erscheint „Das Formular konnte nicht gespeichert werden: …“. Das Formular bleibt ausgefüllt und offen, die Unterschriften sind wieder sichtbar. Der Besucher kann es erneut versuchen.</li>
+</ul>
+
+<h3 id="kiosk-zurueck">Zurück, Verwerfen und Timeout</h3>
+<table>
+  <tr><th>Situation</th><th>Ergebnis</th></tr>
+  <tr><td><span class="ui">Zurück</span>, Formular unberührt</td><td>Sofort zum Startbildschirm. Der leere Lauf wird gelöscht.</td></tr>
+  <tr><td><span class="ui">Zurück</span>, etwas eingegeben, unterschrieben oder fotografiert (ohne Entwürfe)</td><td>Rückfrage <span class="ui">Erfasste Dokumente verwerfen?</span> mit <span class="ui">Verwerfen</span> und <span class="ui">Abbrechen</span>: „Ihre Eingaben, Unterschriften und Fotos in diesem Formular gehen verloren.“ Nach <span class="ui">Verwerfen</span> ist alles weg.</td></tr>
+  <tr><td><span class="ui">Zurück</span> mit Entwürfen</td><td>Keine Rückfrage. Die App sichert den Stand als Entwurf. Lässt er sich nicht sichern, fragt sie mit der Fehlermeldung und verwirft erst nach <span class="ui">Verwerfen</span>.</td></tr>
+  <tr><td>Ruhe bis zum Timeout</td><td>Es erscheint <span class="ui">Sind Sie noch da?</span> mit „Das Formular wird in 20 Sekunden zurückgesetzt.“ Jede Berührung, auch <span class="ui">Weiter ausfüllen</span>, setzt die Uhr zurück. Läuft sie ab, geht der Kiosk zum Start. Mit Entwürfen sichert er vorher den Stand.</td></tr>
+  <tr><td>Timeout ohne Entwürfe</td><td>Die Eingaben gehen verloren. Der angefangene Lauf bleibt als Rest in der Datenbank und wird nach einem Tag aufgeräumt. Niemand setzt ihn fort.</td></tr>
+  <tr><td>Dasselbe nach Eingabe im Auto-Home</td><td>Nach dem Reset öffnet der Kiosk ein neues, leeres Formular.</td></tr>
+</table>
+<ul>
+  <li><strong>Dauer:</strong> Pro Workflow <span class="ui">Inaktivitäts-Timeout</span> (1 bis 60 Minuten), bei „globale Einstellung“ der Wert aus den Einstellungen: Standard 3 Minuten, einstellbar von 1 bis 30 Minuten oder <span class="ui">Kein Timeout (nie zurücksetzen)</span>.
+      Der Wert im Workflow hat Vorrang. Die Warnung selbst dauert immer 20 Sekunden.</li>
+  <li><strong>Hintergrund:</strong> Wechselt die App mit einem Entwurf-Formular in den Hintergrund, sichert sie den Stand (und lädt ihn hoch, wenn <span class="ui">Bei Timeout automatisch hochladen</span> an ist und etwas eingegeben wurde).</li>
+</ul>
+
+<h3 id="kiosk-checkliste">Mehrere Schritte: die Checkliste</h3>
+<ul>
+  <li>Bei mehr als einem Schritt öffnet sich eine Checkliste. <span class="ui">Ausfüllen</span> öffnet das Formular als Vollbild, dort heißt der linke Knopf <span class="ui">Abbrechen</span> und der rechte <span class="ui">Fertig</span>.</li>
+  <li><span class="ui">Fertig</span> sichert die Eingaben, rendert das PDF dieses Schritts und kehrt zur Checkliste zurück. Der Schritt zeigt „Ausgefüllt — zum erneuten Ausfüllen tippen“.
+      Er lässt sich erneut öffnen, die Eingaben sind noch da. Gesendet wird noch nichts. <span class="ui">Fertig</span> prüft wie <span class="ui">Senden</span>, ob Pflichtfelder und Pflicht-Unterschriften vollständig sind.</li>
+  <li>Erst <span class="ui">Abschließen</span> auf der Checkliste reiht alle erledigten Schritte ein. Der Knopf ist gesperrt, bis alle erforderlichen Schritte erledigt sind und mindestens einer erledigt ist.
+      Darunter steht, was noch fehlt.</li>
+  <li><span class="ui">Zurück</span> auf der Checkliste fragt <span class="ui">Erfasste Dokumente verwerfen?</span>, sobald ein Schritt erledigt ist: „Bereits gescannte oder ausgefüllte Dokumente dieses Vorgangs gehen verloren.“</li>
+</ul>
+
+<h3 id="kiosk-danke">Danke-Bildschirm</h3>
+<ul>
+  <li>Nach dem Absenden erscheint <span class="ui">Vielen Dank!</span>, darunter Ihre <span class="ui">Abschlussmeldung</span>, falls Sie eine eingetragen haben, und „Zurück zum Start in 5 s …“. Ein Tipp irgendwo beendet das Warten sofort.</li>
+  <li>Statustext, online: „Ihr Formular wird übermittelt.“ Ohne Netz: „Ihr Formular wurde gespeichert und wird übertragen, sobald der Server wieder erreichbar ist.“
+      Bei einem Workflow mit Checkliste steht „Ihre Dokumente …“.</li>
+  <li>Danach geht der Kiosk zum Startbildschirm. Im Auto-Home öffnet er sofort ein neues leeres Formular.</li>
+</ul>
+
+<h2 id="nach-dem-absenden">Nach dem Absenden</h2>
+<p>Beim Tippen auf <span class="ui">Senden</span> läuft diese Kette. Bricht ein Schritt ab, bleibt das Formular mit allen Eingaben offen.</p>
+<ol>
+  <li><strong>Zustellweg prüfen:</strong> Hat der Workflow keinen, stoppt die App, bevor etwas gespeichert wird (Meldung siehe oben).</li>
+  <li><strong>Flatten:</strong> Die App rendert jede Seite in ein neues PDF, mit den eingetragenen Werten, den Unterschriften als Bild und den Foto-Seiten am Ende.
+      Markierungen, Unterschrifts-Boxen und echte Unterschriftsfelder sind nicht dabei. Das Ergebnis ist flach und nicht mehr editierbar.</li>
+  <li><strong>Variablen:</strong> Die nicht leeren Feldwerte werden zu Variablen des Laufs. Damit lösen sich Dateiname, Ordner, Mail-Betreff und Listen-Spalten auf.</li>
+  <li><strong>Einreihen:</strong> Pro Schritt entsteht ein Auftrag mit allen Zielen des Schritts (dazu je einer für Kombi-PDF und Listen-Export). Die Datei liegt zuerst im Postausgang des Geräts, dann erst der Eintrag.
+      So gibt es keinen Auftrag ohne Datei.</li>
+  <li><strong>Lauf abschließen:</strong> Der Lauf gilt als erledigt, sein Arbeitsordner mit Eingaben, Unterschriften und Fotos wird gelöscht. Ausnahme: Bei einem Workflow mit Entwürfen bewahrt <span class="ui">Letzte Dokumente anzeigen</span> das fertige PDF.</li>
+  <li>Danke-Bildschirm.</li>
+</ol>
+<details id="q-lokale-kopie"><summary>Lokale Kopie</summary>
+<p>Mit <span class="ui">Lokale Kopie behalten</span> legt die App je Schritt eine Datei in einem Ordner mit dem Namen des Workflows ab. Der Name der Datei lautet <code>&lt;Workflow&gt;_&lt;Schritt&gt;_&lt;Zeitstempel&gt;.pdf</code>
+(der Zeitstempel ist die Unix-Zeit in Sekunden), nicht wie das Ziel. Die Kopie entsteht beim Einreihen, unabhängig von den Zielen und ihrer Upload-Phase. Sie zählt als Zustellweg.</p>
+</details>
+<details id="q-warteschlange-wiederholung-ersatzziel"><summary>Warteschlange, Wiederholung, Ersatzziel</summary>
+<ul>
+  <li>Die Zustellung läuft im Hintergrund. Ist das Ziel nicht erreichbar, versucht die App es weiter. Die Wartezeit wächst von etwa 30 Sekunden (verdoppelt sich je Versuch) bis höchstens eine Stunde.</li>
+  <li>Hat ein Auftrag mehrere Ziele und klappt nur ein Teil, gilt er als teilweise zugestellt. Die übrigen Ziele werden weiter versucht.</li>
+  <li>Dauerhafte Fehler (etwa ein gelöschter Konnektor) wiederholt die App nicht. Der Auftrag steht dann auf „fehlgeschlagen“, bis jemand eingreift. Mit einem Ersatzziel wird das Ziel sofort umgestellt, die Datei geht dann beim nächsten Versuch dorthin.</li>
+  <li>Mehr dazu unter <a href="verbindungen.html#warteschlange">Warteschlange</a>.</li>
+</ul>
+</details>
+<details id="q-archiv"><summary>Archiv</summary>
+<p>Ist ein Auftrag zugestellt, verschiebt die App die Datei aus dem Postausgang ins Archiv des Geräts. Archiv und zugehörige Einträge der Warteschlange räumt sie nach der Aufbewahrungsfrist auf
+(Standard 30 Tage, einstellbar in den <a href="einstellungen.html">Einstellungen</a>). Die Frist beginnt mit der Zustellung, nicht mit dem Absenden.</p>
+</details>
+<details id="q-was-die-app-wann-aufraeumt"><summary>Was die App wann aufräumt</summary>
+<table>
+  <tr><th>Was</th><th>Wann entfernt</th></tr>
+  <tr><td>Angefangener Lauf ohne Entwurf</td><td>nach einem Tag ohne Änderung</td></tr>
+  <tr><td>Entwurf (wartender Lauf bei Entwürfen)</td><td>nach den Tagen aus den Einstellungen, Standard 30, 0 = nie</td></tr>
+  <tr><td>Offener Lauf eines mehrphasigen Workflows</td><td>nach <span class="ui">Offene Läufe nach n Tagen verwerfen</span>, sonst nie</td></tr>
+  <tr><td>Abgeschlossener Lauf</td><td>nach der Archiv-Aufbewahrung; mit <span class="ui">Letzte Dokumente anzeigen</span> nach der Zahl der letzten Dokumente</td></tr>
+  <tr><td>Läufe eines gelöschten Workflows</td><td>beim nächsten Aufräumen</td></tr>
+</table>
+<p>Läufe, auf die noch ein nicht zugestellter Auftrag zeigt, löscht die App nie.</p>
+</details>
+
+<h2 id="beispiel-workflows">Beispiel-Workflows</h2>
+<p>Alle Beispiele mit erfundenen Daten. Die Einstellungen sind Vorschläge, kein Muss.</p>
+
+<details id="q-1-besucherformular-am-empfang-ein-geraet-kostenlos"><summary>1. Besucherformular am Empfang, ein Gerät, kostenlos</summary>
+<ul>
+  <li><strong>Ziel:</strong> Besucher füllen ein PDF aus und unterschreiben. Das Ergebnis liegt in der Dateien-App.</li>
+  <li><strong>Einstellungen:</strong> ein PDF-Formular-Schritt; <span class="ui">Lokale Kopie behalten</span> oder ein Ziel mit dem lokalen Ordner; <span class="ui">Unterschrift erforderlich</span> an; Pflichtfelder: Name, Firma, Besuchte Person.
+      Feld „Datum“ mit <span class="ui">Datum heute</span>, <span class="ui">Im Kiosk änderbar</span> aus. <span class="ui">Pflichtfelder markieren</span> an. Datenschutzhinweis an. Dateiname <code>Besuch_{var:Name}_{yyyy-MM-dd_HHmmss}.pdf</code>.</li>
+  <li><strong>Im Kiosk:</strong> Nur dieser Workflow ist aktiv, also öffnet er automatisch. Besucher sehen zuerst den Datenschutzhinweis mit <span class="ui">Weiter</span>, dann das Formular mit orangen Pflichtfeldern.
+      Nach dem Unterschreiben und <span class="ui">Jetzt absenden</span> erscheint der Dank, nach 5 Sekunden steht ein leeres Formular bereit.</li>
+  <li><strong>Gut zu wissen:</strong> Besucher mit Namen „Müller &amp; Söhne“ landen als „Müller - Söhne“ im Dateinamen. Das Feld Name lässt sich nicht leer lassen, es ist Pflicht.</li>
+</ul>
+</details>
+<details id="q-2-uebergabeprotokoll-fahrzeug-mit-zwei-unterschriften"><summary>2. Übergabeprotokoll Fahrzeug mit zwei Unterschriften</summary>
+<ul>
+  <li><strong>Ziel:</strong> Übergeber und Übernehmer unterschreiben auf demselben PDF.</li>
+  <li><strong>Einstellungen:</strong> Start-Eingabe „Kennzeichen“ (Typ <span class="ui">Freitext</span>, Format-Maske <code>AA-AA ###</code>; Variablenname Kennzeichen), PDF mit Feldern.
+      <span class="ui">Bereiche im PDF antippen …</span>: zwei Bereiche, „Übergeber“ und „Übernehmer“, beide <span class="ui">Pflicht</span>. Ziel: SharePoint, Unterordner <code>Fahrzeuge/{var:Kennzeichen}</code>, Dateiname
+      <code>Uebergabe_{var:Kennzeichen}_{yyyy-MM-dd}.pdf</code>. Ersatzziel: eine E-Mail-Verbindung mit Standard-Empfänger.</li>
+  <li><strong>Im Kiosk:</strong> Vor dem Formular fragt „Bevor Sie beginnen“ nach dem Kennzeichen, z.&nbsp;B. XY-AB 123. Unterschreiben beide, ist der Knopf farbig.
+      Fehlt eine Unterschrift, steht neben dem Knopf „Bitte unterschreiben (1 offen)“.</li>
+  <li><strong>Gut zu wissen:</strong> Mit einem reinen Datum im Dateinamen würde ein zweites Protokoll für dasselbe Kennzeichen am selben Tag das erste ersetzen. Wollen Sie das nicht, nehmen Sie
+      <code>{yyyy-MM-dd_HHmmss}</code>. Ist SharePoint nicht erreichbar, wechselt das Ziel nach dem dritten Fehlversuch (bei einem dauerhaften Fehler sofort) auf die E-Mail, die Datei geht beim nächsten Versuch raus.</li>
+</ul>
+</details>
+<details id="q-3-schadensmeldung-mit-fotos"><summary>3. Schadensmeldung mit Fotos</summary>
+<ul>
+  <li><strong>Einstellungen:</strong> <span class="ui">Foto-Anhänge erlauben</span> an, <span class="ui">Maximal 3 Fotos</span> auf 5 gestellt (Pro). Pflichtfelder: Auftragsnummer, Beschreibung. Feld „Auftragsnummer“ als <span class="ui">Zahl</span>.
+      Feld „Erfasst von“ mit <span class="ui">Gerätename</span>. Zwei Ziele: SFTP und lokaler Ordner.</li>
+  <li><strong>Im Kiosk:</strong> Die Fotoleiste zeigt zuerst nur den Knopf. Nach dem ersten Foto erscheint der Zähler 1/5 und steigt mit jedem Foto, nach dem fünften verschwindet der Knopf. Das PDF hat danach fünf zusätzliche A4-Seiten mit „Anhang 1 von 5“ usw.</li>
+  <li><strong>Gut zu wissen:</strong> Die Fotos stehen nur im PDF. Als Variable gibt es sie nicht. Einen Mindestwert für Fotos gibt es nicht.</li>
+</ul>
+</details>
+<details id="q-4-pruefprotokoll-mit-entwurf-auf-einem-persoenlichen-ipad"><summary>4. Prüfprotokoll mit Entwurf auf einem persönlichen iPad</summary>
+<ul>
+  <li><strong>Einstellungen:</strong> <span class="ui">Entwürfe erlauben</span> an, <span class="ui">Beim Abschließen bestätigen lassen</span> an, <span class="ui">Bei Timeout automatisch hochladen</span> aus. Pflichtfelder: Anlage, Datum.
+      Feld „Datum“ mit <span class="ui">Datum heute</span> (änderbar). Ziel: SMB, Unterordner <code>Pruefungen/{yyyy-MM}</code>.</li>
+  <li><strong>Im Kiosk:</strong> Die Person füllt halb aus, tippt <span class="ui">Entwurf</span> › <span class="ui">Als Entwurf speichern</span>, geht zurück und macht später unter <span class="ui">Dokument fortsetzen</span> weiter. Das Datum steht beim Fortsetzen unverändert da,
+      die Vorbelegung überschreibt nichts. <span class="ui">Abschließen</span> verlangt alle Pflichtfelder und fragt zur Sicherheit nach.</li>
+  <li><strong>Gut zu wissen:</strong> Ein Entwurf, der 30 Tage unverändert bleibt, wird verworfen, wenn Sie die Frist nicht anders gestellt haben.</li>
+</ul>
+</details>
+<details id="q-5-zwei-formulare-in-einer-checkliste-mit-kombi-pdf"><summary>5. Zwei Formulare in einer Checkliste mit Kombi-PDF</summary>
+<ul>
+  <li><strong>Einstellungen:</strong> zwei PDF-Formular-Schritte „Antrag“ und „Einverständnis“, der zweite <span class="ui">Erforderlich</span> aus. Je Schritt Ziele; zusätzlich <span class="ui">Kombi-PDF</span> mit einem Ziel.
+      Einleitung auf der Checkliste: „Bitte füllen Sie den Antrag aus. Das Einverständnis ist freiwillig.“</li>
+  <li><strong>Im Kiosk:</strong> Die Checkliste zeigt zwei Zeilen, die zweite mit „Optional“. Nach dem Antrag ist <span class="ui">Abschließen</span> schon aktiv. Ein Kombi-PDF enthält dann nur den Antrag.</li>
+  <li><strong>Gut zu wissen:</strong> Jeder Schritt hat eigene Markierungs-Einstellungen und eigene Pflichtfelder.</li>
+</ul>
+</details>
+
 <h2 id="testen">Testen</h2>
 <p>Für reine Formular-Workflows gibt es keinen eigenen Testlauf. Aktivieren Sie den Workflow, füllen Sie ihn einmal im Kiosk aus und
 prüfen Sie das Ergebnis im Ziel, beim lokalen Ordner in der Dateien-App. Scan-Schritte und Abläufe haben eigene Testfunktionen
@@ -402,7 +874,7 @@ prüfen Sie das Ergebnis im Ziel, beim lokalen Ordner in der Dateien-App. Scan-S
   <nav class="pager"><a href="erste-schritte.html">← Erste Schritte</a><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen →</a></nav>
   <footer>
     <strong>Alle Hilfeseiten</strong>
-    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
+    <ul><li><a href="./">Übersicht</a></li><li><a href="erste-schritte.html">Erste Schritte</a></li><li><a href="formulare.html">Formulare</a></li><li><a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a></li><li><a href="ablaeufe.html">Abläufe</a></li><li><a href="beispiele.html">Beispiel-Abläufe</a></li><li><a href="variablen.html">Variablen</a></li><li><a href="datenlisten.html">Datenlisten</a></li><li><a href="scannen.html">Scannen und Texterkennung</a></li><li><a href="anwesenheit.html">Anwesenheit</a></li><li><a href="verbindungen.html">Verbindungen</a></li><li><a href="flotte.html">Mehrere iPads</a></li><li><a href="mdm-intune.html">MDM und Intune</a></li><li><a href="einstellungen.html">Einstellungen</a></li><li><a href="lizenz.html">Lizenz</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">Im App Store ansehen</a></p>
     Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. „Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, „iPad“ und „App Store“ Marken von Apple Inc.<br>
     <a href="../../impressum.html">Impressum</a> · <a href="../privacy.html">Datenschutz</a> · <a href="../eula.html">EULA</a> ·

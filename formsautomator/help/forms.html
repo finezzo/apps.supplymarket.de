@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/formulare.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=4eb1b40319" data-page="forms.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=9061c2eb6f" data-page="forms.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Forms</div>
   <h1>Fill in and sign PDF forms</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#which-pdfs-work">Which PDFs work</a></li><li><a href="#messages-on-import">Messages on import</a></li><li><a href="#pdf-without-form-fields">PDF without form fields</a></li><li><a href="#create-a-form">Create a form</a></li><li><a href="#the-workflow-list">The workflow list</a></li><li><a href="#the-canvas">The canvas</a></li><li><a href="#activate">Activating: what the app checks</a></li><li><a href="#exports-combined-pdf-and-sharepoint-list">Exports: combined PDF and SharePoint list</a></li><li><a href="#fields-required-fields-and-field-types">Fields, required fields and field types</a></li><li><a href="#photo-attachments">Photo attachments</a></li><li><a href="#signatures">Signatures</a></li><li><a href="#inputs-at-start-and-file-names">Inputs at start and file names</a></li><li><a href="#privacy-notice">Privacy notice</a></li><li><a href="#workflow-settings">Workflow settings</a></li><li><a href="#drafts">Drafts</a></li><li><a href="#multi-phase-documents">Multi-phase documents</a></li><li><a href="#testing">Testing</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#which-pdfs-work">Which PDFs work</a></li><li><a href="#messages-on-import">Messages on import</a></li><li><a href="#pdf-without-form-fields">PDF without form fields</a></li><li><a href="#create-a-form">Create a form</a></li><li><a href="#the-workflow-list">The workflow list</a></li><li><a href="#the-canvas">The canvas</a></li><li><a href="#activate">Activating: what the app checks</a></li><li><a href="#exports-combined-pdf-and-sharepoint-list">Exports: combined PDF and SharePoint list</a></li><li><a href="#fields-required-fields-and-field-types">Fields, required fields and field types</a></li><li><a href="#photo-attachments">Photo attachments</a></li><li><a href="#signatures">Signatures</a></li><li><a href="#step-editor">The step editor in detail</a></li><li><a href="#adopted-from-pdf">What the app takes from the PDF (from 1.1.3)</a></li><li><a href="#inputs-at-start-and-file-names">Inputs at start and file names</a></li><li><a href="#destinations-in-detail">Delivery destinations in detail</a></li><li><a href="#run-start-inputs-detail">Inputs at run start in detail</a></li><li><a href="#privacy-notice">Privacy notice</a></li><li><a href="#workflow-settings">Workflow settings</a></li><li><a href="#drafts">Drafts</a></li><li><a href="#multi-phase-documents">Multi-phase documents</a></li><li><a href="#kiosk-behavior">In the kiosk: how a form behaves</a></li><li><a href="#after-submitting">After submitting</a></li><li><a href="#example-workflows">Example workflows</a></li><li><a href="#testing">Testing</a></li></ol></nav>
 
 <h2 id="which-pdfs-work">Which PDFs work</h2>
 <ul>
@@ -251,15 +251,23 @@ and which variables will point to nothing afterwards: file names, folders and te
 
 <h2 id="activate">Activating: what the app checks</h2>
 <p>The app only turns on the <span class="ui">Active</span> switch (in the list and in the workflow settings) if the workflow is complete.
-Otherwise it shows a note with the next step:</p>
+Otherwise it shows a note with the next step. The checks run in this order, and the first message wins:</p>
+<ol>
+  <li><strong>PDF template:</strong> a PDF form step without a template. “At least one PDF form step doesn’t have a PDF template yet. Please choose a PDF on the canvas first.”</li>
+  <li><strong>Steps:</strong> no step. “This workflow has no steps yet. Please add at least one scan or PDF form step first.”</li>
+  <li><strong>Delivery path:</strong> neither <span class="ui">Keep local copy</span> nor a destination on a step, on the combined PDF, or a list export with a column mapping. If there is no connection yet, the note about
+      <span class="ui">Connections</span> comes first.</li>
+  <li><strong>Email destinations:</strong> every email destination needs a recipient on the destination or a default recipient on the connection. The recipient on the destination must consist of valid, fixed addresses,
+      separated by commas, semicolons or spaces. Placeholders are not possible. An email fallback destination needs a default recipient on its connection, unless it takes over the recipients of an email main destination.</li>
+  <li><strong>Free tier:</strong> a workflow with server destinations or a list export, scan steps, photo attachments, a multi-phase document, a flow, attendance or more than three steps cannot be activated.
+      Also, only one workflow can be active. The message names the triggering reason.</li>
+</ol>
 <ul>
-  <li>No step: “This workflow has no steps yet. Please add at least one scan or PDF form step first.”</li>
-  <li>A PDF form step without a template: “… doesn’t have a PDF template yet. Please choose a PDF on the canvas first.”</li>
-  <li>No destination: tap <span class="ui">+ Destination</span> under a step or turn on <span class="ui">Keep local copy</span>. If there is no connection yet,
-      the note first points to <span class="ui">Connections</span>.</li>
-  <li>Email destination without a recipient (neither in the destination nor as the connection's default recipient) or with an invalid address: enter fixed addresses,
-      separated by commas. Placeholders are not possible for recipients.</li>
-  <li>Free tier: only one workflow active at a time, and no Pro features (see <a href="license.html">License</a>).</li>
+  <li><strong>Already active but incomplete:</strong> if you later remove the last destination, the workflow stays active. The workflow settings then show an orange warning with the missing step. The kiosk then rejects submitting and shows
+      “The form could not be saved: No delivery destination is set up for this workflow — the document was not submitted. Please contact the staff.” The entries stay in the form.</li>
+  <li><strong>Import and sync:</strong> an active workflow that arrives through import or sync without steps, without a delivery path or with an email destination without a valid recipient is set to inactive.</li>
+  <li><strong>What the app does not check:</strong> whether the server is reachable, whether the credentials are right, whether the folder exists, and whether placeholders point to existing variables. These only show up on the first send, in the queue
+      and in the warnings on the field. Fill in the form once in the kiosk after setting up.</li>
 </ul>
 
 <h2 id="exports-combined-pdf-and-sharepoint-list">Exports: combined PDF and SharePoint list</h2>
@@ -278,13 +286,29 @@ Otherwise it shows a note with the next step:</p>
 </ul>
 <p>To remove one, press and hold the node and choose <span class="ui">Remove combined PDF</span> or <span class="ui">Remove list export</span>.</p>
 
+<h3 id="export-details">Combined PDF and SharePoint list: details</h3>
+<ul>
+  <li><strong>Combined PDF:</strong> the app merges the finished PDFs of all steps, in the workflow’s order. Steps that were skipped are missing from the result. <code>{stepName}</code> is “Combined” (“Kombiniert” in the German app).
+      Without destinations on the combined node, no combined PDF is created. With <span class="ui">Keep local copy</span> the app additionally stores a file <code>&lt;Workflow&gt;_Combined_&lt;timestamp&gt;.pdf</code>.</li>
+  <li><strong>SharePoint list, columns:</strong> each mapped column gets the resolved value of its template. You set the type per column: <span class="ui">Text</span>, <span class="ui">Number</span>, <span class="ui">Date</span> or <span class="ui">Yes/No</span>.
+      Columns whose value resolves to empty are not written.</li>
+  <li><strong>Without a column mapping</strong> nothing happens: the export then counts neither as a delivery path nor creates a row. The app warns if no list is chosen or the saved list does not match the
+      site of the connection. <span class="ui">Discard mapping</span> resets it.</li>
+  <li><strong>Row per run:</strong> with a normal submit, one row is created. With drafts and multi-phase workflows, the first upload (interim version) creates the row, and the completion changes it with
+      <span class="ui">Update the entry on completion</span> (default on). With the switch off, the row stays unchanged after completion.</li>
+  <li><strong>Offline:</strong> the completion update waits until the row from the interim version has been created, and is then caught up.</li>
+  <li><strong>Free tier:</strong> a list export counts as a server destination and is not part of Free.</li>
+</ul>
+
 <h2 id="fields-required-fields-and-field-types">Fields, required fields and field types</h2>
 <p>Tap a PDF step on the canvas. In the step editor you set:</p>
 <figure class="crop"><img src="images/formulare-feldtypen.webp" alt="Step editor with “Highlighting in kiosk” and “Field types”" loading="lazy"><figcaption>In the step editor: highlighting of empty fields in the kiosk and, per field, the type (e.g. date with picker or number) and “Fill in automatically”.</figcaption></figure>
 <figure class="device"><img src="images/formulare-markierung.webp" alt="Form in the kiosk with required fields highlighted in orange" loading="lazy"><figcaption>In the kiosk, empty required fields are highlighted in orange. At the bottom, the app shows how many are still missing.</figcaption></figure>
 <ul>
   <li><span class="ui">Required fields</span>: one switch per field. If one is missing, the kiosk shows e.g. <span class="ui">1 required field is still missing</span> and jumps there when tapped.</li>
-  <li><span class="ui">Field types</span>: text fields can be a date (with calendar), a number or a choice list. The kiosk then shows the matching input instead of the keyboard.</li>
+  <li><span class="ui">Field types</span>: text fields can be a date (with calendar), a number or a choice list. The kiosk then shows the matching input instead of the keyboard.
+      With <span class="ui">Fill in automatically</span> (from 1.1.3) the kiosk enters the date, time, device name, location, workflow name or a fixed text when it is first opened.
+      Details under <a href="#field-types-and-prefill">Field types and Fill in automatically</a>.</li>
   <li><span class="ui">Photo attachments</span>: visitors add photos (Pro); they are appended to the PDF as extra pages. You set the maximum (see <a href="#photo-attachments">Photo attachments</a>).</li>
   <li><span class="ui">Replace PDF…</span>: upload a new version of the form. Required fields, field types and signatures are kept as long as the field names stay the same.</li>
 </ul>
@@ -300,9 +324,206 @@ and take a photo with the camera or choose one from the photo library. The photo
       signature should appear. Ideally, create a (read-only) text field in the PDF as a placeholder.</li>
   <li><strong>Several signatures</strong> (e.g. transferor and recipient): <span class="ui">Tap areas in the PDF …</span>. Each area gets a role and
       can be required or optional. Drag areas to move them; resize them at the bottom right corner.</li>
-  <li>People sign with a finger or Apple Pencil. The signature is embedded permanently in the PDF.</li>
+  <li>People sign with a finger or Apple Pencil. The signature is embedded permanently in the PDF (<a href="#signature-in-pdf">How the signature gets into the PDF</a>).</li>
 </ul>
 <figure class="device"><img src="images/formulare-kiosk.webp" alt="Filled-in form in the kiosk with signatures" loading="lazy"><figcaption>In the kiosk: fill in fields, sign in the document, send.</figcaption></figure>
+
+<h2 id="step-editor">The step editor in detail</h2>
+<p>Tap a PDF form step on the canvas to open its editor. This section lists what each setting does and what visitors see in the kiosk.
+Anything that only applies from version 1.1.3 is marked.</p>
+
+<h3 id="step-and-template">Step and PDF template</h3>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Step name — shown on the kiosk checklist</span></td><td>empty</td>
+      <td>Name of the step. It appears on the checklist, is available as <code>{stepName}</code> in file names and folders, and is the title of the form when it opens
+          from a checklist. A workflow with a single form shows the workflow name or the <span class="ui">Kiosk headline</span> instead.</td></tr>
+  <tr><td><span class="ui">Instructions — optional note before filling in</span></td><td>empty</td>
+      <td>Short text in the step row on the checklist (at most three lines visible). The field only appears when the workflow has several steps.
+          A single form opens directly, so an instruction would have nowhere to show.</td></tr>
+  <tr><td><span class="ui">Required</span></td><td>on</td>
+      <td>Only with several steps. A required step must be done before <span class="ui">Complete</span> unlocks on the checklist. Optional steps carry the tag <span class="ui">Optional</span>.
+          At least one step must be done, otherwise <span class="ui">Complete</span> stays locked.</td></tr>
+  <tr><td><span class="ui">Allow zooming in the form</span></td><td>on</td>
+      <td>On: visitors can zoom the PDF up to four times. Off: the PDF stays at page width and zooming is locked. Multi-page PDFs scroll continuously, single pages stay fixed.</td></tr>
+  <tr><td><span class="ui">Choose PDF…</span> / <span class="ui">Replace PDF…</span></td><td>—</td>
+      <td>See below. The row above shows how many fields the app found in the PDF.</td></tr>
+</table>
+<details id="q-replacing-the-pdf-what-stays-what-goes"><summary>Replacing the PDF: what stays, what goes</summary>
+<p><span class="ui">Replace PDF…</span> checks the new file first. A password-protected PDF or one without pages is rejected, and the current template stays as it is.
+Only then does the app store the new template and delete the old one.</p>
+<ul>
+  <li><strong>Kept</strong> if the field name still exists in the new PDF: the required-field switch, field type and <span class="ui">Fill in automatically</span>.
+      Entries for fields that no longer exist are dropped.</li>
+  <li><strong>Signature field:</strong> if the chosen field is missing from the new PDF, it is set to <span class="ui">None</span>.</li>
+  <li><strong>Signature areas:</strong> areas on pages the new PDF no longer has are dropped. The app does not change an area’s position on its page.
+      If the page layout shifted, place the areas again.</li>
+  <li><strong>New fields</strong> take their settings from the PDF (see <a href="#adopted-from-pdf">What the app takes from the PDF</a>).
+      Fields that were already in the old PDF keep the setting you made in the app.</li>
+  <li><strong>Warning:</strong> if the file name, subfolder or list columns refer to fields missing from the new PDF, the app names them in a note.
+      Those parts stay empty when sending.</li>
+  <li>When you choose a template for the very first time, the app proposes a signature field and sets <span class="ui">Signature required</span> to on if it recognizes one, otherwise to off.
+      When you replace the PDF later, it does not touch that switch.</li>
+</ul>
+</details>
+
+<h3 id="signature-settings">Signature</h3>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Signature required</span></td><td>on</td>
+      <td>On: the kiosk shows a signature area, and the form can only be submitted once signed. Off: no signature area, unless you set your own areas.</td></tr>
+  <tr><td><span class="ui">Signature field</span>, <span class="ui">Tap in the form …</span>, <span class="ui">Choose from list</span></td><td><span class="ui">None</span></td>
+      <td>The rectangle of this PDF field becomes the signature area. The list shows all fields of the PDF with type and page. The field does not appear under
+          <span class="ui">Required fields</span>, because the signature fills it.</td></tr>
+  <tr><td><span class="ui">Tap areas in the PDF …</span></td><td>no areas</td>
+      <td>Your own signature areas, also in PDFs without form fields. As soon as at least one area exists, only these areas apply. <span class="ui">Signature required</span> and
+          <span class="ui">Signature field</span> are then ignored, and the app shows a note.</td></tr>
+</table>
+<details id="q-how-the-app-decides-where-the-signature-goes"><summary>How the app decides where the signature goes</summary>
+<ol>
+  <li>If there are own areas, they apply, each with its own <span class="ui">Required</span> setting.</li>
+  <li>Otherwise, with <span class="ui">Signature required</span> on: the rectangle of the chosen field, shrunk by 2 points on each side.</li>
+  <li>If no field is chosen or found: an area at the bottom right of the last page, 210 × 80 points.</li>
+  <li>With <span class="ui">Signature required</span> off and no areas: no signature.</li>
+</ol>
+<p>The app hides genuine PDF signature fields (from PDF24 or Acrobat) in the kiosk and in the finished PDF (from 1.1.3). A cross or any own appearance of the field
+therefore shows neither under the signature nor in the result. The field’s position and name remain usable.</p>
+</details>
+<details id="q-setting-your-own-signature-areas"><summary>Setting your own signature areas</summary>
+<ul>
+  <li>Tap the spot in the PDF. An area appears there, at most 240 points wide (at most 42 percent of the page width) and 64 points high,
+      named “Signature 1”, “Signature 2” and so on. Page through multi-page PDFs with the page bar.</li>
+  <li>Tap an area to select it. Then drag to move it and drag the bottom-right corner to resize it.
+      The minimum size is 30 × 18 points, and the area stays within the page. Tapping an empty spot deselects.</li>
+  <li>In the list below the PDF, enter the <span class="ui">Role (e.g. transferor)</span>. It shows in the kiosk before the note “Tap to sign”. New areas first carry the role “Signature 1” and so on; clear the field and only the note remains.</li>
+  <li><span class="ui">Required</span> off: the area may stay empty. Swipe left in the list to delete an area.</li>
+</ul>
+</details>
+<details id="signature-in-pdf"><summary>What visitors experience when signing</summary>
+<ul>
+  <li>The PDF shows a box “Tap to sign”, with the role in front if you set one. A tap opens the signature window.</li>
+  <li>The drawing pad has the aspect ratio of the signature area, limited to between 1.5:1 and 4:1 (from 1.1.3). That stops signatures from coming out too tall
+      and lets them fill the area better.</li>
+  <li><span class="ui">Done</span> only becomes active once the drawing counts as a signature. A tap or a short wobble is not enough (minimum extent 24 points).
+      If the drawing is too small, “That is too little — please sign within the field.” appears. <span class="ui">Delete</span> clears the pad, <span class="ui">Cancel</span> closes the window.</li>
+  <li>The finished signature appears as a stamp in the area. A tap on it opens the window again, and a new signature replaces the old one.</li>
+  <li>In the finished PDF the signature sits in the area as an image, fitted to its aspect ratio and centered.</li>
+  <li>While required signatures are missing, the text to the left of the button at the bottom reads <span class="ui">Please sign in the form</span>, or <span class="ui">Please sign (2 remaining)</span> with several required areas.
+      A tap on <span class="ui">Send</span> scrolls to the first open area.</li>
+</ul>
+</details>
+
+<h3 id="required-fields-behavior">Required fields</h3>
+<p>Under <span class="ui">Required fields</span> there is one switch per field. The signature field and push buttons are not listed.
+If you turn nothing on, everything is optional. If the PDF already has required fields set in a PDF tool, the app adopts them when you first choose it (from 1.1.3).</p>
+<table>
+  <tr><th>Field kind in the PDF</th><th>Counts as filled when …</th></tr>
+  <tr><td>Text field, choice list</td><td>there is something in it after trimming spaces</td></tr>
+  <tr><td>Checkbox</td><td>it is ticked</td></tr>
+  <tr><td>Radio buttons (group)</td><td>one option is selected</td></tr>
+</table>
+<details id="q-how-the-kiosk-reports-missing-required-fields"><summary>How the kiosk reports missing required fields</summary>
+<ul>
+  <li><strong>Footer:</strong> if something is missing, <span class="ui">1 required field is still missing</span> or <span class="ui">3 required fields are still missing</span> shows at the bottom left in orange, with the names of the first four below.
+      A tap scrolls to the first missing field and outlines it for about two and a half seconds.</li>
+  <li><strong>Names for visitors:</strong> the app first uses the field’s tooltip from the PDF. If there is none, it tidies up the field name:
+      “txtVorname” becomes “Vorname”, “Adresse_Zeile2” becomes “Adresse Zeile 2”. Names containing spaces stay as they are. If you enter a tooltip in Acrobat or PDF24,
+      the messages are easiest to understand.</li>
+  <li><strong>Send button:</strong> it is never locked, only grey while something is missing. A tap shows <span class="ui">Not complete yet</span> with “Required fields: …” (up to eight names, then “…”)
+      and “Open signatures: n”. After <span class="ui">OK</span> the kiosk jumps to the first missing field. If only a signature is missing, there is no message and the view scrolls straight to the area.</li>
+  <li>The check runs about once a second and also after every tap on a checkbox or radio button and after every entry in a date, number or choice window.</li>
+</ul>
+</details>
+
+<h3 id="highlighting-in-kiosk">Highlighting in the kiosk (from 1.1.3)</h3>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Highlight required fields</span></td><td>on</td><td>Empty required fields are tinted orange.</td></tr>
+  <tr><td><span class="ui">Highlight optional fields</span></td><td>off</td><td>Empty optional fields are tinted blue.</td></tr>
+</table>
+<ul>
+  <li>The highlight disappears as soon as the field is filled in. It is display only and never ends up in the finished PDF.</li>
+  <li>Not highlighted: buttons, signature fields, hidden fields, fields that are read-only in the PDF, locked prefills and the chosen signature field.</li>
+  <li>The setting applies per step. In a workflow with several forms, set it in each step separately.</li>
+  <li>With both switches off, nothing is highlighted. The footer listing the missing required fields is unaffected.</li>
+</ul>
+
+<h3 id="field-types-and-prefill">Field types and Fill in automatically</h3>
+<p>Under <span class="ui">Field types</span> you see all text fields of the PDF (without the signature field). Checkboxes, radio buttons and choice lists of the PDF have no setting here.</p>
+<table>
+  <tr><th>Field type</th><th>Default</th><th>Effect in the kiosk</th></tr>
+  <tr><td><span class="ui">Free text (default)</span></td><td>yes</td><td>Normal keyboard entry.</td></tr>
+  <tr><td><span class="ui">Date (picker)</span></td><td></td><td>A tap on the field opens a calendar. The chosen date is entered in the field’s format, <code>dd.MM.yyyy</code> if none is given
+      (e.g. 24.12.2026). The app only takes another format from the PDF (see below). The editor has no setting for it.</td></tr>
+  <tr><td><span class="ui">Number</span></td><td></td><td>A tap opens a number pad. <span class="ui">Apply</span> only becomes active when the entry is a number. A comma as decimal separator
+      is accepted and stays in the field as typed.</td></tr>
+  <tr><td><span class="ui">Choice list</span></td><td></td><td>A tap opens a list with your options. You define them below, one per line, and the order applies in the kiosk as well.
+      With no options, the kiosk shows “No options configured …” and nothing can be chosen.</td></tr>
+</table>
+<p>A PDF’s own <strong>dropdown field</strong> opens the same large selection with the options from the PDF without any setting (from 1.1.3).
+If you chose a type of your own for a field, your setting applies.</p>
+
+<p><strong>Fill in automatically (from 1.1.3)</strong> puts a value into an <em>empty</em> text field when a new form is first opened. The option does not exist for a choice list.</p>
+<table>
+  <tr><th>Option</th><th>Value entered</th></tr>
+  <tr><td><span class="ui">Off</span></td><td>nothing (default)</td></tr>
+  <tr><td><span class="ui">Today's date</span></td><td>today’s date, in the field’s format for a field of type date, otherwise <code>dd.MM.yyyy</code></td></tr>
+  <tr><td><span class="ui">Current time</span></td><td>the time in the format <code>HH:mm</code> (24 hours)</td></tr>
+  <tr><td><span class="ui">Device name</span></td><td>the device name from the kiosk settings</td></tr>
+  <tr><td><span class="ui">Device location</span></td><td>the location from the kiosk settings</td></tr>
+  <tr><td><span class="ui">Workflow name</span></td><td>the name of the workflow</td></tr>
+  <tr><td><span class="ui">Fixed text</span></td><td>your text from <span class="ui">Text for the field</span></td></tr>
+</table>
+<details id="q-rules-for-filling-in-automatically"><summary>Rules for filling in automatically</summary>
+<ul>
+  <li><strong>Only on first open.</strong> A saved draft keeps its entries, and the prefill overwrites nothing. A field that already has a value stays untouched as well.</li>
+  <li><strong>Empty value:</strong> if the value is empty, for example because no location is set for <span class="ui">Device location</span>, the field stays empty and can be filled in.</li>
+  <li><span class="ui">Editable in kiosk</span> (default on, shown once a prefill is chosen): off locks the field if a value was entered. With an empty value
+      it stays fillable, so an empty required field can never become impossible to fill.</li>
+  <li>A field that is read-only in the PDF cannot be changed in the kiosk, even if <span class="ui">Editable in kiosk</span> is on.</li>
+  <li>A locked field is not highlighted, not even as a required field.</li>
+  <li>If you switch the field type to <span class="ui">Choice list</span>, the field’s prefill is dropped.</li>
+  <li>A field with no special type and no prefill needs no entry. The app only creates one when something is set.</li>
+</ul>
+</details>
+
+<h3 id="photo-attachments-detail">Photo attachments in detail</h3>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Allow photo attachments</span></td><td>off</td><td>Shows a bar above the footer with <span class="ui">Add photo</span>. As soon as there is a photo, a counter shows the count (e.g. 1/3). Turning it on is part of Pro.
+      A workflow with photo attachments is not part of the Free tier.</td></tr>
+  <tr><td><span class="ui">Up to 3 photos</span></td><td>3</td><td>From 1 to 10. Once the maximum is reached, the button disappears.</td></tr>
+</table>
+<ul>
+  <li>On an iPad with a camera, the button opens the camera. Without a camera, for example on the management station on a Mac, the visitor picks from the photo library.</li>
+  <li>The app scales each photo to at most 1600 pixels on the long edge and corrects its orientation. Thumbnails can be deleted one by one.</li>
+  <li>On submit, the app appends each photo to the PDF as its own A4 page, after the form pages, with the line “Attachment 1 of 3”. The photo is fitted to the page.</li>
+  <li>Photos are not a required field: there is no minimum number.</li>
+  <li>With a draft, the photos are saved too.</li>
+</ul>
+<div class="box"><p>The choice of field types and prefill only applies to text fields. The kiosk handles checkboxes and radio buttons by tapping.</p></div>
+
+<h2 id="adopted-from-pdf">What the app takes from the PDF (from 1.1.3)</h2>
+<p>PDF tools such as PDF24, Acrobat or LibreOffice store settings on the field. The app reads them directly from the PDF file but does not run JavaScript.
+It only recognizes the well-known standard calls.</p>
+<table>
+  <tr><th>Set in the PDF</th><th>What the app makes of it</th></tr>
+  <tr><td>Field is marked required</td><td><span class="ui">Required fields</span> switch on. Exception: if the field is also read-only and has no “today” prefill, the switch stays off, because nobody could fill it in.</td></tr>
+  <tr><td>Field is read-only</td><td>The kiosk does not allow changes and does not highlight it.</td></tr>
+  <tr><td>Date format (Acrobat format script for a pure date)</td><td>Field type <span class="ui">Date (picker)</span> with that format. The app does not take formats with a time, because the calendar only picks the day.</td></tr>
+  <tr><td>Number format (Acrobat script for number or percent)</td><td>Field type <span class="ui">Number</span>.</td></tr>
+  <tr><td>Fill with today’s date on opening (PDF24 “Fill with today’s date” or a simple document script using <code>util.printd</code>)</td><td><span class="ui">Fill in automatically</span> set to <span class="ui">Today's date</span>, field type date.</td></tr>
+  <tr><td>Choice list with options</td><td>The kiosk opens the large selection with these options. There is no entry for it under <span class="ui">Field types</span>.</td></tr>
+</table>
+<details id="q-when-the-app-takes-this-over-and-when-not"><summary>When the app takes this over and when not</summary>
+<ul>
+  <li>It reads the settings when you <strong>first choose</strong> the PDF and when you <strong>replace</strong> it, the latter only for <strong>new</strong> field names.</li>
+  <li>Fields you have already set up in the app are never overwritten, not even when replacing.</li>
+  <li>The signature field is left out.</li>
+  <li>The kiosk reads read-only status and choice lists fresh from the PDF every time it opens. If you change them in the PDF and replace the template, they take effect at once.</li>
+  <li>Scripts with other logic, such as calculated fields or validations, are not run by the app.</li>
+</ul>
+</details>
 
 <h2 id="inputs-at-start-and-file-names">Inputs at start and file names</h2>
 <p>Tap <span class="ui">Run start</span> to define <span class="ui">Inputs at run start</span>, e.g. a licence plate or an order number. These fields are asked
@@ -312,6 +533,91 @@ The values are then available as the variable <code>{var:Name}</code>.</p>
 <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>. Always use a time token or a variable, otherwise each new document
 replaces the previous one; the app warns you in that case. Variables work well for folders, e.g.
 <code>Vehicles/{var:LicensePlate}</code>.</p>
+
+<h2 id="destinations-in-detail">Delivery destinations in detail</h2>
+<p>A step’s destinations hang below it (<span class="ui">+ Destination</span>, in the editor under <span class="ui">Delivery destinations</span>). Each destination has a connection, a subfolder, a file name
+and optionally a fallback destination. Several destinations deliver in parallel, each with its own path and name.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Connector</span> (connection)</td><td>the first connection; in Free the local folder</td><td>Where the file goes. If you switch an active workflow to a server destination in Free, the app blocks it with a note.
+      If you switch to a non-email connection, the destination’s email details are dropped.</td></tr>
+  <tr><td><span class="ui">Subfolder</span></td><td>empty</td><td>Folder below the connection’s base. Empty means straight into the base. Not available for email and webhook.</td></tr>
+  <tr><td><span class="ui">Browse folders</span> (from 1.1.3)</td><td>—</td><td>Only for SharePoint, SMB, FTP and SFTP. Shows the server’s folders. The choice replaces the fixed start of the subfolder;
+      segments from the first placeholder onward stay. With the chosen folder <code>Archiv/Fahrzeuge</code>, <code>Fahrzeuge/{var:Kennzeichen}</code> becomes
+      <code>Archiv/Fahrzeuge/{var:Kennzeichen}</code>.</td></tr>
+  <tr><td><span class="ui">File name</span></td><td><code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code></td><td>Name of the file. For email destinations the section is headed <span class="ui">Attachment name</span> instead of <span class="ui">Path and file name</span>, and there is no subfolder.</td></tr>
+  <tr><td><span class="ui">Fallback destination</span></td><td><span class="ui">None</span></td><td>Connection that receives the same file if the main destination fails (see below).</td></tr>
+  <tr><td><span class="ui">Upload phase</span></td><td><span class="ui">Both</span></td><td>Only visible with drafts or multi-phase workflows. <span class="ui">Interim</span>: the destination only gets interim versions. <span class="ui">Final</span>: only the final version.</td></tr>
+  <tr><td><span class="ui">On re-upload</span></td><td><span class="ui">Overwrite original</span></td><td>Only with drafts or multi-phase workflows. <span class="ui">Overwrite original</span> freezes folder and file name at the first upload, so the completion replaces the same file.
+      <span class="ui">Keep versions</span> resolves a new name on every upload.</td></tr>
+  <tr><td><span class="ui">Remove destination</span> (from 1.1.3)</td><td>—</td><td>Removes the destination with its connection, folder, file name and email details after a confirmation.</td></tr>
+</table>
+<h3 id="placeholders-in-names">Placeholders in folder and file name</h3>
+<p>The <kbd>+</kbd> menu next to the field inserts placeholders. The preview below the field shows the result with the sample value 4711 for all variables.</p>
+<table>
+  <tr><th>Placeholder</th><th>Result</th></tr>
+  <tr><td><code>{workflowName}</code>, <code>{formName}</code></td><td>Name of the workflow. Both are equivalent.</td></tr>
+  <tr><td><code>{stepName}</code></td><td>Name of the step. For the combined PDF it is the fixed name “Combined” (“Kombiniert” in the German app).</td></tr>
+  <tr><td><code>{var:Name}</code>, <code>{field:Name}</code></td><td>Value of a variable: a start input or a PDF field of that name. Both spellings are equivalent.</td></tr>
+  <tr><td><code>{yyyy-MM-dd}</code>, <code>{yyyy-MM-dd_HHmmss}</code>, <code>{yyyy-MM}</code>, <code>{HHmmss}</code></td><td>Date and time of submission. Any other date pattern in braces works as well.</td></tr>
+</table>
+<details id="q-what-the-app-does-with-values-and-empty-variables"><summary>What the app does with values and empty variables</summary>
+<ul>
+  <li><strong>Disallowed characters</strong> in values are replaced with “-”: <code>/ \ : * ? &quot; &lt; &gt; | # % &amp; { }</code> and line breaks. The value “Müller &amp; Söhne”
+      becomes “Müller - Söhne” in the file name. In email subject, email body and list values, values stay unchanged.</li>
+  <li><strong>Paths:</strong> duplicate and leading slashes are dropped. A segment made only of dots (“..”) becomes “-”. A field value therefore cannot push the folder out of the base.</li>
+  <li><strong>Empty name:</strong> if the resolved file name is empty, the app uses the workflow name. If the <code>.pdf</code> extension is missing, it appends it.</li>
+  <li><strong>Empty variable:</strong> if a variable in folder or file name stays empty, for example because an optional field was not filled in, the app appends <code>_HHmmss_</code> and the
+      first six characters of the run ID to the name, for example <code>_142305_1A2B3C</code>. That way two runs do not overwrite each other.</li>
+  <li><strong>Unknown variable:</strong> if a placeholder points to a name that does not exist, it is replaced with nothing. The field shows an orange warning for this.</li>
+  <li><strong>Frozen:</strong> date, folder and name are resolved when the document is queued. A later interim version of the same run with <span class="ui">Overwrite original</span> uses the same name.</li>
+</ul>
+</details>
+<details id="q-warnings-at-the-destination"><summary>Warnings at the destination</summary>
+<ul>
+  <li><strong>File name and subfolder contain neither a time token nor a variable:</strong> every new document replaces the previous one at the destination. Variables and patterns with hour, minute
+      or second count as unique. A plain date (<code>{yyyy-MM-dd}</code>) does not tell two documents of the same day apart.</li>
+  <li><strong><span class="ui">Keep versions</span> without a unique token:</strong> the repeated uploads overwrite each other all the same.</li>
+  <li>Email and webhook destinations do not get the overwrite warning, because they overwrite nothing.</li>
+</ul>
+</details>
+<h3 id="fallback-destination">Fallback destination</h3>
+<ul>
+  <li><strong>When:</strong> delivery fails permanently (for example wrong credentials, folder does not exist), or it fails for the third time. For a permanent error the destination is switched
+      at once, for temporary errors after the third attempt. The file is then delivered at the queue’s next attempt.</li>
+  <li><strong>What:</strong> the same file goes to the fallback connection with the same folder and file name. The fallback destination has no fallback of its own.</li>
+  <li><strong>Email:</strong> if the destination switches from non-mail to mail (for example NAS to mail), the recipients, subject and text of the fallback connection apply. For mail to mail, your details on the destination stay.
+      If the fallback connection has no default recipient, the workflow cannot be activated, unless the main destination is an email with its own recipient.</li>
+  <li>The queue then shows “… not reachable, continuing to fallback destination: …”.</li>
+</ul>
+
+<h2 id="run-start-inputs-detail">Inputs at run start in detail</h2>
+<p>On the canvas, add inputs at the <span class="ui">Run start</span> node with <span class="ui">Add input field</span>. The kiosk asks for them in a window <span class="ui">Before you start</span>, <em>before</em> the form.
+The values are available as variables. The app does <strong>not</strong> enter them into PDF fields.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Label — shown to the kiosk user above the field</span></td><td>empty</td><td>Caption in the kiosk. For required fields a red asterisk follows.</td></tr>
+  <tr><td><span class="ui">Variable name — used in templates as {var:…}</span></td><td>empty</td><td>Name of the variable. It must be unique across the whole workflow, including the PDF field names. The canvas warns about duplicates.</td></tr>
+  <tr><td><span class="ui">Type</span></td><td><span class="ui">Free text</span></td><td><span class="ui">Free text</span>, <span class="ui">Number</span>, <span class="ui">Date (picker)</span> or <span class="ui">Choice list</span>.</td></tr>
+  <tr><td><span class="ui">Required</span></td><td>on</td><td>Required field: <span class="ui">Next</span> stays locked until there is a value.</td></tr>
+  <tr><td><span class="ui">Choices</span></td><td>—</td><td>Only for choice lists, one option per line. The kiosk does not show a choice list without a usable option; it then counts as optional.</td></tr>
+  <tr><td><span class="ui">Format mask — optional, validates the entry</span></td><td>empty</td><td>Only for free text and number. <code>#</code> digit, <code>A</code> uppercase letter, <code>a</code> any letter, <code>?</code> any character,
+      <code>*</code> any run, <code>\</code> escapes. Example <code>####</code> or <code>PO-####</code>. Pure digit masks open the number pad.
+      If the entry does not fit, “The value does not match the expected format (####).” appears.</td></tr>
+  <tr><td><span class="ui">Default value — optional, prefilled in the kiosk</span></td><td>empty</td><td>Prefill of the field in the kiosk.</td></tr>
+  <tr><td><span class="ui">Help text — shown below the field in the kiosk</span></td><td>empty</td><td>Explanation below the field.</td></tr>
+</table>
+<ul>
+  <li><strong>Date:</strong> a date field is prefilled with today’s date. It is stored as <code>yyyy-MM-dd</code>, for example 2026-12-24. The editor has no setting for this format.</li>
+  <li><strong>When the window appears:</strong> on every fresh run, even if all inputs are optional. On a resumed run with progress, only if a required input still has no value and the run is still in progress. A saved draft does not ask again.</li>
+  <li><strong>Order:</strong> first the privacy notice (if active, only on a fresh run), then <span class="ui">Before you start</span>, then the form.</li>
+  <li><strong><span class="ui">Cancel</span></strong> in the window discards the untouched run and returns to the start. If the form is the automatically opened only active form, the button is hidden,
+      because it would only lead in a circle. The same applies to <span class="ui">Cancel</span> in the privacy notice.</li>
+  <li><strong>Display name:</strong> the run’s name in lists such as <span class="ui">Continue document</span> is made of the workflow name and the value of the key variable. The default is the first defined variable.</li>
+</ul>
+<p>How PDF fields become variables: on submit, the app copies all <em>non-empty</em> field values into the run’s variables.
+A single checkbox that is not ticked yields “Nein” and counts as non-empty, a ticked one yields “Ja” (if the checkbox has its own export value in the PDF, such as “Accepted”, it yields that). A radio group yields the export value of the selected option.
+A group with no selection yields nothing. The values are immediately available in file name, folder, email subject and list columns.</p>
 
 <h2 id="privacy-notice">Privacy notice</h2>
 <p>Under <span class="ui">Workflow settings</span> › <span class="ui">Privacy notice</span> turn on <span class="ui">Show privacy notice</span>.
@@ -394,6 +700,169 @@ The setting is called <span class="ui">Multi-phase document</span> and is part o
   <li>Destinations set to <span class="ui">Overwrite original</span> replace the first upload with the completed version.</li>
 </ul>
 
+<h2 id="kiosk-behavior">In the kiosk: how a form behaves</h2>
+<p>This section describes a single form without the draft feature. What changes with <span class="ui">Allow drafts</span> is under <a href="#drafts">Drafts</a>.</p>
+
+<h3 id="kiosk-opening">Opening</h3>
+<ul>
+  <li><strong>Tile or auto-home:</strong> if several workflows are active, visitors choose a tile. If exactly one workflow is active and the setting <span class="ui">Automatically open the only active form</span> is on (default),
+      the kiosk opens the form without a selection. This state is called auto-home.</li>
+  <li><strong>Auto-home has no “Back”:</strong> as long as nobody has touched anything, the <span class="ui">Back</span> button is missing. The inactivity timer only starts after the first entry; an untouched form never asks “Are you still there?”.
+      If you activate a second workflow in the admin area or turn the setting off while someone is using the form, it stays open and gets <span class="ui">Back</span> (from 1.1.3). An untouched auto-home follows the change at once.</li>
+  <li><strong>Auto-home and drafts:</strong> if a workflow with drafts has open drafts, the start screen stays, so they remain reachable.</li>
+  <li><strong>Order on opening:</strong> 1. privacy notice (if active), 2. <span class="ui">Before you start</span> (if there are start inputs), 3. the form.
+      If the PDF cannot be loaded (template missing or unreadable), “The form could not be loaded. Please contact a member of staff.” appears.</li>
+  <li><strong>Prefill:</strong> on first open the app enters the values from <span class="ui">Fill in automatically</span> (from 1.1.3).</li>
+</ul>
+
+<h3 id="kiosk-filling-in">Filling in</h3>
+<ul>
+  <li><strong>Text fields</strong> are typed straight into the PDF. Fields of type date, number or choice list open their input window with <span class="ui">Apply</span> and <span class="ui">Cancel</span> instead.</li>
+  <li><strong>Checkboxes and radio buttons</strong> toggle with a tap.</li>
+  <li><strong>Locked fields</strong> (read-only in the PDF, or a locked prefill) cannot be changed.</li>
+  <li>The title stands above the form; with more than one page, “Page 1 of 3”.</li>
+  <li><strong>Photos</strong> are added with the bar above the footer (see photo attachments).</li>
+</ul>
+
+<h3 id="kiosk-submitting">Submitting and checks</h3>
+<table>
+  <tr><th>State</th><th>Button bottom right</th><th>A tap does</th></tr>
+  <tr><td>All complete</td><td><span class="ui">Send</span>, with signature areas <span class="ui">Submit now</span>, colored</td><td>Submits (see below)</td></tr>
+  <tr><td>Required fields missing</td><td>the same button, grey</td><td>Message <span class="ui">Not complete yet</span>, after <span class="ui">OK</span> jump to the first missing field</td></tr>
+  <tr><td>Only a required signature missing</td><td>grey, next to it “Please sign in the form”</td><td>Scrolls to the first open area</td></tr>
+  <tr><td>While sending</td><td>progress indicator</td><td>nothing, <span class="ui">Back</span> is locked too</td></tr>
+</table>
+<ul>
+  <li><strong>Additional recipient:</strong> if a destination has an email connection with the option <span class="ui">Ask for an additional recipient</span>, a window asks for an address before submitting. It stays empty if nobody needs a copy.
+      Interim versions never ask.</li>
+  <li><strong>Error:</strong> if submitting fails, “The form could not be saved: …” appears. The form stays filled in and open, the signatures are visible again. The visitor can try again.</li>
+</ul>
+
+<h3 id="kiosk-back">Back, discard and timeout</h3>
+<table>
+  <tr><th>Situation</th><th>Result</th></tr>
+  <tr><td><span class="ui">Back</span>, form untouched</td><td>Straight to the start screen. The empty run is deleted.</td></tr>
+  <tr><td><span class="ui">Back</span>, something entered, signed or photographed (without drafts)</td><td>Confirmation <span class="ui">Discard captured documents?</span> with <span class="ui">Discard</span> and <span class="ui">Cancel</span>: “Your entries, signatures and photos in this form will be lost.” After <span class="ui">Discard</span> everything is gone.</td></tr>
+  <tr><td><span class="ui">Back</span> with drafts</td><td>No confirmation. The app saves the state as a draft. If it cannot be saved, the app asks with the error message and only discards after <span class="ui">Discard</span>.</td></tr>
+  <tr><td>Idle until the timeout</td><td><span class="ui">Are you still there?</span> appears with “The form will be reset in 20 seconds.” Any touch, including <span class="ui">Continue filling in</span>, resets the clock. If it runs out, the kiosk returns to the start. With drafts it saves the state first.</td></tr>
+  <tr><td>Timeout without drafts</td><td>The entries are lost. The started run stays as a remnant in the database and is cleaned up after one day. Nobody resumes it.</td></tr>
+  <tr><td>The same after input in auto-home</td><td>After the reset, the kiosk opens a new, empty form.</td></tr>
+</table>
+<ul>
+  <li><strong>Duration:</strong> per workflow <span class="ui">Inactivity timeout</span> (1 to 60 minutes); with “global setting”, the value from the settings: default 3 minutes, adjustable from 1 to 30 minutes or <span class="ui">No timeout (never reset)</span>.
+      The value in the workflow takes precedence. The warning itself always lasts 20 seconds.</li>
+  <li><strong>Background:</strong> if the app moves to the background with a draft form, it saves the state (and uploads it if <span class="ui">Upload automatically on timeout</span> is on and something was entered).</li>
+</ul>
+
+<h3 id="kiosk-checklist">Several steps: the checklist</h3>
+<ul>
+  <li>With more than one step, a checklist opens. <span class="ui">Fill in</span> opens the form full screen, where the left button is <span class="ui">Cancel</span> and the right one <span class="ui">Done</span>.</li>
+  <li><span class="ui">Done</span> saves the entries, renders this step’s PDF and returns to the checklist. The step shows “Filled in — tap to fill in again”.
+      It can be reopened and the entries are still there. Nothing is sent yet. <span class="ui">Done</span> checks like <span class="ui">Send</span> whether required fields and required signatures are complete.</li>
+  <li>Only <span class="ui">Complete</span> on the checklist queues all finished steps. The button is locked until all required steps are done and at least one is done.
+      A line below says what is still missing.</li>
+  <li><span class="ui">Back</span> on the checklist asks <span class="ui">Discard captured documents?</span> as soon as a step is done: “Documents of this process that have already been scanned or filled in will be lost.”</li>
+</ul>
+
+<h3 id="kiosk-thanks">Thank-you screen</h3>
+<ul>
+  <li>After submitting, <span class="ui">Thank you!</span> appears, below it your <span class="ui">Completion message</span> if you entered one, and “Back to start in 5 s …”. A tap anywhere ends the wait at once.</li>
+  <li>Status text, online: “Your form is being submitted.” Without network: “Your form has been saved and will be transferred as soon as the server is reachable again.”
+      With a checklist workflow it reads “Your documents …”.</li>
+  <li>Then the kiosk goes to the start screen. In auto-home it opens a new empty form straight away.</li>
+</ul>
+
+<h2 id="after-submitting">After submitting</h2>
+<p>When you tap <span class="ui">Send</span>, this chain runs. If a step fails, the form stays open with all entries.</p>
+<ol>
+  <li><strong>Check the delivery path:</strong> if the workflow has none, the app stops before anything is saved (message see above).</li>
+  <li><strong>Flatten:</strong> the app renders each page into a new PDF, with the entered values, the signatures as images and the photo pages at the end.
+      Highlights, signature boxes and genuine signature fields are not included. The result is flat and no longer editable.</li>
+  <li><strong>Variables:</strong> the non-empty field values become the run’s variables. File name, folder, email subject and list columns resolve with them.</li>
+  <li><strong>Queueing:</strong> one job per step is created with all of the step’s destinations (plus one each for the combined PDF and the list export). The file first goes to the device’s outbox, only then the entry.
+      So there is never a job without a file.</li>
+  <li><strong>Complete the run:</strong> the run counts as done, and its working folder with entries, signatures and photos is deleted. Exception: in a workflow with drafts, <span class="ui">Show recent documents</span> keeps the finished PDF.</li>
+  <li>Thank-you screen.</li>
+</ol>
+<details id="q-local-copy"><summary>Local copy</summary>
+<p>With <span class="ui">Keep local copy</span> the app stores one file per step in a folder named after the workflow. The file is named <code>&lt;Workflow&gt;_&lt;Step&gt;_&lt;timestamp&gt;.pdf</code>
+(the timestamp is Unix time in seconds), not like the destination. The copy is created when queueing, independent of the destinations and their upload phase. It counts as a delivery path.</p>
+</details>
+<details id="q-queue-retries-fallback-destination"><summary>Queue, retries, fallback destination</summary>
+<ul>
+  <li>Delivery runs in the background. If the destination is not reachable, the app keeps trying. The wait grows from about 30 seconds (doubling with each attempt) up to at most one hour.</li>
+  <li>If a job has several destinations and only some succeed, it counts as partially delivered. The remaining destinations are retried.</li>
+  <li>The app does not retry permanent errors (such as a deleted connector). The job then shows as failed until someone steps in. With a fallback destination, the destination is switched at once, and the file goes there at the next attempt.</li>
+  <li>More under <a href="connections.html#queue">Queue</a>.</li>
+</ul>
+</details>
+<details id="q-archive"><summary>Archive</summary>
+<p>Once a job is delivered, the app moves the file from the outbox into the device’s archive. It cleans up the archive and the matching queue entries after the retention period
+(default 30 days, adjustable in <a href="settings.html">Settings</a>). The period starts at delivery, not at submission.</p>
+</details>
+<details id="q-what-the-app-cleans-up-and-when"><summary>What the app cleans up and when</summary>
+<table>
+  <tr><th>What</th><th>Removed when</th></tr>
+  <tr><td>Started run without a draft</td><td>after one day without changes</td></tr>
+  <tr><td>Draft (waiting run with drafts)</td><td>after the days in the settings, default 30, 0 = never</td></tr>
+  <tr><td>Open run of a multi-phase workflow</td><td>after <span class="ui">Discard open runs after n days</span>, otherwise never</td></tr>
+  <tr><td>Completed run</td><td>after the archive retention; with <span class="ui">Show recent documents</span> after the number of recent documents</td></tr>
+  <tr><td>Runs of a deleted workflow</td><td>at the next cleanup</td></tr>
+</table>
+<p>The app never deletes runs that an undelivered job still points to.</p>
+</details>
+
+<h2 id="example-workflows">Example workflows</h2>
+<p>All examples use made-up data. The settings are suggestions, not requirements.</p>
+
+<details id="q-1-visitor-form-at-reception-one-device-free"><summary>1. Visitor form at reception, one device, free</summary>
+<ul>
+  <li><strong>Goal:</strong> visitors fill in a PDF and sign. The result is in the Files app.</li>
+  <li><strong>Settings:</strong> one PDF form step; <span class="ui">Keep local copy</span> or a destination with the local folder; <span class="ui">Signature required</span> on; required fields: Name, Company, Person visited.
+      Field “Date” with <span class="ui">Today's date</span>, <span class="ui">Editable in kiosk</span> off. <span class="ui">Highlight required fields</span> on. Privacy notice on. File name <code>Visit_{var:Name}_{yyyy-MM-dd_HHmmss}.pdf</code>.</li>
+  <li><strong>In the kiosk:</strong> only this workflow is active, so it opens automatically. Visitors first see the privacy notice with <span class="ui">Next</span>, then the form with orange required fields.
+      After signing and <span class="ui">Submit now</span> the thank-you appears, and after 5 seconds an empty form is ready.</li>
+  <li><strong>Good to know:</strong> a visitor named “Müller &amp; Söhne” ends up as “Müller - Söhne” in the file name. The Name field cannot be left empty, it is required.</li>
+</ul>
+</details>
+<details id="q-2-vehicle-handover-record-with-two-signatures"><summary>2. Vehicle handover record with two signatures</summary>
+<ul>
+  <li><strong>Goal:</strong> transferor and recipient sign the same PDF.</li>
+  <li><strong>Settings:</strong> start input “Kennzeichen” (type <span class="ui">Free text</span>, format mask <code>AA-AA ###</code>; variable name Kennzeichen), PDF with fields.
+      <span class="ui">Tap areas in the PDF …</span>: two areas, “Transferor” and “Recipient”, both <span class="ui">Required</span>. Destination: SharePoint, subfolder <code>Fahrzeuge/{var:Kennzeichen}</code>, file name
+      <code>Uebergabe_{var:Kennzeichen}_{yyyy-MM-dd}.pdf</code>. Fallback destination: an email connection with a default recipient.</li>
+  <li><strong>In the kiosk:</strong> before the form, “Before you start” asks for the plate, e.g. XY-AB 123. Once both have signed, the button is colored.
+      If a signature is missing, “Please sign (1 remaining)” appears next to the button.</li>
+  <li><strong>Good to know:</strong> with a plain date in the file name, a second record for the same plate on the same day would replace the first. If you do not want that, use
+      <code>{yyyy-MM-dd_HHmmss}</code>. If SharePoint is unreachable, the destination switches to email after the third failed attempt (at once for a permanent error), and the file goes out at the next attempt.</li>
+</ul>
+</details>
+<details id="q-3-damage-report-with-photos"><summary>3. Damage report with photos</summary>
+<ul>
+  <li><strong>Settings:</strong> <span class="ui">Allow photo attachments</span> on, <span class="ui">Up to 3 photos</span> set to 5 (Pro). Required fields: Order number, Description. Field “Order number” as <span class="ui">Number</span>.
+      Field “Recorded by” with <span class="ui">Device name</span>. Two destinations: SFTP and local folder.</li>
+  <li><strong>In the kiosk:</strong> the photo bar first shows only the button. After the first photo the counter 1/5 appears and rises with each photo, and after the fifth the button disappears. The PDF then has five additional A4 pages with “Attachment 1 of 5” and so on.</li>
+  <li><strong>Good to know:</strong> the photos are only in the PDF. There is no variable for them. There is no minimum number of photos.</li>
+</ul>
+</details>
+<details id="q-4-inspection-record-with-a-draft-on-a-personal-ipad"><summary>4. Inspection record with a draft on a personal iPad</summary>
+<ul>
+  <li><strong>Settings:</strong> <span class="ui">Allow drafts</span> on, <span class="ui">Confirm before completing</span> on, <span class="ui">Upload automatically on timeout</span> off. Required fields: Equipment, Date.
+      Field “Date” with <span class="ui">Today's date</span> (editable). Destination: SMB, subfolder <code>Pruefungen/{yyyy-MM}</code>.</li>
+  <li><strong>In the kiosk:</strong> the person fills in half, taps <span class="ui">Draft</span> › <span class="ui">Save as draft</span>, goes back and continues later under <span class="ui">Continue document</span>. The date is unchanged when resuming,
+      the prefill overwrites nothing. <span class="ui">Complete</span> requires all required fields and asks for confirmation.</li>
+  <li><strong>Good to know:</strong> a draft that stays unchanged for 30 days is discarded unless you set a different period.</li>
+</ul>
+</details>
+<details id="q-5-two-forms-in-one-checklist-with-a-combined-pdf"><summary>5. Two forms in one checklist with a combined PDF</summary>
+<ul>
+  <li><strong>Settings:</strong> two PDF form steps, “Application” and “Consent”, the second with <span class="ui">Required</span> off. Destinations per step; in addition a <span class="ui">Combined PDF</span> with one destination.
+      Introduction on the checklist: “Please fill in the application. The consent is optional.”</li>
+  <li><strong>In the kiosk:</strong> the checklist shows two rows, the second with “Optional”. After the application, <span class="ui">Complete</span> is already active. A combined PDF then contains only the application.</li>
+  <li><strong>Good to know:</strong> each step has its own highlight settings and its own required fields.</li>
+</ul>
+</details>
+
 <h2 id="testing">Testing</h2>
 <p>Plain form workflows have no separate test run. Activate the workflow, fill it in once in the kiosk and check the result at the
 destination; for the local folder, in the Files app. Scan steps and flows have their own test functions
@@ -402,7 +871,7 @@ destination; for the local folder, in the Files app. Scan steps and flows have t
   <nav class="pager"><a href="getting-started.html">← Getting started</a><a href="fillable-pdf.html">Make a PDF fillable →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="examples.html">Example flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·

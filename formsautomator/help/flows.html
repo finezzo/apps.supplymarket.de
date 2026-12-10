@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/ablaeufe.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=4eb1b40319" data-page="flows.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=9061c2eb6f" data-page="flows.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Flows</div>
   <h1>Flows with multiple screens</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-flow-is">What a flow is</a></li><li><a href="#create">Create a flow</a></li><li><a href="#templates">Templates</a></li><li><a href="#convert">Convert a classic workflow</a></li><li><a href="#blocks">The building blocks</a></li><li><a href="#paths">Paths and nesting</a></li><li><a href="#variables">Variables in flows</a></li><li><a href="#test-run">Test run</a></li><li><a href="#multilingual">Multilingual flows</a></li><li><a href="#pause">Pause and resume</a></li><li><a href="#fill-template">Fill PDF templates with captured values</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
+  <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-a-flow-is">What a flow is</a></li><li><a href="#create">Create a flow</a></li><li><a href="#templates">Templates</a></li><li><a href="#convert">Convert a classic workflow</a></li><li><a href="#blocks">The building blocks</a></li><li><a href="#examples-screens">Screens in examples</a></li><li><a href="#paths">Paths and nesting</a></li><li><a href="#variables">Variables in flows</a></li><li><a href="#order">Checking order and paths</a></li><li><a href="#kiosk-behavior">Back, cancel and inactivity in the kiosk</a></li><li><a href="#sending-offline">Sending, offline and queue</a></li><li><a href="#change-while-open">Changing a flow while a process is open</a></li><li><a href="#examples">Short examples</a></li><li><a href="#test-run">Test run</a></li><li><a href="#multilingual">Multilingual flows</a></li><li><a href="#pause">Pause and resume</a></li><li><a href="#fill-template">Fill PDF templates with captured values</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
 
 <h2 id="what-a-flow-is">What a flow is</h2>
 <p>A flow guides people through several screens in sequence: questions, inputs, notices, photos, scans and signatures. Depending on the
@@ -166,6 +166,8 @@ afterwards.</p>
   <tr><td><span class="ui">Handover with two signatures</span></td><td>Partner A signs, pause point, partner B continues later and signs</td></tr>
 </table>
 
+<p>Six flows step by step: <a href="examples.html">Example flows</a>.</p>
+
 <h2 id="convert">Convert a classic workflow</h2>
 <p>In the list under <span class="ui">Workflows</span>, swipe a classic workflow to the left (or press and hold it) and tap <span class="ui">As flow</span>. The app creates a
 <strong>copy</strong> as a flow; its name ends with “(Flow)”. The flow is inactive and the original stays unchanged. Scan and PDF form
@@ -191,6 +193,97 @@ steps become blocks, the destinations become <span class="ui">Send</span> blocks
   <tr><td><span class="ui">Checklist / Quiz</span></td><td>Yes/No items, with a comment or photo on “No”; as a quiz with a pass mark</td></tr>
   <tr><td><span class="ui">Positions</span></td><td>Rows from a table or list with actual quantity or check mark, deviation with a reason</td></tr>
 </table>
+
+<h3 id="b-screens-common">Common to all screens</h3>
+<p>These rules apply to all ten blocks of the group <span class="ui">Screens</span>. A reference per block follows, with every setting, its default and what happens in the kiosk.</p>
+
+<details id="b-back-leaving"><summary>Back, leaving and cancelling</summary>
+<ul>
+  <li>Every screen has <span class="ui">Back</span> at the top left. It restores the state before the current screen: variables, documents, the language of the process and the position in the flow. Whatever the screen had captured no longer counts.</li>
+  <li>When the visitor returns, <span class="ui">Selection</span> (answer marked), <span class="ui">Input</span> (values) and <span class="ui">Scan code</span> (code) are prefilled. <span class="ui">Checklist / Quiz</span>, <span class="ui">Positions</span>, <span class="ui">Signature</span>, <span class="ui">Photos</span> and <span class="ui">Scan document</span> start empty again.</li>
+  <li>On the first screen, <span class="ui">Back</span> leads to the start screen. If something has been captured, the app asks <span class="ui">Discard entries?</span> with <span class="ui">Discard</span> and <span class="ui">Cancel</span>. A process waiting at a pause point is kept when the visitor leaves. There is no <span class="ui">Back</span> across a pause point.</li>
+  <li>If the kiosk opens the flow automatically (<span class="ui">Automatically open the only active form</span>), the first screen has no <span class="ui">Back</span>.</li>
+  <li>There is no button that cancels the whole flow. A process ends through <span class="ui">Back</span> all the way to the start, through inactivity (next section) or through an <span class="ui">End</span> block set to abort.</li>
+</ul>
+</details>
+
+<details id="b-inactivity"><summary>Inactivity and time limit</summary>
+<ul>
+  <li>After 3 minutes without a touch (default), the app shows <span class="ui">Are you still there?</span> with a 20-second countdown. <span class="ui">Continue filling in</span> continues the process. When the countdown runs out, the kiosk returns to the start.</li>
+  <li>You set the global time in the kiosk settings: 1 to 30 minutes or <span class="ui">No timeout (never reset)</span>. For a single flow you override it in the <span class="ui">Workflow settings</span> under <span class="ui">Kiosk behavior</span> with “Inactivity timeout: n min” (1 to 60 minutes; 0 = global setting).</li>
+  <li>Touches and typing on the keyboard count as activity. The waiting time and “Continue automatically after n s” in the block <span class="ui">About</span> do not. With long waiting times (up to 5 minutes), the time limit should be longer.</li>
+  <li>If the kiosk has opened the flow automatically, the time limit only starts after the first touch.</li>
+  <li>A process that is not at a pause point and stays behind after the reset is cleaned up by the app after one day.</li>
+</ul>
+</details>
+
+<details id="b-texts-placeholders"><summary>Texts, placeholders and multilingual use</summary>
+<p>In titles, notes, answers, checklist items, statements and field labels you can use <code>{var:Name}</code> (also <code>{field:Name}</code>). The kiosk replaces the placeholder with the current value. If the variable is unknown or empty, nothing appears in its place. Other curly braces stay as text.</p>
+<p>The table shows which texts you can translate per language (globe icon at the text). If a translation is missing, the kiosk shows the base text.</p>
+<table>
+  <tr><th>Block</th><th>Translatable</th><th>Not translatable</th></tr>
+  <tr><td><span class="ui">Selection</span></td><td>Title, note, answers (not for a language choice and not for answers from a data list)</td><td>Stored value, language code, values from the data list</td></tr>
+  <tr><td><span class="ui">Input</span></td><td>Title, note, label and help text per field</td><td>Variable name, default value, entries of the choice list</td></tr>
+  <tr><td><span class="ui">About</span></td><td>Title, text, confirmation text</td><td>–</td></tr>
+  <tr><td><span class="ui">PDF form</span></td><td>–</td><td>Document name, instructions. A different PDF per language goes through <span class="ui">Template per value</span>.</td></tr>
+  <tr><td><span class="ui">Scan document</span>, <span class="ui">Photos</span>, <span class="ui">Scan code</span></td><td>Title, instructions</td><td>Document name, fixed photo positions</td></tr>
+  <tr><td><span class="ui">Signature</span></td><td>Title, statement, role</td><td>Document name</td></tr>
+  <tr><td><span class="ui">Checklist / Quiz</span></td><td>Title, note, items</td><td>Document name of the photos</td></tr>
+  <tr><td><span class="ui">Positions</span></td><td>Title, note</td><td>Unit, fixed positions, contents of the table</td></tr>
+</table>
+<p>The labels of the app itself (“Next”, “Back”, “Skip” …) exist only in German and English. If the visitor chooses another language, for example Turkish, they stay in the language of the kiosk; only your own texts appear translated. Arabic, Hebrew, Persian and Urdu mirror the screens from right to left.</p>
+</details>
+
+<details id="b-next-conditions"><summary>When the flow can continue</summary>
+<table>
+  <tr><th>Block</th><th>The visitor can continue once …</th><th>Not required</th></tr>
+  <tr><td><span class="ui">Selection</span>, single choice</td><td>There is no Next button. Tapping an answer continues at once.</td><td><span class="ui">Skip</span> appears</td></tr>
+  <tr><td><span class="ui">Selection</span>, multiple selection</td><td>at least one answer is chosen</td><td><span class="ui">Next</span> also without an answer</td></tr>
+  <tr><td><span class="ui">Input</span></td><td>all required fields are filled and every value matches its mask</td><td>empty optional fields do not block</td></tr>
+  <tr><td><span class="ui">About</span></td><td>the confirmation is set (if required) and the waiting time has passed</td><td>–</td></tr>
+  <tr><td><span class="ui">PDF form</span></td><td><span class="ui">Done</span> succeeds in the form: required fields filled, signature placed (if required)</td><td>–</td></tr>
+  <tr><td><span class="ui">Scan document</span></td><td>a scan has been accepted</td><td><span class="ui">Skip</span> appears</td></tr>
+  <tr><td><span class="ui">Photos</span></td><td>the minimum number is reached</td><td><span class="ui">Next</span> also without a photo</td></tr>
+  <tr><td><span class="ui">Scan code</span></td><td>a code has been read or typed in</td><td><span class="ui">Next</span> also without a code</td></tr>
+  <tr><td><span class="ui">Signature</span></td><td>a valid signature has been drawn</td><td>always required</td></tr>
+  <tr><td><span class="ui">Checklist / Quiz</span></td><td>every item is answered and the mandatory entries for “No” are present</td><td>always required</td></tr>
+  <tr><td><span class="ui">Positions</span></td><td>every row is filled in (quantity mode: a number) and the mandatory entries for a deviation are present</td><td>always required</td></tr>
+</table>
+</details>
+
+<details id="b-results-overview"><summary>Which variables and documents are created</summary>
+<table>
+  <tr><th>Block</th><th>Variables</th><th>Document</th></tr>
+  <tr><td><span class="ui">Selection</span></td><td>one variable (name under <span class="ui">Result variable</span>): text, for multiple selection a list that appears as “A, B”</td><td>–</td></tr>
+  <tr><td><span class="ui">Input</span></td><td>one text variable per field, also an empty optional field</td><td>–</td></tr>
+  <tr><td><span class="ui">About</span></td><td>optionally the time of the confirmation in the format <code>2026-12-10 14:35</code>, only with <span class="ui">Require confirmation</span></td><td>–</td></tr>
+  <tr><td><span class="ui">PDF form</span></td><td>one variable per filled PDF field, named like the field; ticked check boxes give “Ja”, unticked single check boxes “Nein”</td><td>PDF, name = document name (default “Form”)</td></tr>
+  <tr><td><span class="ui">Scan document</span></td><td>one variable per OCR zone that was read and per input after the scan; “attempts used up” becomes “Ja”</td><td>A4 PDF, name = document name (default “Document”)</td></tr>
+  <tr><td><span class="ui">Photos</span></td><td>–</td><td>A4 PDF, name = document name (default “Photos”)</td></tr>
+  <tr><td><span class="ui">Scan code</span></td><td>one text variable with the code</td><td>–</td></tr>
+  <tr><td><span class="ui">Signature</span></td><td>optionally the time in the format <code>2026-12-10 14:35</code></td><td>A4 signature page (default name “Signature”). The signature is also available as an image for <span class="ui">Fill template</span>.</td></tr>
+  <tr><td><span class="ui">Checklist / Quiz</span></td><td>optionally one variable per item (“Ja”, “Nein”, “entfällt”); number of “No”, score, “passed” and a table, each optional</td><td>optionally a PDF with the photos for “No”</td></tr>
+  <tr><td><span class="ui">Positions</span></td><td>optionally table, total, total deviation in percent, number of deviating positions</td><td>optionally a PDF with the photos for deviations</td></tr>
+</table>
+<p>If two blocks carry the same document name, the later document replaces the earlier one. In a <span class="ui">Repeat</span> loop, each pass creates its own document instead.</p>
+</details>
+
+<details id="b-start-values"><summary>Starting values of new blocks</summary>
+<p>A newly inserted block comes with these values. The texts and names are created in the app language at the time of insertion. If a variable name is already taken in the flow, the app appends 2, 3 …</p>
+<table>
+  <tr><th>Block</th><th>Starting values</th></tr>
+  <tr><td><span class="ui">Selection</span></td><td>Title “Please choose”, variable “Selection”, answers “Option A” and “Option B”</td></tr>
+  <tr><td><span class="ui">Input</span></td><td>Title “Your details”, one field “Name” with the variable “Name”</td></tr>
+  <tr><td><span class="ui">About</span></td><td>Title “Note”</td></tr>
+  <tr><td><span class="ui">PDF form</span></td><td>Document name “Form”</td></tr>
+  <tr><td><span class="ui">Scan document</span></td><td>Document name “Document”</td></tr>
+  <tr><td><span class="ui">Photos</span></td><td>Document name “Photos”, at least 1 and at most 10 photos</td></tr>
+  <tr><td><span class="ui">Scan code</span></td><td>Variable “Code”</td></tr>
+  <tr><td><span class="ui">Signature</span></td><td>Title “Signature”, document name “Signature”</td></tr>
+  <tr><td><span class="ui">Checklist / Quiz</span></td><td>Title “Checklist”, one item “Item 1”, variables “Defects” (number of “No”) and “Passed”</td></tr>
+  <tr><td><span class="ui">Positions</span></td><td>Title “Positions”, table “Positions”, total variable “Total”</td></tr>
+</table>
+</details>
 
 <h3>Group <span class="ui">Logic</span></h3>
 <p>These blocks steer the path. Most of them show no screen of their own.</p>
@@ -230,15 +323,76 @@ steps become blocks, the destinations become <span class="ui">Send</span> blocks
   <li><span class="ui">Answers from data list</span>: the answers come from one column of a data list, optionally filtered (<span class="ui">Filter by column</span> with a filter value such as <code>{var:Department}</code>). Fixed answers and separate paths then no longer apply. More on the page <a href="data-lists.html">Data lists</a>.</li>
 </ul>
 
+<details id="b-selection-detail"><summary>Selection: all settings and behavior in the kiosk</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Title</span></td><td>empty (new: “Please choose”)</td><td>Heading of the screen. Placeholders and translations possible.</td></tr>
+  <tr><td><span class="ui">Note — optional, below the title</span></td><td>empty</td><td>Text below the title.</td></tr>
+  <tr><td><span class="ui">Answer</span></td><td>new: “Option A”, “Option B”</td><td>Label of the button. If it is empty, the button shows the stored value.</td></tr>
+  <tr><td>Icon before the answer</td><td><span class="ui">No icon</span></td><td>Icon, flag or your own emoji on the button. A custom icon is a single emoji or a name from the iPad symbols.</td></tr>
+  <tr><td><span class="ui">Stored value (empty = answer text)</span></td><td>empty</td><td>This is what goes into the variable and into conditions. If empty, the base text of the answer applies, that is, in the language in which you write the texts. Translations never change the stored value.</td></tr>
+  <tr><td><span class="ui">Language code, e.g. en</span></td><td>empty</td><td>Only visible with <span class="ui">Use as language of the process</span>. Sets the language of the process for this answer.</td></tr>
+  <tr><td><span class="ui">Data list</span></td><td><span class="ui">— (fixed answers)</span></td><td>Instead of fixed answers, the answers come from a column of a data list. If you choose a list, the app turns <span class="ui">Separate path per answer</span> off.</td></tr>
+  <tr><td><span class="ui">Column of the answers</span></td><td>first column of the list</td><td>Column whose values become buttons.</td></tr>
+  <tr><td><span class="ui">Filter by column</span></td><td><span class="ui">—</span> (no filter)</td><td>Shows only rows whose value in this column matches the filter value.</td></tr>
+  <tr><td><span class="ui">Filter value — e.g. {var:Department}</span></td><td>empty</td><td>Fixed text or placeholder. Only visible when a filter column is chosen. The comparison ignores upper and lower case and spaces at the edges. If the filter value is empty (also an empty variable), no answer appears.</td></tr>
+  <tr><td><span class="ui">Result variable</span></td><td>empty (new: “Selection”)</td><td>Name of the variable for the answer. Without a name nothing is stored; separate paths still work.</td></tr>
+  <tr><td><span class="ui">Multiple selection</span></td><td>off</td><td>Several answers can be chosen. If you turn it on, the app turns <span class="ui">Separate path per answer</span> off. If blocks already hang on the paths, it asks <span class="ui">Remove paths?</span> and deletes those blocks when you confirm.</td></tr>
+  <tr><td><span class="ui">Separate path per answer</span></td><td>off</td><td>A separate path per answer. With multiple selection the switch is locked. With answers from a data list, no path runs. If the block already lies in a path within a path within a path, the switch is locked (<span class="ui">No further paths are possible at this level.</span>).</td></tr>
+  <tr><td><span class="ui">Use as language of the process</span></td><td>off</td><td>The chosen answer sets the language for all following texts.</td></tr>
+  <tr><td><span class="ui">Answer required</span></td><td>on</td><td>Without the requirement, the selection can be skipped.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li><b>Single choice:</b> Tapping a button stores the answer and continues at once. A visitor who tapped the wrong one uses <span class="ui">Back</span>; the previously chosen answer is then marked.</li>
+  <li><b>Multiple selection:</b> Every button shows a check circle at the top right. <span class="ui">Next</span> continues; with <span class="ui">Answer required</span> only once an answer is chosen.</li>
+  <li><b>Not required:</b> A single choice shows <span class="ui">Skip</span>; the variable is then empty. With multiple selection, <span class="ui">Next</span> works even without an answer.</li>
+  <li><b>No answers:</b> The kiosk shows “No answers have been set up for this choice.” and, for a single choice, <span class="ui">Skip</span>, even if an answer is required. A required multiple selection without answers cannot be completed; only <span class="ui">Back</span> helps there.</li>
+  <li><b>Format of the variable:</b> A single choice returns text. A multiple selection returns a list. In <span class="ui">If/Else</span>, “contains” checks whether an answer is among them; “is equal to” only matches when exactly one answer is chosen. In texts and file names the list appears as “A, B”.</li>
+  <li><b>Paths:</b> With a separate path per answer, only the path of the chosen answer runs. If the selection was skipped, the flow continues behind the selection without a path. If you delete an answer that has blocks on its path, the app asks <span class="ui">Remove answer with its path?</span>.</li>
+  <li><b>Data list:</b> The answers are the values of the column, without spaces at the edges, without empty values and without duplicates, in the order of the list. They appear untranslated, and there are no paths per answer. If the kiosk does not find the list or no column is chosen, it shows the fixed answers.</li>
+  <li><b>Language choice:</b> After the tap, all following texts appear in the chosen language. You do not translate the answers of a language choice; each language appears in its own. In the icon dialog the flag matching the language code comes first. <span class="ui">Back</span> restores the previous language. More under <a href="#multilingual">Multilingual flows</a>.</li>
+</ul>
+<p>Example: Selection “What would you like to do?” with the answers “Delivery” and “Pick-up”, result variable <code>Reason</code>, separate path per answer. On the path “Delivery” a scan follows, on the path “Pick-up” an input. Afterwards both paths merge.</p>
+</details>
+
 <h3 id="b-input"><span class="ui">Input</span></h3>
 <p>A screen with one or more input fields. Besides <span class="ui">Title</span> and note you create the fields. Each field has:</p>
 <ul>
   <li>A label (shown above the field) and a variable name (usable as <code>{var:Name}</code>).</li>
-  <li><span class="ui">Type</span>: <span class="ui">Free text</span>, <span class="ui">Number</span>, <span class="ui">Date</span> or <span class="ui">Choice list</span>. For the choice list you enter the choices, one per line.</li>
+  <li><span class="ui">Type</span>: <span class="ui">Free text</span>, <span class="ui">Number</span>, <span class="ui">Date (picker)</span> or <span class="ui">Choice list</span>. For the choice list you enter the choices, one per line.</li>
   <li><span class="ui">Required</span>: on by default.</li>
-  <li>A format mask that validates the entry: <code>#</code> digit, <code>A</code> uppercase letter, <code>a</code> any letter, <code>?</code> any character, <code>*</code> any run. Example: <code>PO-####</code>.</li>
+  <li>A format mask that validates the entry: <code>#</code> digit, <code>A</code> uppercase letter, <code>a</code> any letter, <code>?</code> any character except a space, <code>*</code> any run. Example: <code>PO-####</code>.</li>
   <li>A default value (prefilled in the kiosk) and a help text (shown below the field in the kiosk).</li>
 </ul>
+
+<details id="b-input-detail"><summary>Input: all settings and behavior in the kiosk</summary>
+<p>The screen and each field have separate settings. Tap a field in the block to edit it.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Title</span>, <span class="ui">Note — optional, below the title</span></td><td>empty (new: title “Your details”)</td><td>Heading and text above the fields.</td></tr>
+  <tr><td><span class="ui">Label — shown to the kiosk user above the field</span></td><td>empty (new: “Name”)</td><td>Label above the field. If it is empty, the variable name appears there.</td></tr>
+  <tr><td><span class="ui">Variable name — used in templates as {var:…}</span></td><td>empty (new: “Name”)</td><td>Name of the variable. <b>A field without a variable name does not appear in the kiosk.</b></td></tr>
+  <tr><td><span class="ui">Type</span></td><td><span class="ui">Free text</span></td><td><span class="ui">Free text</span>, <span class="ui">Number</span>, <span class="ui">Date (picker)</span> or <span class="ui">Choice list</span>. Behavior see below.</td></tr>
+  <tr><td><span class="ui">Required</span></td><td>on</td><td>A required field carries a red star. <span class="ui">Next</span> stays locked until it is filled.</td></tr>
+  <tr><td><span class="ui">Choices</span></td><td>empty</td><td>Only for <span class="ui">Choice list</span>: one choice per line, in this order in the menu.</td></tr>
+  <tr><td><span class="ui">Format mask — optional, validates the entry</span></td><td>empty</td><td>Only for <span class="ui">Free text</span> and <span class="ui">Number</span>. The value must match the mask completely. Characters: <code>#</code> digit, <code>A</code> uppercase letter, <code>a</code> any letter from A to Z (no umlauts), <code>?</code> any character except a space, <code>*</code> any run, <code>\</code> makes the next character an ordinary character. Other letters and characters must appear exactly (upper and lower case do not matter).</td></tr>
+  <tr><td><span class="ui">Default value — optional, prefilled in the kiosk</span></td><td>empty</td><td>Preset in the field. Does not apply to <span class="ui">Date (picker)</span>.</td></tr>
+  <tr><td><span class="ui">Help text — shown below the field in the kiosk</span></td><td>empty</td><td>Grey text below the field. An error message replaces it while it is shown.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li><b>Required fields:</b> <span class="ui">Next</span> becomes active when all required fields have a value. Spaces at the start and end do not count.</li>
+  <li><b>Mask:</b> If the value does not match, a red message appears below the field, “The value does not match the expected format (PO-####).”, and <span class="ui">Next</span> stays locked. An empty optional field is not checked. A mask made only of digits and characters without letters opens the numeric keyboard for <span class="ui">Free text</span>.</li>
+  <li><b><span class="ui">Number</span>:</b> The field opens the numeric keyboard with a decimal sign. The app does not check whether the value is a number. If you want to enforce that, enter a mask such as <code>###</code>.</li>
+  <li><b><span class="ui">Date (picker)</span>:</b> The field shows a date picker, prefilled with today’s date. The value is stored as <code>2026-12-10</code> (year-month-day); another format cannot be set in the editor. Because a date is always set, the field is never empty. <span class="ui">If/Else</span> compares such values as dates.</li>
+  <li><b><span class="ui">Choice list</span>:</b> The field is a menu with a dash “—” for “nothing chosen”. A choice list without a single non-empty choice is not shown by the kiosk and never counts as required.</li>
+  <li><b>Prefilling:</b> If the variable already has a value, for example from an earlier block, from an OCR zone or after <span class="ui">Back</span>, it appears in the field. Otherwise the default value applies.</li>
+  <li><b>Storing:</b> On <span class="ui">Next</span>, the app creates a trimmed text variable for every field with a variable name. An empty optional field also creates the variable with an empty value; “is empty” then matches.</li>
+  <li>If several blocks use the same variable name, the value stored last applies.</li>
+</ul>
+<p>Example: A field with the label “Order number”, variable name <code>OrderNo</code>, mask <code>PO-####</code>, help text “You will find it at the top right of the delivery note.” The visitor types “PO-12”: the error message appears. “po-1234” continues, because literals in the mask ignore upper and lower case.</p>
+</details>
 
 <h3 id="b-info"><span class="ui">About</span></h3>
 <p>A text for notices, instructions, hand-overs or a summary. The block is called “Info” in the German app.</p>
@@ -250,10 +404,64 @@ steps become blocks, the destinations become <span class="ui">Send</span> blocks
   <li><span class="ui">Hand over to another person</span>: for texts such as “Please bring the iPad back to reception”. With <span class="ui">Next only with admin PIN</span> only staff can tap on.</li>
 </ul>
 
+<details id="b-info-detail"><summary>About: all settings and behavior in the kiosk</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Title</span></td><td>empty (new: “Note”)</td><td>Heading.</td></tr>
+  <tr><td><span class="ui">Text</span></td><td>empty</td><td>Main text, multi-line. Placeholders and translations possible.</td></tr>
+  <tr><td><span class="ui">Appearance</span></td><td><span class="ui">Normal</span></td><td><span class="ui">Normal</span>: info icon in the accent color. <span class="ui">Note</span>: light bulb, blue. <span class="ui">Warning</span>: triangle, orange. <span class="ui">Emergency</span>: octagon, red, and the whole screen has a red tint.</td></tr>
+  <tr><td><span class="ui">Show captured values</span></td><td>off</td><td>Shows a card with the values captured so far.</td></tr>
+  <tr><td><span class="ui">Require confirmation</span></td><td>off</td><td>Shows a switch. <span class="ui">Next</span> is only possible after switching it on.</td></tr>
+  <tr><td><span class="ui">Confirmation text — empty = default text</span></td><td>empty</td><td>Only visible with <span class="ui">Require confirmation</span>. If empty, it reads “I have read and understood the information.” Translatable.</td></tr>
+  <tr><td><span class="ui">Variable for the time — optional</span></td><td>empty</td><td>Only visible and effective with <span class="ui">Require confirmation</span>. On <span class="ui">Next</span> stores the time of the iPad as <code>2026-12-10 14:35</code>.</td></tr>
+  <tr><td>“Next” available immediately / “Next” after n s</td><td>0 (immediately)</td><td>Waiting time in seconds, 0 to 300 in steps of 5. The kiosk counts down “Continue in n s”.</td></tr>
+  <tr><td>Do not continue automatically / Continue automatically after n s</td><td>0 (off)</td><td>0 to 600 in steps of 5. The kiosk shows “Continues automatically in n s”.</td></tr>
+  <tr><td><span class="ui">Hand over to another person</span></td><td>off</td><td>Shows a people icon. In the editor the block is then called <span class="ui">Handover</span>. Without a PIN this is only a notice text.</td></tr>
+  <tr><td><span class="ui">Next only with admin PIN</span></td><td>off</td><td>Only with handover. <span class="ui">Next</span> carries a lock and asks for the admin PIN.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li><b>Waiting time:</b> It starts as soon as the screen appears. After <span class="ui">Back</span> and reopening, it starts again from the beginning.</li>
+  <li><b>Continue automatically:</b> The screen continues by itself after the set time. If the waiting time is longer, the longer of the two applies. With <span class="ui">Require confirmation</span>, or with handover and PIN, there is no automatic continuation.</li>
+  <li><b>Confirmation:</b> First the switch, then <span class="ui">Next</span>. The confirmation does not count as a signature and creates no document. A variable records the time.</li>
+  <li><b>Handover with PIN:</b> <span class="ui">Next</span> opens the PIN entry. With <span class="ui">Cancel</span> the screen stays. Only after the correct PIN does the flow continue.</li>
+  <li><b>Show values:</b> The card lists all variables of the flow that already have a value, in the order of the flow. The label is the label of the input field or the title of the selection, otherwise the variable name. Empty values are left out. Tables appear as condensed text.</li>
+  <li>The block creates no document and no input. It also works as a summary before sending.</li>
+</ul>
+<p>Example safety instruction: appearance <span class="ui">Warning</span>, text “Please wear your visitor badge visibly.”, <span class="ui">Require confirmation</span> on, variable <code>Instructed</code>. Example handover: text “Please bring the iPad back to reception.”, <span class="ui">Hand over to another person</span> and <span class="ui">Next only with admin PIN</span> on.</p>
+</details>
+
 <h3 id="b-pdfform"><span class="ui">PDF form</span></h3>
 <p>A PDF form that is filled in and signed at the kiosk. The options correspond to the PDF form step of a workflow
 (see <a href="forms.html">Forms</a>). Sending does not happen here but with a <span class="ui">Send</span> block. With “Template per value”,
 a different PDF can apply per language of the process or per value of a variable. If no value matches, the main template applies.</p>
+
+<details id="b-pdfform-detail"><summary>PDF form: all settings and behavior in the kiosk</summary>
+<p>The screen corresponds to the PDF form step of a workflow (see <a href="forms.html">Forms</a>), with these differences: there is no <span class="ui">Required</span> (the flow decides whether the screen appears) and there are no delivery targets (sending is done with <span class="ui">Send</span>).</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Document name — for merging, sending and {stepName}</span></td><td>empty (new: “Form”)</td><td>Name of the document in the flow and title of the screen. If empty, “Form” applies.</td></tr>
+  <tr><td><span class="ui">Instructions — optional note before filling in</span></td><td>empty</td><td>Text below the title before the form opens. Not translated.</td></tr>
+  <tr><td><span class="ui">Allow zooming in the form</span></td><td>on</td><td>Lets the visitor zoom.</td></tr>
+  <tr><td><span class="ui">Choose PDF…</span> / <span class="ui">Replace PDF…</span></td><td>no PDF</td><td>The template. The app reads in the field names.</td></tr>
+  <tr><td><span class="ui">Choose template by</span></td><td><span class="ui">Always the same template</span></td><td>A different PDF per language of the process or per value of a variable (<span class="ui">Add variant …</span>). If no value matches, the main template applies.</td></tr>
+  <tr><td><span class="ui">Signature required</span></td><td>on</td><td>Without a signature, <span class="ui">Done</span> does not succeed.</td></tr>
+  <tr><td><span class="ui">Signature field</span></td><td><span class="ui">None</span></td><td>The PDF field that receives the signature. Without a field, it sits at the bottom right of the last page. Custom areas in the PDF override this simple setting.</td></tr>
+  <tr><td><span class="ui">Required fields</span></td><td>none</td><td>Fields that must be filled.</td></tr>
+  <tr><td><span class="ui">Highlight required fields</span></td><td>on</td><td>Empty required fields are tinted orange until they are filled.</td></tr>
+  <tr><td><span class="ui">Highlight optional fields</span></td><td>off</td><td>Empty optional fields are tinted blue. The highlighting never ends up in the finished PDF.</td></tr>
+  <tr><td><span class="ui">Field types</span></td><td><span class="ui">Free text</span></td><td>Per text field date, number or choice list. Plus “Fill in automatically” and “Editable in the kiosk”.</td></tr>
+  <tr><td><span class="ui">Allow photo attachments</span></td><td>off</td><td>With photos as additional pages, at most 3 (adjustable 1 to 10).</td></tr>
+  <tr><td><span class="ui">Continuation</span></td><td>not set</td><td>Created through the menu of the block (<span class="ui">Add continuation with pause point</span>). On first opening, the form then takes over inputs, signatures and photos of the earlier form. The finished document has the same name and replaces the earlier one.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li>The flow first shows a screen with the document name and the instructions and opens the form immediately in full screen. This happens once each time the screen is shown.</li>
+  <li>In the form, <span class="ui">Cancel</span> is at the top left. It closes only the form; the flow stays on the screen with the button <span class="ui">Fill in form</span>. <span class="ui">Done</span> continues. If required fields or the signature are missing, the app says so instead of locking the button.</li>
+  <li>After <span class="ui">Done</span>, the form is assembled into a PDF locally. The field values become variables named like the PDF field. Empty fields create no variable. Ticked check boxes give “Ja”, unticked single check boxes “Nein”.</li>
+  <li>The document carries the document name and is available to <span class="ui">Merge</span>, <span class="ui">Create report</span> and <span class="ui">Send</span>.</li>
+</ul>
+</details>
 
 <h3 id="b-scan"><span class="ui">Scan document</span></h3>
 <p>A paper document is scanned with the camera.</p>
@@ -264,6 +472,32 @@ a different PDF can apply per language of the process or per value of a variable
   <li>Scan attempts: by default the visitor may rescan as often as needed when a scan is rejected. You can limit this to 1 to 10 attempts. You then name a variable “attempts used up” that contains “Ja” afterwards. Use <span class="ui">If/Else</span> to send such cases down another path.</li>
 </ul>
 
+<details id="b-scan-detail"><summary>Scan document: all settings and behavior in the kiosk</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Type</span></td><td><span class="ui">Document</span></td><td>Switches between <span class="ui">Document</span>, <span class="ui">Photos</span> and <span class="ui">Code</span>. It is the same block with three faces; the sections for them are here and below.</td></tr>
+  <tr><td><span class="ui">Title — empty = document name</span></td><td>empty</td><td>Heading. If empty, the document name appears, otherwise “Document”.</td></tr>
+  <tr><td><span class="ui">Instructions — optional</span></td><td>empty</td><td>Text below the title.</td></tr>
+  <tr><td><span class="ui">Required</span></td><td>on</td><td>Without the requirement, <span class="ui">Skip</span> appears.</td></tr>
+  <tr><td><span class="ui">Document name — for merging, sending and {stepName}</span></td><td>empty (new: “Document”)</td><td>Name of the PDF in the flow.</td></tr>
+  <tr><td><span class="ui">Pages, checks and OCR zones</span></td><td>minimum 1, maximum unlimited, auto-rotate on</td><td>Opens the <span class="ui">Scan settings</span>: page count, <span class="ui">Auto-rotate pages</span>, <span class="ui">Document verification</span>, <span class="ui">Inputs after this scan</span>, reference scan and OCR zones. Explained under <a href="scanning.html">Scanning documents</a>. There are no delivery targets here.</td></tr>
+  <tr><td><span class="ui">Rescan as often as needed when rejected</span> / <span class="ui">At most n scan attempts</span></td><td>0 (as often as needed)</td><td>Limits the rejected scans to 1 to 10.</td></tr>
+  <tr><td><span class="ui">Variable “attempts used up” (becomes “Ja”)</span></td><td>empty</td><td>Only visible with limited attempts. Becomes “Ja” when the attempts are used up.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li><b>Sequence:</b> Title, instructions and <span class="ui">Start scanning</span>. If the minimum is greater than 1, the screen says “At least n pages expected.” The maximum is not announced in advance.</li>
+  <li><b>Page count:</b> Too few or too many pages lead to a red message (“This document needs at least n pages.” or “This document must not exceed n pages.”). The visitor scans again. This does not count as an attempt.</li>
+  <li><b>Rejected scan:</b> If the scan does not meet the checks, the app reports <span class="ui">This does not look like the expected document</span> with the missing features and offers <span class="ui">Scan again</span> and <span class="ui">Cancel</span>. <span class="ui">Cancel</span> only closes the message. The pages are not saved. Every rejection counts as an attempt.</li>
+  <li><b>Attempts used up:</b> At the last permitted rejection, the app reports <span class="ui">The document was not recognized</span>. After <span class="ui">Next</span>, the flow continues without this document, and the variable is “Ja”. Otherwise it stays unset; evaluate it with “is filled in” or “is equal to Ja”. The counter starts again as soon as the screen is shown again, for example after <span class="ui">Back</span>.</li>
+  <li><b>Confirming values:</b> If there are uncertain OCR values or <span class="ui">Inputs after this scan</span>, a sheet for confirming appears. <span class="ui">Next</span> accepts the scan. <span class="ui">Discard scan</span> discards it; the screen stays, and the visitor scans again. This does not count as an attempt.</li>
+  <li><b>Result:</b> The pages become an A4 PDF with the document name. The values of the zones and inputs become variables.</li>
+  <li><b>Skipping:</b> Without the requirement, <span class="ui">Skip</span> continues without a document.</li>
+  <li>If the scanner itself aborts or fails, the app reports “The scan failed. Please try again.”</li>
+</ul>
+<p>Example goods receipt: title “Scan delivery note”, document name “Delivery note”, at most 3 scan attempts, variable <code>NotRecognized</code>. An <span class="ui">If/Else</span> with “NotRecognized is equal to Ja” sends such cases down a path with an <span class="ui">About</span> block “Please contact the staff.” and an abort.</p>
+</details>
+
 <h3 id="b-photos"><span class="ui">Photos</span></h3>
 <p>A screen for taking photos. The photos become one PDF.</p>
 <ul>
@@ -272,14 +506,71 @@ a different PDF can apply per language of the process or per value of a variable
   <li><span class="ui">Fixed positions — optional, comma-separated</span>, e.g. “Front, Rear, Left, Right”. The kiosk then asks for the photos one after the other (“Take photo: Front”).</li>
 </ul>
 
+<details id="b-photos-detail"><summary>Photos: all settings and behavior in the kiosk</summary>
+<p>Photos is the block <span class="ui">Scan document</span> with <span class="ui">Type</span> = <span class="ui">Photos</span>. Title, instructions and <span class="ui">Required</span> apply as there.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Document name — the photos become one PDF</span></td><td>empty (new: “Photos”)</td><td>Name of the PDF. If empty, “Photos” applies.</td></tr>
+  <tr><td><span class="ui">At least n photos</span></td><td>1</td><td>From 1 up to the maximum.</td></tr>
+  <tr><td><span class="ui">At most n photos</span></td><td>10</td><td>Down to the minimum, up to 30 at most.</td></tr>
+  <tr><td><span class="ui">Fixed positions — optional, comma-separated</span></td><td>empty</td><td>Named positions such as “Front, Rear, Left, Right”. A comma separates the names, so a name cannot contain a comma.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li><b>Free photos:</b> <span class="ui">Take photo</span> opens the camera. Below the photos it says “n of m photos”. <span class="ui">Next</span> becomes active as soon as the minimum is reached (immediately for a block that is not required). When the maximum is reached, <span class="ui">Take photo</span> disappears. Every photo can be removed with the cross on its preview.</li>
+  <li><b>Fixed positions:</b> The button reads <span class="ui">Take photo: Front</span>, then “Rear” and so on. The minimum and maximum of the setting then do not apply; the number of positions is both if the block is required. If it is not required, any number from 0 is enough. Only the last photo taken can be removed, so the names do not shift. The names appear only during capture, not in the PDF.</li>
+  <li><b>Without a camera</b> (simulator, Mac management station), <span class="ui">Take photo</span> opens the photo library, one image at a time.</li>
+  <li><b>Result:</b> Each photo is scaled down to at most 1600 pixels on the long side and becomes one A4 page. Photos taken in landscape give a landscape page. The PDF sits in the flow under the document name. No variable is created.</li>
+  <li><b>Without a photo:</b> If the block is not required and the visitor taps <span class="ui">Next</span> without a photo, no document is created.</li>
+</ul>
+</details>
+
 <h3 id="b-code"><span class="ui">Scan code</span></h3>
 <p>Reads barcodes and QR codes with the camera into a variable. The code can also be typed in by hand. You set the title, instructions,
 <span class="ui">Required</span> and the name of the variable.</p>
 
+<details id="b-code-detail"><summary>Scan code: all settings and behavior in the kiosk</summary>
+<p>Scan code is the block <span class="ui">Scan document</span> with <span class="ui">Type</span> = <span class="ui">Code</span>. Title (empty: “Scan code”), instructions and <span class="ui">Required</span> (on) apply as there.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Variable for the code</span></td><td>empty (new: “Code”)</td><td>The text that was read is stored here. Without a name the app stores nothing; the screen is still required if <span class="ui">Required</span> is on.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li>The visitor taps <span class="ui">Scan code</span>. The camera reads the first code it recognizes and continues immediately, without confirmation. Recognized are QR, Aztec, Data Matrix and PDF417 codes as well as EAN-13, EAN-8, UPC-E, Code 128, Code 39, Code 93, ITF-14 and Interleaved 2 of 5.</li>
+  <li>Alternatively, the visitor types the code under <span class="ui">Or enter the code manually</span> and confirms with <span class="ui">Next</span> or the Return key. Without a camera (simulator, Mac management station) the field is called <span class="ui">Enter code</span>.</li>
+  <li>If the visitor denies the camera or it fails, the message “The camera is not available. Please enter the code manually.” appears.</li>
+  <li>A value typed in by hand is stored as text without spaces and line breaks at the edges; a code read by the camera is taken over unchanged. There is no mask and no further check. If needed, check it with <span class="ui">If/Else</span>.</li>
+  <li>If the block is not required, <span class="ui">Next</span> also works without a code; the variable is then empty.</li>
+  <li>After <span class="ui">Back</span>, the code read earlier is in the field again.</li>
+</ul>
+<p>Example: variable <code>SerialNo</code>, followed by <span class="ui">Look up</span> in a data list with the column “SerialNo”. The path <span class="ui">Not found</span> shows an <span class="ui">About</span> block “Device unknown”.</p>
+</details>
+
 <h3 id="b-signature"><span class="ui">Signature</span></h3>
 <p>A signature page with a statement. You set the title, the statement above the signature field and a role below the signature
 (e.g. “Customer”). The result is a page with statement, signature, role and time. The document name of the signature page
-(default “Unterschrift”) is used to merge it with other documents. An optional variable stores the time.</p>
+(default: the word “Unterschrift” or “Signature” in the app language when the block is created) is used to merge it with other documents. An optional variable stores the time.</p>
+
+<details id="b-signature-detail"><summary>Signature: all settings and behavior in the kiosk</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Title</span></td><td>empty (new: “Signature”)</td><td>Heading on the screen and on the signature page. With an empty title the screen says “Signature”, and the signature page has no heading.</td></tr>
+  <tr><td><span class="ui">Statement above the signature field</span></td><td>empty</td><td>Text above the field and on the signature page, for example “I confirm receipt of the goods.” Placeholders possible.</td></tr>
+  <tr><td><span class="ui">Role below the signature — optional</span></td><td>empty</td><td>Appears below the field and on the page, for example “Customer”.</td></tr>
+  <tr><td><span class="ui">Document name of the signature page</span></td><td>empty (new: “Signature”)</td><td>Name of the document. If empty, the word “Unterschrift” or “Signature” in the app language applies. You pick the page by this name in <span class="ui">Merge</span>, <span class="ui">Send</span> and <span class="ui">Fill template</span>.</td></tr>
+  <tr><td><span class="ui">Variable for the time — optional</span></td><td>empty</td><td>Stores the time of the iPad as <code>2026-12-10 14:35</code>.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li>The visitor draws in the field (320 points high). <span class="ui">Delete</span> clears it. <span class="ui">Next</span> is only active once the signature has a minimum size (diagonal of at least 24 points). A tap or a tiny stroke is not enough; the message “That is too little — please sign within the field.” appears.</li>
+  <li>The signature is always black on a transparent background, also in dark mode.</li>
+  <li><b>Signature page:</b> an A4 page with the title (bold), the statement, the signature on a line and below it “Role · date time”. Date and time follow the language of the process if the app knows it. A signature that is too large is scaled down, never enlarged.</li>
+  <li>The same signature is also available as an image under the document name; <span class="ui">Fill template</span> places it in a PDF field.</li>
+  <li>Two Signature blocks with the same document name: the later page replaces the earlier one. Give each signer a name of their own (for example “Signature A”, “Signature B”).</li>
+  <li>After <span class="ui">Back</span>, the field starts empty.</li>
+</ul>
+</details>
 
 <h3 id="b-checklist"><span class="ui">Checklist / Quiz</span></h3>
 <p>A list of items answered with “Yes”, “No” or “N/A”. As a quiz, correct answers and a pass mark apply.</p>
@@ -292,6 +583,40 @@ a different PDF can apply per language of the process or per value of a variable
 </ul>
 <p>Without a quiz, “passed” means no item was answered “No”. To repeat a failed quiz, combine <span class="ui">If/Else</span> and <span class="ui">Back to</span>. The template <span class="ui">Safety instruction with quiz</span> shows this.</p>
 
+<details id="b-checklist-detail"><summary>Checklist / Quiz: all settings and behavior in the kiosk</summary>
+<p>In the editor the block is called <span class="ui">Checklist</span>, and <span class="ui">Quiz</span> when the quiz is switched on.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Title</span>, <span class="ui">Note — optional</span></td><td>empty (new: “Checklist”)</td><td>Heading and text. Placeholders and translations possible.</td></tr>
+  <tr><td><span class="ui">Quiz (correct answers, pass mark)</span></td><td>off</td><td>Unlocks the correct answer per item, the score and the pass mark. The icon is then a question mark instead of a list.</td></tr>
+  <tr><td><span class="ui">Item or question</span></td><td>new: “Item 1”</td><td>Text of the item. The kiosk numbers it (“1. …”).</td></tr>
+  <tr><td><span class="ui">Correct</span></td><td><span class="ui">—</span></td><td>Quiz only: <span class="ui">Yes</span> or <span class="ui">No</span> as the correct answer. With “—” the item does not count toward the score.</td></tr>
+  <tr><td><span class="ui">Variable — optional</span></td><td>empty</td><td>Stores the answer of this item.</td></tr>
+  <tr><td><span class="ui">Offer “N/A”</span></td><td>on</td><td>Adds the button <span class="ui">N/A</span> next to <span class="ui">Yes</span> and <span class="ui">No</span>.</td></tr>
+  <tr><td><span class="ui">Require a comment on “No”</span></td><td>off</td><td>On “No” the comment is mandatory. Without the requirement the field stays optional.</td></tr>
+  <tr><td><span class="ui">Require a photo on “No”</span></td><td>off</td><td>On “No” at least one photo is mandatory.</td></tr>
+  <tr><td><span class="ui">Document name of the photos</span></td><td>empty</td><td>Only visible with the photo requirement. <b>Without a name the app does not save the photos.</b></td></tr>
+  <tr><td><span class="ui">Passed from n correct answers</span></td><td>0</td><td>Quiz only, 0 up to the number of items.</td></tr>
+  <tr><td><span class="ui">Variable for the score</span></td><td>empty</td><td>Quiz only. Number of correct answers.</td></tr>
+  <tr><td><span class="ui">Variable for the number of “No”</span></td><td>empty (new: “Defects”)</td><td>Counts all answers “No”.</td></tr>
+  <tr><td><span class="ui">Variable “passed” (Yes/No)</span></td><td>empty (new: “Passed”)</td><td>“Ja” or “Nein”.</td></tr>
+  <tr><td><span class="ui">Table of all answers — optional</span></td><td>empty</td><td>Table with the columns <code>Punkt</code>, <code>Antwort</code> and <code>Kommentar</code>, one row per item.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li>Every item has the buttons <span class="ui">Yes</span> (green), <span class="ui">No</span> (red) and, if offered, <span class="ui">N/A</span> (grey). <span class="ui">Next</span> becomes active once every item is answered. An item cannot be deselected, only switched.</li>
+  <li>On “No” a comment field appears: “Comment (required)” or “Comment (optional)”. With the photo requirement, <span class="ui">Take photo</span> is added.</li>
+  <li>The kiosk shows no evaluation. Even in the quiz, the visitor does not learn which answers were correct. The result is only in the variables. Build feedback with <span class="ui">If/Else</span> and <span class="ui">About</span>.</li>
+  <li><b>Stored values:</b> The answers are always stored as “Ja”, “Nein” and “entfällt” in the variables, even in an English app and with translated buttons. Conditions compare with exactly these words (upper and lower case do not matter).</li>
+  <li><b>Calculation:</b> Number of “No” = all items with “No”. Score = items whose answer equals the correct answer; “entfällt” is never correct. In a quiz, “passed” applies when the score reaches the limit, otherwise when there is no “No”. If the limit is above the number of items with a correct answer, passing is impossible.</li>
+  <li><b>Table:</b> The column names are fixed German. The column <code>Punkt</code> contains the base text of the item, not the translation.</li>
+  <li><b>Photos:</b> The photos of all items become one PDF in the order of the items. A photo that has been taken cannot be removed on this screen. If the visitor then switches the item to “Yes”, the photo stays in the PDF anyway. A comment also stays and appears in the table.</li>
+  <li>A checklist without items can be completed at once with <span class="ui">Next</span>.</li>
+  <li>After <span class="ui">Back</span>, the screen starts without answers.</li>
+</ul>
+<p>Example safety instruction: quiz with three questions, correct answers “No”, “Yes”, “Yes”, <span class="ui">Offer “N/A”</span> off, pass mark 3, variables <code>Score</code> and <code>Passed</code>. Then <span class="ui">If/Else</span> checks: <code>Passed</code> is equal to “Nein” → <span class="ui">About</span> “Unfortunately not passed” and <span class="ui">Back to</span> the instruction (at most 2 times), then <span class="ui">End</span> with abort. Example goods receipt: three items, comment and photo on “No”, document name “Defect photos”, variable <code>Defects</code>.</p>
+</details>
+
 <h3 id="b-positions"><span class="ui">Positions</span></h3>
 <p>Rows from a table or list are captured with an actual quantity or a check mark, for example the items of a delivery note.</p>
 <ul>
@@ -303,6 +628,40 @@ a different PDF can apply per language of the process or per value of a variable
 </ul>
 <p>Example: “If DeviationPercent is greater than 5, send a mail to dispatch”.</p>
 
+<details id="b-positions-detail"><summary>Positions: all settings and behavior in the kiosk</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><span class="ui">Title</span>, <span class="ui">Note — optional</span></td><td>empty (new: “Positions”)</td><td>Heading and text.</td></tr>
+  <tr><td><span class="ui">Entry</span></td><td><span class="ui">Enter actual quantity</span></td><td>One quantity per row (<span class="ui">Enter actual quantity</span>) or one switch (<span class="ui">Check off</span>).</td></tr>
+  <tr><td><span class="ui">Table variable — e.g. from “Look up” (all matching rows)</span></td><td>empty</td><td>Name of a table (or list) from an earlier block. <code>{var:Name}</code> is also allowed. If set, the fixed positions no longer apply.</td></tr>
+  <tr><td><span class="ui">Or fixed positions — one per line</span></td><td>empty</td><td>Only without a table variable. Empty lines are dropped.</td></tr>
+  <tr><td><span class="ui">Column with the description</span></td><td>empty</td><td>Only visible with a table variable. Column of the table with the row text. Without an entry, or if the column is missing, the app takes some value of the row; its order is not defined. Always enter a column.</td></tr>
+  <tr><td><span class="ui">Column with the target quantity — optional</span></td><td>empty</td><td>Only visible with a table variable. Column with the target quantity. Without a target there are no deviations in quantity mode.</td></tr>
+  <tr><td><span class="ui">Unit — optional</span></td><td>empty</td><td>Appears after target and total in the kiosk (for example “pcs”), not in the table.</td></tr>
+  <tr><td><span class="ui">Prefill actual with target</span></td><td>on</td><td>Quantity mode only. Enters the target quantity as the actual quantity; the visitor only changes deviations.</td></tr>
+  <tr><td><span class="ui">Require a comment</span></td><td>on</td><td>On a deviation a reason is mandatory (“Reason for the deviation (required)”). Otherwise it is optional.</td></tr>
+  <tr><td><span class="ui">Require a photo</span></td><td>off</td><td>On a deviation at least one photo is mandatory.</td></tr>
+  <tr><td><span class="ui">Document name of the photos</span></td><td>empty</td><td>Only visible with the photo requirement. <b>Without a name the app does not save the photos.</b></td></tr>
+  <tr><td><span class="ui">Table with all positions — optional</span></td><td>empty (new: “Positions”)</td><td>Result table: all columns of the source plus <code>Ist</code>, <code>Abweichung</code> and <code>Kommentar</code>. With fixed positions the first column is called <code>Position</code>.</td></tr>
+  <tr><td><span class="ui">Variable for the total</span></td><td>empty (new: “Total”)</td><td>Sum of the actual quantities; in check mode the number of checked rows.</td></tr>
+  <tr><td><span class="ui">Variable for the total deviation in %</span></td><td>empty</td><td>Total deviation in percent, one decimal place.</td></tr>
+  <tr><td><span class="ui">Variable for the number of deviating positions</span></td><td>empty</td><td>Number of rows with a deviation.</td></tr>
+</table>
+<h4>Behavior in the kiosk</h4>
+<ul>
+  <li><b>Rows:</b> Each row shows the description, below it “Target: n unit” if a target is known, and on the right the input field or the switch. If the table is empty or the variable is not set, “No positions available.” appears and <span class="ui">Next</span> is still possible. There is no fallback to fixed positions.</li>
+  <li><b>Quantity mode:</b> Every row needs a number, even without a target; otherwise <span class="ui">Next</span> stays locked. The field opens the numeric keyboard with a decimal sign. The app reads “1,5” and “1.5” as 1.5. With a comma, dots count as thousands separators (“1.234,5” = 1234.5); “1.234” without a comma counts as 1.234. A target that is not a number gives no deviation.</li>
+  <li><b>Deviation (quantity mode):</b> The actual quantity differs from the target quantity. The row gets an orange border and the field “Reason for the deviation”, with the photo requirement also <span class="ui">Take photo</span>.</li>
+  <li><b>Check mode:</b> All switches start off. An unchecked row is a deviation and, if set, requires a reason. Prefilling does not apply here. “Ist” becomes “Ja” or “Nein” in the table.</li>
+  <li><b>Display:</b> Below the rows is the running total (“Total: 17 pcs”, in check mode “Checked: 3 of 5”) and, if a target is known, “Deviation: x %”.</li>
+  <li><b>Total deviation:</b> The sum of the amounts |actual − target| divided by the sum of the target quantities times 100, only over rows with a target. More than expected therefore counts like less. Without a target the variable stays empty. In check mode a checked row counts as actual = target, an unchecked one as 0.</li>
+  <li><b>Number format of the results:</b> Whole numbers without decimals, otherwise up to two (total) or one (percent). If a target or an entry contains a comma, the app writes the result with a comma, otherwise with a dot.</li>
+  <li><b>Photos:</b> As with the checklist: not removable, and in the PDF even if the deviation is later cancelled.</li>
+  <li>After <span class="ui">Back</span>, the screen starts over, with the prefilling.</li>
+</ul>
+<p>Example check a delivery: <span class="ui">Look up</span> returns all rows of a delivery as the table <code>Delivery</code> with the columns “Description” and “Quantity”. Positions: table variable <code>Delivery</code>, description “Description”, target “Quantity”, unit “pcs”, variables <code>Total</code> and <code>DeviationPercent</code>. Then <span class="ui">If/Else</span> sends a mail to dispatch for “DeviationPercent greater than 5”.</p>
+</details>
+
 <h3 id="b-if"><span class="ui">If/Else</span></h3>
 <p>Branches depending on captured values. Each case has a label (optional), one or more conditions and its own path. The first matching case runs, otherwise the
 <span class="ui">Else</span> path.</p>
@@ -313,6 +672,27 @@ a different PDF can apply per language of the process or per value of a variable
   <li>Numbers (including decimal commas) and dates are compared as such. For multiple selection, “contains” checks whether the answer was chosen.</li>
 </ul>
 
+<details id="d-if"><summary>If/Else: all settings and edge cases</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td>Label — optional</td><td>empty</td><td>Display only, in the editor.</td></tr>
+  <tr><td>Case</td><td>one case for new blocks</td><td>Each case has conditions and its own path. <span class="ui">Add case</span> and <span class="ui">Remove case</span> change the number. The first matching case runs, the others are not checked.</td></tr>
+  <tr><td>Combination</td><td>All must match</td><td><span class="ui">All must match</span> or <span class="ui">Any one is enough</span>. The choice appears only when a case has more than one condition.</td></tr>
+  <tr><td>Condition</td><td>variable, comparison, value</td><td>You pick the comparison (for example <span class="ui">equals</span>) from a list. With <span class="ui">Compare with another variable</span> the right-hand side is the value of a second variable. <span class="ui">is empty</span> and <span class="ui">is filled in</span> need no value.</td></tr>
+  <tr><td>Else</td><td>always present</td><td>Runs if no case matches.</td></tr>
+</table>
+<p>How values are compared:</p>
+<ul>
+  <li><b>equals / does not equal:</b> Compared as text, ignoring spaces at the edges and upper/lower case. “5” and “5.0” are therefore <b>not</b> equal.</li>
+  <li><b>Empty and missing variables:</b> A variable that does not exist (yet) counts as empty. <span class="ui">equals</span> with an empty value then matches. Conditions with no variable chosen are ignored. A case with no condition that has a variable never matches.</li>
+  <li><b>Lists:</b> A multi-select is <span class="ui">equal</span> only if exactly one entry is selected. Use <span class="ui">contains</span> to check whether an entry was selected.</li>
+  <li><b>contains / does not contain:</b> For text, a case-insensitive search for part of the text. For a list, one entry must match exactly; for a table, one value in any column of a row. If the search value is empty, <span class="ui">contains</span> is false for text and tables and <span class="ui">does not contain</span> is true. A variable that does not exist contains nothing.</li>
+  <li><b>greater / less (also <span class="ui">or equal</span>):</b> Works only with numbers or dates, otherwise the condition is false, with no error message. Numbers: if a comma appears, dots are thousands separators; without a comma the dot is a decimal point. Dates: <code>dd.MM.yyyy</code>, <code>yyyy-MM-dd</code> or ISO with time.</li>
+  <li><b>is empty / is filled in:</b> For text, checks whether anything is left after trimming spaces. A list or table with no entries is empty.</li>
+</ul>
+<p>The paths merge again automatically after the block. Paths inside paths are possible up to three levels deep. Older or imported flows can be deeper.</p>
+</details>
+
 <h3 id="b-repeat"><span class="ui">Repeat</span></h3>
 <p>The blocks in the <span class="ui">Each pass</span> path run several times. The kiosk shows e.g. “2 of 5”.</p>
 <ul>
@@ -322,6 +702,30 @@ a different PDF can apply per language of the process or per value of a variable
   <li>A variable for the number of the pass (default “Nr”).</li>
   <li>Optionally a table name: each pass becomes a row with the values of the blocks in the loop. Documents from the loop are collected per name: <span class="ui">Merge</span> takes all of them, <span class="ui">Send</span> sends each one separately (numbered).</li>
 </ul>
+
+<details id="d-repeat"><summary>Repeat: all settings and edge cases</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td>Passes</td><td>Add more?</td><td>Three kinds: <b>Add more?</b>, <b>For each item</b>, <b>n times</b>.</td></tr>
+  <tr><td>At most … passes</td><td>20 (adjustable 1 to 200)</td><td>Upper limit for <span class="ui">Add more?</span>.</td></tr>
+  <tr><td>Question after each pass</td><td><span class="ui">Add more?</span> for new blocks</td><td>Only for <span class="ui">Add more?</span>. Appears after each pass with <span class="ui">Yes, add more</span> and <span class="ui">No, continue</span> and shows <span class="ui">Recorded so far: n</span>. If the field is empty, the kiosk asks <span class="ui">Add more?</span>.</td></tr>
+  <tr><td>List or table</td><td>empty</td><td>Only for <span class="ui">For each item</span>: the variable whose entries or rows are looped over.</td></tr>
+  <tr><td>Count</td><td>1</td><td>Only for <span class="ui">n times</span>: a number or, for example, <code>{var:Anzahl}</code>.</td></tr>
+  <tr><td>Variable for the current item</td><td>Eintrag</td><td>Only for <span class="ui">For each item</span>. The default name stays “Eintrag”, also in the English interface. You can change it.</td></tr>
+  <tr><td>Variable for the pass number</td><td>Nr</td><td>Set again at the start of every pass. The default name stays “Nr”.</td></tr>
+  <tr><td>Table with the values of all passes — optional</td><td>“Entries” for new blocks</td><td>Name of the table variable. Leave empty if you need no table.</td></tr>
+</table>
+<p>Behavior:</p>
+<ul>
+  <li><b>The first pass always runs</b> (for <span class="ui">Add more?</span>). The question comes only afterwards. At the upper limit the loop ends without a question.</li>
+  <li><b>n times:</b> The number comes from a value or a variable. Decimals are truncated (2.7 gives 2). Negative or non-numeric values give 0 passes.</li>
+  <li><b>For each item:</b> For a table, an item is a row (its values, sorted by column name and separated by commas); a text is split at commas. With 0 passes or an empty list the loop is skipped. The table is then empty.</li>
+  <li><b>Progress:</b> The kiosk shows “2 of 5”, or <span class="ui">Entry 3</span> when the length is open.</li>
+  <li><b>Variables inside the loop body</b> are cleared at the start of every pass (exceptions: the table and the result of <span class="ui">Increase counter</span>). After the loop, the values of the <b>last</b> pass remain.</li>
+  <li><b>Table:</b> Created fresh on entry. Each row holds the number, for <span class="ui">For each item</span> the item, and all body variables that have a value.</li>
+  <li><b>Documents from the body</b> are collected per pass and numbered when sent (“Name 1”, “Name 2” …). With only one document the name stays without a number.</li>
+</ul>
+</details>
 
 <h3 id="b-calculate"><span class="ui">Calculate</span></h3>
 <p>An assistant instead of a formula language: you choose a calculation, enter the values and name the result variable. Values may contain
@@ -336,6 +740,26 @@ Check that with <span class="ui">If/Else</span> and “is empty”.</p>
 </table>
 <p>For “today” use a date token such as <code>{dd.MM.yyyy}</code>. For numbers and tables you set the decimal places (0 to 6, default 2).</p>
 
+<details id="d-calculate"><summary>Calculate: all operations and edge cases</summary>
+<p>Every block has a <b>result variable</b>. Without it nothing happens. The result is always text. Cases that cannot be computed (division by 0, no valid date) give an <b>empty</b> result, not an error.</p>
+<table>
+  <tr><th>Operation</th><th>Inputs A / B</th><th>Result</th></tr>
+  <tr><td>Add, Subtract, Multiply, Divide</td><td>two numbers</td><td>Number, rounded to the decimal places (no trailing zeros).</td></tr>
+  <tr><td>Percent of</td><td>A = base value, B = percentage</td><td>Number (base × percentage ÷ 100).</td></tr>
+  <tr><td>Round</td><td>A</td><td>Number with <b>exactly</b> the set number of decimal places.</td></tr>
+  <tr><td>Increase counter</td><td>A = variable name, B = step (empty = 1)</td><td>Variable plus step. If the step is not a number, 1 is used. A missing variable starts at 0. If the block is inside a loop, the counter keeps going across the passes.</td></tr>
+  <tr><td>Sum / Minimum / Maximum / Average of a column</td><td>table and column</td><td>Non-numbers are ignored. Sum with no numbers = “0”; minimum, maximum and average with no numbers = empty.</td></tr>
+  <tr><td>Number of rows</td><td>table</td><td>Row count.</td></tr>
+  <tr><td>Date plus days</td><td>date, days (may be negative)</td><td>The new date, as DD.MM.YYYY if the input was written that way, otherwise as YYYY-MM-DD. Decimal days are truncated.</td></tr>
+  <tr><td>Days between two dates</td><td>A, B</td><td>B minus A, can be negative.</td></tr>
+  <tr><td>Working days between two dates</td><td>A, B</td><td>Monday to Friday, start date not counted, end date counted, <b>no</b> public holidays.</td></tr>
+  <tr><td>Age in years</td><td>birth date, reference date</td><td>Full years, never negative. Empty or invalid reference date = today.</td></tr>
+  <tr><td>Compose text</td><td>text A with placeholders</td><td>The resolved text.</td></tr>
+  <tr><td>Mapping (value table)</td><td>value</td><td>First matching row, case-insensitive. No match: value from <span class="ui">If no match</span>. The mapped value is not resolved as a placeholder.</td></tr>
+</table>
+<p>Settings: <b>Decimal places</b> 0 to 6, default 2. The field appears only for number and table calculations. If A or B contains a comma (for tables: one value of the column), the result is written with a comma too. Date formats: <code>dd.MM.yyyy</code>, <code>yyyy-MM-dd</code>, <code>d.M.yyyy</code>, ISO and <code>yyyy-MM-dd HH:mm</code>. A list acts as a column, a single text as one row.</p>
+</details>
+
 <h3 id="b-lookup"><span class="ui">Look up</span></h3>
 <p>Searches a data list by key and returns the values of the row. There are two paths: <span class="ui">Found</span> and <span class="ui">Not found</span>.
 You add the blocks for “not found” in the flow overview, e.g. a notice with <span class="ui">Back to</span>.</p>
@@ -347,10 +771,38 @@ You add the blocks for “not found” in the flow overview, e.g. a notice with 
 </ul>
 <p>You maintain data lists under <span class="ui">Manage data lists</span>, see <a href="data-lists.html">Data lists</a>.</p>
 
+<details id="d-lookup"><summary>Look up: edge cases</summary>
+<p>All settings are on the <a href="data-lists.html">data lists</a> page. In addition:</p>
+<ul>
+  <li>The <b>search value</b> supports placeholders. An empty search value finds nothing. A row matches if the column contains exactly the search value, ignoring upper/lower case and spaces at the edges. There are no partial matches.</li>
+  <li>A list that does not exist counts as <span class="ui">Not found</span>.</li>
+  <li><b>First matching row:</b> one variable <code>Prefix.Column</code> is created per column. Without a name of your own, the prefix is the name of the list. On <span class="ui">Not found</span> these variables are deleted.</li>
+  <li><b>All matching rows (table):</b> The result is a table variable with the chosen name (without a name: the name of the list).</li>
+  <li><b>SharePoint list (online):</b> The server filters by column and value. You get 1 row (single mode) or at most 500 rows (table mode). If the list cannot be reached, <span class="ui">List not reachable</span> appears with <span class="ui">Try again</span> and <span class="ui">Continue without list</span>. <span class="ui">Continue without list</span> acts like <span class="ui">Not found</span>.</li>
+  <li><b>Online lists:</b> A result that is already loaded is reused for the <b>same</b> search value. After a restart it is loaded afresh.</li>
+</ul>
+</details>
+
 <h3 id="b-back"><span class="ui">Back to</span></h3>
 <p>Jumps back to an earlier screen of the flow, e.g. to scan again or to repeat a quiz. You choose the target among the earlier
 screens. <span class="ui">At most n×</span> limits the attempts (1 to 20, default 3). With 0 it is <span class="ui">Any number of times</span>.
 When the attempts are used up, the path <span class="ui">When no attempts are left</span> runs, e.g. with a notice and a cancellation.</p>
+
+<details id="d-back"><summary>Back to: attempts, variables and fallback path</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td>Target</td><td>none (required)</td><td>A screen block <b>before</b> the jump.</td></tr>
+  <tr><td>Any number of times / At most n×</td><td>At most 3×</td><td>Adjustable from 0 to 20. The counter is per block. 0 or <span class="ui">Any number of times</span> means unlimited.</td></tr>
+  <tr><td>When no attempts are left</td><td>continue after the block</td><td>Fallback path if the attempts are used up or the target is missing.</td></tr>
+</table>
+<ul>
+  <li>Variables are kept on the jump and are <b>prefilled</b> on the target screen.</li>
+  <li>If a document is captured again, it replaces the old document of the same name.</li>
+  <li>If the process reaches <span class="ui">Send</span> a second time, a further shipment is created. Place <span class="ui">Back to</span> <b>before</b> <span class="ui">Send</span>.</li>
+  <li>The attempt counter belongs to the <span class="ui">Back</span> history: if someone goes back past the block in the kiosk, the counter is reset with it.</li>
+  <li>If there is no screen between the target and <span class="ui">Back to</span> and the attempts are unlimited, the app stops after 10,000 steps and shows the message <span class="ui">The flow cannot continue (endless loop). Please contact the staff.</span></li>
+</ul>
+</details>
 
 <h3 id="b-pause"><span class="ui">Pause point</span></h3>
 <p>Saves the process. Another person continues it later. More under <a href="#pause">Pause and resume</a>.</p>
@@ -361,6 +813,27 @@ When the attempts are used up, the path <span class="ui">When no attempts are le
   <li><span class="ui">Can also be continued on other iPads</span>: see <a href="#pause">Pause and resume</a>.</li>
 </ul>
 
+<details id="d-pause"><summary>Pause point: settings, interim result and resuming</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td>Title in <span class="ui">Open processes</span></td><td><span class="ui">Waiting to resume</span> for new blocks</td><td>Supports variables. The open process appears on the start screen under <span class="ui">Continue document</span>. The tile is called <span class="ui">value of the first set variable – title</span>.</td></tr>
+  <tr><td>Text on the screen</td><td>empty</td><td>Shown on the <span class="ui">Saved</span> screen.</td></tr>
+  <tr><td>Send previous shipments now as an interim result</td><td>off</td><td>See below.</td></tr>
+  <tr><td>Resume only with admin PIN</td><td>off</td><td>The kiosk asks for the PIN when the process is opened. <span class="ui">Cancel</span> returns to the start.</td></tr>
+  <tr><td>Can also be continued on other iPads</td><td>off</td><td>Max tier only. The device also needs a synchronization source and the fleet key. The process is stored encrypted in the sync folder. The sync runs roughly once a minute.</td></tr>
+</table>
+<p>Behavior:</p>
+<ul>
+  <li>After the pause point there is <b>no <span class="ui">Back</span></b> across it.</li>
+  <li><b>With interim result</b>, the shipments collected so far go into the queue immediately and are not sent again at the end. <b>Without</b> the switch they stay in the process and go out at <span class="ui">End</span>. If queuing fails, <span class="ui">The interim version could not be sent: …</span> appears with the cause, and the process is saved anyway. Shipments not yet queued stay in the process and go out at <span class="ui">End</span>.</li>
+  <li><b>Flow:</b> The <span class="ui">Saved</span> screen shows the status of the hand-over to other iPads and returns to the start after 8 seconds. A tap returns at once.</li>
+  <li><b>Continuing on another iPad:</b> Whoever opens the process takes it over. If two people collide, the message <span class="ui">This process is already being continued on</span> with the device name appears. If you leave without reaching a new pause point, it is released again. <span class="ui">End</span> closes it for all devices. There is no real-time lock.</li>
+  <li>A saved process <b>never expires</b>. Processes of deactivated flows are hidden, those of deleted flows are removed.</li>
+  <li><span class="ui">Delete run</span> on the start screen also discards interim shipments of this process that have not been delivered yet. A delivery that is already running is not affected.</li>
+  <li>As long as open processes of this flow exist, the kiosk does not open the flow automatically but shows the start screen. This also applies without an open process if the pause point can be continued on other iPads and Max is active.</li>
+</ul>
+</details>
+
 <h3 id="b-end"><span class="ui">End</span></h3>
 <p>Ends the flow at this point.</p>
 <ul>
@@ -370,10 +843,34 @@ When the attempts are used up, the path <span class="ui">When no attempts are le
 </ul>
 <p>If the flow ends without this block, it counts as completed at the end of the list. Sending happens at “End”.</p>
 
+<details id="d-end"><summary>End: cancel, message and time</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td>Text on the completion screen</td><td>empty</td><td>Supports <code>{var:…}</code>.</td></tr>
+  <tr><td>Cancel (send nothing)</td><td>off</td><td>Discards the collected shipments. The screen shows <span class="ui">Process ended</span> instead of <span class="ui">Thank you!</span>.</td></tr>
+  <tr><td>Back to start after … s</td><td>5 s (0 to 120 in steps of 5)</td><td>0 behaves like 5 seconds.</td></tr>
+</table>
+<ul>
+  <li><span class="ui">Cancel</span> does <b>not</b> take back shipments that <span class="ui">Send immediately</span> has already queued.</li>
+  <li>An <span class="ui">End</span> in one path ends the <b>whole</b> process. The editor marks following blocks in the same list with <span class="ui">Block is never reached</span>.</li>
+  <li>Without an <span class="ui">End</span> the process counts as complete at the end of the list.</li>
+  <li>On completion the shipments are queued locally, which works offline. The completion screen then says <span class="ui">Your documents are being submitted.</span> (online) or <span class="ui">Your documents have been saved and will be transferred once the server is reachable again.</span> (offline), if something was sent. If queuing fails, <span class="ui">Submitting failed: …</span> appears with the cause and <span class="ui">Try again</span>. Afterwards the process folder is deleted.</li>
+</ul>
+</details>
+
 <h3 id="b-merge"><span class="ui">Merge</span></h3>
 <p>Combines several documents into one PDF. You choose the documents with <span class="ui">Add document</span> and put them in the order you want.
 <span class="ui">Name of the result</span> is the name of the new document (default “Complete document”), which e.g. <span class="ui">Send</span> then uses.
 A document that did not arise in the process (for example because another path ran) is skipped.</p>
+
+<details id="d-merge"><summary>Merge: edge cases</summary>
+<ul>
+  <li>For a new block the name of the result is preset to <span class="ui">Complete document</span> (<span class="ui">Gesamtdokument</span> in the German interface).</li>
+  <li>Missing sources are skipped. Sources from a loop come in complete and in order.</li>
+  <li>Without a result name or without parts nothing happens.</li>
+  <li>An existing document with the same name is replaced.</li>
+</ul>
+</details>
 
 <h3 id="b-split"><span class="ui">Split pages</span></h3>
 <p>Distributes the pages of a document over several new documents. You choose the document and set per part the pages and the
@@ -386,6 +883,16 @@ A document that did not arise in the process (for example because another path r
 </ul>
 <p>Example: page 1 goes to accounting, the rest into the archive.</p>
 
+<details id="d-split"><summary>Split pages: page specifications and edge cases</summary>
+<p>Each part has a <b>page specification</b> (field <span class="ui">Pages</span>) and a <b>name</b> (field <span class="ui">Name of the part</span>). Two parts are preset when the block is added: <span class="ui">Page 1</span> with page <code>1</code> and <span class="ui">Remaining pages</span> with <code>2-</code>. A new part starts with page <code>1</code> and no name.</p>
+<ul>
+  <li>Parts without a name are skipped. If a specification matches no page, <b>no</b> document is created, with no error message.</li>
+  <li>From a loop list only the <b>first</b> document is split.</li>
+  <li>The order of the specification is kept (“3,1” gives page 3, then 1). Duplicate pages are dropped, pages outside the document are ignored, “5-2” is skipped.</li>
+  <li>More notations: <code>2-</code> or “from 2” (to the end), <code>-1</code> or “last”, <code>-2</code> or <span class="ui">second last</span>, “all”, <span class="ui">to 3</span>. Variables are allowed in the specification.</li>
+</ul>
+</details>
+
 <h3 id="b-report"><span class="ui">Create report</span></h3>
 <p>Creates a PDF from captured values, tables and images, e.g. an attendee list, a receipt, a defect list or a visitor badge.</p>
 <ul>
@@ -395,6 +902,24 @@ A document that did not arise in the process (for example because another path r
   <li><span class="ui">Images</span>: choose documents whose photos or signatures go into the report as images. For documents from a loop, all entries are included.</li>
 </ul>
 
+<details id="d-report"><summary>Create report: layout and edge cases</summary>
+<p>The report is an A4 portrait PDF in this order. For a new block, heading and document name are preset to <span class="ui">Report</span>. If the document name is empty, the document is called <span class="ui">Report</span> (<span class="ui">Bericht</span> in the German interface).</p>
+<ol>
+  <li>Heading (bold), date and time (in the process language, otherwise the app language)</li>
+  <li>Introduction (optional)</li>
+  <li><b>Values</b> as a two-column list (label, value)</li>
+  <li><b>Tables</b> as a grid (title = label, columns alphabetical by key)</li>
+  <li><b>Images</b>, two per row, at most 200 pt high, caption = document name (in loops <span class="ui">Name n</span>)</li>
+  <li>Footer (optional)</li>
+</ol>
+<ul>
+  <li>Heading, introduction and footer are translatable and support <code>{var:…}</code>.</li>
+  <li><b>Without your own selection</b> all captured values appear in flow order, including fields from PDF forms, but no tables. You always pick tables and images individually. Labels come from the field label or the choice title, otherwise it is the variable name.</li>
+  <li>Empty values do not appear. Tables without rows are left out.</li>
+  <li>The report's own document name is not available in the image selection.</li>
+</ul>
+</details>
+
 <h3 id="b-fill-template"><span class="ui">Fill template</span></h3>
 <p>Fills a fillable PDF in the background, without a screen of its own, from the captured values. The result is a flattened PDF, e.g. an archive version next to the guest version. You pick the PDF file when you insert the block. Then you set the document name.</p>
 <ul>
@@ -403,6 +928,18 @@ A document that did not arise in the process (for example because another path r
   <li>Table rows (e.g. from <span class="ui">Repeat</span> or <span class="ui">Positions</span>) fill numbered fields: column “Quantity”, row 2 → field <code>Quantity_2</code> or <code>Quantity2</code>.</li>
   <li><span class="ui">Template per value</span>: with <span class="ui">Choose template by</span> you pick a different PDF per <span class="ui">Language of the process</span> or per value of a variable. If no value matches, the main template applies.</li>
 </ul>
+
+<details id="d-template"><summary>Fill template: sources, variants, edge cases</summary>
+<ul>
+  <li><b>Document name:</b> When you choose the PDF, its file name without <span class="ui">.pdf</span> is entered. You can change it. If the field stays empty, the document is called <span class="ui">Template</span>.</li>
+  <li>Without a readable template no document is created. <span class="ui">Send</span> skips it.</li>
+  <li><b>Template per value:</b> The value (a variable or the process language) is compared ignoring edge spaces and case. Only variants with a stored PDF count, otherwise the main template is used.</li>
+  <li><b>Order of sources</b> (later ones override earlier ones): table rows, same-named variable (exact field name), your own mapping (an empty result clears the field). For text fields still empty afterwards, the app applies presets taken over from the template when the PDF was chosen (for example “today” for date fields). Details: <a href="variables.html">Variables</a>.</li>
+  <li>The result is a <b>flattened</b> PDF, fields are no longer editable.</li>
+  <li><b>Signature:</b> Inserted only if the field exists and a saved signature is available.</li>
+  <li><b>Table rows:</b> Choose a table under <span class="ui">Table rows</span>. Numbered fields are named <code>Column_n</code>, <code>Column</code> directly followed by n (for example <code>Menge2</code>), or <code>Column n</code> (n = row number, starting at 1), for example <code>Menge_2</code>.</li>
+</ul>
+</details>
 
 <h3 id="b-send"><span class="ui">Send</span></h3>
 <p>Delivers documents or values to your destinations. Sending happens at “End”, at a pause point as an interim result, or immediately with <span class="ui">Send immediately</span>. If the block is inside a path, it sends only if that path was run.</p>
@@ -416,6 +953,70 @@ A document that did not arise in the process (for example because another path r
   <li><span class="ui">Send immediately</span>: the shipment is queued when the block is reached, not only at “End”. This way other iPads see a status at once, or an alert mail goes out immediately. “Back” and “Cancel” no longer undo such a shipment.</li>
 </ul>
 <p>A flow cannot be activated without a <span class="ui">Send</span> block with at least one destination.</p>
+
+<details id="d-send"><summary>Send: settings and edge cases</summary>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+  <tr><td>Documents</td><td>none selected</td><td>Which documents to send. Without a document only the values go out (see below). If the app creates the block itself, the most recently created document is preselected.</td></tr>
+  <tr><td>Delivery destinations</td><td>none for a new block</td><td>You create the destinations in this block. Without a destination the flow cannot be activated (unless there is another delivery route). All destinations of a block apply to all its documents.</td></tr>
+  <tr><td>As individual images (JPEG per page)</td><td>off</td><td>Appears only once a document is selected. Each page becomes a JPEG (quality 0.85, at most 2000 pixels), the files are numbered.</td></tr>
+  <tr><td>Tables as CSV</td><td>off</td><td>Each ticked table variable becomes a CSV file for all destinations. <code>{stepName}</code> then stands for the table name, the extension is corrected to <span class="ui">.csv</span>. Excel format with semicolon and UTF-8 BOM. Missing or non-table variables are skipped.</td></tr>
+  <tr><td>Additional recipients as blind copy (BCC) — optional</td><td>empty</td><td>Supports placeholders such as <code>{var:E-Mail}</code>. Separated by comma, semicolon or whitespace. Only entries with <span class="ui">@</span> and <span class="ui">.</span> count. Works only for SMTP and Graph mail.</td></tr>
+  <tr><td>Write SharePoint list row</td><td>off</td><td>Needs a list export with column mapping in the workflow. One separate <span class="ui">List item</span> job per row.</td></tr>
+  <tr><td>Per row of the table</td><td><span class="ui">— (one row)</span></td><td>With a table: one list row per table row, table values override same-named variables, empty rows are dropped. If the chosen variable is not a table, no list row is created.</td></tr>
+  <tr><td>Update existing row</td><td><span class="ui">— (always a new row)</span></td><td>Appears once the list and columns are set. With a key column, the row with the same value is updated instead of appended.</td></tr>
+  <tr><td>Send immediately</td><td>off</td><td>See <span class="ui">Sending, offline and queue</span>.</td></tr>
+</table>
+<p>Behavior:</p>
+<ul>
+  <li><b>Each time</b> the block is reached it creates its own shipment. If a chosen document is missing, no delivery is created for it. If there are neither deliveries nor list rows, nothing is created.</li>
+  <li><b>Without a document:</b> webhook destinations send an event (<code>flow.send</code> with workflow, run ID, timestamp and values), email destinations an email without attachment. Other destinations have no effect without a document.</li>
+  <li>If there are several documents under one document name (for example from a loop), they are numbered (“Name 1”, “Name 2”). If a variable in the path or file name is empty, the app appends a unique suffix to the file name. <span class="ui">.pdf</span> is added. An empty file name uses the workflow name. More: <a href="connections.html">Connections</a>.</li>
+  <li>With <span class="ui">Overwrite</span> the names are fixed when the block is reached, per connection, document, path and file name template, extension and loop pass. A later send of the same document to the same connection then uses the same path and file name. This way the completion replaces an interim result.</li>
+  <li>A new job replaces older jobs of the same process that are <b>not yet delivered</b> if all their open parts go to the same connection with the same path and file name. A job that is already running is not cancelled. Sends without a document (values, email without attachment) and list rows replace nothing.</li>
+</ul>
+</details>
+
+<h2 id="examples-screens">Screens in examples</h2>
+<p>The ready-made templates (<span class="ui">Flow from template …</span>) show how the screens can be combined. The tables list the blocks in the order of the kiosk.</p>
+
+<h3>Visitor registration (multilingual)</h3>
+<table>
+  <tr><th>Step</th><th>Block</th><th>Settings</th><th>Result</th></tr>
+  <tr><td>1</td><td><span class="ui">Selection</span></td><td>Language choice with “Deutsch”, “English”, “Türkçe” and flags, <span class="ui">Use as language of the process</span> on, language codes <code>de</code>, <code>en</code>, <code>tr</code></td><td>Variable <code>Sprache</code>, all following texts in the chosen language</td></tr>
+  <tr><td>2</td><td><span class="ui">Input</span></td><td>Name (required), company (optional), host (required)</td><td>Variables <code>Name</code>, <code>Firma</code>, <code>Gastgeber</code></td></tr>
+  <tr><td>3</td><td><span class="ui">About</span></td><td>Appearance <span class="ui">Warning</span>, <span class="ui">Require confirmation</span> on</td><td>The visitor confirms the safety instructions</td></tr>
+  <tr><td>4</td><td><span class="ui">Signature</span></td><td>Role “Visitor”, variable <code>Unterschrieben</code></td><td>Signature page “Unterschrift”</td></tr>
+</table>
+<p>After that, <span class="ui">Create report</span> produces the visitor badge and <span class="ui">Merge</span> one PDF, which <span class="ui">Send</span> delivers. The <span class="ui">End</span> shows a welcome and returns to the start after 10 seconds. (The names of variables and documents in this template are created in the app language; here they are shown as in a German app.)</p>
+
+<h3>Goods receipt with inspection</h3>
+<table>
+  <tr><th>Step</th><th>Block</th><th>Settings</th><th>Result</th></tr>
+  <tr><td>1</td><td><span class="ui">Scan document</span></td><td>Document name “Delivery note”, at most 3 scan attempts, variable <code>NotRecognized</code></td><td>PDF “Delivery note”; after 3 rejections the flow continues without a document and <code>NotRecognized</code> = “Ja”</td></tr>
+  <tr><td>2</td><td><span class="ui">Checklist / Quiz</span></td><td>“Packaging undamaged”, “Quantity correct”, “Labels legible”; comment and photo on “No”; document name “Defect photos”</td><td>Variable <code>Defects</code>, PDF “Defect photos”</td></tr>
+  <tr><td>3</td><td><span class="ui">Signature</span></td><td>Statement “Goods accepted.”, role “Driver”</td><td>Signature page</td></tr>
+</table>
+<p><span class="ui">Merge</span> combines delivery note, defect photos and signature into one PDF “Goods receipt”, <span class="ui">Send</span> delivers it.</p>
+
+<h3>Safety instruction with quiz</h3>
+<table>
+  <tr><th>Step</th><th>Block</th><th>Settings</th><th>Result</th></tr>
+  <tr><td>1</td><td><span class="ui">Input</span></td><td>Field “Name”</td><td>Variable <code>Name</code></td></tr>
+  <tr><td>2</td><td><span class="ui">About</span></td><td>Appearance <span class="ui">Note</span>, <span class="ui">Require confirmation</span> on</td><td>The visitor confirms the instruction</td></tr>
+  <tr><td>3</td><td><span class="ui">Checklist / Quiz</span></td><td>Quiz with 3 questions, “N/A” off, pass mark 3</td><td>Variables <code>Score</code>, <code>Passed</code></td></tr>
+  <tr><td>4</td><td><span class="ui">Signature</span></td><td>Statement “I took part in the instruction.”, role “Participant”</td><td>Signature page</td></tr>
+</table>
+<p>Between quiz and signature, <span class="ui">If/Else</span> checks the variable <code>Passed</code>. On “Nein”, an <span class="ui">About</span> block shows “Unfortunately not passed”, <span class="ui">Back to</span> jumps back to the instruction at most twice, after that an <span class="ui">End</span> block ends the process with an abort.</p>
+
+<h3>Damage and accident report</h3>
+<table>
+  <tr><th>Step</th><th>Block</th><th>Settings</th><th>Result</th></tr>
+  <tr><td>1</td><td><span class="ui">Selection</span></td><td>“Property damage”, “Personal injury”, “Near miss” with icons, separate path per answer; on the path “Personal injury” an <span class="ui">About</span> block with appearance <span class="ui">Emergency</span> and confirmation</td><td>Variable <code>Art</code></td></tr>
+  <tr><td>2</td><td><span class="ui">Input</span></td><td>Place (required), description (required), your name (optional)</td><td>Variables <code>Ort</code>, <code>Beschreibung</code>, <code>Name</code></td></tr>
+  <tr><td>3</td><td><span class="ui">Photos</span></td><td>Document name “Photos”, 1 to 10 photos</td><td>PDF “Photos”</td></tr>
+</table>
+<p><span class="ui">Create report</span> combines values and photos into one report; <span class="ui">Send</span> delivers it.</p>
 
 <h2 id="paths">Paths and nesting</h2>
 <p><span class="ui">Selection</span>, <span class="ui">If/Else</span>, <span class="ui">Repeat</span>, <span class="ui">Look up</span> and <span class="ui">Back to</span> work with paths of their own. Paths merge again
@@ -435,11 +1036,68 @@ calculations, reports, file names and PDF fields. You write a variable as <code>
 <p>A detailed explanation, including placeholders in file names and prefilling, is on the page
 <a href="variables.html">Variables, placeholders and prefilling</a>. Data lists are described on the page <a href="data-lists.html">Data lists</a>.</p>
 
+<h2 id="order">Checking order and paths</h2>
+<p>While editing, the editor checks the order and shows <b>hints</b> on the blocks. They warn but do not block (only when every <span class="ui">Send</span> with a destination sits too early, the flow cannot be activated, see below):</p>
+<ul>
+  <li><span class="ui">Back to</span> jumps to a block that is no longer before it.</li>
+  <li>A document or signature is created further down than where it is used.</li>
+  <li>A variable is used before it is defined.</li>
+  <li>Nothing is sent on a path.</li>
+  <li><span class="ui">Block is never reached: an ‘End’ block stops the flow before it.</span></li>
+</ul>
+<p>A flow cannot be activated if: it has no blocks, there is no <span class="ui">Send</span> block, no <span class="ui">Send</span> block has a destination, every <span class="ui">Send</span> with a destination sits so early that it can send nothing, an email destination has no or an invalid recipient, or a mail fallback destination has no default recipient. Another delivery route (local copy, destinations on steps, list export with column mapping) lifts the checks about <span class="ui">Send</span>, not those about email destinations.</p>
+<p>Variables apply <b>per process</b> and are visible on all paths (no scope). Case matters. A value is text, list or table. Details: <a href="variables.html">Variables</a>.</p>
+
+<h2 id="kiosk-behavior">Back, cancel and inactivity in the kiosk</h2>
+<ul>
+  <li><b>Back</b> goes step by step: variables, language, documents, collected shipments, counters and loop state return to the earlier state.</li>
+  <li><b>Without history (first screen):</b> If something was already captured, the kiosk asks <span class="ui">Discard entries?</span> (Discard or Cancel). If nothing was captured, it discards at once. A resumed open process, however, stays saved without asking.</li>
+  <li>If the flow was opened automatically (the only active workflow) and there is no step back, <span class="ui">Back</span> is hidden.</li>
+  <li><b>Inactivity:</b> The global setting applies (default 3 minutes, selectable 1 to 30, or <span class="ui">No timeout (never reset)</span>). When the time is up, the kiosk asks <span class="ui">Are you still there?</span> with <span class="ui">Continue filling in</span> and resets after 20 seconds.</li>
+  <li><b>After the timeout:</b> A fresh process without a pause point is <b>not</b> resumed and is cleaned up after 24 hours. A process after a pause point is kept and opens on the screen last reached. An unconfirmed entry on that screen is lost.</li>
+  <li>For each flow you can set your own <span class="ui">Inactivity timeout</span> of 1 to 60 minutes in the workflow settings under <span class="ui">Kiosk behavior</span>. At 0 the global setting applies. <span class="ui">No timeout</span> can only be chosen globally.</li>
+</ul>
+
+<h2 id="sending-offline">Sending, offline and queue</h2>
+<ul>
+  <li>All shipments are first placed in the queue <b>locally</b>. This works without a network. The completion page says <span class="ui">Your documents are being submitted.</span> or <span class="ui">Your documents have been saved and will be transferred once the server is reachable again.</span> depending on the online status. Retry rhythm: <a href="connections.html">Connections</a>.</li>
+  <li><b>Send immediately:</b> The block queues its shipment as soon as it is reached, not only at the end. If that fails, the shipment stays in the collection for <span class="ui">End</span>. <span class="ui">Back</span> and <span class="ui">Cancel</span> do <b>not</b> take back a shipment already queued. In a test run it is only collected.</li>
+  <li><b>Pause point with interim result:</b> Shipments up to there go out immediately, the rest at <span class="ui">End</span>.</li>
+</ul>
+
+<h2 id="change-while-open">Changing a flow while a process is open</h2>
+<ul>
+  <li>When a process starts, the current flow version is saved with it. An <b>open process continues on its old version</b>; new processes use the new one.</li>
+  <li>If you deactivate or delete the workflow, the kiosk returns to the start when you close the admin area. Open processes of deactivated flows are hidden, those of deleted flows are removed.</li>
+  <li>Connections are read <b>currently</b> at queuing time. A deleted connection appears as <span class="ui">Unknown connector</span>.</li>
+</ul>
+
+<h2 id="examples">Short examples</h2>
+<p>All names and values are invented. Six flows in detail, step by step: <a href="examples.html">Example flows</a>.</p>
+<p><b>1. Complaint with escalation (If/Else, Send)</b><br>
+Form “Complaint” with a choice “Urgency”. <b>If</b> urgency equals “High”: <b>Send</b> to the destination “Team lead” (email). <b>Else</b>: <b>Send</b> to “Shared folder”. Then <b>End</b>. Both paths merge after the If/Else, so one End is enough.</p>
+<p><b>2. Goods receipt with several items (Repeat, Report)</b><br>
+<b>Repeat</b> with the question “Capture another item?” and the table “Items”. In the body: a form with “Article” and “Quantity”. Then <b>Calculate</b> “Sum of a column” (table “Items”, column “Quantity”) into “Total”. <b>Create report</b> with the table “Items” and the value “Total”. <b>Send</b>.</p>
+<p><b>3. Repair order in two phases (Pause point)</b><br>
+Intake: form, photo scan, <b>Send</b> of the intake to the archive, <b>Pause point</b> titled “Repair {var:Plate}”, interim result on, “Can also be continued on other iPads” on. Later the workshop opens the process under “Continue document”, enters the result, <b>Fill template</b> and <b>Send</b>. The intake already went out at the pause point because the interim result is on.</p>
+<p><b>4. Check a customer number (Look up, Back to)</b><br>
+<b>Look up</b> the customer number in the data list “Customers”. <b>Found</b> path: continue. <b>Not found</b> path: <b>Back to</b> the form with “At most 3×”. When the attempts are used up: fallback path with <b>End</b> and the text “Please contact the staff.”</p>
+<p><b>5. Splitting a bulk scan (Split pages)</b><br>
+A multi-page document is scanned. <b>Split pages</b> with part “Cover sheet” (page <code>1</code>) and part “Attachment” (pages <code>2-</code>). Two <b>Send</b> blocks: the first sends “Cover sheet” to an email destination, the second sends “Attachment” to the destination “Archive”. One block sends all its documents to all its destinations.</p>
+
 <h2 id="test-run">Test run</h2>
 <p><span class="ui">Test run</span> (play icon at the top right) plays the flow as in the kiosk, but sends nothing and saves no process.
 At the end the app shows what <span class="ui">Would be sent</span>, with destination and file name, the <span class="ui">Documents created</span> as a preview and the
 <span class="ui">Captured values</span>. Afterwards the editor marks the blocks that were passed.</p>
 <figure class="device"><img src="images/ablauf-testlauf.webp" alt="Result of a test run" loading="lazy"><figcaption>After the test run: what would be sent, which documents were created and which values were captured.</figcaption></figure>
+
+<details id="d-test-run"><summary>Test run: what exactly happens</summary>
+<ul>
+  <li>The test run uses its own store in memory. <b>Nothing</b> is sent and no open process is saved. The top shows the notice that nothing is sent, and <span class="ui">End</span> stops the run. The editor highlights the path taken.</li>
+  <li>The result shows <span class="ui">Would be sent</span> (destination, path or file name, email recipients, fallback destination, BCC, number of list rows), <span class="ui">Documents created</span> as a preview and <span class="ui">Captured values</span>.</li>
+  <li>At a pause point <span class="ui">Continue after the pause point</span> appears.</li>
+</ul>
+</details>
 
 <h2 id="multilingual">Multilingual flows</h2>
 <p>A language choice is not a block of its own but a <span class="ui">Selection</span>:</p>
@@ -453,6 +1111,15 @@ At the end the app shows what <span class="ui">Would be sent</span>, with destin
 the number of blocks with a missing translation. If a translation is missing, the kiosk shows the base text. Arabic, Hebrew, Persian and Urdu
 are displayed right to left.</p>
 <p>With <span class="ui">Template per value</span>, <span class="ui">PDF form</span> and <span class="ui">Fill template</span> can use a translated PDF per language.</p>
+
+<details id="d-multilingual"><summary>Multilingual flows: what gets translated</summary>
+<ul>
+  <li>The language is set only if the choice is used as a language choice and the option has a language code.</li>
+  <li>Screen texts, reports (texts and date format), <span class="ui">Template per value</span> and variable labels follow the process language. App texts only if the app knows the language, otherwise the kiosk language applies. Right-to-left languages mirror the layout.</li>
+  <li><b>Not translatable:</b> the answers of a language choice and answers from data lists.</li>
+  <li>If a translation is missing, the base text applies. On the block the editor shows <span class="ui">Translation missing: language (code).</span></li>
+</ul>
+</details>
 
 <h2 id="pause">Pause and resume</h2>
 <p>A <span class="ui">Pause point</span> interrupts the flow, for example for an approval or a second signature. The process is saved and
@@ -485,10 +1152,10 @@ image, and table rows fill numbered fields such as <code>Quantity_2</code>. The 
   <li>A block from a newer app version stays in the flow but is skipped in the kiosk.</li>
 </ul>
 
-  <nav class="pager"><a href="fillable-pdf.html">← Make a PDF fillable</a><a href="variables.html">Variables →</a></nav>
+  <nav class="pager"><a href="fillable-pdf.html">← Make a PDF fillable</a><a href="examples.html">Example flows →</a></nav>
   <footer>
     <strong>All help pages</strong>
-    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li><a href="./">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="forms.html">Forms</a></li><li><a href="fillable-pdf.html">Make a PDF fillable</a></li><li><a href="flows.html">Flows</a></li><li><a href="examples.html">Example flows</a></li><li><a href="variables.html">Variables</a></li><li><a href="data-lists.html">Data lists</a></li><li><a href="scanning.html">Scanning and OCR</a></li><li><a href="attendance.html">Attendance</a></li><li><a href="connections.html">Connections</a></li><li><a href="fleet.html">Multiple iPads</a></li><li><a href="mdm-intune.html">MDM and Intune</a></li><li><a href="settings.html">Settings</a></li><li><a href="license.html">License</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <p><a class="cta" href="https://apps.apple.com/app/id6787531859">View on the App Store</a></p>
     No warranty; the current app version is authoritative. “Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, “iPad” and “App Store” are trademarks of Apple Inc.<br>
     <a href="../../impressum.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../eula.html">EULA</a> ·
