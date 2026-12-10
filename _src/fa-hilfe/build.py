@@ -7,7 +7,7 @@ Quelle: pages/*.py (je Seite ein PAGE-Dict mit de/en). Bilder: shots.py beschrei
 Aufruf (aus diesem Ordner):  /usr/bin/python3 build.py [--raw <ordner-mit-de/en/intune>] [--no-images]
 Der Ordner _src wird von GitHub Pages nicht veröffentlicht (Jekyll lässt Unterstrich-Ordner weg).
 """
-import argparse, datetime, html, importlib.util, json, pathlib, re, sys
+import argparse, datetime, hashlib, html, importlib.util, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent                       # Repo-Wurzel apps.supplymarket.de
@@ -24,14 +24,24 @@ UI = {
                footer_note="Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle App-Version. "
                            "„Microsoft 365“, „Intune“, „SharePoint“ und „Entra“ sind Marken der Microsoft Corporation, "
                            "„iPad“ und „App Store“ Marken von Apple Inc.",
-               locale="de_DE", alt_locale="en_US"),
+               locale="de_DE", alt_locale="en_US",
+               search_ph="Hilfe durchsuchen, z.\u00a0B. SharePoint, PIN, Unterschrift", search_label="Hilfe durchsuchen",
+               s_empty='Keine Treffer. Fragen Sie uns gern: <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>',
+               s_one="1 Treffer", s_many="{n} Treffer", s_other="Treffer in anderen Hilfeseiten:",
+               s_more="Weitere Treffer in anderen Hilfeseiten ({n})", s_faq_count="Passende Fragen: {n}",
+               s_faq_none="Keine passende Frage."),
     "en": dict(home="Help", back="← FormsAutomator", other="Deutsche Version", other_lang="de",
                toc="On this page", all_pages="All help pages", app="View on the App Store",
                imprint="Legal notice", privacy="Privacy", eula="EULA", updated="Updated",
                footer_note="No warranty; the current app version is authoritative. "
                            "“Microsoft 365”, “Intune”, “SharePoint” and “Entra” are trademarks of Microsoft Corporation, "
                            "“iPad” and “App Store” are trademarks of Apple Inc.",
-               locale="en_US", alt_locale="de_DE"),
+               locale="en_US", alt_locale="de_DE",
+               search_ph="Search help, e.g. SharePoint, PIN, signature", search_label="Search help",
+               s_empty='No results. Feel free to ask us: <a href="mailto:nils@supplymarket.de">nils@supplymarket.de</a>',
+               s_one="1 result", s_many="{n} results", s_other="Results on other help pages:",
+               s_more="More results on other help pages ({n})", s_faq_count="Matching questions: {n}",
+               s_faq_none="No matching question."),
 }
 
 CSS = """
@@ -94,6 +104,24 @@ CSS = """
   .pager a { text-decoration: none; }
   footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
   footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
   @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
 """
 
@@ -134,7 +162,77 @@ def add_ids_and_toc(body, lang):
     return body, f'<nav class="toc"><strong>{UI[lang]["toc"]}</strong><ol>{lis}</ol></nav>'
 
 
-def render(page, lang, pages):
+def add_details_ids(body):
+    """Aufklappbare Fragen ohne id bekommen eine (Sprungziel für Suche und Links)."""
+    used = set(re.findall(r'<details[^>]*\bid="([^"]+)"', body))
+    def repl(m):
+        attrs, summary = m.group(1), m.group(2)
+        if 'id="' in attrs:
+            return m.group(0)
+        base = "q-" + slugify(summary)[:60].rstrip("-")
+        qid, n = base, 2
+        while qid in used:
+            qid, n = f"{base}-{n}", n + 1
+        used.add(qid)
+        return f'<details id="{qid}"{attrs}><summary>{summary}</summary>'
+    return re.sub(r"<details([^>]*)><summary>(.*?)</summary>", repl, body, flags=re.S)
+
+
+def prepare_body(body, lang):
+    return add_ids_and_toc(add_details_ids(body), lang)
+
+
+def plain(fragment):
+    t = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment, flags=re.S)
+    # Block-Tags trennen Wörter, Inline-Tags (ui(), code, a, strong …) nicht — sonst „Liste .“ im Auszug.
+    t = re.sub(r"</?(p|li|ul|ol|h[1-6]|br|div|tr|td|th|table|summary|details|figure|figcaption|pre|nav|section)\b[^>]*>",
+               " ", t, flags=re.I)
+    t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", html.unescape(t)).strip()
+
+
+def build_index(pages, lang):
+    """Ein Eintrag je Seite, je Abschnitt (h2) und je aufklappbarer Frage."""
+    entries = []
+    for page in pages:
+        p = page[lang]
+        slug = page["slug"][lang] or "./"
+        body, _ = prepare_body(p["body"], lang)
+        heads = list(re.finditer(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', body, flags=re.S))
+        intro = body[:heads[0].start()] if heads else body
+        entries.append({"k": "p", "t": p["title"], "s": "", "u": slug,
+                        "x": plain(p.get("lead", "") + " " + intro) or p["desc"]})
+        for i, h in enumerate(heads):
+            chunk = body[h.end():heads[i + 1].start() if i + 1 < len(heads) else len(body)]
+            if 'class="cards"' in chunk:          # reine Kachel-Übersicht (nur Links) — im Index nur Rauschen
+                continue
+            for d in re.finditer(r'<details id="([^"]+)"[^>]*><summary>(.*?)</summary>(.*?)</details>', chunk, flags=re.S):
+                entries.append({"k": "q", "t": p["nav"], "s": plain(d.group(2)), "u": f"{slug}#{d.group(1)}",
+                                "x": plain(d.group(3))})
+            rest = re.sub(r"<details\b.*?</details>", " ", chunk, flags=re.S)
+            text = plain(rest)
+            if text or "<details" not in chunk:
+                entries.append({"k": "s", "t": p["nav"], "s": plain(h.group(2)), "u": f"{slug}#{h.group(1)}", "x": text})
+    js = "window.FA_HELP_INDEX=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (OUT[lang] / "search-index.js").write_text(js, encoding="utf-8")
+    shutil.copyfile(HERE / "search.js", OUT[lang] / "search.js")
+    ver = lambda b: hashlib.sha1(b).hexdigest()[:10]
+    return {"index": ver(js.encode("utf-8")), "js": ver((HERE / "search.js").read_bytes()), "count": len(entries)}
+
+
+def search_box(page, lang, versions):
+    ui = UI[lang]
+    a = lambda v: html.escape(v, quote=True)
+    return (f'<div class="search" role="search" hidden data-index="search-index.js?v={versions["index"]}" '
+            f'data-page="{a(page["slug"][lang] or "./")}" data-l-empty="{a(ui["s_empty"])}" data-l-one="{a(ui["s_one"])}" '
+            f'data-l-many="{a(ui["s_many"])}" data-l-other="{a(ui["s_other"])}" data-l-more="{a(ui["s_more"])}" '
+            f'data-l-faq-count="{a(ui["s_faq_count"])}" data-l-faq-none="{a(ui["s_faq_none"])}">'
+            f'<input type="search" placeholder="{a(ui["search_ph"])}" aria-label="{a(ui["search_label"])}" '
+            f'autocomplete="off" spellcheck="false" enterkeyhint="search">'
+            f'<div class="results" aria-live="polite"></div></div>')
+
+
+def render(page, lang, pages, versions):
     ui = UI[lang]; other = ui["other_lang"]
     p = page[lang]; po = page[other]
     url = f"{BASE}/{OUT[lang].name}/{page['slug'][lang]}"
@@ -142,7 +240,7 @@ def render(page, lang, pages):
     url_de = url if lang == "de" else url_other
     url_en = url if lang == "en" else url_other
     href_self = page["slug"][lang] or "./"
-    body, toc = add_ids_and_toc(p["body"], lang)
+    body, toc = prepare_body(p["body"], lang)
     is_index = page["slug"][lang] == ""
     idx = pages.index(page)
     prev_p = pages[idx - 1] if idx > 0 else None
@@ -186,6 +284,7 @@ def render(page, lang, pages):
 {json.dumps(ld, ensure_ascii=False, indent=2)}
 </script>
 <style>{CSS}</style>
+<script src="search.js?v={versions["js"]}" defer></script>
 </head>
 <body>
 <main>
@@ -193,6 +292,7 @@ def render(page, lang, pages):
     <a href="../">{ui["back"]}</a>
     <a class="lang" href="../{OUT[other].name}/{page["slug"][other] or ""}" hreflang="{other}" lang="{other}">{ui["other"]}</a>
   </nav>
+  {search_box(page, lang, versions)}
   {crumb}
   <h1>{p["title"]}</h1>
   <p class="meta">{ui["updated"]}: {datetime.date.today().strftime("%d.%m.%Y" if lang == "de" else "%B %-d, %Y")} · FormsAutomator 1.1</p>
@@ -260,9 +360,11 @@ def main():
     pages = load_pages()
     for lang in ("de", "en"):
         OUT[lang].mkdir(parents=True, exist_ok=True)
+        versions = build_index(pages, lang)
         for page in pages:
             fn = page["slug"][lang] or "index.html"
-            (OUT[lang] / fn).write_text(render(page, lang, pages), encoding="utf-8")
+            (OUT[lang] / fn).write_text(render(page, lang, pages, versions), encoding="utf-8")
+        print(f"Suchindex {lang}: {versions['count']} Einträge")
     print(f"Seiten: {len(pages)} je Sprache")
     if not a.no_images:
         build_images(a.raw, a.only)

@@ -99,8 +99,27 @@
   .pager a { text-decoration: none; }
   footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
   footer ul { list-style: none; padding: 0; columns: 2; margin: 8px 0 14px; } footer li { margin: 2px 0; }
+  .search { margin: 0 0 22px; }
+  .search input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 14px 10px 40px; border: 1px solid #cdd8d3;
+                  border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6b65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E") no-repeat 13px center;
+                  color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,160,110,.18); }
+  .results:empty { display: none; }
+  .results { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
+  .results ol { list-style: none; margin: 0; padding: 0; }
+  .results li { margin: 0; }
+  .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .results a:hover, .results a:focus { background: var(--soft); outline: none; }
+  .r-t { display: block; font-weight: 600; color: var(--accent); }
+  .r-x { display: block; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .r-note { margin: 4px 10px 6px; font-size: .88rem; color: var(--muted); }
+  .results details.r-more { border: 0; background: none; padding: 0; margin: 0; }
+  .results details.r-more summary { margin: 2px 10px 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .results mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  [hidden] { display: none !important; }
   @media (max-width: 520px) { footer ul { columns: 1; } figure.device img { width: 100%; padding: 8px; border-radius: 18px; } }
 </style>
+<script src="search.js?v=c830340dfa" defer></script>
 </head>
 <body>
 <main>
@@ -108,6 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/faq.html" hreflang="en" lang="en">English version</a>
   </nav>
+  <div class="search" role="search" hidden data-index="search-index.js?v=355f367ca5" data-page="faq.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Häufige Fragen</div>
   <h1>Häufige Fragen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
@@ -115,34 +135,34 @@
   <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#allgemein">Allgemein</a></li><li><a href="#kiosk-und-sicherheit">Kiosk und Sicherheit</a></li><li><a href="#verbindungen">Verbindungen</a></li><li><a href="#mehrere-ipads-und-mdm">Mehrere iPads und MDM</a></li><li><a href="#formulare">Formulare</a></li><li><a href="#scannen">Scannen</a></li><li><a href="#noch-eine-frage">Noch eine Frage?</a></li></ol></nav>
 
 <h2 id="allgemein">Allgemein</h2>
-<details><summary>Was kostet FormsAutomator?</summary><p>In der Startphase sind alle Funktionen kostenlos. Wer die App jetzt lädt, behält sie auch danach dauerhaft kostenlos (je Apple-ID bzw. Gerät). Mehr unter <a href="lizenz.html">Lizenz</a>.</p></details>
-<details><summary>Welche Geräte brauche ich?</summary><p>Ein iPad mit iPadOS 17 oder neuer. Zur Verwaltung können Sie zusätzlich einen Mac mit Apple-Chip nutzen (<a href="flotte.html#mac">Verwaltungsstation</a>). Ein iPhone wird nicht unterstützt.</p></details>
-<details><summary>Brauche ich einen Server oder eine Cloud?</summary><p>Nein. Zum Ausprobieren legt die App fertige PDFs in einem Ordner auf dem iPad ab. Für den Betrieb schicken Sie sie an Ihre eigenen Ziele: SharePoint, Netzlaufwerk, FTP/SFTP, E-Mail oder Webhook (siehe <a href="verbindungen.html">Verbindungen</a>).</p></details>
-<details><summary>Wo landen meine Daten? Bekommt der Anbieter etwas zu sehen?</summary><p>Formulare und Dokumente bleiben auf dem iPad, bis die App sie an die Ziele schickt, die Sie selbst eingerichtet haben. Einen eigenen Server oder eine Cloud des Anbieters gibt es nicht. Texterkennung und Prüfungen laufen auf dem iPad. Passwörter liegen nur im Schlüsselbund des iPads. Details in der <a href="../privacy.html">Datenschutzerklärung</a>.</p></details>
-<details><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Jedes Dokument wird zuerst auf dem iPad gespeichert. Ist das Ziel nicht erreichbar, versucht die App es automatisch weiter, bis es klappt (siehe <a href="verbindungen.html#warteschlange">Warteschlange</a>).</p></details>
-<details><summary>In welchen Sprachen gibt es die App?</summary><p>Die Oberfläche gibt es auf Deutsch und Englisch, umschaltbar unter Einstellungen › Sprache. In Abläufen können Sie Texte zusätzlich in weiteren Sprachen hinterlegen, die Besucher selbst wählen (siehe <a href="ablaeufe.html">Abläufe</a>).</p></details>
+<details id="q-was-kostet-formsautomator"><summary>Was kostet FormsAutomator?</summary><p>In der Startphase sind alle Funktionen kostenlos. Wer die App jetzt lädt, behält sie auch danach dauerhaft kostenlos (je Apple-ID bzw. Gerät). Mehr unter <a href="lizenz.html">Lizenz</a>.</p></details>
+<details id="q-welche-geraete-brauche-ich"><summary>Welche Geräte brauche ich?</summary><p>Ein iPad mit iPadOS 17 oder neuer. Zur Verwaltung können Sie zusätzlich einen Mac mit Apple-Chip nutzen (<a href="flotte.html#mac">Verwaltungsstation</a>). Ein iPhone wird nicht unterstützt.</p></details>
+<details id="q-brauche-ich-einen-server-oder-eine-cloud"><summary>Brauche ich einen Server oder eine Cloud?</summary><p>Nein. Zum Ausprobieren legt die App fertige PDFs in einem Ordner auf dem iPad ab. Für den Betrieb schicken Sie sie an Ihre eigenen Ziele: SharePoint, Netzlaufwerk, FTP/SFTP, E-Mail oder Webhook (siehe <a href="verbindungen.html">Verbindungen</a>).</p></details>
+<details id="q-wo-landen-meine-daten-bekommt-der-anbieter-etwas-zu-sehen"><summary>Wo landen meine Daten? Bekommt der Anbieter etwas zu sehen?</summary><p>Formulare und Dokumente bleiben auf dem iPad, bis die App sie an die Ziele schickt, die Sie selbst eingerichtet haben. Einen eigenen Server oder eine Cloud des Anbieters gibt es nicht. Texterkennung und Prüfungen laufen auf dem iPad. Passwörter liegen nur im Schlüsselbund des iPads. Details in der <a href="../privacy.html">Datenschutzerklärung</a>.</p></details>
+<details id="q-funktioniert-die-app-ohne-internet"><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Jedes Dokument wird zuerst auf dem iPad gespeichert. Ist das Ziel nicht erreichbar, versucht die App es automatisch weiter, bis es klappt (siehe <a href="verbindungen.html#warteschlange">Warteschlange</a>).</p></details>
+<details id="q-in-welchen-sprachen-gibt-es-die-app"><summary>In welchen Sprachen gibt es die App?</summary><p>Die Oberfläche gibt es auf Deutsch und Englisch, umschaltbar unter Einstellungen › Sprache. In Abläufen können Sie Texte zusätzlich in weiteren Sprachen hinterlegen, die Besucher selbst wählen (siehe <a href="ablaeufe.html">Abläufe</a>).</p></details>
 
 <h2 id="kiosk-und-sicherheit">Kiosk und Sicherheit</h2>
-<details><summary>Wie komme ich aus dem Kiosk zurück in die Verwaltung?</summary><p>Tippen Sie fünfmal schnell hintereinander oben rechts auf den Bildschirm und geben Sie die Admin-PIN ein.</p></details>
-<details><summary>Ich habe die Admin-PIN vergessen. Was nun?</summary><p>Die PIN lässt sich nicht wiederherstellen. Es hilft nur, die App zu löschen und neu zu installieren. Dabei gehen alle Formulare, Verbindungen und noch nicht zugestellten Dokumente auf diesem iPad verloren. Auf MDM-verwalteten iPads gibt Ihre IT die PIN nach der Neuinstallation wieder vor.</p></details>
-<details><summary>Wie verhindere ich, dass Besucher die App verlassen?</summary><p>Mit dem Geführten Zugriff von iOS oder, auf betreuten iPads, mit dem Einzel-App-Modus per MDM (siehe <a href="erste-schritte.html#das-ipad-im-kiosk-festhalten">Erste Schritte</a> und <a href="mdm-intune.html#einzel-app-modus">MDM und Intune</a>).</p></details>
+<details id="q-wie-komme-ich-aus-dem-kiosk-zurueck-in-die-verwaltung"><summary>Wie komme ich aus dem Kiosk zurück in die Verwaltung?</summary><p>Tippen Sie fünfmal schnell hintereinander oben rechts auf den Bildschirm und geben Sie die Admin-PIN ein.</p></details>
+<details id="q-ich-habe-die-admin-pin-vergessen-was-nun"><summary>Ich habe die Admin-PIN vergessen. Was nun?</summary><p>Die PIN lässt sich nicht wiederherstellen. Es hilft nur, die App zu löschen und neu zu installieren. Dabei gehen alle Formulare, Verbindungen und noch nicht zugestellten Dokumente auf diesem iPad verloren. Auf MDM-verwalteten iPads gibt Ihre IT die PIN nach der Neuinstallation wieder vor.</p></details>
+<details id="q-wie-verhindere-ich-dass-besucher-die-app-verlassen"><summary>Wie verhindere ich, dass Besucher die App verlassen?</summary><p>Mit dem Geführten Zugriff von iOS oder, auf betreuten iPads, mit dem Einzel-App-Modus per MDM (siehe <a href="erste-schritte.html#das-ipad-im-kiosk-festhalten">Erste Schritte</a> und <a href="mdm-intune.html#einzel-app-modus">MDM und Intune</a>).</p></details>
 
 <h2 id="verbindungen">Verbindungen</h2>
-<details><summary>Warum brauche ich für SharePoint eine eigene App-Registrierung?</summary><p>Die App meldet sich als Anwendung Ihres eigenen Microsoft-365-Mandanten an. So behalten Sie die Kontrolle: Sie legen fest, auf welche Websites sie zugreifen darf, und können den Zugang jederzeit sperren. Am iPad meldet sich niemand an; Mehrfaktor-Abfragen und Richtlinien für bedingten Zugriff stören deshalb nicht. Anleitung unter <a href="verbindungen.html#sharepoint">SharePoint</a>.</p></details>
+<details id="q-warum-brauche-ich-fuer-sharepoint-eine-eigene-app-registrier"><summary>Warum brauche ich für SharePoint eine eigene App-Registrierung?</summary><p>Die App meldet sich als Anwendung Ihres eigenen Microsoft-365-Mandanten an. So behalten Sie die Kontrolle: Sie legen fest, auf welche Websites sie zugreifen darf, und können den Zugang jederzeit sperren. Am iPad meldet sich niemand an; Mehrfaktor-Abfragen und Richtlinien für bedingten Zugriff stören deshalb nicht. Anleitung unter <a href="verbindungen.html#sharepoint">SharePoint</a>.</p></details>
 <details id="paperless"><summary>Kann FormsAutomator Dokumente an Paperless-ngx liefern?</summary><p>Ja, über die Wege, die Paperless-ngx selbst anbietet. Empfohlen: eine Verbindung <b>Netzlaufwerk (SMB)</b> oder <b>SFTP</b> auf den Eingangsordner (Consume-Ordner) von Paperless. Liegt dieser Ordner auf einem eingebundenen NAS, schalten Sie in Paperless die regelmäßige Abfrage ein (<code>PAPERLESS_CONSUMER_POLLING</code>). Unterordner kann Paperless als Tags übernehmen (<code>PAPERLESS_CONSUMER_RECURSIVE</code> und <code>PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS</code>).</p><p>Alternativ per E-Mail an ein Postfach, das Paperless abruft. Nicht geeignet ist der Webhook: Die Upload-Schnittstelle von Paperless erwartet ein anderes Format.</p></details>
-<details><summary>Kann ich Empfänger aus einem Formularfeld übernehmen?</summary><p>Noch nicht. Empfänger sind feste Adressen am Ziel oder an der Verbindung. Mit „Nach zusätzlichem Empfänger fragen“ kann die Person im Kiosk eine weitere Adresse für eine Kopie angeben.</p></details>
+<details id="q-kann-ich-empfaenger-aus-einem-formularfeld-uebernehmen"><summary>Kann ich Empfänger aus einem Formularfeld übernehmen?</summary><p>Noch nicht. Empfänger sind feste Adressen am Ziel oder an der Verbindung. Mit „Nach zusätzlichem Empfänger fragen“ kann die Person im Kiosk eine weitere Adresse für eine Kopie angeben.</p></details>
 
 <h2 id="mehrere-ipads-und-mdm">Mehrere iPads und MDM</h2>
-<details><summary>Kann ich Formulare am PC pflegen?</summary><p>Ja, auf zwei Wegen: Legen Sie PDFs direkt in den gemeinsamen Verwaltungsordner, dann kommen sie als neue Formulare auf allen iPads an. Oder Sie nutzen FormsAutomator auf einem Mac als <a href="flotte.html#mac">Verwaltungsstation</a>.</p></details>
+<details id="q-kann-ich-formulare-am-pc-pflegen"><summary>Kann ich Formulare am PC pflegen?</summary><p>Ja, auf zwei Wegen: Legen Sie PDFs direkt in den gemeinsamen Verwaltungsordner, dann kommen sie als neue Formulare auf allen iPads an. Oder Sie nutzen FormsAutomator auf einem Mac als <a href="flotte.html#mac">Verwaltungsstation</a>.</p></details>
 <details id="seriennummer"><summary>Warum soll ich die Seriennummer per MDM mitgeben?</summary><p>Sie müssen nicht, die App funktioniert ohne sie genauso. Die Seriennummer (Schlüssel <code>deviceSerial</code>) hilft nur, einen Eintrag im Geräte-Status einem bestimmten iPad zuzuordnen: Dieselbe Nummer steht auf dem iPad, in Ihrem MDM und in Apple Business Manager.</p><p>iOS erlaubt Apps nicht, die Seriennummer selbst zu lesen. Ihr MDM setzt sie über eine Variable ein: in Intune <code>{{{{serialnumber}}}}</code> (klein geschrieben), in Jamf Pro <code>$SERIALNUMBER</code>.</p></details>
-<details><summary>Werden Passwörter über den gemeinsamen Ordner verteilt?</summary><p>Nicht im Klartext. Passwörter kommen über den verschlüsselten QR-Code oder das MDM-Profil auf neue iPads. Ändert sich später ein Passwort, können Sie es verschlüsselt an die Flotte verteilen (siehe <a href="flotte.html#secrets">Passwörter zentral erneuern</a>).</p></details>
+<details id="q-werden-passwoerter-ueber-den-gemeinsamen-ordner-verteilt"><summary>Werden Passwörter über den gemeinsamen Ordner verteilt?</summary><p>Nicht im Klartext. Passwörter kommen über den verschlüsselten QR-Code oder das MDM-Profil auf neue iPads. Ändert sich später ein Passwort, können Sie es verschlüsselt an die Flotte verteilen (siehe <a href="flotte.html#secrets">Passwörter zentral erneuern</a>).</p></details>
 
 <h2 id="formulare">Formulare</h2>
-<details><summary>Kann ich in der App eigene Textfelder auf ein PDF setzen?</summary><p>Nein. FormsAutomator füllt die Felder aus, die das PDF mitbringt. Werte, die nicht im PDF stehen sollen, fragen Sie über Eingaben beim Laufstart oder in einem Ablauf ab. Hat Ihr PDF keine Felder, lesen Sie <a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>; auf Wunsch übernehmen wir das für Sie.</p></details>
+<details id="q-kann-ich-in-der-app-eigene-textfelder-auf-ein-pdf-setzen"><summary>Kann ich in der App eigene Textfelder auf ein PDF setzen?</summary><p>Nein. FormsAutomator füllt die Felder aus, die das PDF mitbringt. Werte, die nicht im PDF stehen sollen, fragen Sie über Eingaben beim Laufstart oder in einem Ablauf ab. Hat Ihr PDF keine Felder, lesen Sie <a href="pdf-ausfuellbar.html">PDF ausfüllbar machen</a>; auf Wunsch übernehmen wir das für Sie.</p></details>
 
 <h2 id="scannen">Scannen</h2>
-<details><summary>Erkennt die App Handschrift?</summary><p>Nicht zuverlässig. Die Texterkennung ist für gedruckte Angaben gedacht. Legen Sie Zonen deshalb auf gedruckte Nummern und Überschriften.</p></details>
-<details><summary>Kann ich einen Scan ohne Kamera testen?</summary><p>Ja. Im Scan-Schritt unter „Test“ wählen Sie eine PDF- oder Bilddatei aus (siehe <a href="scannen.html#testen">Scannen</a>).</p></details>
+<details id="q-erkennt-die-app-handschrift"><summary>Erkennt die App Handschrift?</summary><p>Nicht zuverlässig. Die Texterkennung ist für gedruckte Angaben gedacht. Legen Sie Zonen deshalb auf gedruckte Nummern und Überschriften.</p></details>
+<details id="q-kann-ich-einen-scan-ohne-kamera-testen"><summary>Kann ich einen Scan ohne Kamera testen?</summary><p>Ja. Im Scan-Schritt unter „Test“ wählen Sie eine PDF- oder Bilddatei aus (siehe <a href="scannen.html#testen">Scannen</a>).</p></details>
 
 <h2 id="noch-eine-frage">Noch eine Frage?</h2>
 <p>Schreiben Sie uns über <span class="ui">Hilfe &amp; Support</span> in der App oder an
