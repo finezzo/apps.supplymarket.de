@@ -477,7 +477,7 @@ fest (z.&nbsp;B. „Kunde“). Das Ergebnis ist eine Seite mit Erklärung, Unter
   <li><b>Gespeicherte Werte:</b> Die Antworten stehen immer als „Ja“, „Nein“ und „entfällt“ in den Variablen, auch in einer englischen App und bei übersetzten Knöpfen. Bedingungen vergleichen mit genau diesen Wörtern (Groß- und Kleinschreibung egal).</li>
   <li><b>Berechnung:</b> Anzahl „Nein“ = alle Punkte mit „Nein“. Punktzahl = Punkte, bei denen die Antwort der richtigen Antwort entspricht; „entfällt“ ist nie richtig. „bestanden“ gilt im Quiz bei Punktzahl ab der Grenze, sonst bei null „Nein“. Liegt die Grenze über der Zahl der Punkte mit richtiger Antwort, ist Bestehen unmöglich.</li>
   <li><b>Tabelle:</b> Die Spaltennamen sind fest deutsch. Die Spalte <code>Punkt</code> enthält den Basistext des Prüfpunkts, nicht die Übersetzung.</li>
-  <li><b>Fotos:</b> Die Fotos aller Punkte werden in der Reihenfolge der Punkte ein PDF. Ein aufgenommenes Foto lässt sich auf diesem Bildschirm nicht wieder entfernen. Stellt der Besucher den Punkt danach auf „Ja“, bleibt das Foto trotzdem im PDF. Auch ein Kommentar bleibt erhalten und steht in der Tabelle.</li>
+  <li><b>Fotos:</b> Die Fotos aller Punkte werden in der Reihenfolge der Punkte ein PDF. Ein aufgenommenes Foto lässt sich auf diesem Bildschirm nicht wieder entfernen.</li>
   <li>Eine Prüfliste ohne Punkte lässt sich mit {ui("Weiter")} sofort abschließen.</li>
   <li>Nach {ui("Zurück")} beginnt der Bildschirm ohne Antworten.</li>
 </ul>
@@ -1497,7 +1497,7 @@ a different PDF can apply per language of the process or per value of a variable
   <li><b>Stored values:</b> The answers are always stored as “Ja”, “Nein” and “entfällt” in the variables, even in an English app and with translated buttons. Conditions compare with exactly these words (upper and lower case do not matter).</li>
   <li><b>Calculation:</b> Number of “No” = all items with “No”. Score = items whose answer equals the correct answer; “entfällt” is never correct. In a quiz, “passed” applies when the score reaches the limit, otherwise when there is no “No”. If the limit is above the number of items with a correct answer, passing is impossible.</li>
   <li><b>Table:</b> The column names are fixed German. The column <code>Punkt</code> contains the base text of the item, not the translation.</li>
-  <li><b>Photos:</b> The photos of all items become one PDF in the order of the items. A photo that has been taken cannot be removed on this screen. If the visitor then switches the item to “Yes”, the photo stays in the PDF anyway. A comment also stays and appears in the table.</li>
+  <li><b>Photos:</b> The photos of all items become one PDF in the order of the items. A photo that has been taken cannot be removed on this screen.</li>
   <li>A checklist without items can be completed at once with {ui("Next")}.</li>
   <li>After {ui("Back")}, the screen starts without answers.</li>
 </ul>
