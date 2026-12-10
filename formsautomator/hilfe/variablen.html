@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/variables.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=1af5ca5b23" data-page="variablen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=d23cc6b3dc" data-page="variablen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Variablen</div>
   <h1>Variablen, Platzhalter und Vorbelegung</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
@@ -141,6 +141,7 @@ wo Sie Platzhalter verwenden können.</p>
 
 <h2 id="so-schreiben-sie-einen-platzhalter">So schreiben Sie einen Platzhalter</h2>
 <p>Ein Platzhalter steht in geschweiften Klammern. Die App kennt diese Formen:</p>
+<figure class="crop"><img src="bilder/variablen-menue.webp" alt="Menü mit Platzhaltern neben dem Feld „Dateiname“" loading="lazy"><figcaption>Das +-Menü neben einem Textfeld fügt Platzhalter ein: allgemeine Angaben, die Variablen des Workflows sowie Datum und Uhrzeit.</figcaption></figure>
 <table>
   <tr><th>Platzhalter</th><th>wird zu</th></tr>
   <tr><td><code>{var:Name}</code></td><td>dem Wert der Variable „Name“. <code>{field:Name}</code> ist eine gleichwertige ältere Schreibweise.</td></tr>
@@ -160,6 +161,7 @@ auch unter <a href="verbindungen.html#platzhalter">Verbindungen</a>.</p>
 
 <h2 id="woher-die-werte-kommen">Woher die Werte kommen</h2>
 <p>Eine Variable entsteht, sobald ein Baustein oder ein Feld einen Variablennamen trägt. Die Tabelle zeigt die Quellen.</p>
+<figure class="crop"><img src="bilder/variablen-eingabe.webp" alt="Eingabe-Baustein mit zwei Feldern und ihren Variablennamen" loading="lazy"><figcaption>Jedes Eingabefeld legt eine Variable an. Unter dem Feldnamen steht, wie Sie den Wert später einsetzen, hier <code>{var:Kennzeichen}</code>.</figcaption></figure>
 <table>
   <tr><th>Quelle</th><th>Name der Variable</th><th>Wert</th></tr>
   <tr><td><b>Eingaben bei Laufstart</b> (Workflows mit Scan- oder PDF-Schritten): Karte <span class="ui">Laufstart</span> im Workflow-Editor, <span class="ui">Eingabefeld hinzufügen</span></td>

@@ -23,6 +23,7 @@ wieder zusammen. Am Ende entstehen Dokumente, die an Ihre Ziele gehen.</p>
 <h2 id="vorlagen">Vorlagen</h2>
 <p>{ui("Ablauf aus Vorlage …")} bietet fünf fertige Abläufe. Jede Vorlage wird als neuer, inaktiver Ablauf angelegt und lässt sich
 danach frei ändern.</p>
+{fig("de", "ablauf-vorlagen", "Auswahl „Ablauf aus Vorlage“", "„Ablauf aus Vorlage“: fünf fertige Abläufe zum Anpassen. Die Vorlage wird als neuer, inaktiver Ablauf angelegt.", kind="sheet")}
 <table>
   <tr><th>Vorlage</th><th>Was sie zeigt</th></tr>
   <tr><td>{ui("Besucheranmeldung (mehrsprachig)")}</td><td>Sprachwahl (Deutsch, English, Türkçe), Angaben, Sicherheitshinweise mit Bestätigung, Unterschrift, Besucherausweis als Bericht</td></tr>
@@ -40,6 +41,7 @@ Original bleibt unverändert. Scan- und PDF-Formular-Schritte werden zu Baustein
 
 <h2 id="bausteine">Die Bausteine</h2>
 <p>Der Katalog hat 22 Bausteine in drei Gruppen. Die Tabellen geben den Überblick, danach folgt jeder Baustein mit seinen Optionen.</p>
+{fig("de", "ablauf-bausteine", "Dialog „Baustein hinzufügen“", "Ein Tipp auf „+“ zwischen zwei Bausteinen öffnet die Auswahl aller Bausteine, nach Gruppen sortiert.", kind="sheet")}
 
 <h3>Gruppe {ui("Bildschirme")}</h3>
 <p>Diese Bausteine zeigen einen Bildschirm im Kiosk.</p>
@@ -374,6 +376,7 @@ documents are created and sent to your destinations.</p>
 <h2 id="templates">Templates</h2>
 <p>{ui("Flow from template …")} offers five ready-made flows. Each template is created as a new, inactive flow and can be changed freely
 afterwards.</p>
+{fig("en", "ablauf-vorlagen", "“Flow from template” picker", "“Flow from template”: five ready-made flows to adapt. The template is created as a new, inactive flow.", kind="sheet")}
 <table>
   <tr><th>Template</th><th>What it shows</th></tr>
   <tr><td>{ui("Visitor registration (multilingual)")}</td><td>Language choice (Deutsch, English, Türkçe), details, safety instructions with confirmation, signature, visitor badge as a report</td></tr>
@@ -391,6 +394,7 @@ steps become blocks, the destinations become {ui("Send")} blocks. If something c
 
 <h2 id="blocks">The building blocks</h2>
 <p>The catalog has 22 blocks in three groups. The tables give an overview, then each block follows with its options.</p>
+{fig("en", "ablauf-bausteine", "“Add building block” dialog", "Tapping “+” between two building blocks opens the list of all building blocks, sorted into groups.", kind="sheet")}
 
 <h3>Group {ui("Screens")}</h3>
 <p>These blocks show a screen in the kiosk.</p>

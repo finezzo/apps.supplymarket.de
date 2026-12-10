@@ -1,4 +1,4 @@
-from common import ui
+from common import fig, ui
 
 DE = f"""
 <p>Eine Variable ist ein Name mit einem Wert, den die App während eines Vorgangs merkt, z.&nbsp;B. <code>Kennzeichen</code> mit dem
@@ -8,6 +8,7 @@ wo Sie Platzhalter verwenden können.</p>
 
 <h2>So schreiben Sie einen Platzhalter</h2>
 <p>Ein Platzhalter steht in geschweiften Klammern. Die App kennt diese Formen:</p>
+{fig("de", "variablen-menue", "Menü mit Platzhaltern neben dem Feld „Dateiname“", "Das +-Menü neben einem Textfeld fügt Platzhalter ein: allgemeine Angaben, die Variablen des Workflows sowie Datum und Uhrzeit.", kind="crop")}
 <table>
   <tr><th>Platzhalter</th><th>wird zu</th></tr>
   <tr><td><code>{{var:Name}}</code></td><td>dem Wert der Variable „Name“. <code>{{field:Name}}</code> ist eine gleichwertige ältere Schreibweise.</td></tr>
@@ -27,6 +28,7 @@ auch unter <a href="verbindungen.html#platzhalter">Verbindungen</a>.</p>
 
 <h2>Woher die Werte kommen</h2>
 <p>Eine Variable entsteht, sobald ein Baustein oder ein Feld einen Variablennamen trägt. Die Tabelle zeigt die Quellen.</p>
+{fig("de", "variablen-eingabe", "Eingabe-Baustein mit zwei Feldern und ihren Variablennamen", "Jedes Eingabefeld legt eine Variable an. Unter dem Feldnamen steht, wie Sie den Wert später einsetzen, hier <code>{var:Kennzeichen}</code>.", kind="crop")}
 <table>
   <tr><th>Quelle</th><th>Name der Variable</th><th>Wert</th></tr>
   <tr><td><b>Eingaben bei Laufstart</b> (Workflows mit Scan- oder PDF-Schritten): Karte {ui("Laufstart")} im Workflow-Editor, {ui("Eingabefeld hinzufügen")}</td>
@@ -210,6 +212,7 @@ explains where values come from, how names work and where you can use placeholde
 
 <h2>How to write a placeholder</h2>
 <p>A placeholder is written in curly braces. The app knows these forms:</p>
+{fig("en", "variablen-menue", "Placeholder menu next to the file name field", "The + menu next to a text field inserts placeholders: general details, the workflow’s variables, and date and time.", kind="crop")}
 <table>
   <tr><th>Placeholder</th><th>becomes</th></tr>
   <tr><td><code>{{var:Name}}</code></td><td>the value of the variable "Name". <code>{{field:Name}}</code> is an equivalent older spelling.</td></tr>
@@ -229,6 +232,7 @@ content language of the app (German or English).</p>
 
 <h2>Where values come from</h2>
 <p>A variable exists as soon as a block or a field carries a variable name. The table shows the sources.</p>
+{fig("en", "variablen-eingabe", "Input building block with two fields and their variable names", "Each input field creates a variable. Below the field name you see how to use the value later, here <code>{var:LicensePlate}</code>.", kind="crop")}
 <table>
   <tr><th>Source</th><th>Name of the variable</th><th>Value</th></tr>
   <tr><td><b>Inputs at run start</b> (workflows with scan or PDF steps): card {ui("Run start")} in the workflow editor, {ui("Add input field")}</td>

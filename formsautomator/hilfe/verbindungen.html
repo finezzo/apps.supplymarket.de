@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/connections.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=1af5ca5b23" data-page="verbindungen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=d23cc6b3dc" data-page="verbindungen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Verbindungen</div>
   <h1>Verbindungen: wohin die Dokumente gehen</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
@@ -176,6 +176,7 @@ und wählen sie danach in beliebig vielen Workflows und Abläufen als Ziel aus. 
 <h2 id="testen">Verbindung testen</h2>
 <p><span class="ui">Verbindung testen</span> speichert die Verbindung und probiert sie sofort aus. Das Ergebnis erscheint im Dialog <span class="ui">Testergebnis</span>:
 <span class="ui">Verbindung erfolgreich. ✓</span> oder „Fehler:“ mit der Meldung des Servers. Was der Test prüft:</p>
+<figure class="crop"><img src="bilder/verbindung-neu.webp" alt="Verbindungen mit geöffnetem Menü zum Anlegen" loading="lazy"><figcaption>Über „+“ unter Verbindungen wählen Sie den Typ: Lokaler Ordner, Microsoft-Anmeldung, SharePoint Online, FTP/FTPS, SFTP, SMB-Freigabe, E-Mail (SMTP), E-Mail über Microsoft 365 oder Webhook.</figcaption></figure>
 <table>
   <tr><th>Typ</th><th>Der Test</th></tr>
   <tr><td><span class="ui">Lokaler Ordner</span></td><td>Legt den Unterordner an.</td></tr>
@@ -214,6 +215,8 @@ deshalb nicht als Quelle für die zentrale Verteilung der Konfiguration (die geh
 <p>Die App meldet sich als Anwendung an, nicht mit einem Benutzerkonto. Es gibt also keine Anmeldung am iPad, keine
 Mehrfaktor-Abfrage und keine Probleme mit Richtlinien für bedingten Zugriff. Dafür braucht jede Firma eine eigene
 App-Registrierung in ihrem Microsoft-365-Mandanten.</p>
+<figure class="crop"><img src="bilder/verbindung-anmeldung.webp" alt="Microsoft-Anmeldung mit Anwendungs-ID, Verzeichnis-ID und Clientschlüssel" loading="lazy"><figcaption>Die Microsoft-Anmeldung enthält die App-Registrierung aus Entra ID: Anwendungs-ID, Verzeichnis-ID und geheimen Clientschlüssel. Alle Werte im Bild sind Beispiele.</figcaption></figure>
+<figure class="crop"><img src="bilder/verbindung-sharepoint.webp" alt="SharePoint-Konnektor mit Anmeldung, Site-URL und Bibliothek" loading="lazy"><figcaption>Der SharePoint-Konnektor nutzt eine Microsoft-Anmeldung und zeigt auf eine Site und eine Dokumentbibliothek. Mit „Verbindung testen“ prüfen Sie die Einstellungen.</figcaption></figure>
 
 <h3>1. App-Registrierung in Microsoft Entra anlegen</h3>
 <ol class="steps">
@@ -395,6 +398,7 @@ Text (aus Ziel oder Verbindung, mit <code>{var:…}</code>), an Webhooks die erf
 <p>In <span class="ui">Unterordner</span>, <span class="ui">Dateiname</span> (bei Mail-Zielen <span class="ui">Name des Anhangs</span>), Betreff und Text setzen Sie Platzhalter über das
 <kbd>+</kbd>-Menü ein. Die Vorschau unter dem Feld zeigt das Ergebnis mit Beispielwerten. Standard-Dateiname:
 <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>.</p>
+<figure class="crop"><img src="bilder/zustellziel.webp" alt="Zustellziel mit Unterordner, „Ordner durchsuchen“ und Dateiname" loading="lazy"><figcaption>Am Zustellziel legen Sie Unterordner und Dateinamen fest, gern mit Platzhaltern. Darunter zeigt eine Vorschau das Ergebnis. „Ordner durchsuchen“ wählt den Unterordner direkt auf dem Ziel.</figcaption></figure>
 <table>
   <tr><th>Platzhalter</th><th>wird zu</th></tr>
   <tr><td><code>{workflowName}</code></td><td>Name des Workflows</td></tr>

@@ -1,4 +1,4 @@
-from common import ui
+from common import fig, ui
 
 DE = f"""
 <h2>Was eine Datenliste ist</h2>
@@ -15,6 +15,7 @@ funktioniert deshalb auch ohne Netz.</p>
 <h2>Eine Datenliste anlegen</h2>
 <p>Verwalten Sie Datenlisten im Editor eines Ablaufs: Auf der Leinwand öffnet {ui("Datenlisten")} die Verwaltung, in der Listenansicht des Editors ebenso. Im Baustein
 {ui("Nachschlagen")} führt {ui("Datenlisten verwalten")} dorthin.</p>
+{fig("de", "datenlisten", "Übersicht „Datenlisten“ mit einer Liste und „CSV importieren“", "Unter „Datenlisten“ (z. B. oben auf der Leinwand eines Ablaufs) stehen alle Listen mit Zeilenzahl und Spalten. „CSV importieren“ fügt eine neue hinzu.", kind="crop")}
 <ol class="steps">
   <li>Speichern Sie die Tabelle als CSV-Datei. In Excel wählen Sie „CSV (Trennzeichen-getrennt)“.</li>
   <li>Tippen Sie unter {ui("Datenlisten")} auf {ui("CSV importieren")} und wählen Sie die Datei aus.</li>
@@ -34,6 +35,7 @@ Beim Zurücksetzen der App werden die Datenlisten ebenfalls gelöscht.</p>
   <li><b>Spaltennamen als Variablen:</b> Die Spaltennamen werden zu Teilen von Variablennamen (<code>Artikel.Lagerort</code>). Vermeiden Sie deshalb geschweifte Klammern im Namen.</li>
 </ul>
 <p>Ist die Datei nicht lesbar, meldet die App „Die Datei ist keine lesbare CSV-Datei.“ und behält die bisherige Liste.</p>
+{fig("de", "datenliste-vorschau", "Vorschau einer Datenliste als Tabelle", "Ein Tipp auf eine Liste zeigt, wie die App die CSV-Datei gelesen hat: die Kopfzeile als Spaltennamen, darunter die Zeilen.", kind="crop")}
 
 <h2>Daten aus dem Sync-Ordner</h2>
 <p>Haben Sie die <a href="flotte.html#sync">zentrale Verwaltung</a> eingerichtet (Stufe Max), übernimmt die App CSV-Dateien aus dem Sync-Ordner automatisch als Datenlisten:
@@ -48,6 +50,8 @@ und alle iPads erhalten die Änderung beim nächsten Abgleich. Der Abgleich läu
 
 <h2>Nachschlagen im Ablauf</h2>
 <p>Der Baustein {ui("Nachschlagen")} hat zwei Wege: <b>Gefunden</b> und <b>Nicht gefunden</b>. Die Einstellungen:</p>
+{fig("de", "ablauf-nachschlagen", "Editor des Bausteins „Nachschlagen“", "„Nachschlagen“ sucht den Wert von <code>{var:Kennzeichen}</code> in der Spalte „Kennzeichen“ der Liste „Fahrzeuge“. Die Spalten der gefundenen Zeile stehen danach als <code>{var:Fahrzeug.Modell}</code> usw. bereit.", kind="crop")}
+{fig("de", "ablauf-nachschlagen-canvas", "Baustein „Nachschlagen“ mit den Wegen „Gefunden“ und „Nicht gefunden“", "Auf der Leinwand hat „Nachschlagen“ zwei Wege, „Gefunden“ und „Nicht gefunden“. In beide können Sie weitere Bausteine setzen.", kind="crop")}
 <table>
   <tr><th>Einstellung</th><th>Bedeutung</th></tr>
   <tr><td>{ui("Quelle")}</td><td>{ui("Datenliste (CSV)")} oder {ui("SharePoint-Liste (online)")} (siehe unten).</td></tr>
@@ -130,6 +134,7 @@ therefore works without a network.</p>
 <h2>Create a data list</h2>
 <p>Manage data lists in the editor of a flow: on the canvas, {ui("Data lists")} opens the management screen, and so does the list view of the editor. In the block
 {ui("Look up")}, {ui("Manage data lists")} leads there.</p>
+{fig("en", "datenlisten", "“Data lists” overview with one list and “Import CSV”", "Under “Data lists” (e.g. at the top of a flow’s canvas) you see every list with its row count and columns. “Import CSV” adds a new one.", kind="crop")}
 <ol class="steps">
   <li>Save the table as a CSV file. In Excel, choose "CSV (comma delimited)".</li>
   <li>Under {ui("Data lists")}, tap {ui("Import CSV")} and choose the file.</li>
@@ -149,6 +154,7 @@ Resetting the app also deletes the data lists.</p>
   <li><b>Column names as variables:</b> Column names become parts of variable names (<code>Articles.Location</code>). So avoid curly braces in names.</li>
 </ul>
 <p>If the file cannot be read, the app reports "The file is not a readable CSV file." and keeps the previous list.</p>
+{fig("en", "datenliste-vorschau", "Preview of a data list as a table", "Tapping a list shows how the app read the CSV file: the header row as column names, the rows below.", kind="crop")}
 
 <h2>Data from the sync folder</h2>
 <p>If you have set up <a href="fleet.html#sync">central management</a> (Max tier), the app automatically takes CSV files from the sync folder as data lists:
@@ -163,6 +169,8 @@ and all iPads get the change at the next sync. The sync runs at the interval of 
 
 <h2>Looking up in a flow</h2>
 <p>The block {ui("Look up")} has two paths: <b>Found</b> and <b>Not found</b>. The settings:</p>
+{fig("en", "ablauf-nachschlagen", "Editor of the “Look up” building block", "“Look up” searches for the value of <code>{var:LicensePlate}</code> in the “LicensePlate” column of the “Vehicles” list. The columns of the matching row are then available as <code>{var:Vehicle.Model}</code> and so on.", kind="crop")}
+{fig("en", "ablauf-nachschlagen-canvas", "“Look up” building block with the paths “Found” and “Not found”", "On the canvas, “Look up” has two paths, “Found” and “Not found”. You can add further building blocks to both.", kind="crop")}
 <table>
   <tr><th>Setting</th><th>Meaning</th></tr>
   <tr><td>{ui("Source")}</td><td>{ui("Data list (CSV)")} or {ui("SharePoint list (online)")} (see below).</td></tr>

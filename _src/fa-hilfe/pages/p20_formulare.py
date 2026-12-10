@@ -55,6 +55,7 @@ Beim Import auf der Leinwand führt {ui("Anleitung öffnen")} zu <a href="pdf-au
 {ui("n Schritte")}, bei einer Anwesenheitsliste {ui("Anwesenheit")}, bei einem Ablauf {ui("Ablauf · n Bausteine")}. Stammt ein Schritt aus einer
 neueren App-Version, steht dahinter {ui("(+n benötigt neuere Version)")}. Rechts sitzt der Schalter {ui("Aktiv")}: Nur aktive Workflows erscheinen
 im Kiosk. Ein Tipp auf die Zeile öffnet die Leinwand.</p>
+{fig("de", "workflow-neu", "Workflow-Liste mit geöffnetem Menü „Hinzufügen“", "Über „+“ legen Sie neue Workflows an: per Assistent, als Formular-Workflow, als Ablauf (auch aus einer Vorlage), per PDF-Import oder als Anwesenheitsliste. Der Schalter in jeder Zeile aktiviert den Workflow.", kind="crop")}
 <p>Das <kbd>+</kbd> oben rechts ({ui("Hinzufügen")}) bietet:</p>
 <table>
   <tr><th>Eintrag</th><th>Was er tut</th></tr>
@@ -146,6 +147,8 @@ Andernfalls zeigt sie einen Hinweis mit dem nächsten Schritt:</p>
 
 <h2>Felder, Pflichtfelder und Feldtypen</h2>
 <p>Tippen Sie auf der Leinwand auf einen PDF-Schritt. Im Schritt-Editor legen Sie fest:</p>
+{fig("de", "formulare-feldtypen", "Schritt-Editor mit „Markierung im Kiosk“ und „Feldtypen“", "Im Schritt-Editor: die Markierung leerer Felder im Kiosk und je Feld der Typ (z. B. Datum mit Picker oder Zahl) sowie „Automatisch ausfüllen“.", kind="crop")}
+{fig("de", "formulare-markierung", "Formular im Kiosk mit orange markierten Pflichtfeldern", "Im Kiosk sind leere Pflichtfelder orange hinterlegt. Unten zeigt die App, wie viele noch fehlen.", kind="device")}
 <ul>
   <li>{ui("Pflichtfelder")}: ein Schalter je Feld. Fehlt eines, zeigt der Kiosk z.&nbsp;B. {ui("1 Pflichtfeld fehlt noch")} und springt beim Tippen dorthin.</li>
   <li>{ui("Feldtypen")}: Textfelder können Datum (mit Kalender), Zahl oder Auswahlliste sein. Der Kiosk zeigt dann die passende Eingabe statt der Tastatur.</li>
@@ -319,6 +322,7 @@ When importing on the canvas, {ui("Open guide")} leads to <a href="fillable-pdf.
 {ui("n steps")}, for an attendance list {ui("Attendance")}, for a flow {ui("Flow · n building blocks")}. If a step comes from a newer app version,
 {ui("(+n needs a newer version)")} follows. On the right is the {ui("Active")} switch: only active workflows appear in the kiosk.
 Tapping the row opens the canvas.</p>
+{fig("en", "workflow-neu", "Workflow list with the Add menu open", "Use “+” to create new workflows: with the assistant, as a form workflow, as a flow (also from a template), by importing a PDF or as an attendance list. The switch in each row activates the workflow.", kind="crop")}
 <p>The <kbd>+</kbd> at the top right ({ui("Add")}) offers:</p>
 <table>
   <tr><th>Entry</th><th>What it does</th></tr>
@@ -410,6 +414,8 @@ Otherwise it shows a note with the next step:</p>
 
 <h2>Fields, required fields and field types</h2>
 <p>Tap a PDF step on the canvas. In the step editor you set:</p>
+{fig("en", "formulare-feldtypen", "Step editor with “Highlighting in kiosk” and “Field types”", "In the step editor: highlighting of empty fields in the kiosk and, per field, the type (e.g. date with picker or number) and “Fill in automatically”.", kind="crop")}
+{fig("en", "formulare-markierung", "Form in the kiosk with required fields highlighted in orange", "In the kiosk, empty required fields are highlighted in orange. At the bottom, the app shows how many are still missing.", kind="device")}
 <ul>
   <li>{ui("Required fields")}: one switch per field. If one is missing, the kiosk shows e.g. {ui("1 required field is still missing")} and jumps there when tapped.</li>
   <li>{ui("Field types")}: text fields can be a date (with calendar), a number or a choice list. The kiosk then shows the matching input instead of the keyboard.</li>

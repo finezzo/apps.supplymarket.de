@@ -49,6 +49,7 @@ und wählen sie danach in beliebig vielen Workflows und Abläufen als Ziel aus. 
 <h2 id="testen">Verbindung testen</h2>
 <p>{ui("Verbindung testen")} speichert die Verbindung und probiert sie sofort aus. Das Ergebnis erscheint im Dialog {ui("Testergebnis")}:
 {ui("Verbindung erfolgreich. ✓")} oder „Fehler:“ mit der Meldung des Servers. Was der Test prüft:</p>
+{fig("de", "verbindung-neu", "Verbindungen mit geöffnetem Menü zum Anlegen", "Über „+“ unter Verbindungen wählen Sie den Typ: Lokaler Ordner, Microsoft-Anmeldung, SharePoint Online, FTP/FTPS, SFTP, SMB-Freigabe, E-Mail (SMTP), E-Mail über Microsoft 365 oder Webhook.", kind="crop")}
 <table>
   <tr><th>Typ</th><th>Der Test</th></tr>
   <tr><td>{ui("Lokaler Ordner")}</td><td>Legt den Unterordner an.</td></tr>
@@ -87,6 +88,8 @@ deshalb nicht als Quelle für die zentrale Verteilung der Konfiguration (die geh
 <p>Die App meldet sich als Anwendung an, nicht mit einem Benutzerkonto. Es gibt also keine Anmeldung am iPad, keine
 Mehrfaktor-Abfrage und keine Probleme mit Richtlinien für bedingten Zugriff. Dafür braucht jede Firma eine eigene
 App-Registrierung in ihrem Microsoft-365-Mandanten.</p>
+{fig("de", "verbindung-anmeldung", "Microsoft-Anmeldung mit Anwendungs-ID, Verzeichnis-ID und Clientschlüssel", "Die Microsoft-Anmeldung enthält die App-Registrierung aus Entra ID: Anwendungs-ID, Verzeichnis-ID und geheimen Clientschlüssel. Alle Werte im Bild sind Beispiele.", kind="crop")}
+{fig("de", "verbindung-sharepoint", "SharePoint-Konnektor mit Anmeldung, Site-URL und Bibliothek", "Der SharePoint-Konnektor nutzt eine Microsoft-Anmeldung und zeigt auf eine Site und eine Dokumentbibliothek. Mit „Verbindung testen“ prüfen Sie die Einstellungen.", kind="crop")}
 
 <h3>1. App-Registrierung in Microsoft Entra anlegen</h3>
 <ol class="steps">
@@ -268,6 +271,7 @@ Text (aus Ziel oder Verbindung, mit <code>{{var:…}}</code>), an Webhooks die e
 <p>In {ui("Unterordner")}, {ui("Dateiname")} (bei Mail-Zielen {ui("Name des Anhangs")}), Betreff und Text setzen Sie Platzhalter über das
 <kbd>+</kbd>-Menü ein. Die Vorschau unter dem Feld zeigt das Ergebnis mit Beispielwerten. Standard-Dateiname:
 <code>{{workflowName}}_{{stepName}}_{{yyyy-MM-dd_HHmmss}}.pdf</code>.</p>
+{fig("de", "zustellziel", "Zustellziel mit Unterordner, „Ordner durchsuchen“ und Dateiname", "Am Zustellziel legen Sie Unterordner und Dateinamen fest, gern mit Platzhaltern. Darunter zeigt eine Vorschau das Ergebnis. „Ordner durchsuchen“ wählt den Unterordner direkt auf dem Ziel.", kind="crop")}
 <table>
   <tr><th>Platzhalter</th><th>wird zu</th></tr>
   <tr><td><code>{{workflowName}}</code></td><td>Name des Workflows</td></tr>
@@ -466,6 +470,7 @@ destination in as many workflows and flows as you like. There the choice is call
 <h2 id="test">Test the connection</h2>
 <p>{ui("Test connection")} saves the connection and tries it right away. The result appears in the {ui("Test result")} dialog:
 {ui("Connection successful. ✓")} or “Error:” with the server's message. What the test checks:</p>
+{fig("en", "verbindung-neu", "Connections with the add menu open", "Use “+” under Connections to choose the type: local folder, Microsoft credential, SharePoint Online, FTP/FTPS, SFTP, SMB share, email (SMTP), email via Microsoft 365 or webhook.", kind="crop")}
 <table>
   <tr><th>Type</th><th>The test</th></tr>
   <tr><td>{ui("Local folder")}</td><td>Creates the subfolder.</td></tr>
@@ -502,6 +507,8 @@ SharePoint, FTP, SFTP or SMB).</p>
 <h2 id="sharepoint">SharePoint Online</h2>
 <p>The app signs in as an application, not with a user account. So there is no sign-in on the iPad, no multi-factor prompt and no
 trouble with Conditional Access policies. In return, each company needs its own app registration in its Microsoft 365 tenant.</p>
+{fig("en", "verbindung-anmeldung", "Microsoft credential with application ID, directory ID and client secret", "The Microsoft credential holds the app registration from Entra ID: application ID, directory ID and client secret. All values shown are examples.", kind="crop")}
+{fig("en", "verbindung-sharepoint", "SharePoint connector with credential, site URL and library", "The SharePoint connector uses a Microsoft credential and points to a site and a document library. Use “Test connection” to check the settings.", kind="crop")}
 
 <h3>1. Create an app registration in Microsoft Entra</h3>
 <ol class="steps">
@@ -668,6 +675,7 @@ connection, with <code>{{var:…}}</code>), and webhooks get the captured values
 <p>In {ui("Subfolder")}, {ui("File name")} (for email destinations {ui("Attachment name")}), subject and text you insert placeholders from the
 <kbd>+</kbd> menu. The preview below the field shows the result with sample values. Default file name:
 <code>{{workflowName}}_{{stepName}}_{{yyyy-MM-dd_HHmmss}}.pdf</code>.</p>
+{fig("en", "zustellziel", "Delivery destination with subfolder, “Browse folders” and file name", "On the delivery destination you set the subfolder and file name, optionally with placeholders. A preview below shows the result. “Browse folders” picks the subfolder directly on the destination.", kind="crop")}
 <table>
   <tr><th>Placeholder</th><th>becomes</th></tr>
   <tr><td><code>{{workflowName}}</code></td><td>name of the workflow</td></tr>

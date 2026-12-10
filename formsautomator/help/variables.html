@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/variablen.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=e67a9ddfd5" data-page="variables.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=4eb1b40319" data-page="variables.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Variables</div>
   <h1>Variables, placeholders and pre-filled values</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
@@ -140,6 +140,7 @@ explains where values come from, how names work and where you can use placeholde
 
 <h2 id="how-to-write-a-placeholder">How to write a placeholder</h2>
 <p>A placeholder is written in curly braces. The app knows these forms:</p>
+<figure class="crop"><img src="images/variablen-menue.webp" alt="Placeholder menu next to the file name field" loading="lazy"><figcaption>The + menu next to a text field inserts placeholders: general details, the workflow’s variables, and date and time.</figcaption></figure>
 <table>
   <tr><th>Placeholder</th><th>becomes</th></tr>
   <tr><td><code>{var:Name}</code></td><td>the value of the variable "Name". <code>{field:Name}</code> is an equivalent older spelling.</td></tr>
@@ -159,6 +160,7 @@ content language of the app (German or English).</p>
 
 <h2 id="where-values-come-from">Where values come from</h2>
 <p>A variable exists as soon as a block or a field carries a variable name. The table shows the sources.</p>
+<figure class="crop"><img src="images/variablen-eingabe.webp" alt="Input building block with two fields and their variable names" loading="lazy"><figcaption>Each input field creates a variable. Below the field name you see how to use the value later, here <code>{var:LicensePlate}</code>.</figcaption></figure>
 <table>
   <tr><th>Source</th><th>Name of the variable</th><th>Value</th></tr>
   <tr><td><b>Inputs at run start</b> (workflows with scan or PDF steps): card <span class="ui">Run start</span> in the workflow editor, <span class="ui">Add input field</span></td>

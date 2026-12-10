@@ -57,6 +57,7 @@ dort keine neuen Daten erhoben werden. Der Text ist Ihr Text. Die App gibt keine
 <p>Zusatzfelder werden beim Ankommen unter {ui("Weitere Angaben")} abgefragt, in der Reihenfolge, in der sie im Editor stehen. Mit
 {ui("Zusatzfeld hinzufügen")} legen Sie ein neues Feld an. Es heißt zuerst „Neues Feld“ (bei Bedarf mit 2, 3 …). Zum Löschen wischen Sie
 die Zeile nach links.</p>
+{fig("de", "anwesenheit-ankommen", "Dialog „Ankommen“ mit Name, Ankunftszeit und zwei Zusatzfeldern", "Beim Ankommen: Vorname, Nachname und Ankunftszeit sind immer dabei, darunter die Zusatzfelder (hier Firma und „Besuch bei“).", kind="sheet")}
 <table>
   <tr><th>Einstellung</th><th>Bedeutung</th></tr>
   <tr><td>{ui("Feldname")}</td><td>Beschriftung im Kiosk, auf dem Beleg und in der Spaltenzuordnung. Der Feldname darf nicht leer sein.</td></tr>
@@ -321,6 +322,7 @@ text is your own. The app gives no legal advice.</p>
 <h2 id="extra-fields">Extra fields</h2>
 <p>Extra fields are asked at check-in under {ui("Additional details")}, in the order they have in the editor. {ui("Add extra field")} creates a new
 field. It is first called “New field” (with 2, 3 … if needed). To delete a field, swipe its row to the left.</p>
+{fig("en", "anwesenheit-ankommen", "“Check in” dialog with name, arrival time and two extra fields", "When checking in: first name, last name and arrival time are always included, the extra fields follow below (here company and the person being visited).", kind="sheet")}
 <table>
   <tr><th>Setting</th><th>Meaning</th></tr>
   <tr><td>{ui("Field name")}</td><td>Label in the kiosk, on the receipt and in the column mapping. The field name must not be empty.</td></tr>

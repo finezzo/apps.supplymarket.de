@@ -331,6 +331,8 @@ def build_images(raw_root, only=None):
                 continue
             im = Image.open(src).convert("RGB")
             crop = s.get("crop")
+            if isinstance(crop, dict):             # Zuschnitt je Sprache (Texte verschieben das Layout)
+                crop = crop.get(lang)
             if crop:
                 im = im.crop(tuple(crop))
             elif s.get("statusbar", "auto") == "auto" and im.size == (2048, 2732):
@@ -353,7 +355,7 @@ def build_images(raw_root, only=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raw", default="/private/tmp/claude-501/s/930039109392/scratchpad/docs/raw")
+    ap.add_argument("--raw", default=str(pathlib.Path.home() / "Library/CloudStorage/OneDrive-Persönlich/Coding/FormsAutomator-Hilfe-Rohbilder/raw"))
     ap.add_argument("--no-images", action="store_true")
     ap.add_argument("--only", nargs="*")
     a = ap.parse_args()

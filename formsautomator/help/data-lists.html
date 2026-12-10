@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/datenlisten.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=e67a9ddfd5" data-page="data-lists.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=4eb1b40319" data-page="data-lists.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Data lists</div>
   <h1>Data lists</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
@@ -148,6 +148,7 @@ therefore works without a network.</p>
 <h2 id="create-a-data-list">Create a data list</h2>
 <p>Manage data lists in the editor of a flow: on the canvas, <span class="ui">Data lists</span> opens the management screen, and so does the list view of the editor. In the block
 <span class="ui">Look up</span>, <span class="ui">Manage data lists</span> leads there.</p>
+<figure class="crop"><img src="images/datenlisten.webp" alt="“Data lists” overview with one list and “Import CSV”" loading="lazy"><figcaption>Under “Data lists” (e.g. at the top of a flow’s canvas) you see every list with its row count and columns. “Import CSV” adds a new one.</figcaption></figure>
 <ol class="steps">
   <li>Save the table as a CSV file. In Excel, choose "CSV (comma delimited)".</li>
   <li>Under <span class="ui">Data lists</span>, tap <span class="ui">Import CSV</span> and choose the file.</li>
@@ -167,6 +168,7 @@ Resetting the app also deletes the data lists.</p>
   <li><b>Column names as variables:</b> Column names become parts of variable names (<code>Articles.Location</code>). So avoid curly braces in names.</li>
 </ul>
 <p>If the file cannot be read, the app reports "The file is not a readable CSV file." and keeps the previous list.</p>
+<figure class="crop"><img src="images/datenliste-vorschau.webp" alt="Preview of a data list as a table" loading="lazy"><figcaption>Tapping a list shows how the app read the CSV file: the header row as column names, the rows below.</figcaption></figure>
 
 <h2 id="data-from-the-sync-folder">Data from the sync folder</h2>
 <p>If you have set up <a href="fleet.html#sync">central management</a> (Max tier), the app automatically takes CSV files from the sync folder as data lists:
@@ -181,6 +183,8 @@ and all iPads get the change at the next sync. The sync runs at the interval of 
 
 <h2 id="looking-up-in-a-flow">Looking up in a flow</h2>
 <p>The block <span class="ui">Look up</span> has two paths: <b>Found</b> and <b>Not found</b>. The settings:</p>
+<figure class="crop"><img src="images/ablauf-nachschlagen.webp" alt="Editor of the “Look up” building block" loading="lazy"><figcaption>“Look up” searches for the value of <code>{var:LicensePlate}</code> in the “LicensePlate” column of the “Vehicles” list. The columns of the matching row are then available as <code>{var:Vehicle.Model}</code> and so on.</figcaption></figure>
+<figure class="crop"><img src="images/ablauf-nachschlagen-canvas.webp" alt="“Look up” building block with the paths “Found” and “Not found”" loading="lazy"><figcaption>On the canvas, “Look up” has two paths, “Found” and “Not found”. You can add further building blocks to both.</figcaption></figure>
 <table>
   <tr><th>Setting</th><th>Meaning</th></tr>
   <tr><td><span class="ui">Source</span></td><td><span class="ui">Data list (CSV)</span> or <span class="ui">SharePoint list (online)</span> (see below).</td></tr>

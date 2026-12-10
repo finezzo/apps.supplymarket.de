@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/data-lists.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=1af5ca5b23" data-page="datenlisten.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=d23cc6b3dc" data-page="datenlisten.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Datenlisten</div>
   <h1>Datenlisten</h1>
   <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
@@ -148,6 +148,7 @@ funktioniert deshalb auch ohne Netz.</p>
 <h2 id="eine-datenliste-anlegen">Eine Datenliste anlegen</h2>
 <p>Verwalten Sie Datenlisten im Editor eines Ablaufs: Auf der Leinwand öffnet <span class="ui">Datenlisten</span> die Verwaltung, in der Listenansicht des Editors ebenso. Im Baustein
 <span class="ui">Nachschlagen</span> führt <span class="ui">Datenlisten verwalten</span> dorthin.</p>
+<figure class="crop"><img src="bilder/datenlisten.webp" alt="Übersicht „Datenlisten“ mit einer Liste und „CSV importieren“" loading="lazy"><figcaption>Unter „Datenlisten“ (z. B. oben auf der Leinwand eines Ablaufs) stehen alle Listen mit Zeilenzahl und Spalten. „CSV importieren“ fügt eine neue hinzu.</figcaption></figure>
 <ol class="steps">
   <li>Speichern Sie die Tabelle als CSV-Datei. In Excel wählen Sie „CSV (Trennzeichen-getrennt)“.</li>
   <li>Tippen Sie unter <span class="ui">Datenlisten</span> auf <span class="ui">CSV importieren</span> und wählen Sie die Datei aus.</li>
@@ -167,6 +168,7 @@ Beim Zurücksetzen der App werden die Datenlisten ebenfalls gelöscht.</p>
   <li><b>Spaltennamen als Variablen:</b> Die Spaltennamen werden zu Teilen von Variablennamen (<code>Artikel.Lagerort</code>). Vermeiden Sie deshalb geschweifte Klammern im Namen.</li>
 </ul>
 <p>Ist die Datei nicht lesbar, meldet die App „Die Datei ist keine lesbare CSV-Datei.“ und behält die bisherige Liste.</p>
+<figure class="crop"><img src="bilder/datenliste-vorschau.webp" alt="Vorschau einer Datenliste als Tabelle" loading="lazy"><figcaption>Ein Tipp auf eine Liste zeigt, wie die App die CSV-Datei gelesen hat: die Kopfzeile als Spaltennamen, darunter die Zeilen.</figcaption></figure>
 
 <h2 id="daten-aus-dem-sync-ordner">Daten aus dem Sync-Ordner</h2>
 <p>Haben Sie die <a href="flotte.html#sync">zentrale Verwaltung</a> eingerichtet (Stufe Max), übernimmt die App CSV-Dateien aus dem Sync-Ordner automatisch als Datenlisten:
@@ -181,6 +183,8 @@ und alle iPads erhalten die Änderung beim nächsten Abgleich. Der Abgleich läu
 
 <h2 id="nachschlagen-im-ablauf">Nachschlagen im Ablauf</h2>
 <p>Der Baustein <span class="ui">Nachschlagen</span> hat zwei Wege: <b>Gefunden</b> und <b>Nicht gefunden</b>. Die Einstellungen:</p>
+<figure class="crop"><img src="bilder/ablauf-nachschlagen.webp" alt="Editor des Bausteins „Nachschlagen“" loading="lazy"><figcaption>„Nachschlagen“ sucht den Wert von <code>{var:Kennzeichen}</code> in der Spalte „Kennzeichen“ der Liste „Fahrzeuge“. Die Spalten der gefundenen Zeile stehen danach als <code>{var:Fahrzeug.Modell}</code> usw. bereit.</figcaption></figure>
+<figure class="crop"><img src="bilder/ablauf-nachschlagen-canvas.webp" alt="Baustein „Nachschlagen“ mit den Wegen „Gefunden“ und „Nicht gefunden“" loading="lazy"><figcaption>Auf der Leinwand hat „Nachschlagen“ zwei Wege, „Gefunden“ und „Nicht gefunden“. In beide können Sie weitere Bausteine setzen.</figcaption></figure>
 <table>
   <tr><th>Einstellung</th><th>Bedeutung</th></tr>
   <tr><td><span class="ui">Quelle</span></td><td><span class="ui">Datenliste (CSV)</span> oder <span class="ui">SharePoint-Liste (online)</span> (siehe unten).</td></tr>

@@ -127,7 +127,7 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/verbindungen.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=e67a9ddfd5" data-page="connections.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=4eb1b40319" data-page="connections.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Connections</div>
   <h1>Connections: where documents go</h1>
   <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
@@ -174,6 +174,7 @@ destination in as many workflows and flows as you like. There the choice is call
 <h2 id="test">Test the connection</h2>
 <p><span class="ui">Test connection</span> saves the connection and tries it right away. The result appears in the <span class="ui">Test result</span> dialog:
 <span class="ui">Connection successful. ✓</span> or “Error:” with the server's message. What the test checks:</p>
+<figure class="crop"><img src="images/verbindung-neu.webp" alt="Connections with the add menu open" loading="lazy"><figcaption>Use “+” under Connections to choose the type: local folder, Microsoft credential, SharePoint Online, FTP/FTPS, SFTP, SMB share, email (SMTP), email via Microsoft 365 or webhook.</figcaption></figure>
 <table>
   <tr><th>Type</th><th>The test</th></tr>
   <tr><td><span class="ui">Local folder</span></td><td>Creates the subfolder.</td></tr>
@@ -210,6 +211,8 @@ SharePoint, FTP, SFTP or SMB).</p>
 <h2 id="sharepoint">SharePoint Online</h2>
 <p>The app signs in as an application, not with a user account. So there is no sign-in on the iPad, no multi-factor prompt and no
 trouble with Conditional Access policies. In return, each company needs its own app registration in its Microsoft 365 tenant.</p>
+<figure class="crop"><img src="images/verbindung-anmeldung.webp" alt="Microsoft credential with application ID, directory ID and client secret" loading="lazy"><figcaption>The Microsoft credential holds the app registration from Entra ID: application ID, directory ID and client secret. All values shown are examples.</figcaption></figure>
+<figure class="crop"><img src="images/verbindung-sharepoint.webp" alt="SharePoint connector with credential, site URL and library" loading="lazy"><figcaption>The SharePoint connector uses a Microsoft credential and points to a site and a document library. Use “Test connection” to check the settings.</figcaption></figure>
 
 <h3>1. Create an app registration in Microsoft Entra</h3>
 <ol class="steps">
@@ -376,6 +379,7 @@ connection, with <code>{var:…}</code>), and webhooks get the captured values (
 <p>In <span class="ui">Subfolder</span>, <span class="ui">File name</span> (for email destinations <span class="ui">Attachment name</span>), subject and text you insert placeholders from the
 <kbd>+</kbd> menu. The preview below the field shows the result with sample values. Default file name:
 <code>{workflowName}_{stepName}_{yyyy-MM-dd_HHmmss}.pdf</code>.</p>
+<figure class="crop"><img src="images/zustellziel.webp" alt="Delivery destination with subfolder, “Browse folders” and file name" loading="lazy"><figcaption>On the delivery destination you set the subfolder and file name, optionally with placeholders. A preview below shows the result. “Browse folders” picks the subfolder directly on the destination.</figcaption></figure>
 <table>
   <tr><th>Placeholder</th><th>becomes</th></tr>
   <tr><td><code>{workflowName}</code></td><td>name of the workflow</td></tr>
