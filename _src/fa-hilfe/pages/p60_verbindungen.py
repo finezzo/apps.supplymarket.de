@@ -139,6 +139,9 @@ im Einsatz, verteilen Sie den erneuerten Schlüssel mit {ui("Erneuertes Secret a
       {ui("Bibliothek ändern …")}.</li>
   <li>{ui("Verbindung testen")}. Meldet die App „Zugriff verweigert“, fehlt bei <code>Sites.Selected</code> meist die Freigabe aus Schritt 1.5.</li>
 </ol>
+<p><b>Unterordner:</b> Die Verbindung legt nur Website und Bibliothek fest. In welchen Ordner der Bibliothek ein Dokument kommt,
+stellen Sie je Zustellziel im Workflow unter {ui("Unterordner")} ein, z.&nbsp;B. <code>Wareneingang/2026</code>; Ebenen trennen Sie mit
+<code>/</code>. Der Pfad zählt ab der obersten Ebene der Bibliothek (siehe <a href="formulare.html#eingaben-beim-start-und-dateinamen">Formulare</a>).</p>
 <p>Ändern Sie später die Site-URL auf eine andere Website, verwirft die App die gewählte Bibliothek; wählen Sie sie neu. Tippen Sie die
 alte URL wieder ein, stellt die App die Bibliothek wieder her. Listen-Exporte, die noch die alte Website gespeichert haben, ändert die App nicht
 von selbst: Wählen Sie dort {ui("Listen laden")} und die Liste neu.</p>
@@ -546,6 +549,9 @@ create a new secret in Entra and enter it in the credential. With several iPads,
   <li>{ui("Choose library …")} loads the site's document libraries; pick the destination. Later the button reads {ui("Change library …")}.</li>
   <li>{ui("Test connection")}. If the app reports “access denied”, with <code>Sites.Selected</code> the grant from step 1.5 is usually missing.</li>
 </ol>
+<p><b>Subfolder:</b> The connection only sets the site and the library. Which folder of the library a document goes to is set per
+destination in the workflow under {ui("Subfolder")}, e.g. <code>Goods-in/2026</code>; separate levels with <code>/</code>. The path starts
+at the top level of the library (see <a href="forms.html#inputs-at-start-and-file-names">Forms</a>).</p>
 <p>If you later change the site URL to another site, the app discards the chosen library; choose it again. If you type the old URL again, the app
 restores the library. List exports that still store the old site are not changed by the app: choose {ui("Load lists")} there and pick the list
 again.</p>
