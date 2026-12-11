@@ -56,16 +56,34 @@ Sie ihn auf einem iPad ein und wählen Sie in der Quelle {ui("Secrets verschlüs
 <h2 id="qr">Weg A: Neues iPad per QR-Code</h2>
 <ol class="steps">
   <li>Richten Sie ein iPad vollständig ein, mit Verbindungen und zentraler Verwaltung.</li>
-  <li>Dort: {ui("Einstellungen")} › {ui("Neues iPad einrichten (QR)")}. Das iPad zeigt einen QR-Code und, getrennt davon, einen
+  <li>Dort: {ui("Einstellungen")} › {ui("Weiteres Gerät einrichten (QR)")}. Das Gerät zeigt einen QR-Code und, getrennt davon, einen
       Bestätigungscode. Beide sind nie gleichzeitig zu sehen.</li>
-  <li>Am neuen iPad: App installieren und öffnen, in der Ersteinrichtung {ui("Von anderem iPad übernehmen")} wählen, den QR-Code
+  <li>Am neuen iPad: App installieren und öffnen, in der Ersteinrichtung {ui("Von anderem Gerät übernehmen")} wählen, den QR-Code
       scannen und den Bestätigungscode eingeben.</li>
   <li>Fertig: Verbindungen samt Passwörtern und der Flottenschlüssel sind übernommen, die Formulare kommen über die Synchronisation.
       Das neue iPad legt seine eigene Admin-PIN fest.</li>
 </ol>
-{fig("de", "flotte-qr", "Bildschirm Neues iPad einrichten mit QR-Code", "Große Konfigurationen werden auf mehrere QR-Codes verteilt, die automatisch wechseln. Das neue iPad braucht alle.")}
+{fig("de", "flotte-qr", "Bildschirm Weiteres Gerät einrichten mit QR-Code", "Große Konfigurationen werden auf mehrere QR-Codes verteilt, die automatisch wechseln. Das neue iPad braucht alle.")}
 <p>Ohne den Bestätigungscode ist der QR-Code wertlos. Notieren Sie den Code, blenden Sie ihn aus und lassen Sie dann den QR-Code
 scannen.</p>
+
+<h2 id="beitreten">Nachträglich beitreten</h2>
+<p>Ein iPad, das schon in Benutzung ist, kann jederzeit in die Flotte kommen. Sie müssen es dafür nicht zurücksetzen.</p>
+<ol class="steps">
+  <li>Auf einem eingerichteten Gerät (iPad oder Mac): {ui("Einstellungen")} › {ui("Weiteres Gerät einrichten (QR)")}.</li>
+  <li>Auf dem iPad, das beitreten soll: {ui("Synchronisation")} › {ui("Von anderem Gerät übernehmen (QR)")}, den Hinweis bestätigen,
+      den QR-Code scannen und den Bestätigungscode eingeben.</li>
+  <li>Danach in der Quelle {ui("Neuesten Stand abrufen (herunterladen)")}. Die Formulare der Flotte kommen auf das iPad.</li>
+</ol>
+<div class="box"><b>Was mit den vorhandenen Daten passiert.</b>
+<ul>
+  <li>Gelöscht wird nichts. Ersetzt wird nur der Flottenschlüssel des iPads.</li>
+  <li>Verbindungen, Anmeldungen und Sync-Quellen des anderen Geräts kommen dazu. War das iPad von Hand eingerichtet, stehen danach
+      manche doppelt in der Liste. Die überzähligen können Sie löschen.</li>
+  <li>Beim Abrufen ersetzt die Flotte Formulare mit gleichem Namen durch ihren Stand. Formulare, die es nur auf diesem iPad
+      gibt, bleiben erhalten.</li>
+  <li>Sollen diese Formulare auch auf die anderen Geräte, tippen Sie nach dem Abrufen auf {ui("Meine Formulare verteilen (hochladen)")}.</li>
+</ul></div>
 
 <h2 id="geraete">Geräte-Status</h2>
 <p>Unter {ui("Geräte-Status")} sehen Sie alle iPads, die in den Ordner berichten: Name, Standort, Seriennummer, Version, letzte
@@ -78,11 +96,17 @@ App nicht verraten; sie kommt nur per MDM (siehe <a href="mdm-intune.html#schlue
 <p>Auf einem Mac mit Apple-Chip läuft FormsAutomator als Verwaltungsstation: voller Admin-Bereich ohne Lizenz, aber ohne
 Kiosk-Modus. Dort pflegen Sie Formulare bequem mit Maus und Tastatur, verteilen sie an die Flotte, behalten den Geräte-Status im
 Blick und kopieren das MDM-Profil direkt in die Intune-Konsole. Die Verwaltungsstation zählt nicht als Gerät.</p>
+<p>Am einfachsten richten Sie den Mac als erstes Gerät ein: Verbindungen und {ui("Zentrale Verwaltung einrichten (Assistent)")} am Mac
+anlegen. Die iPads übernehmen danach vom Mac: Am Mac {ui("Einstellungen")} › {ui("Weiteres Gerät einrichten (QR)")} öffnen und den Code
+mit dem iPad vom Bildschirm scannen. Für viele iPads ist <a href="mdm-intune.html">Weg B über MDM</a> bequemer; das Profil dafür
+exportieren Sie auch am Mac.</p>
 
 <h2>Gut zu wissen</h2>
 <ul>
-  <li>Ein von Hand eingerichtetes iPad hat einen eigenen Flottenschlüssel. Übernehmen Sie es mit
-      {ui("Von anderem iPad übernehmen (QR)")} unter Synchronisation, bevor es verteilt.</li>
+  <li>Nehmen Sie für die Verwaltung einen eigenen, leeren Ordner, in den nur die Verwaltung schreiben darf, keine bestehende Ablage.
+      Jede PDF darin wird auf allen Geräten zum Formular, jede CSV zur Datenliste. Liegen schon Dateien im gewählten Ordner, warnt die App (ab 1.1.3).</li>
+  <li>Ein von Hand eingerichtetes iPad hat einen eigenen Flottenschlüssel und darf nicht verteilen.
+      <a href="#beitreten">Nachträglich beitreten</a> beschreibt, wie es in die Flotte kommt.</li>
   <li>Zwei Quellen sollten nie auf denselben Ordner zeigen.</li>
   <li>Als Sicherung legen Sie unter Einstellungen › {ui("Konfiguration exportieren")} eine Datei ab. Passwörter sind darin nicht
       enthalten und müssen nach dem Import neu eingegeben werden.</li>
@@ -144,15 +168,33 @@ The file in the folder is encrypted with the fleet key.</p>
 <h2 id="qr">Path A: New iPad via QR code</h2>
 <ol class="steps">
   <li>Set up one iPad completely, with connections and central management.</li>
-  <li>There: {ui("Settings")} › {ui("Set up new iPad (QR)")}. The iPad shows a QR code and, separately, a confirmation code. The two
+  <li>There: {ui("Settings")} › {ui("Set up another device (QR)")}. The device shows a QR code and, separately, a confirmation code. The two
       are never visible at the same time.</li>
-  <li>On the new iPad: install and open the app, choose {ui("Adopt from another iPad")} during first-run setup, scan the QR code and
+  <li>On the new iPad: install and open the app, choose {ui("Adopt from another device")} during first-run setup, scan the QR code and
       enter the confirmation code.</li>
   <li>Done: connections including passwords and the fleet key are adopted, the forms arrive via synchronization. The new iPad sets
       its own admin PIN.</li>
 </ol>
-{fig("en", "flotte-qr", "Set up new iPad screen with QR code", "Large configurations are split across several QR codes that change automatically. The new iPad needs all of them.")}
+{fig("en", "flotte-qr", "Set up another device screen with QR code", "Large configurations are split across several QR codes that change automatically. The new iPad needs all of them.")}
 <p>Without the confirmation code the QR code is worthless. Note the code, hide it, and then let the QR code be scanned.</p>
+
+<h2 id="join">Joining later</h2>
+<p>An iPad that is already in use can join the fleet at any time. You don't need to reset it.</p>
+<ol class="steps">
+  <li>On a configured device (iPad or Mac): {ui("Settings")} › {ui("Set up another device (QR)")}.</li>
+  <li>On the iPad that should join: {ui("Synchronization")} › {ui("Adopt from another device (QR)")}, confirm the notice, scan the
+      QR code and enter the confirmation code.</li>
+  <li>Then {ui("Fetch latest (download)")} in the source. The fleet's forms arrive on the iPad.</li>
+</ol>
+<div class="box"><b>What happens to existing data.</b>
+<ul>
+  <li>Nothing is deleted. Only the iPad's fleet key is replaced.</li>
+  <li>The other device's connections, credentials and sync sources are added. If the iPad was set up by hand, some of them appear
+      twice afterwards. You can delete the extra ones.</li>
+  <li>When fetching, the fleet replaces forms with the same name with its version. Forms that exist only on this iPad are
+      kept.</li>
+  <li>To make those forms available on the other devices too, tap {ui("Distribute my forms (upload)")} after fetching.</li>
+</ul></div>
 
 <h2 id="devices">Device status</h2>
 <p>Under {ui("Device status")} you see all iPads that report to the folder: name, location, serial number, version, last sync,
@@ -165,11 +207,17 @@ apps; it only comes via MDM (see <a href="mdm-intune.html#keys">MDM keys</a>).</
 <p>On a Mac with Apple silicon, FormsAutomator runs as a management station: full admin area without a license, but no kiosk mode.
 There you maintain forms comfortably with mouse and keyboard, distribute them to the fleet, keep an eye on device status and copy the
 MDM profile straight into the Intune console. The management station does not count as a device.</p>
+<p>The easiest way is to set up the Mac as the first device: create the connections and {ui("Set up central management (assistant)")}
+on the Mac. The iPads then adopt from the Mac: open {ui("Settings")} › {ui("Set up another device (QR)")} on the Mac and scan the code
+from the screen with the iPad. For many iPads, <a href="mdm-intune.html">path B via MDM</a> is more convenient; you can export the
+profile for it on the Mac as well.</p>
 
 <h2>Good to know</h2>
 <ul>
-  <li>An iPad set up by hand has its own fleet key. Adopt it with {ui("Adopt from another iPad (QR)")} under Synchronization before it
-      distributes.</li>
+  <li>Use a separate, empty folder for management that only administrators can write to, not an existing file share.
+      Every PDF in it becomes a form on all devices, every CSV a data list. If the chosen folder already contains files, the app warns you (from 1.1.3).</li>
+  <li>An iPad set up by hand has its own fleet key and is not allowed to distribute.
+      <a href="#join">Joining later</a> describes how to bring it into the fleet.</li>
   <li>Two sources should never point to the same folder.</li>
   <li>As a backup, save a file under Settings › {ui("Export configuration")}. Passwords are not included and must be re-entered after
       the import.</li>

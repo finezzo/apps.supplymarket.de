@@ -25,7 +25,7 @@
   "description": "Welche PDFs funktionieren, wie Sie ein Formular anlegen, Pflichtfelder, Feldtypen, Unterschriften, Dateinamen und den Datenschutzhinweis einrichten.",
   "url": "https://apps.supplymarket.de/formsautomator/hilfe/formulare.html",
   "inLanguage": "de",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,10 +127,10 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/forms.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=db1782dfce" data-page="formulare.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=6f4ce37c42" data-page="formulare.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Formulare</div>
   <h1>PDF-Formulare ausfüllen und unterschreiben</h1>
-  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  <p class="meta">Stand: 11.12.2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#welche-pdfs-funktionieren">Welche PDFs funktionieren</a></li><li><a href="#meldungen-beim-import">Meldungen beim Import</a></li><li><a href="#pdf-ohne-formularfelder">PDF ohne Formularfelder</a></li><li><a href="#ein-formular-anlegen">Ein Formular anlegen</a></li><li><a href="#die-workflow-liste">Die Workflow-Liste</a></li><li><a href="#die-leinwand">Die Leinwand</a></li><li><a href="#aktivieren">Aktivieren: was die App prüft</a></li><li><a href="#exporte-kombi-pdf-und-sharepoint-liste">Exporte: Kombi-PDF und SharePoint-Liste</a></li><li><a href="#felder-pflichtfelder-und-feldtypen">Felder, Pflichtfelder und Feldtypen</a></li><li><a href="#foto-anhaenge">Foto-Anhänge</a></li><li><a href="#unterschriften">Unterschriften</a></li><li><a href="#schritt-editor">Der Schritt-Editor im Einzelnen</a></li><li><a href="#aus-dem-pdf-uebernommen">Was die App aus dem PDF übernimmt (ab 1.1.3)</a></li><li><a href="#eingaben-beim-start-und-dateinamen">Eingaben beim Start und Dateinamen</a></li><li><a href="#zustellziele-im-detail">Zustellziele im Detail</a></li><li><a href="#eingaben-laufstart-detail">Eingaben beim Laufstart im Detail</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#workflow-einstellungen">Workflow-Einstellungen</a></li><li><a href="#entwuerfe">Entwürfe</a></li><li><a href="#mehrphasige-dokumente">Mehrphasige Dokumente</a></li><li><a href="#kiosk-verhalten">Im Kiosk: so verhält sich ein Formular</a></li><li><a href="#nach-dem-absenden">Nach dem Absenden</a></li><li><a href="#beispiel-workflows">Beispiel-Workflows</a></li><li><a href="#testen">Testen</a></li></ol></nav>
 
@@ -220,7 +220,8 @@ Sync-Quelle) können ihre Position beim nächsten Sync wieder verlieren, wenn di
   <li><strong>Laufstart</strong>: Eingaben, die vor dem Ausfüllen abgefragt werden (siehe unten).</li>
   <li><strong>Schritt einfügen</strong>: das <kbd>+</kbd> auf der Verbindungslinie, dann <span class="ui">Scan-Schritt</span> oder <span class="ui">PDF-Formular-Schritt</span>.
       Das <kbd>⋯</kbd>-Menü oben rechts am Schritt (oder langes Drücken) bietet <span class="ui">Nach links verschieben</span>, <span class="ui">Nach rechts verschieben</span> und <span class="ui">Schritt löschen</span>.</li>
-  <li><strong>Ziele</strong>: <span class="ui">+ Ziel</span> unter einem Schritt. Ein Schritt kann an mehrere Ziele gehen, z.&nbsp;B. SharePoint und E-Mail.</li>
+  <li><strong>Ziele</strong>: <span class="ui">+ Ziel</span> unter einem Schritt. Ein Schritt kann an mehrere Ziele gehen, z.&nbsp;B. SharePoint und E-Mail.
+      Ein Ziel antippen öffnet seine Einstellungen; ganz unten steht <span class="ui">Ziel entfernen</span>. Schneller geht es mit langem Drücken auf das Ziel.</li>
   <li><strong>Exporte</strong>: <span class="ui">Export hinzufügen</span> ergänzt ein <span class="ui">Kombi-PDF</span> (alle Schritte in einer Datei) oder einen
       Eintrag in eine <span class="ui">SharePoint-Liste</span>.</li>
   <li><strong>Workflow-Einstellungen</strong>: das Regler-Symbol oben rechts. Dort stehen Name, Kiosk-Überschrift, Hinweistexte und der Datenschutzhinweis.</li>

@@ -25,7 +25,7 @@
   "description": "Formulare und Einstellungen über einen gemeinsamen Ordner an alle iPads verteilen, neue iPads per QR-Code einrichten und den Geräte-Status im Blick behalten.",
   "url": "https://apps.supplymarket.de/formsautomator/hilfe/flotte.html",
   "inLanguage": "de",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,12 +127,12 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/fleet.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=db1782dfce" data-page="flotte.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=6f4ce37c42" data-page="flotte.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Mehrere iPads</div>
   <h1>Mehrere iPads zentral verwalten</h1>
-  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  <p class="meta">Stand: 11.12.2026 · FormsAutomator 1.1</p>
   
-  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#sync">Zentrale Verwaltung einrichten</a></li><li><a href="#qr">Weg A: Neues iPad per QR-Code</a></li><li><a href="#geraete">Geräte-Status</a></li><li><a href="#mac">Verwaltung am Mac</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
+  <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#sync">Zentrale Verwaltung einrichten</a></li><li><a href="#qr">Weg A: Neues iPad per QR-Code</a></li><li><a href="#beitreten">Nachträglich beitreten</a></li><li><a href="#geraete">Geräte-Status</a></li><li><a href="#mac">Verwaltung am Mac</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
 
 <h2 id="ueberblick">Überblick</h2>
 <p>Sobald mehr als ein iPad im Einsatz ist, wollen Sie Formulare und Einstellungen nicht auf jedem Gerät einzeln pflegen.
@@ -189,16 +189,34 @@ Sie ihn auf einem iPad ein und wählen Sie in der Quelle <span class="ui">Secret
 <h2 id="qr">Weg A: Neues iPad per QR-Code</h2>
 <ol class="steps">
   <li>Richten Sie ein iPad vollständig ein, mit Verbindungen und zentraler Verwaltung.</li>
-  <li>Dort: <span class="ui">Einstellungen</span> › <span class="ui">Neues iPad einrichten (QR)</span>. Das iPad zeigt einen QR-Code und, getrennt davon, einen
+  <li>Dort: <span class="ui">Einstellungen</span> › <span class="ui">Weiteres Gerät einrichten (QR)</span>. Das Gerät zeigt einen QR-Code und, getrennt davon, einen
       Bestätigungscode. Beide sind nie gleichzeitig zu sehen.</li>
-  <li>Am neuen iPad: App installieren und öffnen, in der Ersteinrichtung <span class="ui">Von anderem iPad übernehmen</span> wählen, den QR-Code
+  <li>Am neuen iPad: App installieren und öffnen, in der Ersteinrichtung <span class="ui">Von anderem Gerät übernehmen</span> wählen, den QR-Code
       scannen und den Bestätigungscode eingeben.</li>
   <li>Fertig: Verbindungen samt Passwörtern und der Flottenschlüssel sind übernommen, die Formulare kommen über die Synchronisation.
       Das neue iPad legt seine eigene Admin-PIN fest.</li>
 </ol>
-<figure class="device"><img src="bilder/flotte-qr.webp" alt="Bildschirm Neues iPad einrichten mit QR-Code" loading="lazy"><figcaption>Große Konfigurationen werden auf mehrere QR-Codes verteilt, die automatisch wechseln. Das neue iPad braucht alle.</figcaption></figure>
+<figure class="device"><img src="bilder/flotte-qr.webp" alt="Bildschirm Weiteres Gerät einrichten mit QR-Code" loading="lazy"><figcaption>Große Konfigurationen werden auf mehrere QR-Codes verteilt, die automatisch wechseln. Das neue iPad braucht alle.</figcaption></figure>
 <p>Ohne den Bestätigungscode ist der QR-Code wertlos. Notieren Sie den Code, blenden Sie ihn aus und lassen Sie dann den QR-Code
 scannen.</p>
+
+<h2 id="beitreten">Nachträglich beitreten</h2>
+<p>Ein iPad, das schon in Benutzung ist, kann jederzeit in die Flotte kommen. Sie müssen es dafür nicht zurücksetzen.</p>
+<ol class="steps">
+  <li>Auf einem eingerichteten Gerät (iPad oder Mac): <span class="ui">Einstellungen</span> › <span class="ui">Weiteres Gerät einrichten (QR)</span>.</li>
+  <li>Auf dem iPad, das beitreten soll: <span class="ui">Synchronisation</span> › <span class="ui">Von anderem Gerät übernehmen (QR)</span>, den Hinweis bestätigen,
+      den QR-Code scannen und den Bestätigungscode eingeben.</li>
+  <li>Danach in der Quelle <span class="ui">Neuesten Stand abrufen (herunterladen)</span>. Die Formulare der Flotte kommen auf das iPad.</li>
+</ol>
+<div class="box"><b>Was mit den vorhandenen Daten passiert.</b>
+<ul>
+  <li>Gelöscht wird nichts. Ersetzt wird nur der Flottenschlüssel des iPads.</li>
+  <li>Verbindungen, Anmeldungen und Sync-Quellen des anderen Geräts kommen dazu. War das iPad von Hand eingerichtet, stehen danach
+      manche doppelt in der Liste. Die überzähligen können Sie löschen.</li>
+  <li>Beim Abrufen ersetzt die Flotte Formulare mit gleichem Namen durch ihren Stand. Formulare, die es nur auf diesem iPad
+      gibt, bleiben erhalten.</li>
+  <li>Sollen diese Formulare auch auf die anderen Geräte, tippen Sie nach dem Abrufen auf <span class="ui">Meine Formulare verteilen (hochladen)</span>.</li>
+</ul></div>
 
 <h2 id="geraete">Geräte-Status</h2>
 <p>Unter <span class="ui">Geräte-Status</span> sehen Sie alle iPads, die in den Ordner berichten: Name, Standort, Seriennummer, Version, letzte
@@ -211,11 +229,17 @@ App nicht verraten; sie kommt nur per MDM (siehe <a href="mdm-intune.html#schlue
 <p>Auf einem Mac mit Apple-Chip läuft FormsAutomator als Verwaltungsstation: voller Admin-Bereich ohne Lizenz, aber ohne
 Kiosk-Modus. Dort pflegen Sie Formulare bequem mit Maus und Tastatur, verteilen sie an die Flotte, behalten den Geräte-Status im
 Blick und kopieren das MDM-Profil direkt in die Intune-Konsole. Die Verwaltungsstation zählt nicht als Gerät.</p>
+<p>Am einfachsten richten Sie den Mac als erstes Gerät ein: Verbindungen und <span class="ui">Zentrale Verwaltung einrichten (Assistent)</span> am Mac
+anlegen. Die iPads übernehmen danach vom Mac: Am Mac <span class="ui">Einstellungen</span> › <span class="ui">Weiteres Gerät einrichten (QR)</span> öffnen und den Code
+mit dem iPad vom Bildschirm scannen. Für viele iPads ist <a href="mdm-intune.html">Weg B über MDM</a> bequemer; das Profil dafür
+exportieren Sie auch am Mac.</p>
 
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
 <ul>
-  <li>Ein von Hand eingerichtetes iPad hat einen eigenen Flottenschlüssel. Übernehmen Sie es mit
-      <span class="ui">Von anderem iPad übernehmen (QR)</span> unter Synchronisation, bevor es verteilt.</li>
+  <li>Nehmen Sie für die Verwaltung einen eigenen, leeren Ordner, in den nur die Verwaltung schreiben darf, keine bestehende Ablage.
+      Jede PDF darin wird auf allen Geräten zum Formular, jede CSV zur Datenliste. Liegen schon Dateien im gewählten Ordner, warnt die App (ab 1.1.3).</li>
+  <li>Ein von Hand eingerichtetes iPad hat einen eigenen Flottenschlüssel und darf nicht verteilen.
+      <a href="#beitreten">Nachträglich beitreten</a> beschreibt, wie es in die Flotte kommt.</li>
   <li>Zwei Quellen sollten nie auf denselben Ordner zeigen.</li>
   <li>Als Sicherung legen Sie unter Einstellungen › <span class="ui">Konfiguration exportieren</span> eine Datei ab. Passwörter sind darin nicht
       enthalten und müssen nach dem Import neu eingegeben werden.</li>

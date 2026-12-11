@@ -70,7 +70,7 @@ zählt noch nicht als Eingabe.</p>
       Datei (JSON). Passwörter und der geheime Clientschlüssel der Microsoft-Anmeldungen sind aus Sicherheitsgründen nicht enthalten
       und müssen je iPad neu erfasst werden. Die übrigen Angaben der Microsoft-Anmeldungen (Name, Mandant, Client-ID) sind dabei. Gut als Sicherung. Nach dem Import zeigt die App eine Zusammenfassung und übernimmt die importierten Einstellungen in die
       Ansicht.</li>
-  <li>{ui("Weiteres iPad")}: {ui("Neues iPad einrichten (QR)")} und {ui("provisioningProfile für MDM exportieren")}, siehe
+  <li>{ui("Weiteres Gerät")}: {ui("Weiteres Gerät einrichten (QR)")} und {ui("provisioningProfile für MDM exportieren")}, siehe
       <a href="flotte.html#qr">Mehrere iPads</a> und <a href="mdm-intune.html#profil">MDM und Intune</a>.</li>
 </ul>
 
@@ -169,7 +169,7 @@ The touch that ends it only wakes the display and does not yet count as input.</
       Passwords and the client secret of Microsoft credentials are not included for security reasons and must be entered again on
       each iPad. The other details of the Microsoft credentials (name, tenant, client ID) are included. Good as a
       backup. After the import the app shows a summary and adopts the imported settings in the view.</li>
-  <li>{ui("Additional iPad")}: {ui("Set up new iPad (QR)")} and {ui("Export provisioningProfile for MDM")}, see
+  <li>{ui("Additional device")}: {ui("Set up another device (QR)")} and {ui("Export provisioningProfile for MDM")}, see
       <a href="fleet.html#qr">Multiple iPads</a> and <a href="mdm-intune.html#profile">MDM and Intune</a>.</li>
 </ul>
 

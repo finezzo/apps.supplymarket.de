@@ -30,7 +30,22 @@ Die Datei verlässt Ihren Rechner nicht.</p>
 <p>Planen Sie die Felder groß genug für die längste Eingabe. Ein fertiges PDF lässt sich in LibreOffice nur
 eingeschränkt bearbeiten (Schriften und Layout können sich verschieben). Für vorhandene PDFs ist Weg 2 oder 3 besser.</p>
 
-<h2>Weg 2: Vorhandenes PDF online mit Feldern versehen</h2>
+<h2>Weg 2: PDF24 (kostenlos, unter Windows auch ohne Upload)</h2>
+<p>PDF24 setzt Felder auf ein vorhandenes PDF und speichert gleich die Einstellungen, die FormsAutomator übernimmt
+(siehe Tipps unten). Kostenlos, ohne Anmeldung.</p>
+<ol class="steps">
+  <li>Werkzeug {ui("PDF ausfüllbar machen")} öffnen: online auf tools.pdf24.org oder unter Windows in der Toolbox des PDF24 Creator
+      (arbeitet ohne Internet).</li>
+  <li>Felder setzen: {ui("Textfeld")}, {ui("Kontrollkästchen")}, {ui("Optionsfeld")}, {ui("Dropdown")} und für die Unterschrift {ui("Signatur")}.</li>
+  <li>Je Feld einen sprechenden {ui("Name")} vergeben, bei Bedarf {ui("Erforderlich")} oder {ui("Schreibgeschützt")} anhaken.</li>
+  <li>Datumsfelder: unter {ui("Format")} {ui("Datum")} wählen, auf Wunsch {ui("Beim Öffnen mit dem heutigen Datum füllen")}.
+      {ui("Format")} gibt es nur in der Online-Version.</li>
+  <li>Speichern und das PDF in FormsAutomator importieren.</li>
+</ol>
+<p>Online löscht PDF24 die Dateien laut Anbieter spätestens eine Stunde nach der letzten Verwendung, die Server stehen in Deutschland.
+Laden Sie auch dort nur die leere Vorlage hoch.</p>
+
+<h2>Weg 3: Vorhandenes PDF online mit Feldern versehen</h2>
 <p>Wenn Sie nur das PDF haben, setzen Sie die Felder mit einem Online-Editor direkt darauf, zum Beispiel:</p>
 <ul>
   <li><strong>PDFgear</strong> (pdfgear.com): kostenlos, ohne Anmeldung und ohne Wasserzeichen. Textfelder, Kontrollkästchen,
@@ -41,7 +56,7 @@ eingeschränkt bearbeiten (Schriften und Layout können sich verschieben). Für 
 <div class="box warn"><p>Online-Werkzeuge laden die Datei auf fremde Server. Laden Sie nur die <strong>leere Vorlage</strong> hoch,
 nie ausgefüllte Formulare mit personenbezogenen Daten.</p></div>
 
-<h2>Weg 3: Adobe Acrobat Pro</h2>
+<h2>Weg 4: Adobe Acrobat Pro</h2>
 <p>Haben Sie Acrobat Pro (oder nutzen Sie die Testversion), erkennt {ui("Formular vorbereiten")} die Eingabestellen eines PDFs automatisch
 und legt die Felder an. Danach prüfen Sie Namen und Größen und speichern. Bei vielen oder langen Formularen ist das der schnellste Weg.</p>
 <p>Der kostenlose Acrobat Reader legt keine Felder an: {ui("Ausfüllen und unterschreiben")} schreibt Text auf das Blatt, es entstehen keine
@@ -53,15 +68,17 @@ Formularfelder.</p>
   <li><strong>Sprechende, eindeutige Namen</strong> wie <code>Nachname</code> oder <code>Kennzeichen</code> statt <code>Text1</code>.
       Die Namen sehen Sie in der App bei Pflichtfeldern und Feldtypen, und Sie können sie in Dateinamen, Ordnern und
       SharePoint-Spalten verwenden, z.&nbsp;B. <code>{{field:Kennzeichen}}</code>.</li>
-  <li><strong>Unterschrift:</strong> Legen Sie ein Textfeld als Platzhalter an und nennen Sie es z.&nbsp;B. <code>Unterschrift</code>
-      oder <code>Signature</code>. Die App schlägt es dann automatisch als Unterschriftsfeld vor und setzt die Unterschrift in dieses Rechteck.</li>
+  <li><strong>Unterschrift:</strong> Am besten ein Unterschriftsfeld ({ui("Signatur")} in PDF24, in Acrobat das Feld für digitale Unterschriften).
+      Die App erkennt es, setzt die Unterschrift genau dorthin und blendet das Feld selbst im Kiosk und im fertigen PDF aus. Alternativ ein Textfeld
+      namens <code>Unterschrift</code> oder <code>Signature</code>. Felder, die nach Datum oder Name klingen („Datum der Unterschrift“), schlägt die
+      App bewusst nicht vor. Die Fläche zum Unterschreiben hat dieselbe Form wie das Feld (bis zum Format 4&nbsp;:&nbsp;1). Ein flaches, breites Feld
+      ergibt also eine längliche Unterschrift, die das Feld gut ausfüllt.</li>
   <li><strong>Datum, Zahl, Auswahl:</strong> Ein normales Textfeld reicht. Den Typ (Datum mit Kalender, Zahl, Auswahlliste) stellen Sie
       in FormsAutomator unter {ui("Feldtypen")} ein. Haben Sie im PDF-Werkzeug ein Datums- oder Zahlformat am Feld eingestellt, übernimmt die App es beim Import (ab 1.1.3), und Sie müssen nichts einstellen.</li>
   <li><strong>Einstellungen im PDF (ab 1.1.3):</strong> FormsAutomator liest beim Import, was Sie am Feld einstellen: <em>Pflichtfeld</em>, <em>Schreibgeschützt</em>, ein <em>Datumsformat</em> oder
     Zahlformat und bei PDF24 <em>Mit heutigem Datum füllen</em>. Eine Auswahlliste bringt ihre Optionen mit. Eine Übersicht, was die App daraus macht, steht auf
     <a href="formulare.html#aus-dem-pdf-uebernommen">PDF-Formulare ausfüllen und unterschreiben</a>.</li>
   <li><strong>Kurzinfo:</strong> Tragen Sie bei Pflichtfeldern eine Kurzinfo (Tooltip) ein, etwa „Vorname des Besuchers“. Der Kiosk nennt sie, wenn ein Pflichtfeld fehlt. Ohne Kurzinfo bereitet die App den Feldnamen auf.</li>
-  <li><strong>Unterschrift:</strong> Ein echtes Unterschriftsfeld aus PDF24 oder Acrobat erkennt die App ebenfalls und schlägt es vor. Im Kiosk und im fertigen PDF blendet sie es aus.</li>
   <li><strong>Neue Fassung:</strong> Behalten Sie die Feldnamen bei. Dann übernimmt {ui("PDF ersetzen …")} Pflichtfelder, Feldtypen und
       Unterschrift.</li>
 </ul>
@@ -104,7 +121,22 @@ The file never leaves your computer.</p>
 <p>Make each field large enough for the longest entry. LibreOffice can only edit an existing PDF to a limited
 extent (fonts and layout may shift). For existing PDFs, option 2 or 3 works better.</p>
 
-<h2>Option 2: Add fields to an existing PDF online</h2>
+<h2>Option 2: PDF24 (free, on Windows also without upload)</h2>
+<p>PDF24 places fields on an existing PDF and stores the settings that FormsAutomator adopts (see the tips below).
+Free, no sign-up.</p>
+<ol class="steps">
+  <li>Open PDF24’s tool for making a PDF fillable: online at tools.pdf24.org or on Windows in the toolbox of PDF24 Creator
+      (works without internet).</li>
+  <li>Place text fields, check boxes, radio buttons, dropdowns and, for the signature, a signature field.</li>
+  <li>Give each field a meaningful name; mark it as required or read-only where needed.</li>
+  <li>Date fields: choose the date format and, if you like, have the field filled with today’s date when opened.
+      The format setting is only available in the online version.</li>
+  <li>Save and import the PDF into FormsAutomator.</li>
+</ol>
+<p>According to PDF24, online files are deleted at the latest one hour after last use, and the servers are in Germany.
+Here too, only upload the blank template.</p>
+
+<h2>Option 3: Add fields to an existing PDF online</h2>
 <p>If you only have the PDF, place the fields directly on it with an online editor, for example:</p>
 <ul>
   <li><strong>PDFgear</strong> (pdfgear.com): free, no sign-up and no watermark. You place text fields, check boxes,
@@ -115,7 +147,7 @@ extent (fonts and layout may shift). For existing PDFs, option 2 or 3 works bett
 <div class="box warn"><p>Online tools upload the file to third-party servers. Only upload the <strong>blank template</strong>,
 never filled-in forms with personal data.</p></div>
 
-<h2>Option 3: Adobe Acrobat Pro</h2>
+<h2>Option 4: Adobe Acrobat Pro</h2>
 <p>If you have Acrobat Pro (or use the trial), {ui("Prepare Form")} detects the input areas of a PDF automatically and creates the
 fields. Then check names and sizes and save. For many or long forms this is the fastest way.</p>
 <p>The free Acrobat Reader does not create fields: {ui("Fill & Sign")} writes text onto the page, it does not create form fields.</p>
@@ -126,15 +158,17 @@ fields. Then check names and sizes and save. For many or long forms this is the 
   <li><strong>Meaningful, unique names</strong> such as <code>LastName</code> or <code>LicensePlate</code> instead of <code>Text1</code>.
       You see the names in the app for required fields and field types, and you can use them in file names, folders and
       SharePoint columns, e.g. <code>{{field:LicensePlate}}</code>.</li>
-  <li><strong>Signature:</strong> add a text field as a placeholder and name it e.g. <code>Signature</code> or <code>Unterschrift</code>.
-      The app then suggests it as the signature field automatically and places the signature in that rectangle.</li>
+  <li><strong>Signature:</strong> ideally a signature field (in PDF24 or the digital signature field in Acrobat). The app recognizes it,
+      places the signature exactly there and hides the field itself in the kiosk and in the finished PDF. Alternatively, a text field named
+      <code>Signature</code> or <code>Unterschrift</code>. Fields that sound like a date or a name (“Signature date”) are deliberately not
+      suggested. The signing area takes the shape of the field (up to 4&nbsp;:&nbsp;1), so a wide, flat field gives an elongated signature
+      that fills it well.</li>
   <li><strong>Date, number, choice:</strong> a plain text field is enough. Set the type (date with calendar, number, choice list)
       in FormsAutomator under {ui("Field types")}. If you set a date or number format on the field in the PDF tool, the app takes it over on import (from 1.1.3) and you do not need to set anything.</li>
   <li><strong>Settings in the PDF (from 1.1.3):</strong> on import, FormsAutomator reads what you set on the field: <em>Required</em>, <em>Read-only</em>, a <em>date format</em> or
     number format and, in PDF24, <em>Fill with today’s date</em>. A choice list brings its options along. An overview of what the app does with them is on
     <a href="forms.html#adopted-from-pdf">Fill in and sign PDF forms</a>.</li>
   <li><strong>Tooltip:</strong> enter a tooltip for required fields, for example “Visitor’s first name”. The kiosk names it when a required field is missing. Without a tooltip, the app tidies up the field name.</li>
-  <li><strong>Signature:</strong> the app also recognizes a genuine signature field from PDF24 or Acrobat and suggests it. In the kiosk and in the finished PDF it hides the field.</li>
   <li><strong>New version:</strong> keep the field names. Then {ui("Replace PDF…")} keeps required fields, field types and signature.</li>
 </ul>
 

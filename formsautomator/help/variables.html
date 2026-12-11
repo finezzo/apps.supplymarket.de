@@ -25,7 +25,7 @@
   "description": "Where variables come from, how to use placeholders like {var:Name} in file names, emails, conditions and templates, and what the app pre-fills.",
   "url": "https://apps.supplymarket.de/formsautomator/help/variables.html",
   "inLanguage": "en",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,10 +127,10 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/variablen.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=e974d30b08" data-page="variables.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=7eda662770" data-page="variables.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Variables</div>
   <h1>Variables, placeholders and pre-filled values</h1>
-  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
+  <p class="meta">Updated: December 11, 2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>On this page</strong><ol><li><a href="#how-to-write-a-placeholder">How to write a placeholder</a></li><li><a href="#where-values-come-from">Where values come from</a></li><li><a href="#rules-for-names">Rules for names</a></li><li><a href="#when-a-variable-does-not-exist-or-is-empty">When a variable does not exist or is empty</a></li><li><a href="#what-values-look-like">What values look like</a></li><li><a href="#where-you-can-use-variables">Where you can use variables</a></li><li><a href="#pre-filled-values-what-the-app-enters-and-what-it-does-not">Pre-filled values: what the app enters and what it does not</a></li><li><a href="#examples">Examples</a></li><li><a href="#when-something-does-not-look-as-expected">When something does not look as expected</a></li></ol></nav>
 
@@ -288,6 +288,12 @@ is created in an earlier step is available in all later ones.</p>
   <li>In a flow, an input or capture screen shows an already set value again when the person goes back. In a loop, each new pass starts empty.</li>
 </ul>
 
+<h3>Fill in automatically in a PDF form (from 1.1.3)</h3>
+<p>A text field of a PDF form can get a value when it is first opened: <span class="ui">Today's date</span>, <span class="ui">Current time</span>, <span class="ui">Device name</span>,
+<span class="ui">Device location</span>, <span class="ui">Workflow name</span> or a <span class="ui">Fixed text</span>. You set this in the step editor under <span class="ui">Field types</span> › <span class="ui">Fill in automatically</span>;
+with <span class="ui">Editable in kiosk</span> you decide whether the person may change the value. This setting does not insert variables from the flow.
+Details under <a href="forms.html#field-types-and-prefill">Field types and Fill in automatically</a>.</p>
+
 <h3>Fill template</h3>
 <p>The block <span class="ui">Fill template</span> fills a PDF without a screen from the values of the process and stores it as a flat document, e.g. for an archive copy.
 The order of sources for each field:</p>
@@ -304,7 +310,8 @@ If a <span class="ui">Fill template</span> block sits in the flow before the blo
 <ul>
   <li><b>Start inputs do not fill PDF fields.</b> A value from <span class="ui">Inputs at run start</span> is then available as a variable (for file names, email, conditions). The app does not write it into a field
       of the same name in a PDF form step. The person types it in again there. The kiosk opens the form as it is prepared in the template.
-      You can fill a PDF automatically only with the block <span class="ui">Fill template</span> in a flow.</li>
+      Only the block <span class="ui">Fill template</span> writes values from the flow into a PDF. <span class="ui">Fill in automatically</span> (see above) only enters the date, time, device details,
+      workflow name or a fixed text.</li>
   <li><b>Variables of a PDF form only take effect after filling it in.</b> The fields of a PDF form become variables when it is submitted. Before that they are empty.</li>
   <li><b>Variables apply within one process only.</b> A new process starts without values. Data lists are the exception: they apply to all processes (see <a href="data-lists.html">Data lists</a>).</li>
   <li><b>Values of a process are not shared between iPads</b>, except for a pause point that can be continued on other iPads (see <a href="flows.html">Flows</a>).</li>

@@ -25,7 +25,7 @@
   "description": "Besucher und Fremdfirmen am iPad an- und abmelden, mit Unterschrift, PDF-Beleg, SharePoint-Liste und automatischem Abschluss.",
   "url": "https://apps.supplymarket.de/formsautomator/hilfe/anwesenheit.html",
   "inLanguage": "de",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,10 +127,10 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/attendance.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=db1782dfce" data-page="anwesenheit.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=6f4ce37c42" data-page="anwesenheit.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Anwesenheit</div>
   <h1>Anwesenheits-Station am Empfang</h1>
-  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  <p class="meta">Stand: 11.12.2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#wofuer-die-anwesenheits-station-da-ist">Wofür die Anwesenheits-Station da ist</a></li><li><a href="#station-einrichten">Station einrichten</a></li><li><a href="#kiosk-darstellung-und-inaktivitaet">Kiosk-Darstellung und Inaktivität</a></li><li><a href="#datenschutzhinweis">Datenschutzhinweis</a></li><li><a href="#zusatzfelder">Zusatzfelder</a></li><li><a href="#so-laeuft-es-im-kiosk">So läuft es im Kiosk</a></li><li><a href="#zeiten-beim-gehen">Zeiten beim Gehen</a></li><li><a href="#der-pdf-beleg">Der PDF-Beleg</a></li><li><a href="#sharepoint-liste">Buchungen in eine SharePoint-Liste schreiben</a></li><li><a href="#rest-webhook">An ein eigenes Backend senden (REST / Webhook)</a></li><li><a href="#vergessene-abmeldungen">Vergessene Abmeldungen</a></li><li><a href="#buchungen-ansehen">Buchungen ansehen, abschließen und löschen</a></li><li><a href="#dunkelmodus-der-station">Dunkelmodus der Station</a></li><li><a href="#gut-zu-wissen">Gut zu wissen</a></li></ol></nav>
 
@@ -167,8 +167,8 @@ die Stufe Pro.</p>
 <h3>Titel und Logo</h3>
 <p>Unter <span class="ui">Kiosk-Darstellung</span> tragen Sie bei <span class="ui">Titel im Kiosk (optional)</span> die Begrüßung ein. Sie steht groß auf der Station. Ohne
 eigenen Titel zeigt die Station den Namen des Workflows. Die Kachel auf dem Startbildschirm trägt immer den Namen des Workflows.</p>
-<p>Das Logo holen Sie mit <span class="ui">Logo aus Fotos wählen</span> oder <span class="ui">Logo aus Dateien importieren</span>. Die App verkleinert es auf höchstens
-1024 Pixel und speichert es mit der Konfiguration, es wird also mit exportiert und verteilt. <span class="ui">Logo entfernen</span> löscht es. Im
+<p>Das Logo holen Sie mit <span class="ui">Logo aus Fotos wählen</span> oder <span class="ui">Logo aus Dateien importieren</span> (PNG, JPEG oder ab 1.1.3 SVG). Die App verkleinert es auf höchstens
+1024 Pixel und speichert es mit der Konfiguration, es wird also mit exportiert und verteilt. <span class="ui">Logo entfernen</span> löscht es nach einer Rückfrage. Im
 Dunkelmodus liegt das Logo auf einer weißen Plakette, damit auch dunkle oder transparente Logos lesbar bleiben.</p>
 <h3>Inaktivität</h3>
 <p>Im Abschnitt <span class="ui">Inaktivität</span> legen Sie fest, wann die Station nach Ruhe zum Startbildschirm zurückkehrt. Ohne eigene Einstellung gilt
@@ -219,7 +219,7 @@ Knöpfe: <span class="ui">Ankommen</span> („Ich trage mich ein“) und <span c
 Station sagt: „Zum Abmelden bitte zuerst beim Ankommen eintragen.“ Ist die Liste deaktiviert und es sind noch Personen eingetragen, bleibt die
 Kachel mit <span class="ui">Nur Abmelden möglich</span> stehen. Dann gibt es nur <span class="ui">Gehen</span>. Nach dem Ankommen und nach dem Gehen erscheint drei Sekunden lang eine
 Bestätigung („Willkommen, Erika! Sie sind eingetragen.“ bzw. „Auf Wiedersehen, Erika! Bis bald.“).</p>
-<p>Oben links hat die Station <span class="ui">Abbrechen</span> und führt zurück zum Startbildschirm. Ist die Station der einzige aktive Workflow
+<p>Oben links hat die Station <span class="ui">Zurück</span> und führt zurück zum Startbildschirm. Ist die Station der einzige aktive Workflow
 und <span class="ui">Einziges aktives Formular automatisch öffnen</span> an, entfällt der Knopf.</p>
 <h3>Ankommen</h3>
 <p>Ist ein Datenschutzhinweis eingestellt, erscheint er zuerst. Danach öffnet sich das Fenster <span class="ui">Ankommen</span>. Unter <span class="ui">Ihre Angaben</span>

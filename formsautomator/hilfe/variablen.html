@@ -25,7 +25,7 @@
   "description": "Woher Variablen kommen, wie Sie Platzhalter wie {var:Name} in Dateinamen, E-Mails, Bedingungen und Vorlagen verwenden und was die App vorbelegt.",
   "url": "https://apps.supplymarket.de/formsautomator/hilfe/variablen.html",
   "inLanguage": "de",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,10 +127,10 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../help/variables.html" hreflang="en" lang="en">English version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=db1782dfce" data-page="variablen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=6f4ce37c42" data-page="variablen.html" data-l-empty="Keine Treffer. Fragen Sie uns gern: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 Treffer" data-l-many="{n} Treffer" data-l-other="Treffer in anderen Hilfeseiten:" data-l-more="Weitere Treffer in anderen Hilfeseiten ({n})" data-l-faq-count="Passende Fragen: {n}" data-l-faq-none="Keine passende Frage."><input type="search" placeholder="Hilfe durchsuchen, z. B. SharePoint, PIN, Unterschrift" aria-label="Hilfe durchsuchen" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Hilfe</a> › Variablen</div>
   <h1>Variablen, Platzhalter und Vorbelegung</h1>
-  <p class="meta">Stand: 10.12.2026 · FormsAutomator 1.1</p>
+  <p class="meta">Stand: 11.12.2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>Auf dieser Seite</strong><ol><li><a href="#so-schreiben-sie-einen-platzhalter">So schreiben Sie einen Platzhalter</a></li><li><a href="#woher-die-werte-kommen">Woher die Werte kommen</a></li><li><a href="#regeln-fuer-namen">Regeln für Namen</a></li><li><a href="#wenn-eine-variable-nicht-existiert-oder-leer-ist">Wenn eine Variable nicht existiert oder leer ist</a></li><li><a href="#wie-werte-aussehen">Wie Werte aussehen</a></li><li><a href="#wo-sie-variablen-verwenden-koennen">Wo Sie Variablen verwenden können</a></li><li><a href="#vorbelegung-was-die-app-eintraegt-und-was-nicht">Vorbelegung: was die App einträgt und was nicht</a></li><li><a href="#beispiele">Beispiele</a></li><li><a href="#wenn-etwas-nicht-wie-erwartet-erscheint">Wenn etwas nicht wie erwartet erscheint</a></li></ol></nav>
 
@@ -289,6 +289,12 @@ Workflow gemeinsam. Eine Variable, die in einem früheren Schritt entsteht, steh
   <li>Im Ablauf zeigt eine Eingabe oder ein Erfassen-Bildschirm einen schon gesetzten Wert wieder an, wenn die Person zurückgeht. In einer Schleife beginnt jeder neue Durchlauf leer.</li>
 </ul>
 
+<h3>Automatisch ausfüllen im PDF-Formular (ab 1.1.3)</h3>
+<p>Ein Textfeld eines PDF-Formulars kann beim ersten Öffnen einen Wert bekommen: <span class="ui">Datum heute</span>, <span class="ui">Uhrzeit jetzt</span>, <span class="ui">Gerätename</span>,
+<span class="ui">Standort des Geräts</span>, <span class="ui">Workflow-Name</span> oder einen <span class="ui">Fester Text</span>. Sie stellen das im Schritt-Editor unter <span class="ui">Feldtypen</span> › <span class="ui">Automatisch ausfüllen</span> ein;
+mit <span class="ui">Im Kiosk änderbar</span> legen Sie fest, ob die Person den Wert ändern darf. Variablen aus dem Ablauf setzt diese Einstellung nicht ein.
+Einzelheiten unter <a href="formulare.html#feldtypen-und-vorbelegung">Feldtypen und Automatisch ausfüllen</a>.</p>
+
 <h3>Vorlage befüllen</h3>
 <p>Der Baustein <span class="ui">Vorlage befüllen</span> füllt ein PDF ohne Bildschirm aus den Werten des Vorgangs und legt es als flaches Dokument ab, z.&nbsp;B. für ein Archiv-Exemplar.
 Die Reihenfolge der Quellen für jedes Feld:</p>
@@ -305,7 +311,8 @@ Liegt ein Baustein <span class="ui">Vorlage befüllen</span> im Ablauf vor dem B
 <ul>
   <li><b>Start-Eingaben füllen keine PDF-Felder.</b> Ein Wert aus <span class="ui">Eingaben bei Laufstart</span> steht danach als Variable zur Verfügung (für Dateinamen, E-Mail, Bedingungen). In ein gleichnamiges
       Feld eines PDF-Formular-Schritts schreibt ihn die App nicht. Die Person tippt es dort noch einmal ein. Der Kiosk öffnet das Formular so, wie es in der Vorlage vorbereitet ist.
-      Automatisch füllen können Sie ein PDF nur mit dem Baustein <span class="ui">Vorlage befüllen</span> im Ablauf.</li>
+      Werte aus dem Ablauf schreibt nur der Baustein <span class="ui">Vorlage befüllen</span> in ein PDF. <span class="ui">Automatisch ausfüllen</span> (siehe oben) setzt nur Datum, Uhrzeit, Geräteangaben,
+      Workflow-Name oder einen festen Text ein.</li>
   <li><b>Variablen eines PDF-Formulars wirken erst nach dem Ausfüllen.</b> Die Felder eines PDF-Formulars werden mit dem Absenden zu Variablen. Vorher sind sie leer.</li>
   <li><b>Variablen gelten nur in einem Vorgang.</b> Ein neuer Vorgang beginnt ohne Werte. Eine Ausnahme sind Datenlisten: Die gelten für alle Vorgänge (siehe <a href="datenlisten.html">Datenlisten</a>).</li>
   <li><b>Werte eines Vorgangs werden nicht zwischen iPads geteilt</b>, außer bei einem Haltepunkt, der auf anderen iPads fortsetzbar ist (siehe <a href="ablaeufe.html">Abläufe</a>).</li>

@@ -156,6 +156,12 @@ Workflow gemeinsam. Eine Variable, die in einem früheren Schritt entsteht, steh
   <li>Im Ablauf zeigt eine Eingabe oder ein Erfassen-Bildschirm einen schon gesetzten Wert wieder an, wenn die Person zurückgeht. In einer Schleife beginnt jeder neue Durchlauf leer.</li>
 </ul>
 
+<h3>Automatisch ausfüllen im PDF-Formular (ab 1.1.3)</h3>
+<p>Ein Textfeld eines PDF-Formulars kann beim ersten Öffnen einen Wert bekommen: {ui("Datum heute")}, {ui("Uhrzeit jetzt")}, {ui("Gerätename")},
+{ui("Standort des Geräts")}, {ui("Workflow-Name")} oder einen {ui("Fester Text")}. Sie stellen das im Schritt-Editor unter {ui("Feldtypen")} › {ui("Automatisch ausfüllen")} ein;
+mit {ui("Im Kiosk änderbar")} legen Sie fest, ob die Person den Wert ändern darf. Variablen aus dem Ablauf setzt diese Einstellung nicht ein.
+Einzelheiten unter <a href="formulare.html#feldtypen-und-vorbelegung">Feldtypen und Automatisch ausfüllen</a>.</p>
+
 <h3>Vorlage befüllen</h3>
 <p>Der Baustein {ui("Vorlage befüllen")} füllt ein PDF ohne Bildschirm aus den Werten des Vorgangs und legt es als flaches Dokument ab, z.&nbsp;B. für ein Archiv-Exemplar.
 Die Reihenfolge der Quellen für jedes Feld:</p>
@@ -172,7 +178,8 @@ Liegt ein Baustein {ui("Vorlage befüllen")} im Ablauf vor dem Baustein, der ein
 <ul>
   <li><b>Start-Eingaben füllen keine PDF-Felder.</b> Ein Wert aus {ui("Eingaben bei Laufstart")} steht danach als Variable zur Verfügung (für Dateinamen, E-Mail, Bedingungen). In ein gleichnamiges
       Feld eines PDF-Formular-Schritts schreibt ihn die App nicht. Die Person tippt es dort noch einmal ein. Der Kiosk öffnet das Formular so, wie es in der Vorlage vorbereitet ist.
-      Automatisch füllen können Sie ein PDF nur mit dem Baustein {ui("Vorlage befüllen")} im Ablauf.</li>
+      Werte aus dem Ablauf schreibt nur der Baustein {ui("Vorlage befüllen")} in ein PDF. {ui("Automatisch ausfüllen")} (siehe oben) setzt nur Datum, Uhrzeit, Geräteangaben,
+      Workflow-Name oder einen festen Text ein.</li>
   <li><b>Variablen eines PDF-Formulars wirken erst nach dem Ausfüllen.</b> Die Felder eines PDF-Formulars werden mit dem Absenden zu Variablen. Vorher sind sie leer.</li>
   <li><b>Variablen gelten nur in einem Vorgang.</b> Ein neuer Vorgang beginnt ohne Werte. Eine Ausnahme sind Datenlisten: Die gelten für alle Vorgänge (siehe <a href="datenlisten.html">Datenlisten</a>).</li>
   <li><b>Werte eines Vorgangs werden nicht zwischen iPads geteilt</b>, außer bei einem Haltepunkt, der auf anderen iPads fortsetzbar ist (siehe <a href="ablaeufe.html">Abläufe</a>).</li>
@@ -360,6 +367,12 @@ is created in an earlier step is available in all later ones.</p>
   <li>In a flow, an input or capture screen shows an already set value again when the person goes back. In a loop, each new pass starts empty.</li>
 </ul>
 
+<h3>Fill in automatically in a PDF form (from 1.1.3)</h3>
+<p>A text field of a PDF form can get a value when it is first opened: {ui("Today's date")}, {ui("Current time")}, {ui("Device name")},
+{ui("Device location")}, {ui("Workflow name")} or a {ui("Fixed text")}. You set this in the step editor under {ui("Field types")} › {ui("Fill in automatically")};
+with {ui("Editable in kiosk")} you decide whether the person may change the value. This setting does not insert variables from the flow.
+Details under <a href="forms.html#field-types-and-prefill">Field types and Fill in automatically</a>.</p>
+
 <h3>Fill template</h3>
 <p>The block {ui("Fill template")} fills a PDF without a screen from the values of the process and stores it as a flat document, e.g. for an archive copy.
 The order of sources for each field:</p>
@@ -376,7 +389,8 @@ If a {ui("Fill template")} block sits in the flow before the block that creates 
 <ul>
   <li><b>Start inputs do not fill PDF fields.</b> A value from {ui("Inputs at run start")} is then available as a variable (for file names, email, conditions). The app does not write it into a field
       of the same name in a PDF form step. The person types it in again there. The kiosk opens the form as it is prepared in the template.
-      You can fill a PDF automatically only with the block {ui("Fill template")} in a flow.</li>
+      Only the block {ui("Fill template")} writes values from the flow into a PDF. {ui("Fill in automatically")} (see above) only enters the date, time, device details,
+      workflow name or a fixed text.</li>
   <li><b>Variables of a PDF form only take effect after filling it in.</b> The fields of a PDF form become variables when it is submitted. Before that they are empty.</li>
   <li><b>Variables apply within one process only.</b> A new process starts without values. Data lists are the exception: they apply to all processes (see <a href="data-lists.html">Data lists</a>).</li>
   <li><b>Values of a process are not shared between iPads</b>, except for a pause point that can be continued on other iPads (see <a href="flows.html">Flows</a>).</li>

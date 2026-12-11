@@ -114,8 +114,15 @@ DE = f"""
     "formular-direkt")}
 {qa("Wie bekomme ich das Datum automatisch ins Formular?",
     "<p>Ab 1.1.3 unter „Feldtypen“ beim Textfeld „Automatisch ausfüllen“ auf „Datum heute“ stellen. Der Kiosk setzt es beim ersten Öffnen ein. Mit „Im Kiosk änderbar“ aus lässt es sich dort nicht ändern. "
-    "Auch ein PDF, das schon „Mit heutigem Datum füllen“ eingestellt hat (PDF24), wird so übernommen.</p>",
+    "Auch ein PDF, das schon „Mit heutigem Datum füllen“ eingestellt hat (PDF24), wird so übernommen. "
+    "Genauso setzt die App Uhrzeit, Gerätename, Standort des Geräts, Workflow-Name oder einen festen Text ein. Gerätename und Standort pflegen Sie je iPad unter Einstellungen › Gerät oder per MDM. Ein GPS-Standort wird nicht ermittelt.</p>",
     "datum-automatisch")}
+{qa("Muss ich Pflichtfelder und Datumsfelder in der App noch einmal einstellen?",
+    "<p>Nein, wenn sie schon im PDF eingestellt sind. Beim Import übernimmt FormsAutomator (ab 1.1.3) aus PDF24, Acrobat und ähnlichen Werkzeugen "
+    "Pflichtfelder, Datumsformat, Zahlenfelder, „mit dem heutigen Datum füllen“, Schreibschutz und die Optionen von Auswahllisten. "
+    "Bei „PDF ersetzen“ gilt das nur für neue Felder; Ihre Einstellungen an bestehenden Feldern bleiben. "
+    "Berechnungen und andere Skripte im PDF führt die App nicht aus.</p>",
+    "pdf-einstellungen-uebernehmen")}
 
 <h2>Abläufe</h2>
 {qa("Warum ist „Weiter“ ausgegraut?",
@@ -333,8 +340,15 @@ EN = f"""
     "form-direct-open")}
 {qa("How do I get the date into the form automatically?",
     "<p>From 1.1.3, under “Field types” set “Fill in automatically” on the text field to “Today's date”. The kiosk enters it when the form is first opened. With “Editable in kiosk” off, it cannot be changed there. "
-    "A PDF that already has “Fill with today’s date” set (PDF24) is taken over the same way.</p>",
+    "A PDF that already has “Fill with today’s date” set (PDF24) is taken over the same way. "
+    "The app can enter the current time, device name, device location, workflow name or a fixed text in the same way. You set device name and location per iPad under Settings › Device or via MDM. No GPS location is determined.</p>",
     "date-automatic")}
+{qa("Do I have to set required and date fields again in the app?",
+    "<p>No, not if they are already set in the PDF. On import, FormsAutomator (from 1.1.3) adopts required fields, date format, number fields, "
+    "“fill with today’s date”, read-only and the options of choice lists from PDF24, Acrobat and similar tools. "
+    "With “Replace PDF” this applies to new fields only; your settings on existing fields stay. "
+    "The app does not run calculations or other scripts in the PDF.</p>",
+    "pdf-settings-adopted")}
 
 <h2>Flows</h2>
 {qa("Why is “Next” greyed out?",

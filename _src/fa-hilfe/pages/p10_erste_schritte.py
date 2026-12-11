@@ -72,7 +72,7 @@ Bestätigungstaste. Sie trägt je nach Feld die Beschriftung {ui("Weiter")}, {ui
 So tippt niemand versehentlich Buchstaben. Eingaben von einer angeschlossenen Tastatur oder aus der Zwischenablage nimmt das Feld nur als Ziffern an.</p>
 <p>Ändern können Sie die PIN später unter {ui("Einstellungen")} › {ui("Sicherheit")} › {ui("Admin-PIN ändern")}. Dort geben Sie {ui("Aktuelle PIN")}, {ui("Neue PIN (mind. 4 Ziffern)")}
 und {ui("Neue PIN bestätigen")} ein und tippen {ui("PIN speichern")}. Danach meldet die App {ui("PIN geändert.")}</p>
-<p>Gibt es schon ein eingerichtetes iPad? Dann tippen Sie vor der PIN auf {ui("Von anderem iPad übernehmen")} und scannen dessen QR-Code.
+<p>Gibt es schon ein eingerichtetes iPad? Dann tippen Sie vor der PIN auf {ui("Von anderem Gerät übernehmen")} und scannen dessen QR-Code.
 Die Verbindungen samt Passwörtern kommen dann mit, die Formulare folgen über die Synchronisation
 (siehe <a href="flotte.html">Mehrere iPads</a>).</p>
 {fig("de", "einrichtung-start", "Ersteinrichtung mit Admin-PIN", "Ersteinrichtung: unten die Admin-PIN, darüber die Übernahme von einem anderen iPad.")}
@@ -234,9 +234,9 @@ the confirm key is labeled {ui("Next")}, {ui("Done")}, {ui("Unlock")} or {ui("Sa
 This way nobody types letters by accident. Input from a connected keyboard or the clipboard is accepted by the field as digits only.</p>
 <p>You can change the PIN later under {ui("Settings")} › {ui("Security")} › {ui("Change admin PIN")}. There you enter {ui("Current PIN")}, {ui("New PIN (at least 4 digits)")}
 and {ui("Confirm new PIN")} and tap {ui("Save PIN")}. The app then reports {ui("PIN changed.")}</p>
-<p>Is there already a configured iPad? Then tap {ui("Adopt from another iPad")} before setting the PIN and scan its QR code.
+<p>Is there already a configured iPad? Then tap {ui("Adopt from another device")} before setting the PIN and scan its QR code.
 Connections including passwords are transferred; the forms follow via synchronization (see <a href="fleet.html">Multiple iPads</a>).</p>
-{fig("en", "einrichtung-start", "First-run setup with admin PIN", "First-run setup: the admin PIN at the bottom, adopting from another iPad above it.")}
+{fig("en", "einrichtung-start", "First-run setup with admin PIN", "First-run setup: the admin PIN at the bottom, adopting from another device above it.")}
 
 <h2>The setup guide</h2>
 <p>If no form exists yet, the guide {ui("Step 1 of 3")} starts by itself, once. Later you start it under

@@ -34,8 +34,8 @@ die Stufe Pro.</p>
 <h3>Titel und Logo</h3>
 <p>Unter {ui("Kiosk-Darstellung")} tragen Sie bei {ui("Titel im Kiosk (optional)")} die Begrüßung ein. Sie steht groß auf der Station. Ohne
 eigenen Titel zeigt die Station den Namen des Workflows. Die Kachel auf dem Startbildschirm trägt immer den Namen des Workflows.</p>
-<p>Das Logo holen Sie mit {ui("Logo aus Fotos wählen")} oder {ui("Logo aus Dateien importieren")}. Die App verkleinert es auf höchstens
-1024 Pixel und speichert es mit der Konfiguration, es wird also mit exportiert und verteilt. {ui("Logo entfernen")} löscht es. Im
+<p>Das Logo holen Sie mit {ui("Logo aus Fotos wählen")} oder {ui("Logo aus Dateien importieren")} (PNG, JPEG oder ab 1.1.3 SVG). Die App verkleinert es auf höchstens
+1024 Pixel und speichert es mit der Konfiguration, es wird also mit exportiert und verteilt. {ui("Logo entfernen")} löscht es nach einer Rückfrage. Im
 Dunkelmodus liegt das Logo auf einer weißen Plakette, damit auch dunkle oder transparente Logos lesbar bleiben.</p>
 <h3>Inaktivität</h3>
 <p>Im Abschnitt {ui("Inaktivität")} legen Sie fest, wann die Station nach Ruhe zum Startbildschirm zurückkehrt. Ohne eigene Einstellung gilt
@@ -86,7 +86,7 @@ Knöpfe: {ui("Ankommen")} („Ich trage mich ein“) und {ui("Gehen")} („Ich m
 Station sagt: „Zum Abmelden bitte zuerst beim Ankommen eintragen.“ Ist die Liste deaktiviert und es sind noch Personen eingetragen, bleibt die
 Kachel mit {ui("Nur Abmelden möglich")} stehen. Dann gibt es nur {ui("Gehen")}. Nach dem Ankommen und nach dem Gehen erscheint drei Sekunden lang eine
 Bestätigung („Willkommen, Erika! Sie sind eingetragen.“ bzw. „Auf Wiedersehen, Erika! Bis bald.“).</p>
-<p>Oben links hat die Station {ui("Abbrechen")} und führt zurück zum Startbildschirm. Ist die Station der einzige aktive Workflow
+<p>Oben links hat die Station {ui("Zurück")} und führt zurück zum Startbildschirm. Ist die Station der einzige aktive Workflow
 und {ui("Einziges aktives Formular automatisch öffnen")} an, entfällt der Knopf.</p>
 <h3>Ankommen</h3>
 <p>Ist ein Datenschutzhinweis eingestellt, erscheint er zuerst. Danach öffnet sich das Fenster {ui("Ankommen")}. Unter {ui("Ihre Angaben")}
@@ -301,8 +301,8 @@ as a tile on the start screen. Turning on {ui("Active")} requires the Pro tier.<
 <h3>Title and logo</h3>
 <p>Under {ui("Kiosk appearance")} you enter the greeting in {ui("Kiosk title (optional)")}. It is shown large on the station. Without a custom
 title the station shows the workflow's name. The tile on the start screen always carries the workflow's name.</p>
-<p>You get the logo with {ui("Choose logo from Photos")} or {ui("Import logo from Files")}. The app scales it down to at most 1024 pixels and stores it
-with the configuration, so it is exported and distributed with it. {ui("Remove logo")} deletes it. In dark mode the logo sits on a white plate so that
+<p>You get the logo with {ui("Choose logo from Photos")} or {ui("Import logo from Files")} (PNG, JPEG or, from 1.1.3, SVG). The app scales it down to at most 1024 pixels and stores it
+with the configuration, so it is exported and distributed with it. {ui("Remove logo")} deletes it after asking for confirmation. In dark mode the logo sits on a white plate so that
 dark or transparent logos stay readable.</p>
 <h3>Inactivity</h3>
 <p>In the {ui("Inactivity")} section you decide when the station returns to the start screen after being idle. Without its own setting the global
@@ -348,7 +348,7 @@ appends “ 2”, “ 3” … and points this out below the field. If you renam
 please check in first.” If the list is deactivated and people are still checked in, the tile stays with {ui("Sign-out only")}. Then only
 {ui("Check out")} is offered. After checking in and after checking out, a confirmation appears for three seconds (“Welcome, Erika! You are checked in.” or
 “Goodbye, Erika! See you soon.”).</p>
-<p>At the top left the station has {ui("Cancel")}, which returns to the start screen. If the station is the only active workflow and
+<p>At the top left the station has {ui("Back")}, which returns to the start screen. If the station is the only active workflow and
 {ui("Automatically open the only active form")} is on, the button is not shown.</p>
 <h3>Check in</h3>
 <p>If a privacy notice is set, it appears first. Then the {ui("Check in")} window opens. Under {ui("Your details")} the person enters first and last name.

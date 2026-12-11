@@ -87,7 +87,8 @@ Sync-Quelle) können ihre Position beim nächsten Sync wieder verlieren, wenn di
   <li><strong>Laufstart</strong>: Eingaben, die vor dem Ausfüllen abgefragt werden (siehe unten).</li>
   <li><strong>Schritt einfügen</strong>: das <kbd>+</kbd> auf der Verbindungslinie, dann {ui("Scan-Schritt")} oder {ui("PDF-Formular-Schritt")}.
       Das <kbd>⋯</kbd>-Menü oben rechts am Schritt (oder langes Drücken) bietet {ui("Nach links verschieben")}, {ui("Nach rechts verschieben")} und {ui("Schritt löschen")}.</li>
-  <li><strong>Ziele</strong>: {ui("+ Ziel")} unter einem Schritt. Ein Schritt kann an mehrere Ziele gehen, z.&nbsp;B. SharePoint und E-Mail.</li>
+  <li><strong>Ziele</strong>: {ui("+ Ziel")} unter einem Schritt. Ein Schritt kann an mehrere Ziele gehen, z.&nbsp;B. SharePoint und E-Mail.
+      Ein Ziel antippen öffnet seine Einstellungen; ganz unten steht {ui("Ziel entfernen")}. Schneller geht es mit langem Drücken auf das Ziel.</li>
   <li><strong>Exporte</strong>: {ui("Export hinzufügen")} ergänzt ein {ui("Kombi-PDF")} (alle Schritte in einer Datei) oder einen
       Eintrag in eine {ui("SharePoint-Liste")}.</li>
   <li><strong>Workflow-Einstellungen</strong>: das Regler-Symbol oben rechts. Dort stehen Name, Kiosk-Überschrift, Hinweistexte und der Datenschutzhinweis.</li>
@@ -826,7 +827,8 @@ sync source) may lose their position again at the next sync if the source specif
   <li><strong>Run start</strong>: inputs asked for before filling in (see below).</li>
   <li><strong>Insert step</strong>: the <kbd>+</kbd> on the connecting line, then {ui("Scan step")} or {ui("PDF form step")}.
       The <kbd>⋯</kbd> menu at the top right of a step (or a long press) offers {ui("Move left")}, {ui("Move right")} and {ui("Delete step")}.</li>
-  <li><strong>Destinations</strong>: {ui("+ Destination")} below a step. A step can go to several destinations, e.g. SharePoint and email.</li>
+  <li><strong>Destinations</strong>: {ui("+ Destination")} below a step. A step can go to several destinations, e.g. SharePoint and email.
+      Tapping a destination opens its settings; {ui("Remove destination")} is at the very bottom. Long-pressing the destination is quicker.</li>
   <li><strong>Exports</strong>: {ui("Add export")} adds a {ui("Combined PDF")} (all steps in one file) or an entry in a
       {ui("SharePoint list")}.</li>
   <li><strong>Workflow settings</strong>: the slider icon at the top right. Name, kiosk headline, guidance texts and the privacy notice live there.</li>

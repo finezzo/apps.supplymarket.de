@@ -25,7 +25,7 @@
   "description": "Which PDFs work, how to create a form, required fields, field types, signatures, file names and the privacy notice.",
   "url": "https://apps.supplymarket.de/formsautomator/help/forms.html",
   "inLanguage": "en",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,10 +127,10 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/formulare.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=e974d30b08" data-page="forms.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=7eda662770" data-page="forms.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Forms</div>
   <h1>Fill in and sign PDF forms</h1>
-  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
+  <p class="meta">Updated: December 11, 2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>On this page</strong><ol><li><a href="#which-pdfs-work">Which PDFs work</a></li><li><a href="#messages-on-import">Messages on import</a></li><li><a href="#pdf-without-form-fields">PDF without form fields</a></li><li><a href="#create-a-form">Create a form</a></li><li><a href="#the-workflow-list">The workflow list</a></li><li><a href="#the-canvas">The canvas</a></li><li><a href="#activate">Activating: what the app checks</a></li><li><a href="#exports-combined-pdf-and-sharepoint-list">Exports: combined PDF and SharePoint list</a></li><li><a href="#fields-required-fields-and-field-types">Fields, required fields and field types</a></li><li><a href="#photo-attachments">Photo attachments</a></li><li><a href="#signatures">Signatures</a></li><li><a href="#step-editor">The step editor in detail</a></li><li><a href="#adopted-from-pdf">What the app takes from the PDF (from 1.1.3)</a></li><li><a href="#inputs-at-start-and-file-names">Inputs at start and file names</a></li><li><a href="#destinations-in-detail">Delivery destinations in detail</a></li><li><a href="#run-start-inputs-detail">Inputs at run start in detail</a></li><li><a href="#privacy-notice">Privacy notice</a></li><li><a href="#workflow-settings">Workflow settings</a></li><li><a href="#drafts">Drafts</a></li><li><a href="#multi-phase-documents">Multi-phase documents</a></li><li><a href="#kiosk-behavior">In the kiosk: how a form behaves</a></li><li><a href="#after-submitting">After submitting</a></li><li><a href="#example-workflows">Example workflows</a></li><li><a href="#testing">Testing</a></li></ol></nav>
 
@@ -220,7 +220,8 @@ sync source) may lose their position again at the next sync if the source specif
   <li><strong>Run start</strong>: inputs asked for before filling in (see below).</li>
   <li><strong>Insert step</strong>: the <kbd>+</kbd> on the connecting line, then <span class="ui">Scan step</span> or <span class="ui">PDF form step</span>.
       The <kbd>⋯</kbd> menu at the top right of a step (or a long press) offers <span class="ui">Move left</span>, <span class="ui">Move right</span> and <span class="ui">Delete step</span>.</li>
-  <li><strong>Destinations</strong>: <span class="ui">+ Destination</span> below a step. A step can go to several destinations, e.g. SharePoint and email.</li>
+  <li><strong>Destinations</strong>: <span class="ui">+ Destination</span> below a step. A step can go to several destinations, e.g. SharePoint and email.
+      Tapping a destination opens its settings; <span class="ui">Remove destination</span> is at the very bottom. Long-pressing the destination is quicker.</li>
   <li><strong>Exports</strong>: <span class="ui">Add export</span> adds a <span class="ui">Combined PDF</span> (all steps in one file) or an entry in a
       <span class="ui">SharePoint list</span>.</li>
   <li><strong>Workflow settings</strong>: the slider icon at the top right. Name, kiosk headline, guidance texts and the privacy notice live there.</li>

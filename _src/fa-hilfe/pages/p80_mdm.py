@@ -84,7 +84,7 @@ ohne Apple-ID nehmen Sie Weg A.</div>
 <p>Das Profil enthält alle Verbindungen samt Passwörtern, die zentrale Verwaltung und den Flottenschlüssel. Es ist genau das, was
 auch der QR-Code überträgt.</p>
 <ol class="steps">
-  <li>Auf dem eingerichteten iPad oder am Mac: {ui("Einstellungen")} › {ui("Weiteres iPad")} ›
+  <li>Auf dem eingerichteten iPad oder am Mac: {ui("Einstellungen")} › {ui("Weiteres Gerät")} ›
       {ui("provisioningProfile für MDM exportieren")}.</li>
   <li>{ui("Kopieren")}, oder {ui("Teilen (z.B. AirDrop zur Verwaltungsstation)")}, um den Text an den Rechner zu schicken, auf
       dem Sie Intune bedienen.</li>
@@ -258,7 +258,7 @@ kiosk iPads without an Apple ID, use path A.</div>
 <p>The profile contains all connections including passwords, central management and the fleet key. It is exactly what the QR code
 transfers too.</p>
 <ol class="steps">
-  <li>On the configured iPad or on the Mac: {ui("Settings")} › {ui("Additional iPad")} › {ui("Export provisioningProfile for MDM")}.</li>
+  <li>On the configured iPad or on the Mac: {ui("Settings")} › {ui("Additional device")} › {ui("Export provisioningProfile for MDM")}.</li>
   <li>{ui("Copy")}, or {ui("Share (e.g. AirDrop to the management station)")} to send the text to the computer you use for Intune.</li>
 </ol>
 {fig("en", "flotte-mdm-export", "Export of the provisioningProfile with warning", "The export. The values in this picture are sample data.")}

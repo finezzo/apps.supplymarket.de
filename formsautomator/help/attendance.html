@@ -25,7 +25,7 @@
   "description": "Check visitors and contractors in and out on the iPad, with signature, PDF receipt, SharePoint list and automatic closing.",
   "url": "https://apps.supplymarket.de/formsautomator/help/attendance.html",
   "inLanguage": "en",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,10 +127,10 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/anwesenheit.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=e974d30b08" data-page="attendance.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=7eda662770" data-page="attendance.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › Attendance</div>
   <h1>Attendance station at reception</h1>
-  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
+  <p class="meta">Updated: December 11, 2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>On this page</strong><ol><li><a href="#what-the-attendance-station-is-for">What the attendance station is for</a></li><li><a href="#set-up-a-station">Set up a station</a></li><li><a href="#kiosk-appearance-and-inactivity">Kiosk appearance and inactivity</a></li><li><a href="#privacy-notice">Privacy notice</a></li><li><a href="#extra-fields">Extra fields</a></li><li><a href="#how-it-works-in-the-kiosk">How it works in the kiosk</a></li><li><a href="#times-at-check-out">Times at check-out</a></li><li><a href="#the-pdf-receipt">The PDF receipt</a></li><li><a href="#sharepoint-list">Write entries to a SharePoint list</a></li><li><a href="#rest-webhook">Send to your own backend (REST / Webhook)</a></li><li><a href="#forgotten-check-outs">Forgotten check-outs</a></li><li><a href="#view-entries">View, close and delete entries</a></li><li><a href="#station-dark-mode">Station dark mode</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav>
 
@@ -163,8 +163,8 @@ as a tile on the start screen. Turning on <span class="ui">Active</span> require
 <h3>Title and logo</h3>
 <p>Under <span class="ui">Kiosk appearance</span> you enter the greeting in <span class="ui">Kiosk title (optional)</span>. It is shown large on the station. Without a custom
 title the station shows the workflow's name. The tile on the start screen always carries the workflow's name.</p>
-<p>You get the logo with <span class="ui">Choose logo from Photos</span> or <span class="ui">Import logo from Files</span>. The app scales it down to at most 1024 pixels and stores it
-with the configuration, so it is exported and distributed with it. <span class="ui">Remove logo</span> deletes it. In dark mode the logo sits on a white plate so that
+<p>You get the logo with <span class="ui">Choose logo from Photos</span> or <span class="ui">Import logo from Files</span> (PNG, JPEG or, from 1.1.3, SVG). The app scales it down to at most 1024 pixels and stores it
+with the configuration, so it is exported and distributed with it. <span class="ui">Remove logo</span> deletes it after asking for confirmation. In dark mode the logo sits on a white plate so that
 dark or transparent logos stay readable.</p>
 <h3>Inactivity</h3>
 <p>In the <span class="ui">Inactivity</span> section you decide when the station returns to the start screen after being idle. Without its own setting the global
@@ -210,7 +210,7 @@ appends “ 2”, “ 3” … and points this out below the field. If you renam
 please check in first.” If the list is deactivated and people are still checked in, the tile stays with <span class="ui">Sign-out only</span>. Then only
 <span class="ui">Check out</span> is offered. After checking in and after checking out, a confirmation appears for three seconds (“Welcome, Erika! You are checked in.” or
 “Goodbye, Erika! See you soon.”).</p>
-<p>At the top left the station has <span class="ui">Cancel</span>, which returns to the start screen. If the station is the only active workflow and
+<p>At the top left the station has <span class="ui">Back</span>, which returns to the start screen. If the station is the only active workflow and
 <span class="ui">Automatically open the only active form</span> is on, the button is not shown.</p>
 <h3>Check in</h3>
 <p>If a privacy notice is set, it appears first. Then the <span class="ui">Check in</span> window opens. Under <span class="ui">Your details</span> the person enters first and last name.

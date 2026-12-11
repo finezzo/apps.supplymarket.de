@@ -25,7 +25,7 @@
   "description": "Deploy FormsAutomator with Microsoft Intune, Jamf or Mosyle: assign the app via Apple Business Manager or the App Store, app configuration with provisioningProfile, PIN and device name, single app mode.",
   "url": "https://apps.supplymarket.de/formsautomator/help/mdm-intune.html",
   "inLanguage": "en",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Nils Goldkuhle"
@@ -127,10 +127,10 @@
     <a href="../">← FormsAutomator</a>
     <a class="lang" href="../hilfe/mdm-intune.html" hreflang="de" lang="de">Deutsche Version</a>
   </nav>
-  <div class="search" role="search" hidden data-index="search-index.js?v=e974d30b08" data-page="mdm-intune.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
+  <div class="search" role="search" hidden data-index="search-index.js?v=7eda662770" data-page="mdm-intune.html" data-l-empty="No results. Feel free to ask us: &lt;a href=&quot;mailto:nils@supplymarket.de&quot;&gt;nils@supplymarket.de&lt;/a&gt;" data-l-one="1 result" data-l-many="{n} results" data-l-other="Results on other help pages:" data-l-more="More results on other help pages ({n})" data-l-faq-count="Matching questions: {n}" data-l-faq-none="No matching question."><input type="search" placeholder="Search help, e.g. SharePoint, PIN, signature" aria-label="Search help" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="results" aria-live="polite"></div></div>
   <div class="crumb"><a href="./">Help</a> › MDM and Intune</div>
   <h1>Deployment via MDM / VPP (Intune)</h1>
-  <p class="meta">Updated: December 10, 2026 · FormsAutomator 1.1</p>
+  <p class="meta">Updated: December 11, 2026 · FormsAutomator 1.1</p>
   
   <nav class="toc"><strong>On this page</strong><ol><li><a href="#deployment-via-mdm-vpp">Deployment via MDM / VPP</a></li><li><a href="#app">1. Distribute the app to the iPads</a></li><li><a href="#profile">2. Export the configuration profile</a></li><li><a href="#configuration">3. Create an app configuration policy</a></li><li><a href="#single-app-mode">4. Optional: single app mode</a></li><li><a href="#if-something-doesn-t-work">If something doesn&#x27;t work</a></li></ol></nav>
 
@@ -193,7 +193,7 @@ kiosk iPads without an Apple ID, use path A.</div>
 <p>The profile contains all connections including passwords, central management and the fleet key. It is exactly what the QR code
 transfers too.</p>
 <ol class="steps">
-  <li>On the configured iPad or on the Mac: <span class="ui">Settings</span> › <span class="ui">Additional iPad</span> › <span class="ui">Export provisioningProfile for MDM</span>.</li>
+  <li>On the configured iPad or on the Mac: <span class="ui">Settings</span> › <span class="ui">Additional device</span> › <span class="ui">Export provisioningProfile for MDM</span>.</li>
   <li><span class="ui">Copy</span>, or <span class="ui">Share (e.g. AirDrop to the management station)</span> to send the text to the computer you use for Intune.</li>
 </ol>
 <figure class="device"><img src="images/flotte-mdm-export.webp" alt="Export of the provisioningProfile with warning" loading="lazy"><figcaption>The export. The values in this picture are sample data.</figcaption></figure>
