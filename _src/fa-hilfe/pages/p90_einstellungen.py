@@ -23,7 +23,7 @@ nach einer Änderung {ui("Speichern")}. Das Antippen speichert nichts zusätzlic
 </ul>
 
 <h2>Bildschirmschoner</h2>
-<p>Zeigt nach einer einstellbaren Ruhezeit einen Schriftzug, Uhr, Datum, Ihr Logo oder ein Video, auf Wunsch nachts stärker
+<p>Zeigt nach einer einstellbaren Ruhezeit einen Schriftzug, Uhr, Datum und Ihr Logo, auf Wunsch vor einem Video und nachts stärker
 abgedunkelt. Der Inhalt wandert langsam, damit sich nichts ins Display einbrennt. Er erscheint nur auf dem Startbildschirm und auf
 dem automatisch geöffneten Einzel-Workflow, solange dort noch nichts eingegeben wurde. Dazu zählt auch die Anwesenheits-Station,
 wenn sie der einzige aktive Workflow ist und automatisch öffnet. Mitten in einer Eingabe erscheint er nie. Auf einer
@@ -38,7 +38,8 @@ zählt noch nicht als Eingabe.</p>
   <li>{ui("Logo anzeigen")} (Standard aus): {ui("Logo wählen")} bzw. {ui("Logo ändern")} nimmt ein Bild aus Fotos, {ui("Logo entfernen")}
       löscht es. Das Logo wird mit der Konfiguration exportiert und verteilt.</li>
   <li>{ui("Video anzeigen")} (Standard aus): {ui("Video wählen")} bzw. {ui("Video ändern")} nimmt eine Videodatei aus Dateien (.mov oder
-      .mp4), {ui("Video entfernen")} löscht sie. Das Video bleibt auf diesem iPad und wird nicht verteilt. Empfohlen ist ein kurzer,
+      .mp4), {ui("Video entfernen")} löscht sie. Das Video bleibt auf diesem iPad und wird nicht verteilt. Es läuft stumm über den ganzen
+      Bildschirm, Schriftzug, Uhr, Datum und Logo liegen darüber. Im Stromsparmodus spielt das Video nicht ab. Empfohlen ist ein kurzer,
       dunkler Loop.</li>
   <li>{ui("Abdunkeln")}: Regler von 0 bis 100 %, Standard 60 %.</li>
   <li>{ui("Nachts stärker abdunkeln")} (Standard aus): dunkelt nachts zusätzlich ab, statt mit einem festen Wert.</li>
@@ -124,7 +125,7 @@ EN = f"""
 </ul>
 
 <h2>Screensaver</h2>
-<p>After an adjustable idle time it shows a text, clock, date, your logo or a video, optionally dimmed more at night. The content
+<p>After an adjustable idle time it shows a text, clock, date and your logo, optionally in front of a video and dimmed more at night. The content
 drifts slowly so nothing burns into the display. It appears only on the start screen and on the automatically opened single workflow
 as long as nothing has been entered there. That includes the attendance station if it is the only active workflow and opens
 automatically. It never appears in the middle of an entry. It never appears on a management station on the Mac or in the admin area.
@@ -138,7 +139,8 @@ The touch that ends it only wakes the display and does not yet count as input.</
   <li>{ui("Show logo")} (default off): {ui("Choose logo")} or {ui("Change logo")} picks an image from Photos, {ui("Remove logo")} deletes it.
       The logo is exported and distributed with the configuration.</li>
   <li>{ui("Show video")} (default off): {ui("Choose video")} or {ui("Change video")} picks a video file from Files (.mov or .mp4),
-      {ui("Remove video")} deletes it. The video stays on this iPad and is not distributed. A short, dark loop is recommended.</li>
+      {ui("Remove video")} deletes it. The video stays on this iPad and is not distributed. It plays muted across the whole screen;
+      text, clock, date and logo appear on top of it. In Low Power Mode the video does not play. A short, dark loop is recommended.</li>
   <li>{ui("Dimming")}: slider from 0 to 100%, default 60%.</li>
   <li>{ui("Dim more at night")} (default off): dims additionally at night instead of using a fixed value.</li>
 </ul>
